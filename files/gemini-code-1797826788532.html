@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complete Chemistry One Shot Notes - Railway Exams (Radhika Ma'am)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1a365d;
+      --primary-light: #ebf4ff;
+      --secondary: #2b6cb0;
+      --accent: #b91c1c;
+      --accent-bg: #fef2f2;
+      --success: #166534;
+      --success-bg: #f0fdf4;
+      --warn: #92400e;
+      --warn-bg: #fffbeb;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: #f1f5f9;
+      line-height: 1.48;
+      font-size: 12px;
+      padding: 14px;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 22px 26px;
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .print-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+    .print-btn:hover { background: #0f2544; }
+
+    .header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .header h1 { font-size: 20px; color: var(--primary); margin-bottom: 3px; }
+    .header .subtitle { font-size: 12px; color: var(--muted); }
+    .meta-badge {
+      background: var(--primary-light);
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 11px;
+      color: var(--primary);
+      text-align: right;
+    }
+
+    h2.chapter-title {
+      background: var(--primary);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 5px;
+      font-size: 13.5px;
+      margin: 16px 0 8px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    .ts {
+      font-family: 'Inter', monospace;
+      font-size: 10.5px;
+      background: rgba(255,255,255,0.2);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 400;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 9px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 9px; }
+
+    .box {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      background: #fff;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .box h3 {
+      font-size: 12px;
+      color: var(--secondary);
+      margin-bottom: 4px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 3px;
+    }
+    .box ul, .box ol { padding-left: 16px; margin-top: 3px; }
+    .box li { margin-bottom: 2px; }
+
+    .formula {
+      background: var(--success-bg);
+      border: 1px solid #bbf7d0;
+      color: var(--success);
+      font-family: 'Inter', monospace;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 4px;
+      display: inline-block;
+      margin: 2px 0;
+      font-size: 11px;
+    }
+
+    .note {
+      background: var(--accent-bg);
+      border-left: 3px solid var(--accent);
+      padding: 4px 8px;
+      margin-top: 5px;
+      font-size: 11px;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .trick {
+      background: var(--warn-bg);
+      border-left: 3px solid var(--warn);
+      padding: 4px 8px;
+      margin-top: 5px;
+      font-size: 11px;
+      border-radius: 0 4px 4px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 10px 0;
+      font-size: 11px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 4px 7px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .qa-item {
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--secondary);
+      border-radius: 4px;
+      padding: 5px 8px;
+      margin-bottom: 5px;
+      font-size: 11.2px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .qa-ans { color: var(--success); font-weight: 700; }
+
+    .footer {
+      margin-top: 18px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 10.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; font-size: 10px; }
+      .container { box-shadow: none; padding: 0; max-width: 100%; }
+      .no-print { display: none !important; }
+      h2.chapter-title {
+        background: #1a365d !important;
+        color: #fff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        margin: 10px 0 5px 0;
+      }
+      th, .formula, .note, .trick, .meta-badge, .qa-item {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .grid-2, .grid-3 { gap: 5px; }
+      .box { padding: 5px 7px; }
+      @page { size: A4; margin: 8mm; }
+    }
+    @media (max-width: 720px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <button class="print-btn no-print" onclick="window.print()">🖨️ Print / Save as PDF</button>
+
+    <!-- Header -->
+    <div class="header">
+      <div>
+        <h1>Chemistry One Shot | Complete Detailed Notes</h1>
+        <div class="subtitle">SelectionWay Railway • Complete Science Revision Batch (Day 17/21) • <strong>Radhika Ma'am</strong></div>
+      </div>
+      <div class="meta-badge">
+        <strong>Published:</strong> 07 August 2026<br />
+        <strong>Duration:</strong> 03:57:48 Hours
+      </div>
+    </div>
+
+    <!-- Exam Overview -->
+    <div class="box" style="margin-bottom:10px; background:#f8fafc;">
+      <h3>Railway Exam Science Weightage (out of 25 Questions)</h3>
+      <p><strong>Biology:</strong> 8–10 Qs &nbsp;|&nbsp; <strong>Physics:</strong> Good weightage &nbsp;|&nbsp; <strong>Chemistry:</strong> 6–7 Qs. Conceptual questions are prioritized over pure rote memorization.</p>
+    </div>
+
+    <!-- Section 1: Introduction & History -->
+    <h2 class="chapter-title">
+      <span>1. Introduction &amp; History of Chemistry</span>
+      <span class="ts">[00:06:03]</span>
+    </h2>
+    <div class="grid-2">
+      <div class="box">
+        <h3>Branches &amp; Fathers of Chemistry</h3>
+        <ul>
+          <li><strong>3 Main Branches:</strong> Physical Chemistry, Organic Chemistry, Inorganic Chemistry.</li>
+          <li><strong>From Alchemy to Modern Science:</strong> Earlier chemistry was viewed as magic (<em>Alchemy / Alchemia</em>).</li>
+          <li><strong>Father of Chemistry / Modern Chemistry:</strong> <strong>Antoine Lavoisier</strong> (1789).
+            <ul>
+              <li>Gave the <strong>Law of Conservation of Mass</strong>.</li>
+              <li>Worked on modern chemical nomenclature.</li>
+              <li>Explained the role of oxygen in combustion.</li>
+              <li>Identified water as a compound and sulfur as an element.</li>
+            </ul>
+          </li>
+          <li><strong>Father of Indian Chemistry:</strong> <strong>Acharya Prafulla Chandra Ray</strong>.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Historical Timeline &amp; Definition</h3>
+        <ul>
+          <li><strong>Democritus &amp; Leucippus:</strong> Proposed the Greek word <em>Atomos</em> (meaning indivisible).</li>
+          <li><strong>Acharya Kanad:</strong> Indian philosopher who proposed repeated division of matter and gave the term <strong>Parmanu</strong>.</li>
+          <li><strong>Robert Boyle:</strong> Early gas laws &amp; defined the term <strong>Element</strong>.</li>
+          <li><strong>John Dalton:</strong> Modern Atomic Theory.</li>
+          <li><strong>Chemistry Definition:</strong> Study of <strong>matter</strong>—its structure, composition, properties, changes, and associated energy.</li>
+          <li><strong>Ancient Belief:</strong> Panchtatva (water, earth, fire, air, sky).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Section 2: Matter & Its States -->
+    <h2 class="chapter-title">
+      <span>2. Matter, States of Matter &amp; Phase Changes</span>
+      <span class="ts">[00:13:31]</span>
+    </h2>
+    <div class="box" style="margin-bottom:8px;">
+      <h3>What is Matter?</h3>
+      <p>Anything that occupies <strong>space (volume)</strong> and has <strong>mass</strong>. <em>Examples:</em> Chair, air, water, almonds, perfume smell. <em>Not Matter:</em> Emotions like anger, love, hate, thoughts, feeling cold. <strong>Brownian Motion:</strong> Random zigzag motion of particles suspended in a fluid.</p>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Property</th>
+          <th>Solid</th>
+          <th>Liquid</th>
+          <th>Gas</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Shape &amp; Volume</strong></td><td>Definite shape &amp; volume</td><td>Definite volume, no fixed shape</td><td>Neither fixed shape nor volume</td></tr>
+        <tr><td><strong>Rigidity / Fluidity</strong></td><td>Rigid</td><td>Flows (fluid)</td><td>Flows easily</td></tr>
+        <tr><td><strong>Intermolecular Space</strong></td><td>Minimum (tightly packed)</td><td>Moderate</td><td>Maximum (very large)</td></tr>
+        <tr><td><strong>Force of Attraction</strong></td><td>Maximum</td><td>Less than solid</td><td>Least / Negligible</td></tr>
+        <tr><td><strong>Compressibility</strong></td><td>Negligible</td><td>Very low / negligible</td><td>High</td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid-2">
+      <div class="box">
+        <h3>4th State: Plasma [00:21:55]</h3>
+        <ul>
+          <li>Super-excited, super-energetic <strong>ionized gas</strong> particles.</li>
+          <li>Causes <strong>stars and the Sun to glow</strong>.</li>
+          <li>First identified by <strong>Sir William Crookes</strong> (called it <em>Radiant Matter</em>).</li>
+          <li>Term "Plasma" coined by <strong>Irving Langmuir (1928)</strong>.</li>
+          <li>Conducts electricity &amp; is electrically neutral overall.</li>
+          <li><em>Note:</em> Normal gases do <strong>not</strong> conduct electricity.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>5th State: Bose–Einstein Condensate (BEC) [00:27:13]</h3>
+        <ul>
+          <li>Formed by <strong>super-cooling a gas of extremely low density</strong> to extremely low temperature.</li>
+          <li>Based on work by <strong>Satyendra Nath Bose</strong> and <strong>Albert Einstein</strong>.</li>
+          <li>Opposite energy state to plasma (energy drops sharply to saturation).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="box" style="margin-bottom:8px;">
+      <h3>Interconversion of States &amp; Key Terms [00:29:45]</h3>
+      <ul>
+        <li><strong>Melting (Fusion):</strong> Solid → Liquid at a fixed <em>Melting Point</em>.</li>
+        <li><strong>Freezing (Solidification):</strong> Liquid → Solid at a fixed <em>Freezing Point</em>.</li>
+        <li><strong>Boiling (Vaporization):</strong> Liquid → Gas at a fixed <em>Boiling Point</em> (bulk phenomenon; water = <strong>100°C</strong>).</li>
+        <li><strong>Evaporation:</strong> Liquid → Vapor below boiling point (<strong>surface phenomenon</strong>). Causes cooling (e.g., water in earthen pots, cotton clothes absorbing sweat, acetone/perfume).
+          <br /><em>Factors increasing evaporation:</em> ↑ Surface Area, ↑ Temperature, ↑ Wind Speed, ↓ Humidity.
+        </li>
+        <li><strong>Condensation:</strong> Gas/Vapor → Liquid (e.g., water droplets on a cold glass).</li>
+        <li><strong>Sublimation:</strong> Solid → Gas directly without becoming liquid. <em>Examples:</em> <strong>Naphthalene balls, Camphor, Iodine, Solid CO₂ (Dry Ice), Ammonium chloride</strong>.</li>
+      </ul>
+    </div>
+
+    <!-- Section 3: Chemical Classification -->
+    <h2 class="chapter-title">
+      <span>3. Chemical Classification of Matter (Pure vs Mixtures)</span>
+      <span class="ts">[00:42:55]</span>
+    </h2>
+    <div class="grid-2">
+      <div class="box">
+        <h3>Pure Substances (Fixed Composition)</h3>
+        <ul>
+          <li><strong>Elements:</strong> Cannot be broken down or built from simpler substances (term by <strong>Robert Boyle</strong>). Total ~<strong>118 elements</strong> (metals, non-metals, metalloids).
+            <ul>
+              <li>11 elements are gases at room temperature (H, O, N, Cl, F + Group 18 noble gases).</li>
+              <li><strong>Liquid at room temp:</strong> <strong>Mercury (Hg — Hydrargyrum)</strong> &amp; <strong>Bromine (Br)</strong>.</li>
+              <li><strong>Symbols given by Berzelius:</strong> Latin names — Iron (Fe = Ferrum), Potassium (K = Kalium), Sodium (Na = Natrium), Gold (Au = Aurum).</li>
+            </ul>
+          </li>
+          <li><strong>Compounds:</strong> Two or more elements combined in a <strong>fixed ratio by mass</strong> (e.g., H₂O mass ratio = 2:16 = <strong>1:8</strong>). Divided into Organic &amp; Inorganic.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Atomicity (Number of Atoms per Molecule) [00:52:46]</h3>
+        <ul>
+          <li><strong>Monoatomic (1):</strong> Noble gases (He, Ne, Ar, Kr, Xe, Rn) &amp; metals (Na, Fe, Al, Cu).</li>
+          <li><strong>Diatomic (2):</strong> H₂, O₂, N₂, Cl₂.</li>
+          <li><strong>Tetra-atomic (4):</strong> Phosphorus (<strong>P₄</strong>).</li>
+          <li><strong>Polyatomic:</strong> Sulfur (<strong>S₈</strong>).</li>
+        </ul>
+        <h3 style="margin-top:6px;">Mixtures (Variable Composition) [00:57:23]</h3>
+        <ul>
+          <li><strong>Homogeneous Mixture:</strong> Uniform composition; cannot see separate components (salt/sugar in water, brass).</li>
+          <li><strong>Heterogeneous Mixture:</strong> Non-uniform; components visibly distinct (sand/mud in water).</li>
+        </ul>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Property</th>
+          <th>True Solution</th>
+          <th>Colloidal Solution</th>
+          <th>Suspension</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Nature</strong></td><td>Homogeneous</td><td>Heterogeneous (appears homogeneous)</td><td>Heterogeneous</td></tr>
+        <tr><td><strong>Particle Size</strong></td><td>&lt; 1 nm</td><td>1 – 100 nm</td><td>&gt; 100 nm</td></tr>
+        <tr><td><strong>Visibility</strong></td><td>Not visible (naked eye / microscope)</td><td>Not visible (naked eye / microscope)</td><td>Visible to naked eye</td></tr>
+        <tr><td><strong>Stability / Settles?</strong></td><td>Stable (does not settle)</td><td>Stable (does not settle)</td><td>Unstable (settles down)</td></tr>
+        <tr><td><strong>Filtration</strong></td><td>Passes through filter paper</td><td>Passes through filter paper</td><td>Separated by filtration</td></tr>
+        <tr><td><strong>Tyndall Effect</strong></td><td>Does not show</td><td>Shows Tyndall effect</td><td>May show Tyndall effect</td></tr>
+        <tr><td><strong>Examples</strong></td><td>Salt/sugar water, CuSO₄ solution</td><td>Milk, blood, ice cream</td><td>Muddy/sand water, flour in water</td></tr>
+      </tbody>
+    </table>
+
+    <!-- Section 4: Atomic Structure -->
+    <h2 class="chapter-title">
+      <span>4. Atomic Structure, Models &amp; Iso-Species</span>
+      <span class="ts">[01:09:43]</span>
+    </h2>
+    <div class="grid-2">
+      <div class="box">
+        <h3>Laws of Chemical Combination &amp; Dalton's Theory</h3>
+        <ul>
+          <li><strong>Law of Conservation of Mass:</strong> Mass can neither be created nor destroyed in a chemical reaction (<strong>Antoine Lavoisier</strong>).</li>
+          <li><strong>Law of Constant/Definite Proportion:</strong> A compound always contains the same elements in a fixed ratio by mass (e.g., H₂O = 1:8).</li>
+          <li><strong>John Dalton's Atomic Theory:</strong> Matter is made of tiny indivisible atoms; atoms of the same element are identical in mass and properties; different elements have different masses/properties; combine in whole-number ratios.</li>
+          <li><strong>Discovery of Radioactivity:</strong> Emission of invisible energy proved atoms are <em>not</em> indivisible and contain subatomic particles.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Fundamental Subatomic Particles [01:17:53]</h3>
+        <table>
+          <thead>
+            <tr><th>Particle</th><th>Discoverer &amp; Year</th><th>Charge &amp; Mass</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Electron (e⁻)</strong></td><td>J. J. Thomson (1897)<br />Cathode ray tube</td><td>Negative (−1.6 × 10⁻¹⁹ C)<br />Mass: 9.11 × 10⁻³¹ kg (negligible)</td></tr>
+            <tr><td><strong>Proton (p⁺)</strong></td><td>E. Goldstein (1886)<br />Canal/Anode rays; Term by Rutherford (1920)</td><td>Positive (+1.6 × 10⁻¹⁹ C)<br />Mass: ≈ 1.67 × 10⁻²⁷ kg</td></tr>
+            <tr><td><strong>Neutron (n⁰)</strong></td><td>James Chadwick (1932)<br />Alpha on Beryllium</td><td>Neutral (0)<br />Mass: ≈ Proton</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="box">
+        <h3>Atomic Models</h3>
+        <ul>
+          <li><strong>J. J. Thomson Model:</strong> <em>Watermelon / Plum Pudding Model</em>. Atom is a positive sphere with electrons embedded inside; electrically neutral.</li>
+          <li><strong>Rutherford Model (1911):</strong> With Geiger &amp; Marsden; alpha particles (He²⁺, mass 4 u) bombarded on thin gold foil.
+            <ul>
+              <li>Most passed straight → atom is mostly empty space.</li>
+              <li>One bounced back → dense positive center (<strong>Nucleus</strong>).</li>
+              <li><em>Drawback:</em> Could not explain atomic stability (accelerating electrons should lose energy and fall into nucleus).</li>
+            </ul>
+          </li>
+          <li><strong>Niels Bohr Model:</strong> Explained stability using discrete energy levels/orbits/shells (<strong>K, L, M, N</strong> → n = 1, 2, 3, 4).</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Atomic Number, Mass Number &amp; Iso-Species</h3>
+        <div class="formula">Z = Protons = Electrons &nbsp;|&nbsp; A = Protons + Neutrons &nbsp;|&nbsp; n = A − p</div>
+        <ul>
+          <li><strong>Isotopes:</strong> Same Atomic Number (Z), different Mass Number (A).<br />
+            <em>Ex:</em> Hydrogen: Protium (¹₁H), Deuterium (²₁H), Tritium (³₁H); Carbon: ¹²₆C, ¹³₆C, ¹⁴₆C.</li>
+          <li><strong>Isobars:</strong> Different Atomic Number (Z), same Mass Number (A).<br />
+            <em>Ex:</em> Argon (⁴⁰₁₈Ar) &amp; Calcium (⁴⁰₂₀Ca).</li>
+          <li><strong>Isotones:</strong> Same number of Neutrons (n).<br />
+            <em>Ex:</em> ¹⁴₆C &amp; ¹⁵₇N (both have <strong>8 neutrons</strong>).</li>
+          <li><strong>Atom vs Ion:</strong> Atom is neutral (p = e). <strong>Cation (+)</strong> = loses electron (e.g., Na⁺: 2,8). <strong>Anion (−)</strong> = gains electron (e.g., Cl⁻: 2,8,8).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Section 5: Chemical Bonding -->
+    <h2 class="chapter-title">
+      <span>5. Chemical Bonding</span>
+      <span class="ts">[01:42:10]</span>
+    </h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Property</th>
+          <th>Ionic Bond (Electrovalent)</th>
+          <th>Covalent Bond</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Formation</strong></td><td>Complete <strong>transfer</strong> of electrons (usually metal + non-metal)</td><td><strong>Sharing</strong> of electrons (between non-metals)</td></tr>
+        <tr><td><strong>Examples</strong></td><td>NaCl, MgCl₂</td><td>H₂ (single), O₂/alkene (double), N₂/alkyne (triple), CH₄</td></tr>
+        <tr><td><strong>Physical State</strong></td><td>Solids, hard, brittle (break under pressure)</td><td>Solid, liquid, or gas</td></tr>
+        <tr><td><strong>Melting / Boiling Point</strong></td><td>High</td><td>Low</td></tr>
+        <tr><td><strong>Solubility</strong></td><td>Soluble in water; insoluble in organic solvents (petrol/kerosene)</td><td>Generally insoluble in water</td></tr>
+        <tr><td><strong>Electrical Conductivity</strong></td><td>Good in molten/aqueous state; insulator in solid state</td><td>Insulators</td></tr>
+      </tbody>
+    </table>
+
+    <!-- Section 6: Chemical Reactions -->
+    <h2 class="chapter-title">
+      <span>6. Physical vs Chemical Changes &amp; Chemical Reactions</span>
+      <span class="ts">[01:52:15]</span>
+    </h2>
+    <div class="grid-2">
+      <div class="box">
+        <h3>Physical vs Chemical Change</h3>
+        <ul>
+          <li><strong>Physical Change:</strong> No new substance formed, usually <strong>reversible</strong>, only shape/state changes, minimal energy change (cutting paper/lemon, melting ice, dissolving salt).</li>
+          <li><strong>Chemical Change:</strong> New substance with new properties formed, <strong>irreversible</strong>, energy change (heat/light/gas) occurs (burning wood/candle, digestion, rusting, fermentation).</li>
+          <li><strong>Signs of Chemical Reaction:</strong> Change in temperature, evolution of gas, formation of precipitate, color change.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>5 Types of Chemical Reactions</h3>
+        <ol>
+          <li><strong>Combination (A + B → AB):</strong> Mg + O₂ → MgO; C + O₂ → CO₂; Fe + S → FeS; CO + 2H₂ → CH₃OH.</li>
+          <li><strong>Decomposition (AB → A + B):</strong>
+            <ul>
+              <li><em>Thermal (Heat):</em> CaCO₃ → CaO + CO₂.</li>
+              <li><em>Photolysis (Sunlight):</em> AgCl → Ag + Cl₂.</li>
+              <li><em>Catalytic / Electrolytic:</em> H₂O₂ (MnO₂) → H₂O + O₂.</li>
+            </ul>
+          </li>
+          <li><strong>Single Displacement:</strong> More reactive displaces less reactive (Zn + CuSO₄ → ZnSO₄ + Cu; Fe + CuSO₄ → FeSO₄ + Cu).</li>
+          <li><strong>Double Displacement (AB + CD → AC + BD):</strong> AgNO₃ + NaCl → AgCl↓ + NaNO₃; Neutralization: HCl + NaOH → NaCl + H₂O.</li>
+          <li><strong>Redox (Reduction + Oxidation):</strong> Oxidation = gain of O₂ / loss of e⁻ / loss of H₂; Reduction = gain of e⁻ / loss of O₂. Ex: CuO + H₂ → Cu + H₂O; Rusting of iron.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="trick">
+      <strong>Reactivity Series Trick:</strong> <em>"Mr. PBSC Mazental, Chhote Master Sarak Gaye"</em> — <strong>Most Reactive:</strong> K &gt; Ba &gt; Na &gt; Ca &gt; Mg &gt; Al &gt; Zn &gt; Fe &gt; Ni &gt; Sn &gt; Pb &gt; <strong>[H]</strong> &gt; Cu &gt; Hg &gt; Ag &gt; Au (<strong>Least Reactive</strong>, found free in nature).
+    </div>
+
+    <!-- Section 7: Acids, Bases & Salts -->
+    <h2 class="chapter-title">
+      <span>7. Acids, Bases, Salts, pH &amp; Indicators</span>
+      <span class="ts">[02:26:30]</span>
+    </h2>
+    <div class="grid-2">
+      <div class="box">
+        <h3>Theories &amp; Properties</h3>
+        <ul>
+          <li><strong>Arrhenius Theory:</strong> Acids release <strong>H⁺</strong> ions in aqueous solution; Bases release <strong>OH⁻</strong> ions.</li>
+          <li><strong>Brønsted–Lowry Theory (1923):</strong> Acids are <strong>proton donors</strong>; Bases are <strong>proton acceptors</strong>.</li>
+          <li><strong>Lewis Theory:</strong> Acids are <strong>electron-pair acceptors</strong>; Bases are <strong>electron-pair donors</strong>.</li>
+          <li><strong>Properties:</strong> Acids are sour, corrosive, turn <strong>blue litmus → red</strong> (ABR). Bases are bitter, soapy/slippery, caustic, turn <strong>red litmus → blue</strong>.</li>
+          <li><strong>Dilution Rule:</strong> Always add <strong>acid to water</strong> slowly while stirring (never water to acid).</li>
+          <li><strong>Metal + Acid/Base:</strong> → Salt + <strong>H₂ gas</strong> (burns with pop sound). <em>Exception:</em> <strong>HNO₃</strong> (strong oxidizing agent) does not evolve H₂ with metals.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>pH Scale &amp; Daily Life Importance</h3>
+        <ul>
+          <li>Given by <strong>Sørensen (1909)</strong>. Range: <strong>0 to 14</strong>. pH = 7 (Neutral), &lt; 7 (Acidic), &gt; 7 (Basic).</li>
+          <li><strong>Values:</strong> HCl (1–2), Lemon (2), Tomato (4), Normal rain (5.5), Acid rain (&lt; <strong>5.6</strong>), Pure water (7), Blood (<strong>7.4</strong>), Baking soda (9), Soap (10), Bleach (12–13).</li>
+          <li><strong>Human Survival Range:</strong> pH <strong>7.0 – 7.8</strong>.</li>
+          <li><strong>Tooth Decay:</strong> Starts when mouth pH falls below <strong>5.5</strong> (bacteria: <em>Streptococcus mutans</em>).</li>
+          <li><strong>Acidity Remedy:</strong> Use mild base/antacid like <strong>Milk of Magnesia — Mg(OH)₂</strong> (not cold drinks).</li>
+          <li><strong>Salts &amp; Formulas:</strong> Common Salt (NaCl), Washing Soda (<strong>Na₂CO₃·10H₂O</strong>), Calcium Hydroxide (Ca(OH)₂), Food Preservative (<strong>Sodium Benzoate</strong>), Water Disinfectant (<strong>Bleaching Powder</strong>).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="box">
+        <h3>Natural Sources of Acids &amp; Bases</h3>
+        <ul>
+          <li><strong>Citric Acid:</strong> Lemon, orange.</li>
+          <li><strong>Acetic Acid:</strong> Vinegar.</li>
+          <li><strong>Lactic Acid:</strong> Curd.</li>
+          <li><strong>Tartaric Acid:</strong> Tamarind.</li>
+          <li><strong>Oxalic Acid:</strong> Tomato &amp; spinach (excess → <em>calcium oxalate</em> kidney stones).</li>
+          <li><strong>Formic / Methanoic Acid (HCOOH):</strong> Ant sting.</li>
+          <li><strong>Bases:</strong> NaOH (soaps), Ca(OH)₂ (lime water), Mg(OH)₂ (antacid), NH₄OH (cleaners).</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Indicators [02:37:23]</h3>
+        <ul>
+          <li><strong>Litmus:</strong> Extracted from <strong>Lichen</strong> (algae + fungus symbiosis; pollution indicator).</li>
+          <li><strong>Phenolphthalein:</strong> Acid = Colorless; Base = <strong>Pink</strong>.</li>
+          <li><strong>Methyl Orange:</strong> Acid = <strong>Red</strong>; Base = <strong>Yellow</strong>.</li>
+          <li><strong>Turmeric (Natural):</strong> Acid = Yellow; Base/Soap = <strong>Red</strong>.</li>
+          <li><strong>Red/Purple Cabbage (Anthocyanin):</strong> Acid = Red/Pink; Base = Green/Yellow.</li>
+          <li><strong>Olfactory Indicators (Smell):</strong> Onion, <strong>Vanilla essence</strong>, <strong>Clove oil</strong> — smell remains in acid, vanishes in base.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Section 8: Metals, Non-Metals & Periodic Table -->
+    <h2 class="chapter-title">
+      <span>8. Metals, Non-Metals &amp; Periodic Table</span>
+      <span class="ts">[02:55:48]</span>
+    </h2>
+    <div class="grid-2">
+      <div class="box">
+        <h3>Metals &amp; Key Exceptions</h3>
+        <ul>
+          <li><strong>Physical:</strong> Malleable (thin sheets, e.g., Al foil), Ductile (wires; <strong>Gold</strong> most ductile: 1 g → 2 km), Lustrous, Sonorous, Hard, High MP/BP (<strong>Tungsten</strong> highest).</li>
+          <li><strong>Exceptions:</strong>
+            <ul>
+              <li><strong>Liquid at room temp:</strong> <strong>Mercury (Hg)</strong>.</li>
+              <li><strong>Soft (cut by knife):</strong> Na, K, Li (low density &amp; low MP/BP; Ga &amp; Cs also very low MP).</li>
+              <li><strong>Best conductors:</strong> Silver &amp; Copper. <strong>Poor:</strong> Mercury &amp; Lead.</li>
+            </ul>
+          </li>
+          <li><strong>Chemical Reactions:</strong>
+            <ul>
+              <li><em>Cold water:</em> Na, K, Ca. <em>Hot water:</em> Mg. <em>Steam:</em> Al, Zn, Fe. <em>No reaction:</em> Pb, Cu, Ag, Au.</li>
+              <li><strong>Amphoteric Oxides (react with both acid &amp; base):</strong> e.g., <strong>Al₂O₃</strong>.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Non-Metals &amp; Periodic Table Overview</h3>
+        <ul>
+          <li><strong>Non-Metals:</strong> Dull, brittle, non-malleable, non-ductile, poor conductors.
+            <ul>
+              <li><strong>Exceptions:</strong> <strong>Iodine</strong> (lustrous), <strong>Bromine</strong> (liquid at room temp), <strong>Diamond</strong> (hardest &amp; best heat conductor), <strong>Graphite</strong> (good conductor of electricity).</li>
+            </ul>
+          </li>
+          <li><strong>Periodic Laws:</strong> Döbereiner's Triads → Newlands' Octaves (56 elements, valid till Ca) → Mendeleev (atomic mass) → <strong>Henry Moseley (Modern Periodic Law: Atomic Number)</strong>.</li>
+          <li><strong>Structure:</strong> <strong>18 Groups</strong> (vertical) &amp; <strong>7 Periods</strong> (horizontal). 4 Blocks: <strong>s</strong> (Grp 1–2), <strong>d</strong> (Transition), <strong>p</strong> (Grp 13–18), <strong>f</strong> (Lanthanides 57–71 &amp; Actinides 89–103).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="trick">
+      <strong>Group Mnemonics:</strong> <strong>Grp 1 (Alkali):</strong> Ha-Li-Na Ki Rab Se Fariyad (H, Li, Na, K, Rb, Cs, Fr) &nbsp;|&nbsp; <strong>Grp 2 (Alkaline Earth):</strong> Beta Maange Car Scooter Baap Raazi (Be, Mg, Ca, Sr, Ba, Ra) &nbsp;|&nbsp; <strong>Grp 13:</strong> Baingan Aalu Gajar In Thela (B, Al, Ga, In, Tl) &nbsp;|&nbsp; <strong>Grp 14:</strong> Kahe Sita Ji Suno Prabhu &nbsp;|&nbsp; <strong>Grp 15 (Pnictogens):</strong> Nepal Pakistan Australia Sab Bhikhari &nbsp;|&nbsp; <strong>Grp 16 (Chalcogens):</strong> Old Style Se Teepo &nbsp;|&nbsp; <strong>Grp 17 (Halogens):</strong> Fir Kal Bahar Aayi Aunty &nbsp;|&nbsp; <strong>Grp 18 (Noble Gases):</strong> Hina Nina Aur Karina Xerox Copy Rangeen.
+    </div>
+
+    <!-- Section 9: Organic Chemistry Basics -->
+    <h2 class="chapter-title">
+      <span>9. Carbon Compounds, Homologous Series &amp; Functional Groups</span>
+      <span class="ts">[03:35:00]</span>
+    </h2>
+    <div class="box" style="margin-bottom:8px;">
+      <ul>
+        <li><strong>Unique Properties of Carbon:</strong> <strong>Catenation</strong> (self-linking into long chains) &amp; <strong>Tetravalency</strong> (valency = 4; Atomic No. 6).</li>
+        <li><strong>Hydrocarbon Formulas:</strong> Alkanes (single bond) = <span class="formula">CₙH₂ₙ₊₂</span> | Alkenes (double) = <span class="formula">CₙH₂ₙ</span> | Alkynes (triple) = <span class="formula">CₙH₂ₙ₋₂</span></li>
+        <li><strong>Homologous Series:</strong> Same functional group, consecutive members differ by a <strong>–CH₂– unit</strong> (mass difference = <strong>14 u</strong>). Higher molecular mass → higher melting &amp; boiling point.</li>
+        <li><strong>Functional Groups:</strong> <strong>Alcohol (–OH)</strong> suffix <em>-ol</em> | <strong>Aldehyde (–CHO)</strong> suffix <em>-al</em> | <strong>Carboxylic Acid (–COOH)</strong> suffix <em>-oic acid</em> (HCOOH = Methanoic/Formic acid; CH₃COOH = Ethanoic/Acetic acid) | <strong>Ketone (–CO–)</strong> suffix <em>-one</em> (Acetone).</li>
+        <li><strong>Biological Reserve Food (Bonus):</strong> Animals/Humans = <strong>Glycogen</strong> (in liver/muscles) | Plants = <strong>Starch</strong>.</li>
+      </ul>
+    </div>
+
+    <!-- Section 10: Practice Questions (PYQs) -->
+    <h2 class="chapter-title">
+      <span>10. Practice Questions (Railway PYQs Covered in Class)</span>
+      <span class="ts">[Throughout]</span>
+    </h2>
+    <div class="grid-2">
+      <div>
+        <div class="qa-item"><strong>Q1.</strong> Liquid → gas at constant temperature? <span class="qa-ans">Ans: Boiling</span></div>
+        <div class="qa-item"><strong>Q2.</strong> Process known as fusion (solid → liquid)? <span class="qa-ans">Ans: Melting</span></div>
+        <div class="qa-item"><strong>Q3.</strong> Gas enabling aquatic life underwater? <span class="qa-ans">Ans: Dissolved Oxygen</span></div>
+        <div class="qa-item"><strong>Q4.</strong> Main greenhouse gas causing global warming? <span class="qa-ans">Ans: Carbon Dioxide (CO₂)</span></div>
+        <div class="qa-item"><strong>Q5.</strong> Element found in monoatomic form (no molecule)? <span class="qa-ans">Ans: Helium (He)</span></div>
+        <div class="qa-item"><strong>Q6.</strong> Who gave the Atomic Theory? <span class="qa-ans">Ans: John Dalton</span></div>
+        <div class="qa-item"><strong>Q7.</strong> Particles inside the atomic nucleus? <span class="qa-ans">Ans: Protons &amp; Neutrons</span></div>
+        <div class="qa-item"><strong>Q8.</strong> Fundamental particles of an atom? <span class="qa-ans">Ans: Proton, Electron, Neutron</span></div>
+        <div class="qa-item"><strong>Q9.</strong> What does "Plum" mean in Thomson's model? <span class="qa-ans">Ans: Electrons</span></div>
+        <div class="qa-item"><strong>Q10.</strong> Definition of Isobars? <span class="qa-ans">Ans: Same mass number, different atomic number</span></div>
+        <div class="qa-item"><strong>Q11.</strong> Atomic mass of Carbon-13 isotope? <span class="qa-ans">Ans: 13 amu / 13 u</span></div>
+        <div class="qa-item"><strong>Q12.</strong> Rusting of iron is which reaction? <span class="qa-ans">Ans: Redox reaction</span></div>
+        <div class="qa-item"><strong>Q13.</strong> Product of CO + 2H₂? <span class="qa-ans">Ans: CH₃OH (Methanol)</span></div>
+      </div>
+      <div>
+        <div class="qa-item"><strong>Q14.</strong> Product of MnO₂ + HCl? <span class="qa-ans">Ans: MnCl₂ + Cl₂ + H₂O</span></div>
+        <div class="qa-item"><strong>Q15.</strong> Who explained acid–base via proton transfer (1923)? <span class="qa-ans">Ans: Brønsted–Lowry</span></div>
+        <div class="qa-item"><strong>Q16.</strong> Example of an olfactory indicator? <span class="qa-ans">Ans: Vanilla essence (also onion, clove oil)</span></div>
+        <div class="qa-item"><strong>Q17.</strong> Not a use of baking soda? <span class="qa-ans">Ans: Coloring food</span></div>
+        <div class="qa-item"><strong>Q18.</strong> Formula of Calcium Hydroxide? <span class="qa-ans">Ans: Ca(OH)₂</span></div>
+        <div class="qa-item"><strong>Q19.</strong> Acid rain drop on blue litmus turns it? <span class="qa-ans">Ans: Red</span></div>
+        <div class="qa-item"><strong>Q20.</strong> Used to make drinking water germ-free? <span class="qa-ans">Ans: Bleaching powder</span></div>
+        <div class="qa-item"><strong>Q21.</strong> Acid + Base → ? <span class="qa-ans">Ans: Salt + Water</span></div>
+        <div class="qa-item"><strong>Q22.</strong> Oxalic acid is found in? <span class="qa-ans">Ans: Spinach &amp; Tomato</span></div>
+        <div class="qa-item"><strong>Q23.</strong> Tartaric acid is found in? <span class="qa-ans">Ans: Tamarind</span></div>
+        <div class="qa-item"><strong>Q24.</strong> Metals NOT reacting with cold water? <span class="qa-ans">Ans: Al, Fe, Zn (react with steam)</span></div>
+        <div class="qa-item"><strong>Q25.</strong> Formula of Washing Soda? <span class="qa-ans">Ans: Na₂CO₃·10H₂O</span></div>
+        <div class="qa-item"><strong>Q26.</strong> Functional group represented by –OH? <span class="qa-ans">Ans: Alcohol</span></div>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>Homework Question from Class [03:51:27]:</strong> Which reaction produces solar energy in the Sun? (Hint: Nuclear fusion)
+    </div>
+
+    <div class="footer">
+      <span><strong>Source:</strong> SelectionWay Railway — http://www.youtube.com/watch?v=z790Ldwgn6E</span>
+      <span>Print-Ready Complete Chemistry Notes • All Rights Reserved to Original Content Creator</span>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UP SI & Constable Hindi Notes - संधि (Class 01, 02 & 03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --accent: #d97706;
+      --accent-bg: #fffbeb;
+      --success: #047857;
+      --success-bg: #ecfdf5;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --purple: #6d28d9;
+      --purple-bg: #f5f3ff;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      padding: 20px;
+    }
+
+    .container { max-width: 1020px; margin: 0 auto; }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
+      color: #fff;
+      padding: 36px 32px;
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(30, 58, 138, 0.25);
+      margin-bottom: 24px;
+    }
+
+    .hero h1 { font-size: 1.9rem; font-weight: 800; margin-bottom: 10px; line-height: 1.3; }
+    .hero p { color: #dbeafe; font-size: 1rem; margin-bottom: 16px; }
+
+    .badge-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .print-btn {
+      margin-left: auto;
+      background: #f59e0b;
+      color: #0f172a;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .print-btn:hover { background: #fbbf24; }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 26px 28px;
+      margin-bottom: 22px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h2 {
+      color: var(--primary);
+      font-size: 1.38rem;
+      border-bottom: 3px solid var(--primary-light);
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .card h3 {
+      color: #0f172a;
+      font-size: 1.12rem;
+      margin: 18px 0 8px;
+      padding-left: 10px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .time-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #e2e8f0;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    ul, ol { padding-left: 22px; margin: 8px 0; }
+    li { margin-bottom: 6px; }
+
+    .callout {
+      border-radius: 12px;
+      padding: 15px 18px;
+      margin: 14px 0;
+      border-left: 5px solid;
+    }
+    .callout-amber { background: var(--accent-bg); border-color: var(--accent); }
+    .callout-green { background: var(--success-bg); border-color: var(--success); }
+    .callout-red { background: var(--danger-bg); border-color: var(--danger); }
+    .callout-purple { background: var(--purple-bg); border-color: var(--purple); }
+
+    .table-wrap { overflow-x: auto; margin: 14px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+    th, td { border: 1px solid var(--border); padding: 10px 14px; text-align: left; vertical-align: top; }
+    th { background: var(--primary); color: #ffffff; font-weight: 700; }
+    tr:nth-child(even) td { background: #f8fafc; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin: 14px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 14px 0; }
+
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .mini-card h4 { color: var(--primary); margin-bottom: 6px; font-size: 1.04rem; }
+
+    .formula {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+      display: inline-block;
+      margin: 2px 2px;
+      font-size: 0.92rem;
+    }
+
+    .pill {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 6px;
+      margin: 2px 2px;
+      font-size: 0.9rem;
+    }
+    .pill-amber { background: #fef3c7; color: #92400e; }
+    .pill-green { background: #d1fae5; color: #065f46; }
+    .pill-red { background: #fee2e2; color: #991b1b; }
+    .pill-purple { background: #ede9fe; color: #5b21b6; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin: 28px 0 12px;
+      line-height: 1.9;
+    }
+    footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .print-btn { display: none; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero -->
+    <header class="hero">
+      <h1>UP SI एवं UP Police Constable Hindi — संधि (Class 01, 02 & 03)</h1>
+      <p>शिक्षक: ममतेश कुमार सर (Rojgar with Ankit) | संपूर्ण सिद्धांत, सूत्र, शॉर्ट ट्रिक, अपवाद एवं सभी उदाहरण</p>
+      <div class="badge-row">
+        <span class="badge">UP SI (विनायक 2.0)</span>
+        <span class="badge">UP Police Constable</span>
+        <span class="badge">स्वर संधि: दीर्घ, गुण, वृद्धि एवं यण</span>
+        <button class="print-btn" onclick="window.print()">🖨️ Print / Save PDF</button>
+      </div>
+    </header>
+
+    <!-- 1. संधि का मूल परिचय (Class 01) -->
+    <section class="card">
+      <h2>1. संधि का मूल परिचय एवं परिभाषाएँ <span class="time-tag">Class 01</span></h2>
+      <ul>
+        <li><strong>संधि का शाब्दिक अर्थ:</strong> <b>मेल</b> या <b>जोड़</b>।</li>
+        <li><strong>संधि शब्द का विच्छेद:</strong> <span class="formula">सम् + धि</span> (व्यंजन संधि के अंतर्गत)।</li>
+        <li><strong>संधि किस भाषा का शब्द है?</strong> <b>संस्कृत भाषा</b> का।</li>
+        <li><strong>संधि का विलोम शब्द:</strong> <b>विग्रह</b> (अधिकतर मानक पुस्तकों में; कहीं-कहीं <b>विच्छेद</b> भी मिलता है)।</li>
+        <li><strong>साधारण परिभाषा:</strong> दो <b>वर्णों के मेल</b> को संधि कहते हैं (※ <b>वर्णों</b> के मेल को संधि तथा <b>शब्दों/पदों</b> के मेल को समास कहते हैं)।</li>
+        <li><strong>विस्तृत परिभाषा:</strong> दो वर्णों के संयोग से किसी शब्द के निर्माण में जो <b>विकार या परिवर्तन</b> होता है, उसे संधि कहते हैं।</li>
+        <li><strong>अमानक वर्ण (डाउट):</strong> अशुद्ध/त्रुटिपूर्ण वर्ण को अमानक तथा शुद्ध/त्रुटिविहीन वर्ण को मानक कहते हैं।</li>
+        <li><strong>नोट:</strong> प्रत्येक शब्द में संधि नहीं होती; केवल उसी शब्द में संधि होती है जिस पर संधि के नियम कार्य करते हैं।</li>
+        <li><strong>संधि-विच्छेद का स्वर्णिम नियम:</strong> शब्द को इस प्रकार तोड़ा जाता है कि <b>दोनों तरफ़ के शब्दों का सार्थक अर्थ</b> निकले।</li>
+      </ul>
+
+      <h3>संधि के 3 मुख्य भेद</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>भेद</th>
+              <th>परिभाषा</th>
+              <th>उदाहरण</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. स्वर संधि</strong></td>
+              <td>दो <b>स्वरों के मेल</b> से जो विकार (परिवर्तन) होता है।</td>
+              <td>वीर + अंगना = <b>वीरांगना</b> (अ + अ = आ)<br />भानु + उदय = <b>भानूदय</b> (उ + उ = ऊ)</td>
+            </tr>
+            <tr>
+              <td><strong>2. व्यंजन संधि</strong></td>
+              <td>किसी व्यंजन के आगे किसी <b>स्वर अथवा व्यंजन</b> का मेल होने से <b>व्यंजन में</b> परिवर्तन।</td>
+              <td>सत् + आचार = <b>सदाचार</b><br />सत् + जन = <b>सज्जन</b></td>
+            </tr>
+            <tr>
+              <td><strong>3. विसर्ग संधि</strong></td>
+              <td><b>विसर्ग (:)</b> के बाद किसी स्वर अथवा व्यंजन का मेल होने से <b>विसर्ग में</b> परिवर्तन।</td>
+              <td>दुः + शासन = <b>दुःशासन / दुश्शासन</b><br />दुः + उपयोग = <b>दुरुपयोग</b></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout callout-amber">
+        <strong>स्वर संधि के 5 भेद:</strong>
+        <span class="pill">1. दीर्घ संधि</span>
+        <span class="pill">2. गुण संधि</span>
+        <span class="pill">3. वृद्धि संधि</span>
+        <span class="pill">4. यण संधि</span>
+        <span class="pill">5. अयादि संधि</span>
+      </div>
+    </section>
+
+    <!-- 2. दीर्घ स्वर संधि (Class 01 & 02) -->
+    <section class="card">
+      <h2>2. दीर्घ स्वर संधि (सजातीय स्वरों का मेल) <span class="time-tag">Class 01 & 02</span></h2>
+      <div class="callout callout-green">
+        <strong>⚡ शॉर्ट ट्रिक (~99% काम करती है):</strong>
+        शब्द के <b>दूसरे या तीसरे वर्ण</b> पर <b>बड़ा आ (ा), बड़ी ई (ी), या बड़ा ऊ (ू)</b> का बोध हो तो वहाँ <b>दीर्घ संधि</b> होती है।
+        <br /><small>※ <b>स्वार्थी</b> जैसे शब्द में आधा वर्ण (स्) देखकर यण संधि न लगाएँ — 'स्व + अर्थी = स्वार्थी' दीर्घ संधि है।</small>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>सूत्र</th>
+              <th>उदाहरण एवं संधि-विच्छेद</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="formula">अ + अ = आ</span></td>
+              <td>
+                स्वार्थी (स्व + अर्थी) • रामावतार (राम + अवतार) • पीतांबर (पीत + अंबर) • परमाणु (परम + अणु) • दीपावली (दीप + अवली; अवली = कतार/पंक्ति) • कल्पांत (कल्प + अंत) • विकलांग (विकल + अंग) • भावार्थ (भाव + अर्थ) • धर्मार्थ (धर्म + अर्थ)
+              </td>
+            </tr>
+            <tr>
+              <td><span class="formula">अ + आ = आ</span></td>
+              <td>
+                सत्याग्रह (सत्य + आग्रह) • भोजनालय (भोजन + आलय) • हिमालय (हिम + आलय) • वातावरण (वात + आवरण; वात = हवा) • शरणागत (शरण + आगत)
+              </td>
+            </tr>
+            <tr>
+              <td><span class="formula">आ + अ = आ</span></td>
+              <td>
+                विद्यार्थी (विद्या + अर्थी) • रेखांकित (रेखा + अंकित) • परीक्षार्थी (परीक्षा + अर्थी) • परास्त (परा + अस्त) • सीमांकित (सीमा + अंकित)
+              </td>
+            </tr>
+            <tr>
+              <td><span class="formula">आ + आ = आ</span></td>
+              <td>
+                विद्यालय (विद्या + आलय) • महाशय (महा + आशय) • दयानंद (दया + आनंद) • श्रद्धानंद (श्रद्धा + आनंद) • वार्तालाप (वार्ता + आलाप)
+              </td>
+            </tr>
+            <tr>
+              <td><span class="formula">इ + इ = ई</span></td>
+              <td>
+                अतीव (अति + इव) • कवींद्र (कवि + इंद्र) • मुनींद्र (मुनि + इंद्र) • रवींद्र (रवि + इंद्र)
+              </td>
+            </tr>
+            <tr>
+              <td><span class="formula">इ + ई = ई</span></td>
+              <td>
+                हरीश (हरि + ईश; ईश = भगवान) • कपीश (कपि + ईश; कपि = वानर) • परीक्षित (परि + ईक्षित) • मुनीश्वर (मुनि + ईश्वर)
+              </td>
+            </tr>
+            <tr>
+              <td><span class="formula">ई + इ = ई</span></td>
+              <td>
+                फणींद्र (फणी + इंद्र) • योगींद्र (योगी + इंद्र) • शचींद्र (शची + इंद्र; शची = इंद्र की पत्नी) • लक्ष्मीच्छा (लक्ष्मी + इच्छा)
+              </td>
+            </tr>
+            <tr>
+              <td><span class="formula">ई + ई = ई</span></td>
+              <td>
+                श्रीश (श्री + ईश; श्री = लक्ष्मी) • नदीश (नदी + ईश) • नारीश्वर (नारी + ईश्वर) • जानकीश (जानकी + ईश) • रजनीश (रजनी + ईश)
+              </td>
+            </tr>
+            <tr>
+              <td><span class="formula">उ + उ = ऊ</span></td>
+              <td>
+                लघुत्तम (लघु + उत्तम) • साधूपदेश (साधु + उपदेश) • विधूदय (विधु + उदय) • गुरूपदेश (गुरु + उपदेश)
+              </td>
+            </tr>
+            <tr>
+              <td><span class="formula">उ + ऊ = ऊ</span></td>
+              <td>
+                लघूर्मि (लघु + ऊर्मि) • साधूर्जा (साधु + ऊर्जा) • धातूष्मा (धातु + ऊष्मा)
+              </td>
+            </tr>
+            <tr>
+              <td><span class="formula">ऊ + उ = ऊ</span></td>
+              <td>
+                वधूत्सव (वधू + उत्सव) • भूत्तम (भू + उत्तम — 1ले वर्ण पर ऊ) • वधूपकार (वधू + उपकार) • भूत्सर्ग (भू + उत्सर्ग)
+              </td>
+            </tr>
+            <tr>
+              <td><span class="formula">ऊ + ऊ = ऊ</span></td>
+              <td>
+                भूर्जा (भू + ऊर्जा; भू = भूमि) • वधूर्मि (वधू + ऊर्मि) • <b>सरयूर्मि</b> (सरयू + ऊर्मि — Most Important)
+              </td>
+            </tr>
+            <tr>
+              <td><span class="formula">ऋ + ऋ = ऋ</span><br /><small>(अपवाद)</small></td>
+              <td>
+                होतृकार (होतृ + ऋकार) • पितृण (पितृ + ऋण) • मातृण (मातृ + ऋण)
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. गुण स्वर संधि (Class 02 & 03) -->
+    <section class="card">
+      <h2>3. गुण स्वर संधि <span class="time-tag">Class 02 & 03</span></h2>
+      <div class="callout callout-green">
+        <strong>⚡ शॉर्ट ट्रिक:</strong>
+        शब्द के <b>दूसरे या तीसरे वर्ण</b> पर <b>सिंगल मात्रा — ए (े), ओ (ो)</b> (अर्ध संवृत स्वर: ए, ओ) अथवा <b>अर् (उड़ने वाला र — तीसरे वर्ण पर)</b> का बोध हो तो वहाँ <b>गुण संधि</b> होती है।
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>सूत्र</th>
+              <th>उदाहरण एवं संधि-विच्छेद</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="formula">अ + इ = ए</span></td>
+              <td>
+                देवेंद्र (देव + इंद्र) • नरेंद्र (नर + इंद्र) • सुरेंद्र (सुर + इंद्र) • वीरेंद्र (वीर + इंद्र) • <b>स्वेच्छा</b> (स्व + इच्छा — यण संधि नहीं, गुण संधि है)
+              </td>
+            </tr>
+            <tr>
+              <td><span class="formula">अ + ई = ए</span></td>
+              <td>
+                गणेश (गण + ईश) • नरेश (नर + ईश) • परमेश्वर (परम + ईश्वर) • उपेक्षा (उप + ईक्षा) • सर्वेश्वर (सर्व + ईश्वर)
+              </td>
+            </tr>
+            <tr>
+              <td><span class="formula">आ + इ = ए</span></td>
+              <td>
+                महेंद्र (महा + इंद्र) • सुधेंदु (सुधा + इंदु) • यथेष्ट (यथा + इष्ट) • रमेंद्र (रमा + इंद्र) • राजेंद्र (राजा + इंद्र)
+              </td>
+            </tr>
+            <tr>
+              <td><span class="formula">आ + ई = ए</span></td>
+              <td>
+                महेश्वर (महा + ईश्वर) • महेश (महा + ईश) • उमेश (उमा + ईश; उमा = पार्वती) • लंकेश (लंका + ईश) • राकेश (राका + ईश) • गुणाकेश (गुणाका + ईश)
+              </td>
+            </tr>
+            <tr>
+              <td><span class="formula">अ + उ = ओ</span></td>
+              <td>
+                परोपकार (पर + उपकार) • ज्ञानोदय (ज्ञान + उदय) • लोकोक्ति (लोक + उक्ति) • हितोपदेश (हित + उपदेश) • वीरोचित (वीर + उचित)
+              </td>
+            </tr>
+            <tr>
+              <td><span class="formula">अ + ऊ = ओ</span></td>
+              <td>
+                जलोर्मि (जल + ऊर्मि) • <b>नवोढ़ा</b> (नव + ऊढ़ा — Most Important) • सूर्योर्जा (सूर्य + ऊर्जा) • समुद्रोर्मि (समुद्र + ऊर्मि)
+              </td>
+            </tr>
+            <tr>
+              <td><span class="formula">आ + उ = ओ</span></td>
+              <td>
+                गंगोदक (गंगा + उदक) • महोदय (महा + उदय) • कथोपकथन (कथा + उपकथन) • महोत्सव (महा + उत्सव)
+              </td>
+            </tr>
+            <tr>
+              <td><span class="formula">आ + ऊ = ओ</span></td>
+              <td>
+                महोर्मि (महा + ऊर्मि) • गंगोर्मि (गंगा + ऊर्मि) • महोर्जा (महा + ऊर्जा)
+              </td>
+            </tr>
+            <tr>
+              <td><span class="formula">अ + ऋ = अर्</span></td>
+              <td>
+                सप्तर्षि (सप्त + ऋषि) • देवर्षि (देव + ऋषि) • ब्रह्मर्षि (ब्रह्म + ऋषि)
+              </td>
+            </tr>
+            <tr>
+              <td><span class="formula">आ + ऋ = अर्</span></td>
+              <td>
+                महर्षि (महा + ऋषि) • शरद ऋतु / शरदर्तु (शरदा + ऋतु) • महर्ण (महा + ऋण)
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-red">
+        <strong>🔥 गुण संधि के प्रसिद्ध अपवाद (डबल मात्रा होते हुए भी गुण संधि):</strong>
+        <ul>
+          <li><b>प्रौढ़</b> = प्र + ऊढ़ (अ + ऊ)</li>
+          <li><b>अक्षौहिणी</b> = अक्ष + ऊहिणी (अ + ऊ; न → ण परिवर्तन)</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. वृद्धि स्वर संधि (Class 03) -->
+    <section class="card">
+      <h2>4. वृद्धि स्वर संधि <span class="time-tag">Class 03</span></h2>
+      <div class="callout callout-green">
+        <strong>⚡ शॉर्ट ट्रिक:</strong>
+        शब्द के <b>दूसरे या तीसरे वर्ण</b> पर <b>डबल मात्रा — ऐ (ै), औ (ौ)</b> का बोध हो।<br />
+        <small>※ परिभाषा ट्रिक: <b>अ / आ</b> का मेल <b>कंठतालव्य (ए, ऐ)</b> से हो तो <b>ऐ (ै)</b>, तथा <b>कंठोष्ठ्य (ओ, औ)</b> से हो तो <b>औ (ौ)</b> बनता है।</small>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>सूत्र</th>
+              <th>उदाहरण एवं संधि-विच्छेद</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="formula">अ + ए = ऐ</span></td>
+              <td>
+                दिनैक (दिन + एक) • <b>लोकैषणा</b> (लोक + एषणा) • <b>एकैक</b> (एक + एक — Most Important)
+              </td>
+            </tr>
+            <tr>
+              <td><span class="formula">अ + ऐ = ऐ</span></td>
+              <td>
+                मतैक्य (मत + ऐक्य) • भावैक्य (भाव + ऐक्य) • धनैश्वर्य (धन + ऐश्वर्य)
+              </td>
+            </tr>
+            <tr>
+              <td><span class="formula">आ + ए = ऐ</span></td>
+              <td>
+                सदैव (सदा + एव) • तथैव (तथा + एव)
+              </td>
+            </tr>
+            <tr>
+              <td><span class="formula">आ + ऐ = ऐ</span></td>
+              <td>
+                महैश्वर्य (महा + ऐश्वर्य) • रमैश्वर्य (रमा + ऐश्वर्य)
+              </td>
+            </tr>
+            <tr>
+              <td><span class="formula">अ + ओ = औ</span></td>
+              <td>
+                परमौज (परम + ओज; ओज = तेजस्वी) • उष्णौदन (उष्ण + ओदन)
+              </td>
+            </tr>
+            <tr>
+              <td><span class="formula">अ + औ = औ</span></td>
+              <td>
+                परमौषध (परम + औषध) • परमौदार्य (परम + औदार्य)
+              </td>
+            </tr>
+            <tr>
+              <td><span class="formula">आ + ओ = औ</span></td>
+              <td>
+                महौज (महा + ओज) • महौजस्वी (महा + ओजस्वी)
+              </td>
+            </tr>
+            <tr>
+              <td><span class="formula">आ + औ = औ</span></td>
+              <td>
+                महौदार्य (महा + औदार्य) • महौषधि (महा + औषधि)
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. यण स्वर संधि (Class 03) -->
+    <section class="card">
+      <h2>5. यण स्वर संधि (प्रारंभिक नियम एवं उदाहरण) <span class="time-tag">Class 03</span></h2>
+      <div class="callout callout-purple">
+        <strong>परिभाषा:</strong> यदि <b>इ, ई, उ, ऊ</b> (संवृत स्वर) या <b>ऋ</b> के आगे कोई <b>अन्य (भिन्न) स्वर</b> आए, तो वे क्रमशः:
+        <br />
+        <span class="formula">इ / ई → य</span>
+        <span class="formula">उ / ऊ → व</span>
+        <span class="formula">ऋ → र</span> में परिवर्तित हो जाते हैं (तथा बाद वाले स्वर की मात्रा इन पर लग जाती है)।
+      </div>
+
+      <div class="callout callout-green">
+        <strong>⚡ शॉर्ट ट्रिक:</strong>
+        शब्द का <b>पहला या दूसरा वर्ण आधा हो</b> और उस आधे वर्ण के <b>तुरंत बाद अंतस्थ व्यंजन (य, व, र, ल)</b> आए।
+      </div>
+
+      <div class="grid-3">
+        <div class="mini-card">
+          <h4>स्वार्थी vs स्वागत (अंतर)</h4>
+          <ul>
+            <li><b>स्वार्थी</b> = स्व + अर्थी (<b>दीर्घ संधि</b>)</li>
+            <li><b>स्वेच्छा</b> = स्व + इच्छा (<b>गुण संधि</b>)</li>
+            <li><b>स्वागत</b> = सु + आगत (<b>यण संधि</b>)</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>इ + अ = य</h4>
+          <ul>
+            <li><b>यद्यपि</b> = यदि + अपि (द्य = द् + य)</li>
+            <li><b>अत्यधिक</b> = अति + अधिक</li>
+            <li><b>व्यवसाय</b> = वि + अवसाय</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>इ + आ = या</h4>
+          <ul>
+            <li><b>अत्याचार</b> = अति + आचार</li>
+            <li><b>इत्यादि</b> = इति + आदि</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout callout-amber">
+        <strong>अन्य उल्लिखित उदाहरण:</strong>
+        पर्यावरण = परि + आवरण (यण) • जगदीश = जगत् + ईश (व्यंजन) • उद्धार = उत् + हार (व्यंजन)।
+      </div>
+    </section>
+
+    <footer>
+      स्रोत वीडियो:<br />
+      <a href="http://www.youtube.com/watch?v=WGz_SOJ1gC4" target="_blank">संधि Class 01</a> |
+      <a href="http://www.youtube.com/watch?v=kWmMalW97uw" target="_blank">संधि Class 02</a> |
+      <a href="http://www.youtube.com/watch?v=Xxh90p3bN4Y" target="_blank">संधि Class 03</a><br />
+      (UP SI & UP Police Constable Hindi — By Mamtesh Sir)
+    </footer>
+  </div>
+</body>
+</html>

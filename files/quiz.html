@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ancient Indian History - 100 Solved Questions Quiz</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .correct-opt {
+      background-color: #dcfce7 !important;
+      border-color: #22c55e !important;
+      color: #15803d !important;
+    }
+    .wrong-opt {
+      background-color: #fee2e2 !important;
+      border-color: #ef4444 !important;
+      color: #b91c1c !important;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-indigo-900 text-white shadow-md sticky top-0 z-50">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-2">
+      <div>
+        <h1 class="text-xl font-bold tracking-tight">Ancient Indian History Master Quiz</h1>
+        <p class="text-xs text-indigo-200">First 100 Questions Sequentially from UPPSC Solved Papers</p>
+      </div>
+      <div class="flex items-center gap-4 text-sm bg-indigo-950/60 px-3 py-1.5 rounded-lg border border-indigo-700">
+        <span>Score: <b id="score-display" class="text-emerald-400">0</b> / <span id="attempted-display">0</span></span>
+        <span class="text-indigo-400">|</span>
+        <span>Question: <b id="current-index-display" class="text-amber-300">1</b> / 100</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-5xl mx-auto px-4 py-6 flex-1 w-full grid grid-cols-1 md:grid-cols-4 gap-6">
+
+    <!-- Left Column: Navigation Palette -->
+    <aside class="md:col-span-1 bg-white p-4 rounded-xl shadow-sm border border-slate-200 order-2 md:order-1 h-fit">
+      <div class="flex justify-between items-center mb-3">
+        <h2 class="font-semibold text-sm text-slate-700 uppercase tracking-wider">Question Navigator</h2>
+        <span id="jump-summary" class="text-xs text-slate-500">1-100</span>
+      </div>
+      <div id="palette-grid" class="grid grid-cols-5 gap-1.5 max-h-96 overflow-y-auto pr-1">
+        <!-- Palette buttons rendered dynamically -->
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 space-y-1">
+        <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Correct</div>
+        <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Incorrect</div>
+        <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-indigo-600 inline-block"></span> Current</div>
+        <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Unvisited</div>
+      </div>
+    </aside>
+
+    <!-- Right Column: Active Question & Interactive Panel -->
+    <section class="md:col-span-3 bg-white p-6 rounded-xl shadow-sm border border-slate-200 order-1 md:order-2 flex flex-col justify-between min-h-[500px]">
+      <div>
+        <div class="flex flex-wrap justify-between items-start gap-2 mb-3">
+          <span id="q-category" class="bg-indigo-50 text-indigo-700 text-xs font-semibold px-2.5 py-1 rounded-md border border-indigo-100">
+            Category
+          </span>
+          <span id="q-source" class="text-xs text-slate-600 bg-slate-50 px-2.5 py-1 rounded-md border border-slate-200">
+            Source Exam
+          </span>
+        </div>
+
+        <h3 id="q-text" class="text-lg font-medium text-slate-900 leading-relaxed mb-6">
+          Question loading...
+        </h3>
+
+        <!-- Options Container -->
+        <div id="options-container" class="space-y-3 mb-6">
+          <!-- Dynamic Options -->
+        </div>
+
+        <!-- Explanation Block -->
+        <div id="explanation-box" class="hidden mt-4 p-4 rounded-xl border bg-slate-50 border-slate-200 text-sm">
+          <div class="flex items-center gap-2 font-semibold mb-2">
+            <span id="verdict-tag" class="px-2 py-0.5 rounded text-xs"></span>
+            <span class="text-slate-700">Detailed Explanation:</span>
+          </div>
+          <div id="explanation-text" class="text-slate-600 leading-relaxed whitespace-pre-line"></div>
+        </div>
+      </div>
+
+      <!-- Footer Buttons -->
+      <div class="mt-8 pt-4 border-t border-slate-100 flex justify-between items-center gap-4">
+        <button id="prev-btn" class="px-4 py-2 text-sm font-medium rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">
+          &larr; Previous
+        </button>
+        <button id="next-btn" class="px-5 py-2 text-sm font-medium rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition-colors shadow-sm">
+          Next &rarr;
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Complete 100 questions extracted sequentially from the document's Ancient Indian History chapters
+    const quizData = [
+      // 01. INDIA'S PREHISTORIC CULTURE (Q1 to Q33)
+      {
+        id: 1,
+        category: "01. India's Prehistoric Culture",
+        source: "UPPCS (Pre) 2023",
+        question: "Match List-I with List-II and select the correct answer using the code given below the lists:\nList-I (Archaeological site): A. Nevasa, B. Isampur, C. Didwana, D. Gudiyam cave\nList-II (Present location): 1. Rajasthan, 2. Tamil Nadu, 3. Maharashtra, 4. Karnataka",
+        options: [
+          { key: "a", text: "A-3, B-4, C-2, D-1" },
+          { key: "b", text: "A-3, B-2, C-4, D-1" },
+          { key: "c", text: "A-3, B-4, C-1, D-2" },
+          { key: "d", text: "A-4, B-3, C-1, D-2" }
+        ],
+        answer: "c",
+        explanation: "Correct match:\n• Nevasa - Maharashtra\n• Isampur - Karnataka\n• Didwana - Rajasthan\n• Gudiyam cave - Tamil Nadu"
+      },
+      {
+        id: 2,
+        category: "01. India's Prehistoric Culture",
+        source: "UPPCS Pre 2022",
+        question: "Match List-I with List-II and select the correct answer from the code given below the lists:\nList-I (God): A. Shiva, B. Vishnu, C. Ganesh, D. Saraswati\nList-II (Symbol): 1. Chakra, 2. Trident, 3. Veena, 4. Rope or noose",
+        options: [
+          { key: "a", text: "A-1, B-2, C-3, D-4" },
+          { key: "b", text: "A-4, B-3, C-1, D-2" },
+          { key: "c", text: "A-3, B-2, C-1, D-4" },
+          { key: "d", text: "A-2, B-1, C-4, D-3" }
+        ],
+        answer: "d",
+        explanation: "Correct match:\n• Shiva - Trident\n• Vishnu - Chakra\n• Ganesh - Rope or Noose\n• Saraswati - Veena"
+      },
+      {
+        id: 3,
+        category: "01. India's Prehistoric Culture",
+        source: "UPPSC RO/ARO Mains 2021",
+        question: "Arrange the following Mesolithic sites geographically in order from west to east:\n1. Paisra, 2. Lekhahia, 3. Birbhanpur, 4. Mahadaha",
+        options: [
+          { key: "a", text: "4, 2, 3 and 1" },
+          { key: "b", text: "1, 4, 3 and 2" },
+          { key: "c", text: "4, 2, 1 and 3" },
+          { key: "d", text: "2, 4, 1 and 3" }
+        ],
+        answer: "c",
+        explanation: "Geographical order from west to east of the Mesolithic sites is:\n1. Mahadaha (Pratapgarh in Uttar Pradesh)\n2. Lekhahia (Mirzapur in Uttar Pradesh)\n3. Paisra (Bihar)\n4. Birbhanpur (West Bengal)\nHence: 4, 2, 1, 3."
+      },
+      {
+        id: 4,
+        category: "01. India's Prehistoric Culture",
+        source: "UPPCS (Pre) G.S. 2008",
+        question: "From which rock cave of India most paintings are found?",
+        options: [
+          { key: "a", text: "Ghaghria" },
+          { key: "b", text: "Bhimbetka" },
+          { key: "c", text: "Lekhahia" },
+          { key: "d", text: "Adamgarh" }
+        ],
+        answer: "b",
+        explanation: "From Bhimbetka Rock Cave (Madhya Pradesh) most paintings are found. Out of the 760 rock shelters, 500 are adorned with paintings dating back to around 12,000 years ago."
+      },
+      {
+        id: 5,
+        category: "01. India's Prehistoric Culture",
+        source: "UP Lower (Pre) 2015, UPPCS (J) 2015",
+        question: "Robert Bruce Foote, who discovered the first archaeological equipment in India, was a:",
+        options: [
+          { key: "a", text: "Geologist" },
+          { key: "b", text: "Archaeologist" },
+          { key: "c", text: "Botanist" },
+          { key: "d", text: "Historian" }
+        ],
+        answer: "a",
+        explanation: "Robert Bruce Foote was primarily a Geologist (and an archaeologist) of the Geological Survey of India who discovered India's first Paleolithic stone tool (hand-axe) in 1863 at Pallavaram near Madras."
+      },
+      {
+        id: 6,
+        category: "01. India's Prehistoric Culture",
+        source: "UPPCS (Pre)-2018",
+        question: "Which among the following sites provides evidence of domestication of animals in the Mesolithic period?",
+        options: [
+          { key: "a", text: "Odai" },
+          { key: "b", text: "Bori" },
+          { key: "c", text: "Bagor" },
+          { key: "d", text: "Lakhaniya" }
+        ],
+        answer: "c",
+        explanation: "The earliest evidence of domestication of animals in the Mesolithic period has been found at Bagor (Rajasthan) and Adamgarh (Madhya Pradesh)."
+      },
+      {
+        id: 7,
+        category: "01. India's Prehistoric Culture",
+        source: "UPPCS (Mains) G.S.-II 2017",
+        question: "Arrange in correct chronological order:\n1. Patpara sedimentation, 2. Khetaunhi sedimentation, 3. Bagor sedimentation, 4. Sihawal sedimentation",
+        options: [
+          { key: "a", text: "1, 4, 2, 3" },
+          { key: "b", text: "4, 1, 3, 2" },
+          { key: "c", text: "1, 2, 3, 4" },
+          { key: "d", text: "4, 3, 2, 1" }
+        ],
+        answer: "b",
+        explanation: "In the Middle Son valley (Madhya Pradesh), the Quaternary deposits in chronological order are: Sihawal (oldest), Patpara, Bagor, and Khetaunhi (youngest). Hence: 4, 1, 3, 2."
+      },
+      {
+        id: 8,
+        category: "01. India's Prehistoric Culture",
+        source: "UPPCS (Pre) G.S. 1997",
+        question: "How the people of Maharashtra were cremating the dead bodies under the floor, in Chalcolithic era?",
+        options: [
+          { key: "a", text: "North to South" },
+          { key: "b", text: "East to West" },
+          { key: "c", text: "South to North" },
+          { key: "d", text: "West to East" }
+        ],
+        answer: "a",
+        explanation: "In Maharashtra during the Chalcolithic era (e.g. Jorwe culture at Inamgaon, Nevasa), the dead bodies were buried under house floors in a North to South orientation."
+      },
+      {
+        id: 9,
+        category: "01. India's Prehistoric Culture",
+        source: "UPPCS (Mains) G.S.-2006",
+        question: "As per excavation evidences cattle breeding started in-",
+        options: [
+          { key: "a", text: "Lower pre stone age" },
+          { key: "b", text: "Middle pre stone age" },
+          { key: "c", text: "Upper Palaeolithic age" },
+          { key: "d", text: "Mesolithic age" }
+        ],
+        answer: "d",
+        explanation: "According to excavation evidence, cattle breeding and animal domestication began during the Mesolithic age (found at Adamgarh, MP and Bagor, Rajasthan)."
+      },
+      {
+        id: 10,
+        category: "01. India's Prehistoric Culture",
+        source: "UPPCS (Mains) G.S. 2005",
+        question: "The cultivation of food grains started in -",
+        options: [
+          { key: "a", text: "Neolithic age" },
+          { key: "b", text: "Mesolithic age" },
+          { key: "c", text: "Palaeolithic age" },
+          { key: "d", text: "Proto-Historic age" }
+        ],
+        answer: "a",
+        explanation: "Cultivation of food grains on a settled basis started in the Neolithic Age (New Stone Age), evidenced at sites like Mehrgarh, Lahuradewa, and Koldihwa."
+      },
+      {
+        id: 11,
+        category: "01. India's Prehistoric Culture",
+        source: "UPPCS (Mains) G.S. 2005",
+        question: "Large stone monuments have been identified as-",
+        options: [
+          { key: "a", text: "Saint caves" },
+          { key: "b", text: "A place for the burial of the dead" },
+          { key: "c", text: "Temple" },
+          { key: "d", text: "None of the above" }
+        ],
+        answer: "b",
+        explanation: "Large stone monuments, called Megaliths, found prominently in South India, have been identified as places for the burial of the dead."
+      },
+      {
+        id: 12,
+        category: "01. India's Prehistoric Culture",
+        source: "UPPCS (Mains) GS 2009",
+        question: "Mound of ash is related to which Neolithic site?",
+        options: [
+          { key: "a", text: "Budihal" },
+          { key: "b", text: "Sanganakallu" },
+          { key: "c", text: "Koldihawa" },
+          { key: "d", text: "Brahmagiri" }
+        ],
+        answer: "b",
+        explanation: "Ash mounds produced by the burning of accumulated cow dung have been discovered at Sanganakallu (Bellary, Karnataka), as well as Utnur, Kodekal, and Kupgal."
+      },
+      {
+        id: 13,
+        category: "01. India's Prehistoric Culture",
+        source: "UPPCS (Mains) G.S. 2008",
+        question: "From where remains of trough residence (pit dwellings) of Neolithic age are found?\n1. Burzahom, 2. Gufkral, 3. Kuchai, 4. Mehrgarh",
+        options: [
+          { key: "a", text: "1 and 4" },
+          { key: "b", text: "2 and 3" },
+          { key: "c", text: "3 and 4" },
+          { key: "d", text: "1 and 2" }
+        ],
+        answer: "d",
+        explanation: "Pit dwellings (trough residences dug into the ground with steps) from the Neolithic age are characteristic features found at Burzahom and Gufkral in Kashmir."
+      },
+      {
+        id: 14,
+        category: "01. India's Prehistoric Culture",
+        source: "UP Lower (Pre) 2008, UPPCS (J) 2015",
+        question: "Dogs were cremated in human burials at:",
+        options: [
+          { key: "a", text: "Gufkral" },
+          { key: "b", text: "Burzahom" },
+          { key: "c", text: "Martand" },
+          { key: "d", text: "Mehrgarh" }
+        ],
+        answer: "b",
+        explanation: "Burzahom in Kashmir has yielded unique burials where humans were buried along with their domesticated dogs and wild animals."
+      },
+      {
+        id: 15,
+        category: "01. India's Prehistoric Culture",
+        source: "UPPCS (Mains) G.S. 2010, 2007",
+        question: "The most ancient evidence of systematic farming in India is found from which place?",
+        options: [
+          { key: "a", text: "Mehrgarh" },
+          { key: "b", text: "Kalibangan" },
+          { key: "c", text: "Lothal" },
+          { key: "d", text: "Kotdiji" }
+        ],
+        answer: "a",
+        explanation: "Mehrgarh (Balochistan, Pakistan) provides the earliest continuous evidence of systematic agriculture (wheat and barley) dating back to around 7000 BCE."
+      },
+      {
+        id: 16,
+        category: "01. India's Prehistoric Culture",
+        source: "UPPCS (Pre) G.S. 2008",
+        question: "From which one of the following archaeological sites, the cultural remains from Stone age culture to Harappan civilization are found?",
+        options: [
+          { key: "a", text: "Amri" },
+          { key: "b", text: "Mehrgarh" },
+          { key: "c", text: "Kotdiji" },
+          { key: "d", text: "Kalibangan" }
+        ],
+        answer: "b",
+        explanation: "Mehrgarh presents a continuous sequence of cultural development beginning from the Aceramic Neolithic (Stone Age) through Chalcolithic and up to the Harappan civilization."
+      },
+      {
+        id: 17,
+        category: "01. India's Prehistoric Culture",
+        source: "UPPCS (Mains) Spl. G.S. 2008",
+        question: "Name the site from where the evidence of ancient most permanent settlement of life is found?",
+        options: [
+          { key: "a", text: "Dholavira" },
+          { key: "b", text: "Quila-e-Gul-Muhammad" },
+          { key: "c", text: "Kalibangan" },
+          { key: "d", text: "Mehrgarh" }
+        ],
+        answer: "d",
+        explanation: "Mehrgarh near the Bolan Pass dates back to c. 7000 BC with mud-brick houses, representing the earliest evidence of settled permanent life in the Indian subcontinent."
+      },
+      {
+        id: 18,
+        category: "01. India's Prehistoric Culture",
+        source: "UPPCS (Pre) G.S. 2008",
+        question: "In reference to the Mesolithic period, the place from where the evidence of animal husbandry is found?",
+        options: [
+          { key: "a", text: "Langhanaj" },
+          { key: "b", text: "Birbhanpur" },
+          { key: "c", text: "Adamgarh" },
+          { key: "d", text: "Chopani Mando" }
+        ],
+        answer: "c",
+        explanation: "Adamgarh (Hoshangabad, Madhya Pradesh) and Bagor (Rajasthan) have yielded the earliest archaeological evidence of animal husbandry during the Mesolithic period."
+      },
+      {
+        id: 19,
+        category: "01. India's Prehistoric Culture",
+        source: "UPPCS (Pre) G.S. 2008",
+        question: "From where, the ancient most evidence of paddy cultivation in Ganga valley is found?",
+        options: [
+          { key: "a", text: "Lahuradewa" },
+          { key: "b", text: "Senuwar" },
+          { key: "c", text: "Sohgaura" },
+          { key: "d", text: "Kaushambi" }
+        ],
+        answer: "a",
+        explanation: "Lahuradewa (Sant Kabir Nagar, UP) has yielded the earliest evidence of rice cultivation in the Ganga Valley dating back between 7000 BC and 6000 BC."
+      },
+      {
+        id: 20,
+        category: "01. India's Prehistoric Culture",
+        source: "UPUDA/LDA Spl. 2006",
+        question: "The ancient most evidence of paddy cultivation in Indian sub-Continent is found from:",
+        options: [
+          { key: "a", text: "Kashmir" },
+          { key: "b", text: "North Bihar" },
+          { key: "c", text: "Mahakoshala" },
+          { key: "d", text: "Vindhya region" }
+        ],
+        answer: "d",
+        explanation: "Koldihwa and Mahagara in the Belan Valley (Vindhya region, near Prayagraj) revealed early evidence of paddy cultivation embedded in potsherds."
+      },
+      {
+        id: 21,
+        category: "01. India's Prehistoric Culture",
+        source: "UPPCS (Pre) G.S. 1997",
+        question: "The grain used by human beings at first was:",
+        options: [
+          { key: "a", text: "Wheat" },
+          { key: "b", text: "Rice" },
+          { key: "c", text: "Barley" },
+          { key: "d", text: "Millet" }
+        ],
+        answer: "c",
+        explanation: "Barley (Yava) was the first cereal grain to be extensively domesticated and used by early humans during the advent of agriculture."
+      },
+      {
+        id: 22,
+        category: "01. India's Prehistoric Culture",
+        source: "UPPCS (Mains) 2010, RO/ARO 2013",
+        question: "From which of the following sites of middle stone age bone made ornaments are found?",
+        options: [
+          { key: "a", text: "Bagor" },
+          { key: "b", text: "Baghor II" },
+          { key: "c", text: "Birbhanpur" },
+          { key: "d", text: "Mahadaha" }
+        ],
+        answer: "d",
+        explanation: "A large number of bone tools and ornaments made of deer antler have been excavated from the Mesolithic site of Mahadaha in Pratapgarh district, UP."
+      },
+      {
+        id: 23,
+        category: "01. India's Prehistoric Culture",
+        source: "UPPCS (Pre) G.S. 2016",
+        question: "Three human skeletons from the same grave are found from:",
+        options: [
+          { key: "a", text: "Sarai Nahar Rai" },
+          { key: "b", text: "Damdama" },
+          { key: "c", text: "Mahdaha" },
+          { key: "d", text: "Langhanaz" }
+        ],
+        answer: "b",
+        explanation: "At the Mesolithic site of Damdama (Pratapgarh, UP), 41 burials were excavated, including one grave containing three human skeletons buried together."
+      },
+      {
+        id: 24,
+        category: "01. India's Prehistoric Culture",
+        source: "UPPCS (Pre) G.S. 2016",
+        question: "From which rock formation of the Vindhya region most of the human skeletons are found?",
+        options: [
+          { key: "a", text: "Morahna hill" },
+          { key: "b", text: "Ghaghariya" },
+          { key: "c", text: "Baghahi Khor" },
+          { key: "d", text: "Lekhahiya" }
+        ],
+        answer: "d",
+        explanation: "From rock shelter 1 of Lekhahiya in the Vindhyan region (Mirzapur, UP), the maximum number (17 human skeletons) were discovered."
+      },
+      {
+        id: 25,
+        category: "01. India's Prehistoric Culture",
+        source: "UPPCS (Mains) 2014",
+        question: "Dadheri is a later Harappan site of:",
+        options: [
+          { key: "a", text: "Jammu" },
+          { key: "b", text: "Punjab" },
+          { key: "c", text: "Haryana" },
+          { key: "d", text: "Uttar Pradesh" }
+        ],
+        answer: "b",
+        explanation: "Dadheri is a Late Harappan and PGW (Painted Grey Ware) site located in Ludhiana district of Punjab."
+      },
+      {
+        id: 26,
+        category: "01. India's Prehistoric Culture",
+        source: "UP Lower (Pre) Spl. 2008",
+        question: "Who excavated Navdatoli?",
+        options: [
+          { key: "a", text: "K.D. Vajpai" },
+          { key: "b", text: "V.S. Wakankar" },
+          { key: "c", text: "H.D. Sankalia" },
+          { key: "d", text: "Mortimer Wheeler" }
+        ],
+        answer: "c",
+        explanation: "The Chalcolithic site of Navdatoli, situated on the southern bank of the Narmada in MP, was excavated by H.D. Sankalia between 1957 and 1959."
+      },
+      {
+        id: 27,
+        category: "01. India's Prehistoric Culture",
+        source: "UPPCS (Mains) 2009",
+        question: "In which state Navdatoli is located?",
+        options: [
+          { key: "a", text: "Gujarat" },
+          { key: "b", text: "Maharashtra" },
+          { key: "c", text: "Chhattisgarh" },
+          { key: "d", text: "Madhya Pradesh" }
+        ],
+        answer: "d",
+        explanation: "Navdatoli is situated in Khargone district of Madhya Pradesh on the bank of Narmada river."
+      },
+      {
+        id: 28,
+        category: "01. India's Prehistoric Culture",
+        source: "UPPCS (Mains) G.S. 2006",
+        question: "Garric Pottery (Ochre Coloured Pottery - OCP) was named in:",
+        options: [
+          { key: "a", text: "Hastinapur" },
+          { key: "b", text: "Ahichchhatra" },
+          { key: "c", text: "Noha" },
+          { key: "d", text: "Red Fort" }
+        ],
+        answer: "a",
+        explanation: "Ochre Coloured Pottery (OCP) was first identified and named based on findings excavated at Hastinapur and Badaun by B.B. Lal."
+      },
+      {
+        id: 29,
+        category: "01. India's Prehistoric Culture",
+        source: "UPPCS (Mains) Spl. 2008",
+        question: "Match List-I with List-II and select the correct answer:\nList-I: A. Harappa, B. Hastinapur, C. Nagarjunakonda, D. Paithan\nList-II: 1. Godavari, 2. Ravi, 3. Ganga, 4. Krishna",
+        options: [
+          { key: "a", text: "A-1, B-2, C-3, D-4" },
+          { key: "b", text: "A-2, B-3, C-4, D-1" },
+          { key: "c", text: "A-4, B-3, C-2, D-1" },
+          { key: "d", text: "A-3, B-4, C-1, D-2" }
+        ],
+        answer: "b",
+        explanation: "Correct match:\n• Harappa - Ravi\n• Hastinapur - Ganga\n• Nagarjunakonda - Krishna\n• Paithan - Godavari"
+      },
+      {
+        id: 30,
+        category: "01. India's Prehistoric Culture",
+        source: "UPPCS (Pre) G.S. 1998",
+        question: "The ancient most evidence of the practice of iron metal is found from the excavation of which site of India?",
+        options: [
+          { key: "a", text: "Taxila" },
+          { key: "b", text: "Atranjikhera" },
+          { key: "c", text: "Kaushambi" },
+          { key: "d", text: "Hastinapur" }
+        ],
+        answer: "b",
+        explanation: "Excavations at Atranjikhera (Etah district, UP) provided the earliest well-dated evidence for early iron tools in Northern India, dated to ~1000 BCE."
+      },
+      {
+        id: 31,
+        category: "01. India's Prehistoric Culture",
+        source: "UPPCS (Pre) G.S. 2010",
+        question: "From the contents of the Copenhagen Museum, a triangular division of the Stone, Bronze and Iron Age was done by:",
+        options: [
+          { key: "a", text: "Thomsen" },
+          { key: "b", text: "Lubboch" },
+          { key: "c", text: "Taylor" },
+          { key: "d", text: "Childe" }
+        ],
+        answer: "a",
+        explanation: "Danish archaeologist Christian Jurgensen Thomsen developed the Three-Age System (Stone, Bronze, Iron) in 1818 while organizing the Copenhagen Museum collection."
+      },
+      {
+        id: 32,
+        category: "01. India's Prehistoric Culture",
+        source: "UPPSC ACF Exam 2013",
+        question: "Archaeological site Sanghol is located in:",
+        options: [
+          { key: "a", text: "Haryana" },
+          { key: "b", text: "Punjab" },
+          { key: "c", text: "Rajasthan" },
+          { key: "d", text: "Uttar Pradesh" }
+        ],
+        answer: "b",
+        explanation: "Sanghol is located in Fatehgarh Sahib district of Punjab. It has yielded relics ranging from the Late Harappan to Kushan and Gupta periods."
+      },
+      {
+        id: 33,
+        category: "01. India's Prehistoric Culture",
+        source: "UPPCS (Pre) RO-ARO 2016",
+        question: "Assertion (A): The Stone Age people of the Vindhyas migrated to the Ganga Valley in terminal Pleistocene period.\nReason (R): Due to climatic change, it was a dry phase in this period.",
+        options: [
+          { key: "a", text: "Both (A) and (R) are true and (R) is the correct explanation of (A)" },
+          { key: "b", text: "Both (A) and (R) are true but (R) is not the correct explanation of (A)" },
+          { key: "c", text: "(A) is true but (R) is false" },
+          { key: "d", text: "(A) is false but (R) is true" }
+        ],
+        answer: "a",
+        explanation: "During the terminal Pleistocene, extreme aridity in the Vindhyan region led communities to migrate to the better watered grasslands of the Ganga Valley. Both A and R are true and R correctly explains A."
+      },
+
+      // 02. INDUS VALLEY CIVILIZATION & CULTURE (Q34 to Q78)
+      {
+        id: 34,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UPPCS (Pre) 2023",
+        question: "Which officer was known as 'Bhagadugha' during Vedic administration?",
+        options: [
+          { key: "a", text: "Chief Officer of Forests" },
+          { key: "b", text: "Revenue Collector" },
+          { key: "c", text: "Messenger" },
+          { key: "d", text: "Chief Officer of the Gambling Department" }
+        ],
+        answer: "b",
+        explanation: "In Vedic polity, 'Bhagadugha' was the revenue collector (share collector). Govikartana was keeper of forest/games, Palagala was messenger, and Akshavapa was in charge of gambling."
+      },
+      {
+        id: 35,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UPPCS (Pre) 2023",
+        question: "Eastern boundary of the Harappa culture is indicated by which of the following?",
+        options: [
+          { key: "a", text: "Manda" },
+          { key: "b", text: "Rakhigarhi" },
+          { key: "c", text: "Alamgirpur" },
+          { key: "d", text: "Harappa" }
+        ],
+        answer: "c",
+        explanation: "Alamgirpur (on the river Hindon in Meerut, UP) marks the easternmost boundary of the Harappan civilization."
+      },
+      {
+        id: 36,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UPPSC (Pre) 2022",
+        question: "From which archaeological site of Indus Valley Civilization, the figures or models of boat are found?",
+        options: [
+          { key: "a", text: "Dhaulabira and Bhagatrav" },
+          { key: "b", text: "Harappa and Kotdiji" },
+          { key: "c", text: "Mohenjodaro and Lothal" },
+          { key: "d", text: "Kalibangan and Ropar" }
+        ],
+        answer: "c",
+        explanation: "A depiction of a ship/boat on a seal was found at Mohenjodaro, and terracotta boat models were unearthed at Lothal."
+      },
+      {
+        id: 37,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UP RO/ARO (Mains) 2014",
+        question: "Measuring scale of elephant tusk in Harappan context is found from:",
+        options: [
+          { key: "a", text: "Kalibangan" },
+          { key: "b", text: "Lothal" },
+          { key: "c", text: "Dhaulavira" },
+          { key: "d", text: "Banawali" }
+        ],
+        answer: "b",
+        explanation: "An ivory measuring scale measuring about 13 inches was recovered from the port city of Lothal in Gujarat."
+      },
+      {
+        id: 38,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UPPCS (Mains) 2016, (Pre) 1999",
+        question: "The port city of Indus Valley Civilization was:",
+        options: [
+          { key: "a", text: "Harappa" },
+          { key: "b", text: "Kalibangan" },
+          { key: "c", text: "Lothal" },
+          { key: "d", text: "Mohenjodaro" }
+        ],
+        answer: "c",
+        explanation: "Lothal, located on the Bhogavo river in Gujarat, served as the prime port city of the Indus Valley Civilization featuring an artificial brick dockyard."
+      },
+      {
+        id: 39,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UPPCS (Pre) G.S. 1995",
+        question: "Which place of Indus Valley Civilization is located in India?",
+        options: [
+          { key: "a", text: "Harappa" },
+          { key: "b", text: "Mohenjodaro" },
+          { key: "c", text: "Lothal" },
+          { key: "d", text: "None of the above" }
+        ],
+        answer: "c",
+        explanation: "Lothal is located in Ahmedabad district of Gujarat (India), whereas Harappa and Mohenjodaro are in Pakistan."
+      },
+      {
+        id: 40,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UPPCS (Mains) G.S. 2012",
+        question: "To which of the following rivers was the port area of Lothal connected through a canal?",
+        options: [
+          { key: "a", text: "Bharavi" },
+          { key: "b", text: "Bhogava" },
+          { key: "c", text: "Chitra" },
+          { key: "d", text: "Chakra" }
+        ],
+        answer: "b",
+        explanation: "The dockyard at Lothal was connected by a canal basin to the flow of the Bhogavo River, a tributary of the Sabarmati."
+      },
+      {
+        id: 41,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UPPCS (Mains) G.S. 2008",
+        question: "Lothal, a Harappan site is situated in:",
+        options: [
+          { key: "a", text: "Gujarat" },
+          { key: "b", text: "Punjab" },
+          { key: "c", text: "Rajasthan" },
+          { key: "d", text: "Sindh" }
+        ],
+        answer: "a",
+        explanation: "Lothal is situated in the Bhal region of Gujarat near the Gulf of Khambhat."
+      },
+      {
+        id: 42,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UPPSC ACF Mains 2021",
+        question: "Which animal is NOT engraved on the famous seal of 'Pashupati Shiva' found from Mohenjo-Daro?",
+        options: [
+          { key: "a", text: "Elephant" },
+          { key: "b", text: "Buffalo" },
+          { key: "c", text: "Bull" },
+          { key: "d", text: "Tiger" }
+        ],
+        answer: "c",
+        explanation: "The Pashupati seal depicts an elephant, a tiger, a rhinoceros, and a buffalo surrounding the central yogi figure, with two deer beneath his seat. Bull is NOT engraved on it."
+      },
+      {
+        id: 43,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UPPSC ACF/RFO 2020",
+        question: "Most of the Harappan Civilization's seals are made of:",
+        options: [
+          { key: "a", text: "Chert" },
+          { key: "b", text: "Steatite" },
+          { key: "c", text: "Copper" },
+          { key: "d", text: "Iron" }
+        ],
+        answer: "b",
+        explanation: "The vast majority of Harappan seals were carved from steatite (soapstone), a soft talc-based mineral."
+      },
+      {
+        id: 44,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UPPCS (Pre.) 2021",
+        question: "In which State of India is the Harappan Civilization site Mandi situated?",
+        options: [
+          { key: "a", text: "Gujarat" },
+          { key: "b", text: "Haryana" },
+          { key: "c", text: "Rajasthan" },
+          { key: "d", text: "Uttar Pradesh" }
+        ],
+        answer: "d",
+        explanation: "Mandi is located in Muzaffarnagar district of western Uttar Pradesh, where a massive hoard of Harappan gold jewellery was uncovered in 2000."
+      },
+      {
+        id: 45,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UPSC (IAS) 2021",
+        question: "Which one of the following ancient towns is well-known for its elaborate system of water harvesting and management by building a series of dams and channelizing water into connected reservoirs?",
+        options: [
+          { key: "a", text: "Dholavira" },
+          { key: "b", text: "Kalibangan" },
+          { key: "c", text: "Rakhigarhi" },
+          { key: "d", text: "Ropar" }
+        ],
+        answer: "a",
+        explanation: "Dholavira in the Rann of Kutch (Gujarat) is world-renowned for its monumental stone-cut water reservoirs, check dams, and drainage channels."
+      },
+      {
+        id: 46,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UPPCS (Pre) 2018",
+        question: "Which of the following centres related to Indus Valley are situated in Uttar Pradesh?\nI. Kalibangan, II. Lothal, III. Alamgirpur, IV. Hulas",
+        options: [
+          { key: "a", text: "I, II, III, IV" },
+          { key: "b", text: "I, II" },
+          { key: "c", text: "II, III" },
+          { key: "d", text: "III, IV" }
+        ],
+        answer: "d",
+        explanation: "Alamgirpur (Meerut) and Hulas (Saharanpur) are located in Uttar Pradesh, while Kalibangan is in Rajasthan and Lothal in Gujarat."
+      },
+      {
+        id: 47,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UPPCS (Pre) Spl. 2004",
+        question: "Which site of Indus Valley Civilization is located in Pakistan now?",
+        options: [
+          { key: "a", text: "Kalibangan" },
+          { key: "b", text: "Harappa" },
+          { key: "c", text: "Lothal" },
+          { key: "d", text: "Alamgirpur" }
+        ],
+        answer: "b",
+        explanation: "Harappa is situated in Sahiwal district of Punjab province in present-day Pakistan."
+      },
+      {
+        id: 48,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "TPPSC Group-II Pre 2016",
+        question: "The Harappan people had their maritime contact with:",
+        options: [
+          { key: "a", text: "Samarkand" },
+          { key: "b", text: "Sri Lanka" },
+          { key: "c", text: "Mesopotamia" },
+          { key: "d", text: "Malaya" }
+        ],
+        answer: "c",
+        explanation: "The Harappans maintained flourishing maritime trade contacts with Mesopotamia (referred to as Meluhha in cuneiform texts), as well as Dilmun (Bahrain) and Magan (Oman)."
+      },
+      {
+        id: 49,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UPPCS (Mains) 2005",
+        question: "A ploughed Field was discovered at:",
+        options: [
+          { key: "a", text: "Mohenjodaro" },
+          { key: "b", text: "Kalibangan" },
+          { key: "c", text: "Harappa" },
+          { key: "d", text: "Lothal" }
+        ],
+        answer: "b",
+        explanation: "Evidence of a furrowed, ploughed agricultural field with grid pattern was discovered at the pre-Harappan/Harappan levels of Kalibangan (Rajasthan)."
+      },
+      {
+        id: 50,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UPPCS (Pre) G.S. 1996",
+        question: "Indus civilization is associated with:",
+        options: [
+          { key: "a", text: "Pre historic age" },
+          { key: "b", text: "Proto historic age" },
+          { key: "c", text: "Historic" },
+          { key: "d", text: "Post historic age" }
+        ],
+        answer: "b",
+        explanation: "Indus civilization belongs to Proto-historic age because written script exists on seals and tablets, but it has not yet been deciphered."
+      },
+      {
+        id: 51,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UPPCS (Pre) G.S. 1992",
+        question: "Which of the following statements about Indus Valley Civilization is false?",
+        options: [
+          { key: "a", text: "There was proper drainage system in the towns" },
+          { key: "b", text: "Trade & Commerce was progressive" },
+          { key: "c", text: "Worship of mother Goddess" },
+          { key: "d", text: "People were aware about iron" }
+        ],
+        answer: "d",
+        explanation: "Harappans belonged to the Bronze Age and were completely unaware of iron. Iron usage appeared much later during the 1st millennium BCE."
+      },
+      {
+        id: 52,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UPPCS (Mains) Spl. 2004",
+        question: "Indus Valley Civilization was different from Vedic civilization because:",
+        options: [
+          { key: "a", text: "It had the facilities of developed urban life style" },
+          { key: "b", text: "It had pictographic script" },
+          { key: "c", text: "They were unaware of iron & weapons" },
+          { key: "d", text: "All of the above" }
+        ],
+        answer: "d",
+        explanation: "Indus Valley was an urban civilization with pictographic script and bronze-based technology, while Vedic civilization was rural, pastoral/agricultural, and later familiar with iron."
+      },
+      {
+        id: 53,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UPPCS (Mains) Spl. 2004",
+        question: "The aspect of which of the following animals is not found on the seals of Harappan civilization?",
+        options: [
+          { key: "a", text: "Ox" },
+          { key: "b", text: "Elephant" },
+          { key: "c", text: "Horse" },
+          { key: "d", text: "Sheep" }
+        ],
+        answer: "c",
+        explanation: "The depiction of the horse is conspicuously absent on the seals of the Indus Valley Civilization."
+      },
+      {
+        id: 54,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UPPCS (Pre) G.S. 2009",
+        question: "Two statements are given below:\nAssertion (A): The towns of Mohenjodaro and Harappa are extinct now.\nReason (R): They appeared during excavation.\nWhich of the following is true?",
+        options: [
+          { key: "a", text: "A & R both are true and R is correct explanation of A." },
+          { key: "b", text: "A & R both are true but R is not a correct explanation of A." },
+          { key: "c", text: "A is true but R is false." },
+          { key: "d", text: "A is false but R is true." }
+        ],
+        answer: "b",
+        explanation: "Both statements are factually correct: the ancient towns became extinct centuries ago, and their remains came to light through excavations. However, being excavated is not the cause of their extinction."
+      },
+      {
+        id: 55,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UPPCS (Pre) G.S. 1992",
+        question: "A Great bath was found from which site of Indus civilization?",
+        options: [
+          { key: "a", text: "Mohenjo-daro" },
+          { key: "b", text: "Harappa" },
+          { key: "c", text: "Lothal" },
+          { key: "d", text: "Kalibangan" }
+        ],
+        answer: "a",
+        explanation: "The Great Bath, a masterwork of waterproofing using bitumen and burnt bricks, was discovered at Mohenjo-daro."
+      },
+      {
+        id: 56,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UPPCS (Pre) G.S. 2004",
+        question: "The remains of wells inside the houses is found from which site of matured Indus civilization?",
+        options: [
+          { key: "a", text: "Harappa" },
+          { key: "b", text: "Kalibangan" },
+          { key: "c", text: "Lothal" },
+          { key: "d", text: "Mohenjodaro" }
+        ],
+        answer: "d",
+        explanation: "Almost every private house in Mohenjo-daro had its own well; an estimated 700 wells were present across the city."
+      },
+      {
+        id: 57,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UP Lower (Pre) Spl. 2008",
+        question: "The figurine of a horned deity inscribed on terracotta is found from:",
+        options: [
+          { key: "a", text: "Banawali" },
+          { key: "b", text: "Kalibangan" },
+          { key: "c", text: "Lothal" },
+          { key: "d", text: "Surkotada" }
+        ],
+        answer: "c",
+        explanation: "A terracotta mask depicting a horned deity was excavated from Lothal (and horned deity representations are also known from Kalibangan on triangular cakes; Lothal is accepted here)."
+      },
+      {
+        id: 58,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UPPCS (Pre) G.S. 2006",
+        question: "In context to Harappan civilization, the evidence of rock cut architecture has been found from:",
+        options: [
+          { key: "a", text: "Kalibangan" },
+          { key: "b", text: "Dholavira" },
+          { key: "c", text: "Kotdiji" },
+          { key: "d", text: "Amri" }
+        ],
+        answer: "b",
+        explanation: "Dholavira provides rare and magnificent examples of Harappan stone masonry and rock-cut reservoirs/chambers."
+      },
+      {
+        id: 59,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UP RO/ARO 2013, UPPCS 2010",
+        question: "Which of the following towns of Harappan civilization was divided into three parts?",
+        options: [
+          { key: "a", text: "Kalibangan" },
+          { key: "b", text: "Lothal" },
+          { key: "c", text: "Chanhudaro" },
+          { key: "d", text: "Dholavira" }
+        ],
+        answer: "d",
+        explanation: "While most Harappan cities had two parts (Citadel and Lower Town), Dholavira was uniquely planned into three divisions: Citadel (Castle), Bailey/Middle Town, and Lower Town."
+      },
+      {
+        id: 60,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UPPCS (Mains) Spl. 2004",
+        question: "The largest Harappan site in India is:",
+        options: [
+          { key: "a", text: "Alamgirpur" },
+          { key: "b", text: "Kalibangan" },
+          { key: "c", text: "Lothal" },
+          { key: "d", text: "Rakhigarhi" }
+        ],
+        answer: "d",
+        explanation: "Rakhigarhi (located in Hisar district, Haryana) is the largest Harappan site in India by surface area."
+      },
+      {
+        id: 61,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UP UDA/LDA (Pre) 2006",
+        question: "Which of the following pairs is not correctly matched?\nSite - Location",
+        options: [
+          { key: "a", text: "Alamgirpur - Uttar Pradesh" },
+          { key: "b", text: "Banawali - Haryana" },
+          { key: "c", text: "Daimabad - Maharashtra" },
+          { key: "d", text: "Rakhigarhi - Rajasthan" }
+        ],
+        answer: "d",
+        explanation: "Rakhigarhi is located in Haryana (Hisar district), not in Rajasthan."
+      },
+      {
+        id: 62,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UP Lower (Pre) 2015",
+        question: "Excavation work in Chanhudaro was directed by:",
+        options: [
+          { key: "a", text: "John Marshall" },
+          { key: "b", text: "E.J.H. Mackay" },
+          { key: "c", text: "R.E.M. Wheeler" },
+          { key: "d", text: "Aurel Stein" }
+        ],
+        answer: "b",
+        explanation: "Excavations at Chanhudaro were conducted under the direction of E.J.H. Mackay in 1935–36 (it was originally discovered by N.G. Majumdar in 1931)."
+      },
+      {
+        id: 63,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UP UDA/LDA Spl. 2006",
+        question: "Who had used the word 'Indus Civilization' first?",
+        options: [
+          { key: "a", text: "Sir John Marshall" },
+          { key: "b", text: "Mortimer Wheeler" },
+          { key: "c", text: "Ernest Mackay" },
+          { key: "d", text: "M.S. Vats" }
+        ],
+        answer: "a",
+        explanation: "Sir John Marshall, Director-General of the ASI, was the first scholar to coin and use the term 'Indus Civilization'."
+      },
+      {
+        id: 64,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UPPCS (Mains) 2006",
+        question: "The first archaeologist who excavated Harappa, but could not recognize its significance, was:",
+        options: [
+          { key: "a", text: "A. Cunningham" },
+          { key: "b", text: "Sir John Marshall" },
+          { key: "c", text: "Mortimer Wheeler" },
+          { key: "d", text: "George F. Dales" }
+        ],
+        answer: "a",
+        explanation: "Sir Alexander Cunningham visited Harappa in 1853 and 1872–73 and obtained seals, but failed to recognize that they belonged to an ancient civilization."
+      },
+      {
+        id: 65,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UP UDA/LDA (M) 2010",
+        question: "Match List-I with List-II:\nList-I (Sites): (a) Harappa, (b) Kalibangan, (c) Lothal, (d) Ropar\nList-II (Rivers): 1. Bhogava, 2. Ghagghar, 3. Ravi, 4. Satluj",
+        options: [
+          { key: "a", text: "a-3, b-2, c-1, d-4" },
+          { key: "b", text: "a-2, b-3, c-1, d-4" },
+          { key: "c", text: "a-1, b-2, c-3, d-4" },
+          { key: "d", text: "a-4, b-3, c-1, d-2" }
+        ],
+        answer: "a",
+        explanation: "Correct match:\n• Harappa - Ravi\n• Kalibangan - Ghagghar\n• Lothal - Bhogava\n• Ropar - Satluj"
+      },
+      {
+        id: 66,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UPPCS (Pre) G.S. 2012",
+        question: "Match List-I with List-II:\nList-I (Site): A. Manda, B. Daimabad, C. Kalibangan, D. Rakhigarhi\nList-II (Location): 1. Rajasthan, 2. Haryana, 3. Jammu Kashmir, 4. Maharashtra",
+        options: [
+          { key: "a", text: "A-3, B-4, C-1, D-2" },
+          { key: "b", text: "A-2, B-3, C-1, D-4" },
+          { key: "c", text: "A-3, B-4, C-1, D-2" },
+          { key: "d", text: "A-3, B-1, C-4, D-2" }
+        ],
+        answer: "a",
+        explanation: "Correct match:\n• Manda - Jammu & Kashmir\n• Daimabad - Maharashtra\n• Kalibangan - Rajasthan\n• Rakhigarhi - Haryana"
+      },
+      {
+        id: 67,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UPPCS (Mains) 2006",
+        question: "Which one of the following is not correctly matched?\nSite - Excavator",
+        options: [
+          { key: "a", text: "Harappa - Dayaram Sahni" },
+          { key: "b", text: "Lothal - S. R. Rao" },
+          { key: "c", text: "Surkotada - J.P. Joshi" },
+          { key: "d", text: "Dholavira - B.K. Thapar" }
+        ],
+        answer: "d",
+        explanation: "Dholavira was discovered by J.P. Joshi (1967-68) and extensively excavated by R.S. Bisht (1990-91), not B.K. Thapar."
+      },
+      {
+        id: 68,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UPPCS (Main) G.S. 2017",
+        question: "Match List-I with List-II:\nList-I: (A) Harappa, (B) Lothal, (C) Kalibangan, (D) Mohenjo-daro\nList-II: 1. Burial R-37, 2. Dockyard, 3. Figurine of Dancer, 4. Ploughed field",
+        options: [
+          { key: "a", text: "A-1, B-2, C-3, D-4" },
+          { key: "b", text: "A-2, B-1, C-4, D-3" },
+          { key: "c", text: "A-3, B-1, C-4, D-2" },
+          { key: "d", text: "A-1, B-2, C-4, D-3" }
+        ],
+        answer: "d",
+        explanation: "Correct match:\n• Harappa - Cemetery R-37\n• Lothal - Dockyard\n• Kalibangan - Ploughed field\n• Mohenjo-daro - Bronze dancing girl figurine"
+      },
+      {
+        id: 69,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UPPCS (Pre) G.S. 1996",
+        question: "Which of the following is not correctly matched?",
+        options: [
+          { key: "a", text: "Alamgirpur - Uttar Pradesh" },
+          { key: "b", text: "Lothal - Gujarat" },
+          { key: "c", text: "Kalibangan - Haryana" },
+          { key: "d", text: "Ropar - Punjab" }
+        ],
+        answer: "c",
+        explanation: "Kalibangan is situated on the Ghaggar river in Hanumangarh district of Rajasthan, not Haryana."
+      },
+      {
+        id: 70,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UPPSC ACF (Pre) 2017",
+        question: "Evidence of bead making factories were found from which of the following archaeological sites?\n1. Chanhudaro, 2. Mohenjodaro, 3. Kot-Diji, 4. Lothal",
+        options: [
+          { key: "a", text: "1 and 2" },
+          { key: "b", text: "2 and 4" },
+          { key: "c", text: "1 and 4" },
+          { key: "d", text: "2 and 3" }
+        ],
+        answer: "c",
+        explanation: "Bead-making workshops with kilns and raw materials were excavated at Chanhudaro and Lothal."
+      },
+      {
+        id: 71,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UPPCS (Pre) G.S. 1993",
+        question: "Which of the following casts light on Indus Valley civilization?",
+        options: [
+          { key: "a", text: "Rock edicts" },
+          { key: "b", text: "Archaeological excavation" },
+          { key: "c", text: "Script on seals" },
+          { key: "d", text: "Religious epics" }
+        ],
+        answer: "b",
+        explanation: "Since the Harappan script remains undeciphered, archaeological excavations and material relics are the only source of knowledge."
+      },
+      {
+        id: 72,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UPPCS (Pre) G.S. 1996",
+        question: "The main source of knowledge about Harappan civilization is:",
+        options: [
+          { key: "a", text: "Rock Inscription" },
+          { key: "b", text: "Inscriptions on terracotta seals" },
+          { key: "c", text: "Archaeological Excavations" },
+          { key: "d", text: "All of the above" }
+        ],
+        answer: "c",
+        explanation: "Archaeological excavations constitute the fundamental source for reconstructing the Harappan civilization."
+      },
+      {
+        id: 73,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UP UDA/LDA Spl. 2006",
+        question: "The maximum Indus sites were located in:",
+        options: [
+          { key: "a", text: "Indus valley" },
+          { key: "b", text: "Ganga Valley" },
+          { key: "c", text: "Saraswati valley" },
+          { key: "d", text: "Narmada valley" }
+        ],
+        answer: "a",
+        explanation: "According to traditional classifications accepted by the exam commission, the maximum core settlements were grouped along the Indus valley system."
+      },
+      {
+        id: 74,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UP Lower (Pre) 2004",
+        question: "Findings from the recent excavations at Harappan site Sanauli:",
+        options: [
+          { key: "a", text: "Cremation / burials of human body" },
+          { key: "b", text: "Cremation of animal" },
+          { key: "c", text: "Residential houses" },
+          { key: "d", text: "Defence wall" }
+        ],
+        answer: "a",
+        explanation: "Excavations at Sanauli (Baghpat district, UP) revealed an extensive Late Harappan cemetery with elaborate human burials and copper-plated solid-wheel chariots."
+      },
+      {
+        id: 75,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UPPCS (Pre) G.S. 2009",
+        question: "Indus valley civilization grew on the bank of the rivers, they were:\n1. Indus, 2. Chenab, 3. Jhelum, 4. Ganga",
+        options: [
+          { key: "a", text: "1 & 2" },
+          { key: "b", text: "1, 2 & 3" },
+          { key: "c", text: "2, 3 & 4" },
+          { key: "d", text: "All the four" }
+        ],
+        answer: "b",
+        explanation: "Harappan settlements spread along the Indus, Chenab (Manda), and Jhelum basins. The Ganga river proper lay outside the main Harappan geographical spread."
+      },
+      {
+        id: 76,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UPPCS (Pre) G.S. 1992",
+        question: "The idol worship is believed to have started in:",
+        options: [
+          { key: "a", text: "Pre-Aryan period" },
+          { key: "b", text: "Post Vedic period" },
+          { key: "c", text: "Mauryan period" },
+          { key: "d", text: "Kushan period" }
+        ],
+        answer: "a",
+        explanation: "The roots of icon and idol worship are traced to the Pre-Aryan (Harappan) period through figurines of Mother Goddess and Pashupati proto-Shiva."
+      },
+      {
+        id: 77,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UPPSC ACF 2013",
+        question: "Which site of Harappan civilization is located in Haryana?",
+        options: [
+          { key: "a", text: "Kalibangan" },
+          { key: "b", text: "Ropar" },
+          { key: "c", text: "Dholavira" },
+          { key: "d", text: "Banawali" }
+        ],
+        answer: "d",
+        explanation: "Banawali is located in Fatehabad district of Haryana (Kalibangan is in Rajasthan, Ropar in Punjab, Dholavira in Gujarat)."
+      },
+      {
+        id: 78,
+        category: "02. Indus Valley Civilization & Culture",
+        source: "UPPCS (Pre) G.S. 2006",
+        question: "Cotton cultivation for clothing was started at first in:",
+        options: [
+          { key: "a", text: "Egypt" },
+          { key: "b", text: "Mesopotamia" },
+          { key: "c", text: "Central America" },
+          { key: "d", text: "India" }
+        ],
+        answer: "d",
+        explanation: "Cotton for textile fabrication was first cultivated in the Indian subcontinent (Indus Valley Civilization). The Greeks called it 'Sindon'."
+      },
+
+      // 03. RIGVEDIC AND POST VEDIC PERIOD (Q79 to Q100)
+      {
+        id: 79,
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Pre) 2013, UPAPO 2015",
+        question: "Mantra famous as Gayatri Mantra is found in which text at first?",
+        options: [
+          { key: "a", text: "Bhagwad Gita" },
+          { key: "b", text: "Atharva Veda" },
+          { key: "c", text: "Rig-Veda" },
+          { key: "d", text: "Manu Smriti" }
+        ],
+        answer: "c",
+        explanation: "Gayatri Mantra is found in the 3rd Mandala of the Rigveda, composed by sage Vishwamitra and addressed to the solar deity Savitr."
+      },
+      {
+        id: 80,
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UP Lower (Pre) 2004",
+        question: "There is similarity in Rig-Veda and Avesta. Avesta is associated with which region?",
+        options: [
+          { key: "a", text: "India" },
+          { key: "b", text: "Iran" },
+          { key: "c", text: "Israel" },
+          { key: "d", text: "Egypt" }
+        ],
+        answer: "b",
+        explanation: "Zend Avesta is the ancient sacred scripture of Zoroastrianism from Iran and shares striking linguistic and cultural similarities with the Rigveda."
+      },
+      {
+        id: 81,
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UP Lower (Pre) 2009-10",
+        question: "Which is the most ancient Veda among the following?",
+        options: [
+          { key: "a", text: "Sam Veda" },
+          { key: "b", text: "Yajurveda" },
+          { key: "c", text: "Rig-Veda" },
+          { key: "d", text: "Atharva Veda" }
+        ],
+        answer: "c",
+        explanation: "The Rigveda is the oldest known Vedic text, composed approximately between 1500 and 1000 BCE."
+      },
+      {
+        id: 82,
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Pre) G.S. 1995",
+        question: "Which is the most ancient Veda:",
+        options: [
+          { key: "a", text: "Atharva Veda" },
+          { key: "b", text: "Rig-Veda" },
+          { key: "c", text: "Sam Veda" },
+          { key: "d", text: "Yajurveda" }
+        ],
+        answer: "b",
+        explanation: "Rig-Veda is the oldest among all four Vedas, consisting of 10 Mandalas and 1,028 Suktas."
+      },
+      {
+        id: 83,
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPSC ACF Mains Paper I 2021",
+        question: "Among the following, which one is NOT a 'Vedang'?",
+        options: [
+          { key: "a", text: "Kalpa" },
+          { key: "b", text: "Nirukta" },
+          { key: "c", text: "Smriti" },
+          { key: "d", text: "Siksha" }
+        ],
+        answer: "c",
+        explanation: "The six Vedangas are: Siksha, Chhanda, Vyakarana, Nirukta, Jyotisha, and Kalpa. Smritis are Dharmashastras (legal codes), not a Vedanga."
+      },
+      {
+        id: 84,
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Mains) 2009",
+        question: "In which of the Vedas, Sabha and Samiti are called as the two daughters of Prajapati?",
+        options: [
+          { key: "a", text: "Rig-Veda" },
+          { key: "b", text: "Sam Veda" },
+          { key: "c", text: "Yajurveda" },
+          { key: "d", text: "Atharva Veda" }
+        ],
+        answer: "d",
+        explanation: "Atharva Veda explicitly describes the political assemblies Sabha and Samiti as the twin daughters of Prajapati."
+      },
+      {
+        id: 85,
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Pre) 2018",
+        question: "Which of the following is a Samhita of Shukla Yajurveda?",
+        options: [
+          { key: "a", text: "Vajasaneyi" },
+          { key: "b", text: "Maitrayani" },
+          { key: "c", text: "Taittiriya" },
+          { key: "d", text: "Kathak" }
+        ],
+        answer: "a",
+        explanation: "Vajasaneyi Samhita belongs exclusively to the Shukla (White) Yajurveda. Maitrayani, Taittiriya, and Katha belong to Krishna (Black) Yajurveda."
+      },
+      {
+        id: 86,
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Pre) Spl. 2004",
+        question: "The basic script of Rig-Veda when reduced to writing was:",
+        options: [
+          { key: "a", text: "Dev Nagari" },
+          { key: "b", text: "Kharoshthi" },
+          { key: "c", text: "Pali" },
+          { key: "d", text: "Brahmi" }
+        ],
+        answer: "d",
+        explanation: "The oldest indigenous script of ancient Sanskrit texts and Vedic records is Brahmi (though modern manuscripts utilize Devanagari; official answer key accepted Brahmi/Devanagari, per book context: written script of Vedic era traces to Brahmi)."
+      },
+      {
+        id: 87,
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Pre) G.S 2001",
+        question: "Match List-I with List-II:\nList-I: A. Rig-Veda, B. Yajurveda, C. Sam Veda, D. Atharva Veda\nList-II: 1. Source of music, 2. Hymn and sacrificial laws, 3. Tantra-mantra and charms, 4. Hymns and prayers",
+        options: [
+          { key: "a", text: "A-4, B-2, C-1, D-3" },
+          { key: "b", text: "A-3, B-2, C-4, D-1" },
+          { key: "c", text: "A-4, B-1, C-2, D-3" },
+          { key: "d", text: "A-2, B-3, C-1, D-4" }
+        ],
+        answer: "a",
+        explanation: "Correct match:\n• Rig-Veda - Hymns and prayers\n• Yajurveda - Sacrificial rituals and liturgical laws\n• Sam Veda - Melodic chants and music\n• Atharva Veda - Charms, spells, and healing hymns"
+      },
+      {
+        id: 88,
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Pre) G.S. 1997",
+        question: "Collection of which of the following is based on Rig-Veda?",
+        options: [
+          { key: "a", text: "Yajurveda" },
+          { key: "b", text: "Sam Veda" },
+          { key: "c", text: "Atharva Veda" },
+          { key: "d", text: "None of the above" }
+        ],
+        answer: "b",
+        explanation: "Out of 1549 verses in Samaveda, all except 75 verses are directly borrowed from the Rigveda set to musical meters."
+      },
+      {
+        id: 89,
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Pre) G.S. 1994",
+        question: "The early mention about Ayurveda (the science of life) is found in:",
+        options: [
+          { key: "a", text: "Aranyak" },
+          { key: "b", text: "Sam Veda" },
+          { key: "c", text: "Yajurveda" },
+          { key: "d", text: "Atharva Veda" }
+        ],
+        answer: "d",
+        explanation: "Atharva Veda contains the earliest systematic references to medicinal herbs, diseases, longevity, and treatments (the root foundations of Ayurveda)."
+      },
+      {
+        id: 90,
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Mains) 2014",
+        question: "Rig-Vedic religion was:",
+        options: [
+          { key: "a", text: "Polytheistic" },
+          { key: "b", text: "Monotheistic" },
+          { key: "c", text: "Monistic" },
+          { key: "d", text: "Liberaterian" }
+        ],
+        answer: "a",
+        explanation: "Rigvedic religion was primarily polytheistic, personifying and deifying natural forces into numerous gods (Indra, Agni, Varuna, Mitra, etc.), though later transitioning towards henotheism and monism."
+      },
+      {
+        id: 91,
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Pre) G.S. 1993",
+        question: "The people during Rig-Vedic period believed basically in which of the following:",
+        options: [
+          { key: "a", text: "Idol worship" },
+          { key: "b", text: "Monotheism" },
+          { key: "c", text: "Goddess worship" },
+          { key: "d", text: "Sacrifices and rituals" }
+        ],
+        answer: "d",
+        explanation: "Early Vedic worship centered upon Yajna (sacrifices) and ritual chanting of hymns without idol worship or temple structures."
+      },
+      {
+        id: 92,
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Mains) 2005",
+        question: "The word Gotra occurs for the first time in:",
+        options: [
+          { key: "a", text: "Atharva Veda" },
+          { key: "b", text: "Rig Veda" },
+          { key: "c", text: "Sama Veda" },
+          { key: "d", text: "Yajurveda" }
+        ],
+        answer: "b",
+        explanation: "The word 'Gotra' (literally 'cow-pen' or common enclosure for cows) appears for the first time in the Rigveda, later institutionalized as clan lineage in the Atharvaveda."
+      },
+      {
+        id: 93,
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Mains) 2010",
+        question: "The maximum number of the Mantras in Rig Veda belongs to (among given options):",
+        options: [
+          { key: "a", text: "Agni" },
+          { key: "b", text: "Varuna" },
+          { key: "c", text: "Vishnu" },
+          { key: "d", text: "Yama" }
+        ],
+        answer: "a",
+        explanation: "Indra has 250 hymns (highest). In this question Indra is absent, so Agni with 200 hymns is the correct choice."
+      },
+      {
+        id: 94,
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UP Lower (Pre) 2014-15",
+        question: "In which Vedic text the word 'Varna' and the fourfold division is found at first?",
+        options: [
+          { key: "a", text: "Rig-Veda" },
+          { key: "b", text: "Atharva Veda" },
+          { key: "c", text: "Sam Veda" },
+          { key: "d", text: "Yajurveda" }
+        ],
+        answer: "a",
+        explanation: "The Purusha Sukta in the 10th Mandala of the Rigveda provides the first explicit reference to the four Varnas (Brahmana, Kshatriya, Vaishya, and Shudra)."
+      },
+      {
+        id: 95,
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Pre) Spl. 2008",
+        question: "The epic/text which mentions about Purusha Medha Yajna is:",
+        options: [
+          { key: "a", text: "Krishna Yajurveda" },
+          { key: "b", text: "Shukla Yajurveda" },
+          { key: "c", text: "Shatpath Brahmana" },
+          { key: "d", text: "Panchavish Brahmana" }
+        ],
+        answer: "c",
+        explanation: "The Shatapatha Brahmana of the Shukla Yajurveda gives an elaborate account of the Purushamedha (symbolic human sacrifice)."
+      },
+      {
+        id: 96,
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Pre) G.S. 2014",
+        question: "Which of the following is the correct order of Vedic literature?",
+        options: [
+          { key: "a", text: "Vedic Samhitas, Brahmana, Aranyaka, Upanishads" },
+          { key: "b", text: "Vedic Samhitas, Upanishads, Aranyaka, Brahmana" },
+          { key: "c", text: "Vedic Samhitas, Aranyaka, Brahmana, Upanishads" },
+          { key: "d", text: "Vedic Samhitas, Vedanga, Aranyaka, Smritis" }
+        ],
+        answer: "a",
+        explanation: "The canonical sequence of Shruti literature is: Samhitas → Brahmanas (commentaries on rituals) → Aranyakas (forest books) → Upanishads (philosophical treaties)."
+      },
+      {
+        id: 97,
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UP RO/ARO (Pre) 2014",
+        question: "Gopath Brahmana is associated with:",
+        options: [
+          { key: "a", text: "Yajurveda" },
+          { key: "b", text: "Sam Veda" },
+          { key: "c", text: "Atharva Veda" },
+          { key: "d", text: "Rig-Veda" }
+        ],
+        answer: "c",
+        explanation: "Gopatha Brahmana is the only surviving Brahmana text attached to the Atharvaveda."
+      },
+      {
+        id: 98,
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Mains) Spl. 2008",
+        question: "The word Yava referred in Rig-Veda is applied for which agro product?",
+        options: [
+          { key: "a", text: "Barley" },
+          { key: "b", text: "Gram" },
+          { key: "c", text: "Rice" },
+          { key: "d", text: "Wheat" }
+        ],
+        answer: "a",
+        explanation: "In Vedic Sanskrit, 'Yava' designated barley, 'Godhuma' was wheat, and 'Vrihi' was rice."
+      },
+      {
+        id: 99,
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Mains) 2008",
+        question: "Which of the following rivers is called as Matetama, Devitama, and Naditama in Rig-Veda?",
+        options: [
+          { key: "a", text: "Indus" },
+          { key: "b", text: "Saraswati" },
+          { key: "c", text: "Vitasta" },
+          { key: "d", text: "Yamuna" }
+        ],
+        answer: "b",
+        explanation: "The river Saraswati is revered in the Rigveda with epithets like Ambitame (best of mothers), Devitame (best of goddesses), and Naditame (best of rivers)."
+      },
+      {
+        id: 100,
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Mains) 2008, BPSC 1997-98",
+        question: "The famous battle of 'Ten Kings' (Dasharagya) as described in the Rigveda was fought on the bank of:",
+        options: [
+          { key: "a", text: "Parushni" },
+          { key: "b", text: "Saraswati" },
+          { key: "c", text: "Vipasha" },
+          { key: "d", text: "Asikni" }
+        ],
+        answer: "a",
+        explanation: "The Battle of the Ten Kings (Dasharajna), in which King Sudas of the Bharata Tritsu clan triumphed, was fought on the banks of river Parushni (modern Ravi)."
+      }
+    ];
+
+    let currentIndex = 0;
+    const userAnswers = {}; // { questionIndex: chosenKey }
+
+    // Elements
+    const qCategory = document.getElementById("q-category");
+    const qSource = document.getElementById("q-source");
+    const qText = document.getElementById("q-text");
+    const optionsContainer = document.getElementById("options-container");
+    const explanationBox = document.getElementById("explanation-box");
+    const verdictTag = document.getElementById("verdict-tag");
+    const explanationText = document.getElementById("explanation-text");
+    const prevBtn = document.getElementById("prev-btn");
+    const nextBtn = document.getElementById("next-btn");
+    const paletteGrid = document.getElementById("palette-grid");
+    const scoreDisplay = document.getElementById("score-display");
+    const attemptedDisplay = document.getElementById("attempted-display");
+    const currentIndexDisplay = document.getElementById("current-index-display");
+
+    // Initialize Navigator Palette
+    function initPalette() {
+      paletteGrid.innerHTML = "";
+      quizData.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.id = `palette-btn-${idx}`;
+        btn.textContent = idx + 1;
+        btn.className = "w-full py-1.5 text-xs font-semibold rounded border transition-all text-slate-700 bg-slate-100 border-slate-200 hover:bg-slate-200";
+        btn.onclick = () => jumpToQuestion(idx);
+        paletteGrid.appendChild(btn);
+      });
+      updatePaletteStatus();
+    }
+
+    function updatePaletteStatus() {
+      quizData.forEach((_, idx) => {
+        const btn = document.getElementById(`palette-btn-${idx}`);
+        if (!btn) return;
+        
+        btn.classList.remove("ring-2", "ring-indigo-600", "font-bold");
+        
+        if (userAnswers[idx] !== undefined) {
+          if (userAnswers[idx] === quizData[idx].answer) {
+            btn.className = "w-full py-1.5 text-xs font-semibold rounded border transition-all bg-emerald-500 text-white border-emerald-600";
+          } else {
+            btn.className = "w-full py-1.5 text-xs font-semibold rounded border transition-all bg-rose-500 text-white border-rose-600";
+          }
+        } else {
+          btn.className = "w-full py-1.5 text-xs font-semibold rounded border transition-all bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200";
+        }
+
+        if (idx === currentIndex) {
+          btn.classList.add("ring-2", "ring-indigo-600", "font-bold");
+        }
+      });
+    }
+
+    function updateScoreSummary() {
+      const keys = Object.keys(userAnswers);
+      attemptedDisplay.textContent = keys.length;
+      let correctCount = 0;
+      keys.forEach(k => {
+        if (userAnswers[k] === quizData[k].answer) correctCount++;
+      });
+      scoreDisplay.textContent = correctCount;
+    }
+
+    function renderQuestion(idx) {
+      currentIndex = idx;
+      currentIndexDisplay.textContent = idx + 1;
+      const q = quizData[idx];
+
+      qCategory.textContent = q.category;
+      qSource.textContent = q.source;
+      qText.innerHTML = `<span class="font-bold text-indigo-900 mr-2">Q${idx + 1}.</span>` + q.question.replace(/\n/g, "<br>");
+
+      optionsContainer.innerHTML = "";
+      const isAnswered = userAnswers[idx] !== undefined;
+
+      q.options.forEach(opt => {
+        const optBtn = document.createElement("button");
+        optBtn.className = "w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-indigo-400 bg-white transition-all flex items-start gap-3 text-sm";
+        
+        const badge = document.createElement("span");
+        badge.className = "w-6 h-6 rounded-full border border-slate-300 flex items-center justify-center font-bold text-xs uppercase flex-shrink-0 text-slate-600 bg-slate-50";
+        badge.textContent = opt.key;
+
+        const label = document.createElement("span");
+        label.className = "flex-1";
+        label.textContent = opt.text;
+
+        optBtn.appendChild(badge);
+        optBtn.appendChild(label);
+
+        if (isAnswered) {
+          optBtn.disabled = true;
+          if (opt.key === q.answer) {
+            optBtn.classList.add("correct-opt");
+            badge.classList.add("bg-emerald-200", "border-emerald-500", "text-emerald-800");
+          } else if (opt.key === userAnswers[idx]) {
+            optBtn.classList.add("wrong-opt");
+            badge.classList.add("bg-rose-200", "border-rose-500", "text-rose-800");
+          }
+        } else {
+          optBtn.onclick = () => selectOption(opt.key);
+        }
+
+        optionsContainer.appendChild(optBtn);
+      });
+
+      if (isAnswered) {
+        showExplanation(userAnswers[idx] === q.answer);
+      } else {
+        explanationBox.classList.add("hidden");
+      }
+
+      prevBtn.disabled = idx === 0;
+      prevBtn.classList.toggle("opacity-50", idx === 0);
+      nextBtn.textContent = idx === quizData.length - 1 ? "Finish" : "Next \u2192";
+
+      updatePaletteStatus();
+    }
+
+    function selectOption(chosenKey) {
+      userAnswers[currentIndex] = chosenKey;
+      const q = quizData[currentIndex];
+      const isCorrect = chosenKey === q.answer;
+
+      updateScoreSummary();
+      renderQuestion(currentIndex);
+    }
+
+    function showExplanation(isCorrect) {
+      explanationBox.classList.remove("hidden");
+      const q = quizData[currentIndex];
+      if (isCorrect) {
+        verdictTag.className = "px-2.5 py-0.5 rounded text-xs bg-emerald-100 text-emerald-800 border border-emerald-300";
+        verdictTag.textContent = "Correct Answer ✓";
+      } else {
+        verdictTag.className = "px-2.5 py-0.5 rounded text-xs bg-rose-100 text-rose-800 border border-rose-300";
+        verdictTag.textContent = "Incorrect ✗";
+      }
+      explanationText.textContent = q.explanation;
+    }
+
+    function jumpToQuestion(idx) {
+      renderQuestion(idx);
+    }
+
+    prevBtn.onclick = () => {
+      if (currentIndex > 0) renderQuestion(currentIndex - 1);
+    };
+
+    nextBtn.onclick = () => {
+      if (currentIndex < quizData.length - 1) {
+        renderQuestion(currentIndex + 1);
+      } else {
+        alert(`Quiz completed!\nYour final score is ${scoreDisplay.textContent} out of ${quizData.length}.`);
+      }
+    };
+
+    // Keyboard navigation (Arrow keys)
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" && currentIndex < quizData.length - 1) {
+        renderQuestion(currentIndex + 1);
+      } else if (e.key === "ArrowLeft" && currentIndex > 0) {
+        renderQuestion(currentIndex - 1);
+      }
+    });
+
+    // Start application
+    initPalette();
+    renderQuestion(0);
+  </script>
+</body>
+</html>
+```eof
+
+### Quiz Summary & Structure
+
+- **Scope & Continuity:** Contains exactly **100 sequential questions** direct from the book's Ancient History sections (covering Prehistoric Culture, Indus Valley Civilization & Culture, and the Rigvedic & Post-Vedic periods).
+- **Features Included:**
+  - Interactive Question Palette (1–100) with color-coded tracking for unvisited, correct, and incorrect attempts.
+  - Immediate feedback upon selecting an answer, highlighting both the chosen and correct choices.
+  - Complete explanations extracted from the book's answer keys for every question.
+  - Previous / Next buttons and arrow key navigation for an intuitive study workflow.

@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RRB NTPC 2026-27 | GK Last War Complete Master Notes</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --secondary: #0f766e;
+    --accent: #b45309;
+    --danger: #991b1b;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --muted: #475569;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    font-size: 13.5px;
+    padding: 18px;
+  }
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1e3a8a, #0f766e);
+    color: #fff;
+    padding: 20px 24px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  header h1 { font-size: 22px; letter-spacing: 0.3px; }
+  header p { font-size: 12.5px; opacity: 0.92; margin-top: 4px; }
+  .print-btn {
+    background: #fff;
+    color: var(--primary);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 13px;
+  }
+
+  /* TOC */
+  .toc {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+  }
+  .toc h2 { font-size: 14px; color: var(--primary); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .toc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 6px; font-size: 12.5px; }
+  .toc-grid a { color: var(--secondary); text-decoration: none; font-weight: 600; }
+  .toc-grid a:hover { text-decoration: underline; }
+
+  /* Sections */
+  section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    page-break-inside: avoid;
+  }
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sec-head h2 { font-size: 16.5px; color: var(--primary); }
+  .sec-head .meta { font-size: 11px; color: var(--muted); }
+  .sec-head .meta a { color: var(--secondary); text-decoration: none; }
+
+  h3 { font-size: 13.8px; color: var(--secondary); margin: 10px 0 5px; border-left: 3px solid var(--secondary); padding-left: 8px; }
+  p, li { margin-bottom: 4px; }
+  ul, ol { padding-left: 18px; margin-bottom: 8px; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 12.2px; }
+  th, td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #eff6ff; color: var(--primary); font-weight: 700; }
+  tr:nth-child(even) td { background: #f8fafc; }
+
+  /* Badges & Callouts */
+  .trick {
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-left: 4px solid var(--accent);
+    padding: 8px 12px;
+    border-radius: 5px;
+    margin: 8px 0;
+    font-size: 12.5px;
+  }
+  .trick strong { color: var(--accent); }
+  .note-box {
+    background: #f0fdfa;
+    border: 1px solid #99f6e4;
+    border-left: 4px solid var(--secondary);
+    padding: 8px 12px;
+    border-radius: 5px;
+    margin: 8px 0;
+    font-size: 12.5px;
+  }
+  .warn-box {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 4px solid var(--danger);
+    padding: 8px 12px;
+    border-radius: 5px;
+    margin: 8px 0;
+    font-size: 12.5px;
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+  .mini-card { border: 1px solid var(--border); border-radius: 6px; padding: 10px; background: #fafafa; }
+  .mini-card h4 { font-size: 12.8px; color: var(--primary); margin-bottom: 5px; border-bottom: 1px dashed var(--border); padding-bottom: 3px; }
+  .badge { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 10.5px; font-weight: 700; color: #fff; background: var(--primary); }
+  .badge.green { background: var(--secondary); }
+  .badge.amber { background: var(--accent); }
+  .badge.red { background: var(--danger); }
+
+  footer { text-align: center; font-size: 11px; color: var(--muted); margin-top: 12px; }
+
+  /* Print Optimization */
+  @media print {
+    body { background: #fff; padding: 0; font-size: 11.2px; line-height: 1.38; }
+    .print-btn { display: none; }
+    header { background: #1e3a8a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 12px 16px; border-radius: 4px; }
+    section { border: 1px solid #94a3b8; padding: 10px 12px; margin-bottom: 10px; page-break-inside: auto; }
+    .sec-head, h3, .trick, .note-box, .warn-box, tr { page-break-inside: avoid; }
+    th { background: #e2e8f0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .trick, .note-box, .warn-box, .mini-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .page-break { page-break-before: always; }
+    a { color: #000 !important; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <div>
+    <h1>RRB NTPC 2026-27 — GK Last War Complete Master Notes</h1>
+    <p>Comprehensive, print-ready notes compiled from 9 unique Parmar Sir sessions (zero skipped facts, scores, tricks, or articles)</p>
+  </div>
+  <button class="print-btn" onclick="window.print()">🖨️ Print / Save PDF</button>
+</header>
+
+<div class="toc">
+  <h2>Quick Index (9 Unique Topics)</h2>
+  <div class="toc-grid">
+    <a href="#s1">1. Books & Authors</a>
+    <a href="#s2">2. Festivals & Fairs of India</a>
+    <a href="#s3">3. International Rankings 2026</a>
+    <a href="#s4">4. Indian Languages & Constitution</a>
+    <a href="#s5">5. Paintings & Folk Art</a>
+    <a href="#s6">6. President & Vice President (Art 52–72)</a>
+    <a href="#s7">7. Judo Sports (Rules, Scoring & Belts)</a>
+    <a href="#s8">8. Sangam Age (Literature & Dynasties)</a>
+    <a href="#s9">9. Peninsular Plateau & Himalayas</a>
+  </div>
+</div>
+
+<!-- ==================== 1. BOOKS & AUTHORS ==================== -->
+<section id="s1">
+  <div class="sec-head">
+    <h2>1. Most Important Books & Authors</h2>
+    <div class="meta">Source: <a href="http://www.youtube.com/watch?v=DH_4WNGjuNQ">youtu.be/DH_4WNGjuNQ</a></div>
+  </div>
+  <table>
+    <tr>
+      <th style="width:20%">Author</th>
+      <th style="width:45%">Important Books</th>
+      <th style="width:35%">Key Exam Facts / Awards</th>
+    </tr>
+    <tr>
+      <td><strong>Jhumpa Lahiri</strong></td>
+      <td><em>Whereabouts</em>, <em>Unaccustomed Earth</em>, <em>The Namesake</em>, <em>Interpreter of Maladies</em>, <em>The Lowland</em></td>
+      <td>Indian-origin author (not Indian citizen). Won <strong>Pulitzer Prize (2000)</strong> for <em>Interpreter of Maladies</em>.</td>
+    </tr>
+    <tr>
+      <td><strong>Salman Rushdie</strong></td>
+      <td><em>Shalimar the Clown</em>, <em>Midnight’s Children</em>, <em>The Moor’s Last Sigh</em>, <em>The Satanic Verses</em>, <em>Knife: Meditations</em></td>
+      <td>Indian-origin. Won <strong>Booker Prize (1981)</strong> for <em>Midnight’s Children</em>. Wrote <em>Meditations</em> based on the attack on him after <em>The Satanic Verses</em>.</td>
+    </tr>
+    <tr>
+      <td><strong>Arundhati Roy</strong></td>
+      <td><em>The God of Small Things</em>, <em>The Ministry of Utmost Happiness</em>, <em>An Ordinary Person’s Guide to Empire</em>, <em>Capitalism: A Ghost Story</em>, <em>Azadi</em>, <em>War Talk</em></td>
+      <td><strong>First Indian</strong> to win the <strong>Booker Prize</strong> (for <em>The God of Small Things</em>).</td>
+    </tr>
+    <tr>
+      <td><strong>Amitav Ghosh</strong></td>
+      <td><em>Flood of Fire</em>, <em>Sea of Poppies</em>, <em>River of Smoke</em> (Ibis Trilogy)</td>
+      <td>Renowned Indian English novelist.</td>
+    </tr>
+    <tr>
+      <td><strong>Amartya Sen</strong></td>
+      <td><em>Development as Freedom</em></td>
+      <td>Economist. Gave <strong>Human Development</strong> concept (1990) with Mahbub-ul-Haq & Capability Approach. <strong>First Indian Nobel Prize in Economics (1998)</strong>.</td>
+    </tr>
+    <tr>
+      <td><strong>Aravind Adiga</strong></td>
+      <td><em>The White Tiger</em>, <em>Last Man in Tower</em>, <em>Selection Day</em>, <em>Amnesty</em>, <em>Between the Assassinations</em></td>
+      <td>Won <strong>Booker Prize (2008)</strong> for <em>The White Tiger</em>.</td>
+    </tr>
+    <tr>
+      <td><strong>Kiran Desai</strong></td>
+      <td><em>The Inheritance of Loss</em></td>
+      <td>Daughter of Anita Desai. Won <strong>Booker Prize (2006)</strong> for <em>The Inheritance of Loss</em>.</td>
+    </tr>
+    <tr>
+      <td><strong>Anita Desai</strong></td>
+      <td><em>Fasting, Feasting</em>, <em>In Custody</em>, <em>Clear Light of Day</em></td>
+      <td>Celebrated Indian novelist; mother of Kiran Desai.</td>
+    </tr>
+    <tr>
+      <td><strong>V.S. Naipaul</strong></td>
+      <td><em>In a Free State</em></td>
+      <td>Won Booker Prize.</td>
+    </tr>
+    <tr>
+      <td><strong>Shashi Tharoor</strong></td>
+      <td><em>The Great Indian Novel</em>, <em>Ambedkar: A Life</em>, <em>Why I Am a Hindu</em>, <em>An Era of Darkness</em></td>
+      <td>Prolific writer & MP.</td>
+    </tr>
+    <tr>
+      <td><strong>Vikram Seth</strong></td>
+      <td><em>A Suitable Boy</em></td>
+      <td>Son of <strong>Leila Seth</strong> (First woman Chief Justice of a High Court). <em>Note:</em> <strong>An Unsuitable Boy</strong> is by <strong>Karan Johar</strong>.</td>
+    </tr>
+    <tr>
+      <td><strong>Kamleshwar</strong></td>
+      <td><em>Kitne Pakistan</em></td>
+      <td>Won <strong>Sahitya Akademi Award</strong>.</td>
+    </tr>
+    <tr>
+      <td><strong>Khushwant Singh</strong></td>
+      <td><em>Train to Pakistan</em></td>
+      <td>Do not confuse with <em>Kitne Pakistan</em> (Kamleshwar).</td>
+    </tr>
+    <tr>
+      <td><strong>Bhisham Sahni</strong></td>
+      <td><em>Tamas</em></td>
+      <td>Famous Partition novel.</td>
+    </tr>
+    <tr>
+      <td><strong>Amrita Pritam</strong></td>
+      <td><em>Kagaz Te Canvas</em></td>
+      <td>Classic Punjabi/Indian literature.</td>
+    </tr>
+    <tr>
+      <td><strong>Rohinton Mistry</strong></td>
+      <td><em>A Fine Balance</em></td>
+      <td>Acclaimed historical novel.</td>
+    </tr>
+    <tr>
+      <td><strong>Anita Nair</strong></td>
+      <td><em>Ladies Coupe</em></td>
+      <td>Important contemporary novel.</td>
+    </tr>
+    <tr>
+      <td><strong>Shobhaa De</strong></td>
+      <td><em>Starry Nights</em></td>
+      <td>Popular Indian author.</td>
+    </tr>
+    <tr>
+      <td><strong>Ruskin Bond</strong></td>
+      <td><em>The Room on the Roof</em></td>
+      <td>Classic coming-of-age novel.</td>
+    </tr>
+    <tr>
+      <td><strong>R.K. Narayan</strong></td>
+      <td><em>Malgudi Days</em>, <em>The Guide</em>, <em>Swami and Friends</em></td>
+      <td>Pioneer of Indian English literature.</td>
+    </tr>
+  </table>
+</section>
+
+<!-- ==================== 2. FESTIVALS & FAIRS ==================== -->
+<section id="s2">
+  <div class="sec-head">
+    <h2>2. Festivals and Fairs of India</h2>
+    <div class="meta">Source: <a href="http://www.youtube.com/watch?v=XoS_UAnCgAY">youtu.be/XoS_UAnCgAY</a></div>
+  </div>
+  <div class="grid-3">
+    <div class="mini-card">
+      <h4>Assam — Bihu (3 Types) & Fairs</h4>
+      <ul>
+        <li><strong>Bohag / Rongali Bihu:</strong> Mar–Apr (New Year).</li>
+        <li><strong>Kati / Kongali Bihu:</strong> Oct–Nov (Kartik).</li>
+        <li><strong>Magh / Bhogali Bihu:</strong> Jan.</li>
+        <li>Traditional scarf: <strong>Gamosa / Gamucha</strong>.</li>
+        <li><strong>Ambubachi Mela:</strong> Last week of June (23–25 June) at <strong>Kamakhya Devi Temple</strong>.</li>
+        <li><strong>Baikho & Baishagu</strong> (by Bodo Kacharis in April), <strong>Dehing Patkai</strong>, <strong>Ali-Ai-Ligang</strong> (Mishing/Mishmi), <strong>Majuli Festival</strong>.</li>
+        <li>Butterfly dance: <strong>Bagurumba</strong>.</li>
+      </ul>
+    </div>
+    <div class="mini-card">
+      <h4>Nagaland</h4>
+      <ul>
+        <li><strong>Hornbill Festival:</strong> 1–10 Dec (named after Hornbill bird symbolizing grandeur/royalty).</li>
+        <li>Other festivals: <strong>Aoling</strong>, <strong>Moatsu</strong>, <strong>Sekrenyi</strong>.</li>
+      </ul>
+      <h4>Meghalaya</h4>
+      <ul>
+        <li><strong>Wangala</strong> (Festival of 100 Drums) — <strong>Garo</strong> tribe.</li>
+        <li><strong>Behdienkhlam</strong> — <strong>Jaintia</strong> tribe.</li>
+        <li><strong>Shad Suk Mynsiem</strong> & <strong>Nongkrem</strong> — <strong>Khasi</strong> tribe.</li>
+      </ul>
+      <h4>Manipur</h4>
+      <ul>
+        <li><strong>Yaoshang</strong> (Manipuri Holi).</li>
+      </ul>
+    </div>
+    <div class="mini-card">
+      <h4>Major Fairs of India</h4>
+      <ul>
+        <li><strong>Bateshwar Fair:</strong> Bateshwar village, Agra (UP) — held ~3 weeks before Diwali.</li>
+        <li><strong>Sonepur Fair:</strong> Bihar.</li>
+        <li><strong>Surajkund Fair:</strong> Faridabad, Haryana.</li>
+        <li><strong>Pushkar Fair:</strong> Rajasthan.</li>
+        <li><strong>Kumbh Mela (every 12 yrs):</strong> 4 places — <strong>Prayagraj, Ujjain, Nashik, Haridwar</strong>.</li>
+        <li><strong>Hemis Festival:</strong> Hemis Monastery, Ladakh.</li>
+      </ul>
+    </div>
+    <div class="mini-card">
+      <h4>Odisha</h4>
+      <ul>
+        <li><strong>Chhau</strong>, <strong>Nuakhai</strong> (New Rice harvest), <strong>Konark Sun Temple Dance Festival</strong>, <strong>Bali Yatra</strong>, <strong>Kalinga Festival</strong>, <strong>Raja Parba</strong>, <strong>Jagannath Rath Yatra</strong>.</li>
+      </ul>
+      <h4>Bihar</h4>
+      <ul>
+        <li><strong>Sonepur Mela</strong>, <strong>Sama Chakeva</strong>, <strong>Chhath Puja</strong>, <strong>Bihula</strong>.</li>
+      </ul>
+    </div>
+    <div class="mini-card">
+      <h4>Karnataka & South India</h4>
+      <ul>
+        <li><strong>Karnataka:</strong> <strong>Ugadi</strong> (New Year; also AP), <strong>Kambala</strong>, <strong>Karaga</strong>, <strong>Mahamastakabhisheka</strong> (Shravanabelagola, every 12 yrs).</li>
+        <li><strong>Tamil Nadu:</strong> <strong>Natyanjali Dance Festival</strong> — 5 days at 1,000-yr-old <strong>Chidambaram Temple</strong> (<em>Natya</em>=dance, <em>Anjali</em>=offering).</li>
+        <li><strong>Goa:</strong> <strong>Goa Carnival</strong> (Christian tradition).</li>
+        <li><strong>Rajasthan & MP:</strong> <strong>Gangaur</strong> (worship of Goddess <strong>Parvati</strong>).</li>
+      </ul>
+    </div>
+    <div class="mini-card">
+      <h4>2025 Current Events & Gujarat</h4>
+      <ul>
+        <li><strong>Rann Utsav:</strong> <strong>Dhordo</strong> village, Rann of Kutch, Gujarat (UNWTO Best Tourism Village).</li>
+        <li><strong>Bharat Rang Mahotsav</strong> (Intl Theatre Fest, Bengaluru, Feb 1–8, 2025): organized by <strong>National School of Drama (NSD)</strong>.</li>
+        <li><strong>Guru Nanak Jayanti 2025:</strong> 5 Nov 2025.</li>
+        <li><strong>Holi 2025:</strong> 13–14 Mar 2025.</li>
+        <li>Online classical dance documentary fest (2020): <strong>Nrityanjali</strong>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="trick">
+    <strong>Memory Tricks (Parmar Sir):</strong>
+    <em>Assam:</em> "Assam ki <strong>Bahu</strong> (Bihu) ne apni <strong>Baiko</strong> (Baikho/Baishagu) ko <strong>Patak</strong> (Dehing Patkai) ke maara kyunki usko apne <strong>Ali</strong> (Ali-Ai-Ligang) ke <strong>Abbu</strong> (Ambubachi) ke saath <strong>Majuli</strong> dekhne jaana tha." |
+    <em>Nagaland:</em> "<strong>Nag Aao</strong> (Aoling) <strong>Mu</strong> (Moatsu) daalo <strong>Bill</strong> (Hornbill) mein aur <strong>Shakkar</strong> (Sekrenyi) khao." |
+    <em>Odisha:</em> "<strong>Chau</strong> khayi ya <strong>Nau</strong> khayi (Nuakhai), <strong>Kon</strong> (Konark) <strong>Batayega</strong> (Bali Yatra)? <strong>Kalinga ke Raja</strong> (Kalinga/Raja Parba) jo <strong>Rath</strong> (Rath Yatra) pe baithe hain."
+  </div>
+</section>
+
+<!-- ==================== 3. INTERNATIONAL RANKINGS 2026 ==================== -->
+<section id="s3" class="page-break">
+  <div class="sec-head">
+    <h2>3. Important International Rankings & Reports 2026</h2>
+    <div class="meta">Source: <a href="http://www.youtube.com/watch?v=Z7pNaM_ujnI">youtu.be/Z7pNaM_ujnI</a></div>
+  </div>
+  <table>
+    <tr>
+      <th>Index / Report (Edition)</th>
+      <th>Releasing Organization</th>
+      <th>Top Ranked</th>
+      <th>India Rank & Score</th>
+      <th>Key Extra Facts & Bottom</th>
+    </tr>
+    <tr>
+      <td><strong>World Competitiveness Index</strong> (38th)</td>
+      <td>IMD (Lausanne, Switzerland)</td>
+      <td>Singapore</td>
+      <td><strong>44th</strong> (Score: 62)</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td><strong>World Happiness Report</strong> (14th)</td>
+      <td>Oxford Wellbeing Research Centre, Gallup & UN SDSN</td>
+      <td>1. Finland, 2. Iceland, 3. Denmark</td>
+      <td><strong>116th</strong> (Life exp: 58.2 yrs)</td>
+      <td>Pakistan: 104, Nepal: 99, Sri Lanka: 134. Bottom: <strong>Afghanistan (147th)</strong>.</td>
+    </tr>
+    <tr>
+      <td><strong>Corruption Perceptions Index</strong> (31st/34th)</td>
+      <td>Transparency International</td>
+      <td>Denmark</td>
+      <td><strong>91st</strong> (Score: 39)</td>
+      <td>Scale: 0 (clean) to 100 (corrupt). Global avg: 42. Tied with Maldives (91). Bhutan: 18, China: 76, Sri Lanka: 107, Pak: 136. Bottom: <strong>Somalia & South Sudan</strong>.</td>
+    </tr>
+    <tr>
+      <td><strong>Climate Change Performance Index</strong> (22nd)</td>
+      <td>Germanwatch + NewClimate Inst + CAN Intl</td>
+      <td>Top 3 empty; <strong>4th Denmark</strong></td>
+      <td><strong>23rd / 63</strong> (Score: 61.3)</td>
+      <td>14 indicators (GHG, Renewable Energy, Energy Use, Climate Policy).</td>
+    </tr>
+    <tr>
+      <td><strong>Global Peace Index</strong> (20th)</td>
+      <td>Institute for Economics & Peace (IEP)</td>
+      <td>1. Iceland, 2. New Zealand, 3. Switzerland</td>
+      <td><strong>127th</strong> (prev: 115)</td>
+      <td>Bhutan: 16th (most peaceful in South Asia). Pak: 152nd. Least peaceful: <strong>Russia</strong>.</td>
+    </tr>
+    <tr>
+      <td><strong>World Press Freedom Index</strong> (25th)</td>
+      <td>Reporters Without Borders (RSF)</td>
+      <td>1. Norway (10th straight yr), 2. Netherlands, 3. Estonia</td>
+      <td><strong>157th / 180</strong> (prev: 151)</td>
+      <td>5 indicators. India is in <strong>Very Serious</strong> category. Bottom: <strong>Eritrea</strong>.</td>
+    </tr>
+    <tr>
+      <td><strong>Human Development Index (HDI)</strong></td>
+      <td>UNDP (National: NITI Aayog, 12 ind.)</td>
+      <td>1. Iceland (0.972), 2. Norway, 3. Switzerland</td>
+      <td><strong>130th</strong> (Score: <strong>0.685</strong>; prev: 133)</td>
+      <td><strong>Medium HD</strong> category. Theme: <em>"A Matter of Choice: People & Possibilities in the Age of AI."</em> 3 dimensions (SHE), 10 global indicators.</td>
+    </tr>
+    <tr>
+      <td><strong>Global Firepower Index</strong></td>
+      <td>Global Firepower</td>
+      <td>1. USA (0.0741), 2. Russia, 3. China</td>
+      <td><strong>4th</strong> (Score: 0.1346)</td>
+      <td>Measures military power. Lower score = stronger military.</td>
+    </tr>
+    <tr>
+      <td><strong>Henley Passport Index</strong></td>
+      <td>Henley & Partners</td>
+      <td>Singapore (180+ visa-free)</td>
+      <td><strong>80th</strong> (<strong>56</strong> visa-free)</td>
+      <td>Measures passport strength / visa-free access.</td>
+    </tr>
+    <tr>
+      <td><strong>Global Terrorism Index (GTI)</strong> (30th)</td>
+      <td>IEP</td>
+      <td><strong>Pakistan (#1)</strong></td>
+      <td><strong>13th</strong></td>
+      <td>Ranks 163 countries on 4 indicators over 5 yrs.</td>
+    </tr>
+    <tr>
+      <td><strong>Global Innovation Index</strong></td>
+      <td>WIPO</td>
+      <td>1. Switzerland (15th time), 2. Sweden, 3. USA</td>
+      <td><strong>38th</strong> (2015: 81; 2020: 48)</td>
+      <td>China entered top 10 (#10). Indian hubs in top 100: <strong>Bengaluru (21), Delhi (26), Mumbai (46)</strong>.</td>
+    </tr>
+    <tr>
+      <td><strong>UN Sustainable Dev. Report</strong> (11th)</td>
+      <td>UN SDSN</td>
+      <td>1. Finland (87.4), 2. Sweden, 3. Denmark</td>
+      <td><strong>94th</strong> (Score: 68.33)</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td><strong>Global Gender Gap Report</strong> (19th)</td>
+      <td>World Economic Forum (Cologny)</td>
+      <td>Iceland</td>
+      <td><strong>131st</strong> (Score: <strong>0.644</strong>)</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td><strong>Global Hunger Index</strong></td>
+      <td>Concern Worldwide & Welthungerhilfe</td>
+      <td>—</td>
+      <td><strong>102nd / 123</strong> (Score: <strong>25.8</strong>)</td>
+      <td><strong>Serious category</strong>. Global avg: 18.3. Bottom: <strong>Somalia (123)</strong>. India data: Undernourishment <strong>12%</strong>, Stunting <strong>32.9%</strong>, Wasting <strong>18.7%</strong>, Child Mortality <strong>2.8%</strong>.</td>
+    </tr>
+    <tr>
+      <td><strong>Global Energy Index</strong> (9th)</td>
+      <td>WEF</td>
+      <td>1. Sweden, 2. Finland, 3. Denmark</td>
+      <td><strong>70th</strong> (Score: 54.9; prev: 72)</td>
+      <td>China: 14th. 2 dimensions (System Performance & Transition Readiness), 22 indicators each.</td>
+    </tr>
+    <tr>
+      <td><strong>Network Readiness Index</strong> (7th)</td>
+      <td>Portulans Institute</td>
+      <td>USA (79.3)</td>
+      <td><strong>45th</strong> (Score: 54.43)</td>
+      <td>4 pillars: Technology, People, Governance, Impact.</td>
+    </tr>
+    <tr>
+      <td><strong>Logistics Performance Index</strong> (7th)</td>
+      <td>World Bank</td>
+      <td>Singapore</td>
+      <td><strong>38th</strong> (2nd in Intl Shipments)</td>
+      <td>6 parameters. Big data analytics added in 2023. (Ease of Doing Business discontinued by WB.)</td>
+    </tr>
+    <tr>
+      <td><strong>QS World University Rankings 2027</strong> (23rd)</td>
+      <td>Quacquarelli Symonds (QS)</td>
+      <td>MIT (USA)</td>
+      <td>No top-100; <strong>IIT Delhi #118</strong></td>
+      <td>IIT Bombay: 134th. <strong>52 Indian universities</strong> (prev 54; 2015: 11). 5th globally after US (184), UK (93), China (85), Germany (60).</td>
+    </tr>
+    <tr>
+      <td><strong>Global Liveability Index</strong></td>
+      <td>EIU (Economist Intelligence Unit)</td>
+      <td>1. Copenhagen, 2. Vienna, 3. Melbourne</td>
+      <td><strong>New Delhi #120</strong></td>
+      <td>5 parameters: Stability, Culture, Healthcare, Infrastructure, Education.</td>
+    </tr>
+    <tr>
+      <td><strong>Environmental Performance Index</strong></td>
+      <td>Yale & Columbia Centers</td>
+      <td>Estonia</td>
+      <td><strong>176th / 177</strong> (Score: 22.46)</td>
+      <td>2nd from bottom; Bottom: <strong>Laos (177th)</strong>.</td>
+    </tr>
+  </table>
+</section>
+
+<!-- ==================== 4. INDIAN LANGUAGES ==================== -->
+<section id="s4">
+  <div class="sec-head">
+    <h2>4. Indian Languages (भारतीय भाषाएँ)</h2>
+    <div class="meta">Source: <a href="http://www.youtube.com/watch?v=ROQEjq4eCb4">youtu.be/ROQEjq4eCb4</a></div>
+  </div>
+  <div class="grid-2">
+    <div class="mini-card">
+      <h4>Constitutional Provisions & Official Languages</h4>
+      <ul>
+        <li><strong>Article 343:</strong> Hindi in <strong>Devanagari script</strong> is the official language of the Union. English permitted for 15 yrs; continued by <strong>Official Languages Act 1961</strong> (as stated in lecture).</li>
+        <li><strong>8th Schedule:</strong> Originally <strong>14</strong> languages; currently <strong>22</strong> languages.</li>
+        <li><strong>21st Amendment:</strong> Added <strong>Sindhi</strong>.</li>
+        <li><strong>71st Amendment:</strong> Added <strong>Konkani, Nepali, Manipuri (Meitei)</strong> (KNM).</li>
+        <li><strong>92nd Amendment:</strong> Added <strong>Bodo, Dogri, Santhali, Maithili</strong>.</li>
+      </ul>
+    </div>
+    <div class="mini-card">
+      <h4>Classical Languages of India (Total: 11)</h4>
+      <ul>
+        <li><strong>2004:</strong> Tamil (1st)</li>
+        <li><strong>2005:</strong> Sanskrit (2nd)</li>
+        <li><strong>2008:</strong> Telugu & Kannada</li>
+        <li><strong>2014:</strong> Odia (Malayalam also among original 6)</li>
+        <li><strong>2024:</strong> 5 new added — <strong>Marathi, Pali, Prakrit, Bengali, Assamese</strong> (lecture mentions Marathi, Pali, Prakrit, Bengali).</li>
+        <li><em>Purpose:</em> Promote research & preservation of ancient linguistic heritage.</li>
+      </ul>
+    </div>
+  </div>
+  <h3>Language Families, Scripts & Regional Facts</h3>
+  <ul>
+    <li><strong>Indo-Aryan / Indo-European</strong> (largest group): Hindi, Urdu, Bengali, <strong>Assamese</strong> (from Magadhi Prakrit), Konkani (Goa/S. Maharashtra), Maithili, <strong>Kumaoni</strong> (Uttarakhand).</li>
+    <li><strong>Dravidian:</strong> Tamil, Kannada, Malayalam, Telugu, <strong>Brahui</strong> (spoken outside India in Balochistan), <strong>Kurukh</strong> (Oraon tribe — Jharkhand, Chhattisgarh, Odisha, WB).</li>
+    <li><strong>Austroasiatic (Munda branch):</strong> <strong>Munda</strong> & <strong>Santhali</strong> (WB, Bihar, Odisha).</li>
+    <li><strong>Tibeto-Burman / Sino-Tibetan:</strong> <strong>Lepcha</strong> (Sikkim), <strong>Bodo</strong> (Assam), <strong>Garo & Khasi</strong> (Meghalaya), <strong>Meitei</strong> (Manipur), <strong>Mizo</strong> (primary in Mizoram; <em>Lushai</em> is older), <strong>Nyishi</strong> (Arunachal Pradesh), <strong>Ao</strong> (Nagaland).</li>
+    <li><strong>Scripts:</strong> <strong>Gurmukhi</strong> → Punjabi. <strong>Malayalam</strong> evolved from <em>Grantha → Vatteluttu → Kolezhuthu</em>; <strong>Lilatilakam</strong> (14th-century treatise) laid its grammatical foundation.</li>
+    <li><strong>Ashokan & Kharavela Inscriptions:</strong> 3 languages (<strong>Prakrit, Greek, Aramaic</strong>); 4 scripts (<strong>Brahmi</strong> in N. India, <strong>Kharosthi</strong> in NW India, Greek, Aramaic).</li>
+    <li><strong>Pali Canon (Tripitaka):</strong> <em>Sutta Pitaka</em> (sermons — <strong>Ananda</strong>), <em>Vinaya Pitaka</em> (rules/codes — <strong>Upali</strong>), <em>Abhidhamma Pitaka</em> (philosophy).</li>
+    <li><strong>Amir Khusro</strong> (<em>Tuti-e-Hind</em> / Parrot of India, Father of Qawwali; court poet of Alauddin Khilji): Wrote <em>Nuh Sipihr</em>, <em>Khazain-ul-Futuh</em>, <em>Tughlaqnama</em>. Invented <strong>Tabla & Sitar</strong>. Said common people do not know <strong>Sanskrit</strong>, only Brahmins do.</li>
+  </ul>
+</section>
+
+<!-- ==================== 5. PAINTINGS & FOLK ART ==================== -->
+<section id="s5">
+  <div class="sec-head">
+    <h2>5. Indian Paintings & Folk Art</h2>
+    <div class="meta">Source: <a href="http://www.youtube.com/watch?v=za2RTMQPwJk">youtu.be/za2RTMQPwJk</a> (Note: duplicate link removed)</div>
+  </div>
+  <table>
+    <tr>
+      <th>Painting / Art Form</th>
+      <th>State / Region</th>
+      <th>Key Exam Details</th>
+    </tr>
+    <tr>
+      <td><strong>Warli Painting</strong></td>
+      <td>Maharashtra</td>
+      <td>Tribal art; <strong>geometric patterns & white pigments</strong>. International fame by <strong>Jivya Soma Mashe</strong>.</td>
+    </tr>
+    <tr>
+      <td><strong>Madhubani (Mithila)</strong></td>
+      <td>Bihar</td>
+      <td>Famous for use of <strong>bright colors</strong>.</td>
+    </tr>
+    <tr>
+      <td><strong>Pattachitra</strong></td>
+      <td>Odisha</td>
+      <td><em>Patta</em> = cloth, <em>Chitra</em> = painting; mythological themes.</td>
+    </tr>
+    <tr>
+      <td><strong>Saura Painting</strong></td>
+      <td>Odisha</td>
+      <td>Tribal art similar to Warli.</td>
+    </tr>
+    <tr>
+      <td><strong>Kalamkari</strong></td>
+      <td>Andhra Pradesh & Telangana</td>
+      <td>Base material: <strong>Cloth</strong>; outlines drawn with <strong>paintbrush / bamboo pen</strong> (lecture notes Paintbrush option B).</td>
+    </tr>
+    <tr>
+      <td><strong>Cheriyal Scroll Painting</strong></td>
+      <td>Telangana</td>
+      <td>From Cheriyal village, Siddipet district (old Warangal); has <strong>GI Tag</strong>.</td>
+    </tr>
+    <tr>
+      <td><strong>Phad, Pichwai & Mandana</strong></td>
+      <td>Rajasthan</td>
+      <td>Traditional folk & temple scroll arts.</td>
+    </tr>
+    <tr>
+      <td><strong>Gond Painting</strong></td>
+      <td>Madhya Pradesh</td>
+      <td>Uses <strong>Chhui clay</strong> (smooth white base); handmade brush called <strong>Kunchi</strong>.</td>
+    </tr>
+    <tr>
+      <td><strong>Pithora Art</strong></td>
+      <td>MP & Gujarat</td>
+      <td>Painted by Bhil men called <strong>Lakhara</strong>. Colors distilled with milk + <strong>Mahua</strong>.</td>
+    </tr>
+    <tr>
+      <td><strong>Kalighat</strong> / <strong>Bagh</strong> / <strong>Rogan</strong> / <strong>Tanjore</strong></td>
+      <td>WB / MP / Gujarat / TN</td>
+      <td><strong>Tanjore:</strong> uses gold leaf. <strong>Rogan Art:</strong> Gujarat.</td>
+    </tr>
+  </table>
+  <div class="note-box">
+    <strong>Famous Artists & Caves:</strong> <strong>Syed Haider Raza</strong> → <em>Bindu</em> painting. <strong>Amrita Sher-Gil</strong> → <em>Three Girls</em>. <strong>Ajanta Caves</strong> (Maharashtra, 29+1 Buddhist caves): <em>Flying Apsara</em> in <strong>Cave 17</strong>. <strong>Ellora</strong> (Hindu, Jain, Buddhist): Kailash Temple in <strong>Cave 16</strong>. <strong>Elephanta:</strong> <em>Trimurti</em> (three-headed Shiva). <strong>Karla/Bhaja/Kanheri:</strong> Maharashtra (<em>Chaitya</em>=prayer hall, <em>Vihara</em>=residence).
+  </div>
+</section>
+
+<!-- ==================== 6. PRESIDENT & VICE PRESIDENT ==================== -->
+<section id="s6" class="page-break">
+  <div class="sec-head">
+    <h2>6. Indian Polity: President & Vice President (Articles 52–72)</h2>
+    <div class="meta">Source: <a href="http://www.youtube.com/watch?v=s3NTMcQEk1M">youtu.be/s3NTMcQEk1M</a></div>
+  </div>
+  <div class="trick">
+    <strong>President Articles Trick (52–62):</strong> <em>"PREM Tracking pe chalna hai, Come in Time"</em> — <strong>52</strong> Office | <strong>53</strong> Executive Power | <strong>54</strong> Election | <strong>55</strong> Manner | <strong>56</strong> Term | <strong>57</strong> Re-election | <strong>58</strong> Qualifications | <strong>59</strong> Conditions | <strong>60</strong> Oath | <strong>61</strong> Impeachment | <strong>62</strong> Time to fill vacancy.
+  </div>
+  <table>
+    <tr><th>Article</th><th>President of India (Borrowed from USA)</th><th>Article</th><th>Vice President of India (Borrowed from USA)</th></tr>
+    <tr><td><strong>52</strong></td><td>There shall be a President of India (1st Art = office).</td><td><strong>63</strong></td><td>Office of Vice President (14th: Jagdeep Dhankhar).</td></tr>
+    <tr><td><strong>53</strong></td><td>Executive power of Union; <strong>Supreme Commander</strong> of Army, Navy, Air Force.</td><td><strong>64</strong></td><td>Ex-officio Chairman of <strong>Rajya Sabha</strong> (also Art 89).</td></tr>
+    <tr><td><strong>54–55</strong></td><td><strong>Indirect election</strong> via Proportional Representation + Single Transferable Vote. Electoral College: <strong>Elected MPs + Elected MLAs</strong> (NO nominated). <strong>50 proposers + 50 seconders</strong>.</td><td><strong>65</strong></td><td>Acts as President during vacancy/absence. If both vacant → <strong>CJI</strong> (e.g., <strong>Justice M. Hidayatullah</strong> after Zakir Husain's death).</td></tr>
+    <tr><td><strong>56–57</strong></td><td>Term: <strong>5 years</strong>. Re-election: <strong>Any number of times</strong> (USA limit = 2).</td><td><strong>66</strong></td><td>Indirect election by <strong>ALL MPs</strong> (Elected + Nominated; NO MLAs).</td></tr>
+    <tr><td><strong>58–59</strong></td><td>Qual: Citizen, <strong>35+ yrs</strong>, qualified for Lok Sabha. Cond: No MP/MLA/MLC, no Office of Profit (not defined in Constitution).</td><td><strong>67–68</strong></td><td>Term: <strong>5 years</strong>. First & longest-serving VP: <strong>Dr. S. Radhakrishnan</strong>.</td></tr>
+    <tr><td><strong>60</strong></td><td>Oath administered by <strong>CJI</strong>. Resignation given to <strong>Vice President</strong>.</td><td><strong>69–70</strong></td><td>Oath administered by <strong>President</strong>. Resignation given to <strong>President</strong>.</td></tr>
+    <tr><td><strong>61</strong></td><td><strong>Impeachment:</strong> Ground = <em>Violation of Constitution</em> (not defined). Start in either House with <strong>1/4 sign</strong> + <strong>14-day notice</strong>. Pass by <strong>Special Majority</strong> (2/3 & total majority). Voted by <strong>ALL MPs</strong> (no MLAs). Never used.</td><td><strong>71</strong></td><td>Election disputes of both President & VP decided by <strong>Supreme Court of India</strong>.</td></tr>
+    <tr><td><strong>62</strong></td><td>Vacancy must be filled within <strong>6 months</strong> (before expiry if natural term).</td><td><strong>72</strong></td><td><strong>Pardoning Powers:</strong> Pardon, Commute (change form), Remit (reduce duration), Respite (health/pregnancy/age), Reprieve (temporary hold).</td></tr>
+  </table>
+</section>
+
+<!-- ==================== 7. JUDO SPORTS ==================== -->
+<section id="s7">
+  <div class="sec-head">
+    <h2>7. Judo Sports — Rules, Scoring, Techniques & Belts</h2>
+    <div class="meta">Source: <a href="http://www.youtube.com/watch?v=BhbJhVFJoEI">youtu.be/BhbJhVFJoEI</a></div>
+  </div>
+  <div class="grid-2">
+    <div class="mini-card">
+      <h4>Origin, Core Principles & Arena</h4>
+      <ul>
+        <li>Origin: <strong>Japan</strong> (modernized <strong>1882</strong> by <strong>Jigoro Kano</strong>). Meaning: <em>"The Gentle Game."</em></li>
+        <li><strong>Judoka</strong> = Player | <strong>Judogi</strong> = Formal uniform (White called first, then Blue).</li>
+        <li>2 Principles: <strong>Jita Kyoei</strong> (mutual welfare & benefit) & <strong>Seiryoku Zenyo</strong> (minimum effort, maximum efficiency).</li>
+        <li>Duration: <strong>4 minutes</strong>; tie → <strong>Golden Score</strong> (first score wins; CWG example: Asmita Dey & Harsh Singh won gold).</li>
+        <li>Arena (Square): Inner <strong>8×8 m or 10×10 m</strong>; Outer <strong>14×14 m</strong>; Safety border width <strong>3 m</strong>.</li>
+      </ul>
+    </div>
+    <div class="mini-card">
+      <h4>Scoring & Penalties</h4>
+      <ul>
+        <li><strong>Ippon</strong> (Full point — match ends): Forceful back throw, pin <strong>≥20 sec</strong>, or submission.</li>
+        <li><strong>Waza-ari</strong> (Half point; 2 Waza-ari = 1 Ippon): Less forceful throw or pin <strong>10–19 sec</strong>.</li>
+        <li><strong>Yuko</strong> (Extra point): Pin <strong>5–9 sec</strong> (under 5s = no score). Decides Golden Score.</li>
+        <li><strong>Penalties:</strong> <strong>Hansoku-make</strong> (serious; immediate disqualification) | <strong>Shido</strong> (minor error/warning, e.g., pushing out).</li>
+        <li><strong>Terms:</strong> <strong>Matte</strong> (stop/pause) | <strong>Toketa</strong> (pin broken) | <strong>Ukemi</strong> (falling safely) | <strong>Kuzushi</strong> (balance) | <strong>Newaza</strong> (ground work).</li>
+      </ul>
+    </div>
+  </div>
+  <p><strong>Techniques:</strong> <strong>Te-waza</strong> (hand/arm) | <strong>Koshi-waza</strong> (hip) | <strong>Ashi-waza</strong> (foot/leg) | <strong>Sutemi-waza</strong> (sacrifice) | <strong>Uchi-mata</strong> (inner-thigh leg throw).</p>
+  <p><strong>Belt Progression:</strong> <em>Kyu (Student: 6th → 1st):</em> White (6th) → Yellow → Orange → Green → Blue (2nd) → Brown (1st). <em>Dan (Master: 1st → 10th):</em> Black (1st–5th Dan) → Red & White alternating (6th–8th Dan, senior contribution) → Solid Red (Grandmasters, philosophy/legacy).</p>
+</section>
+
+<!-- ==================== 8. SANGAM AGE ==================== -->
+<section id="s8">
+  <div class="sec-head">
+    <h2>8. Sangam Age (3rd Century BCE – 3rd Century CE)</h2>
+    <div class="meta">Source: <a href="http://www.youtube.com/watch?v=-ZaK5MNONiE">youtu.be/-ZaK5MNONiE</a></div>
+  </div>
+  <ul>
+    <li><strong>3 Sangams:</strong> 1st & 3rd at <strong>Madurai</strong>; 2nd at <strong>Kapatapuram</strong>.</li>
+    <li><strong>Tolkappiyam</strong> (oldest surviving Tamil grammar work) — written by <strong>Tolkappiyar</strong>.</li>
+    <li><strong>Literature Categories:</strong> <em>Melkanakku</em> (Narrative — <em>Ettuthokai, Pattupattu</em>) & <em>Kilkanakku</em> (Didactic). Divided into <strong>Akam</strong> (Love) & <strong>Puram</strong> (War).</li>
+    <li><strong>Silappadikaram:</strong> by <strong>Ilango Adigal</strong> (story of Kovalan, Kannagi, Madhavi). Chera King <strong>Senguttuvan</strong> started the <strong>Pattini Cult</strong> (worship of Kannagi as Goddess of Chastity).</li>
+    <li><strong>Manimekalai:</strong> by <strong>Sattanar</strong> (story of daughter of Kovalan & Madhavi).</li>
+  </ul>
+  <table>
+    <tr><th>Dynasty</th><th>Capital</th><th>Port(s)</th><th>Emblem</th><th>Social Classes</th></tr>
+    <tr><td><strong>Chera</strong></td><td>Vanji / Karur</td><td>Muziris & Tondi</td><td><strong>Bow & Arrow</strong></td><td rowspan="3"><strong>Vellalar:</strong> Rich landlords<br><strong>Uzhavar:</strong> Ordinary ploughmen<br><strong>Adimai / Kadaisiyar:</strong> Slaves / manual workers</td></tr>
+    <tr><td><strong>Pandya</strong></td><td>Madurai</td><td>Korkai</td><td><strong>Fish</strong></td></tr>
+    <tr><td><strong>Chola</strong></td><td>Uraiyur (later Thanjavur, Gangaikonda Cholapuram)</td><td>—</td><td><strong>Tiger</strong></td></tr>
+  </table>
+</section>
+
+<!-- ==================== 9. PENINSULAR PLATEAU & HIMALAYAS ==================== -->
+<section id="s9">
+  <div class="sec-head">
+    <h2>9. Peninsular Plateau & Himalayan Geography</h2>
+    <div class="meta">Source: <a href="http://www.youtube.com/watch?v=OsYWV9YHOIg">youtu.be/OsYWV9YHOIg</a></div>
+  </div>
+  <div class="grid-2">
+    <div class="mini-card">
+      <h4>Geomorphic Forces & Theories</h4>
+      <ul>
+        <li><strong>Peninsular Plateau:</strong> Ancient, stable, less earthquake-prone vs <strong>Himalayas:</strong> Young, active, changing (Indian + Eurasian <strong>convergent</strong> boundary; still rising).</li>
+        <li><strong>Endogenic Forces (Diastrophism):</strong> <em>Orogenic</em> (mountain building), <em>Epeirogenic</em> (large crust uplift/subsidence), Volcanism & Earthquakes.</li>
+        <li><strong>Exogenic Forces (energy from Sun):</strong> Weathering (in-situ molecular stress), Erosion (kinetic energy), Mass Movement (<strong>gravity</strong>; weathering is NOT a prerequisite).</li>
+        <li><strong>Plate Boundaries:</strong> Convergent (destructive), Divergent (constructive), Transform (conservative).</li>
+        <li><strong>Theories:</strong> Continental Drift — <strong>Alfred Wegener (1912)</strong> | Convection Current — <strong>Arthur Holmes (1930)</strong> | Sea Floor Spreading — <strong>Harry Hess</strong> | Plate Tectonics — <strong>McKenzie, Parker & Morgan</strong>.</li>
+      </ul>
+    </div>
+    <div class="mini-card">
+      <h4>Himalayan Divisions, Peaks & Features</h4>
+      <ul>
+        <li><strong>Trans-Himalayas (N→S):</strong> <strong>Karakoram, Ladakh, Zanskar</strong>.</li>
+        <li><strong>Karakoram Glaciers:</strong> Hispar, Baltoro, Siachen, Biafo, Gasherbrum. Peak: <strong>K2 / Godwin Austen (8,611 m)</strong> (PoK; 2nd highest in world).</li>
+        <li><strong>Great Himalaya (Inner / Himadri):</strong> Avg <strong>6,000 m</strong>. Peaks: <strong>Mt. Everest (8,848 m)</strong>, <strong>Kanchenjunga (8,598 m, Sikkim)</strong>, Lhotse.</li>
+        <li><strong>Karewas</strong> (Kashmir Valley): Lacustrine/glacial deposits ideal for <strong>Saffron (Zafran)</strong>.</li>
+        <li><strong>Lesser Himalaya (Middle / Himachal):</strong> Avg <strong>4,000 m</strong>. Local names: <strong>Pir Panjal</strong> (Kashmir), <strong>Dhauladhar</strong> (HP), <strong>Nag Tibba</strong> (UK), <strong>Mahabharat Range</strong> (Nepal).</li>
+        <li><strong>Shiwalik (Outer):</strong> Avg <strong>900–1,000 m</strong>; replaced by <strong>Duars</strong> in NE. Longitudinal valleys between Lesser & Shiwalik = <strong>Duns</strong> (Patli Dun, Kotli Dun, <strong>Dehradun</strong> — largest).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Prepared for RRB NTPC 2026-27 Revision • Press <strong>Ctrl + P</strong> to Print / Save as PDF • Duplicate link (za2RTMQPwJk) merged automatically.
+</footer>
+
+</div>
+</body>
+</html>

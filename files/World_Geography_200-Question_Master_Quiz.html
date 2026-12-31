@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World Geography Master Quiz — 200 Questions</title>
+  <style>
+    /* ==========================================================================
+       CSS VARIABLES & THEME SYSTEM (Self-contained, zero external dependencies)
+       ========================================================================== */
+    :root {
+      --bg-primary: #f1f5f9;
+      --bg-secondary: #ffffff;
+      --bg-tertiary: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #cbd5e1;
+      --accent-primary: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: #e0f2fe;
+      --success-bg: #dcfce7;
+      --success-border: #16a34a;
+      --success-text: #14532d;
+      --danger-bg: #fee2e2;
+      --danger-border: #dc2626;
+      --danger-text: #7f1d1d;
+      --warning-bg: #fef3c7;
+      --warning-text: #92400e;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 30px rgba(15, 23, 42, 0.12);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body.dark-theme {
+      --bg-primary: #0b1120;
+      --bg-secondary: #1e293b;
+      --bg-tertiary: #334155;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --accent-primary: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --success-bg: rgba(22, 163, 74, 0.22);
+      --success-border: #22c55e;
+      --success-text: #bbf7d0;
+      --danger-bg: rgba(220, 38, 38, 0.22);
+      --danger-border: #ef4444;
+      --danger-text: #fecaca;
+      --warning-bg: rgba(245, 158, 11, 0.2);
+      --warning-text: #fde68a;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    /* ==========================================================================
+       RESET & BASE LAYOUT
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.55;
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      padding-bottom: 3rem;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+      transition: all 0.18s ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    /* ==========================================================================
+       HEADER & TOP BAR
+       ========================================================================== */
+    header {
+      background-color: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0284c7, #10b981);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.2rem;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.3);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-pill {
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background-color: var(--bg-tertiary);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-pill:hover {
+      background-color: var(--accent-soft);
+      color: var(--accent-primary);
+    }
+
+    /* ==========================================================================
+       CARDS & SCREENS
+       ========================================================================== */
+    .card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 1.5rem;
+      margin-top: 1.25rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       HOME / MODE SELECTION SCREEN
+       ========================================================================== */
+    .hero-banner {
+      text-align: center;
+      padding: 1rem 0 1.5rem;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background-color: var(--accent-soft);
+      color: var(--accent-primary);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-banner h1 {
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      line-height: 1.2;
+    }
+
+    .hero-banner p {
+      color: var(--text-secondary);
+      max-width: 650px;
+      margin: 0 auto;
+      font-size: 0.98rem;
+    }
+
+    .section-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 0.85rem;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .mode-card {
+      background-color: var(--bg-primary);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .mode-card:hover {
+      border-color: var(--accent-primary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .mode-card.featured {
+      border-color: var(--accent-primary);
+      background: linear-gradient(145deg, var(--accent-soft), var(--bg-primary));
+    }
+
+    .mode-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .mode-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .mode-count {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .mode-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .options-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .toggle-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent-primary);
+    }
+
+    /* ==========================================================================
+       QUIZ INTERFACE
+       ========================================================================== */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .stats-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stat-box {
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 1rem;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-top: 0.15rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--bg-tertiary);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0284c7, #10b981);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .category-pill {
+      background-color: var(--accent-soft);
+      color: var(--accent-primary);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+    }
+
+    .q-id-tag {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .question-text {
+      font-size: clamp(1.15rem, 2.8vw, 1.45rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 1.35rem;
+      line-height: 1.4;
+    }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 640px) {
+      .options-list {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 1rem 1.1rem;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-color);
+      background-color: var(--bg-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-size: 0.98rem;
+      font-weight: 600;
+      min-height: 56px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent-primary);
+      background-color: var(--accent-soft);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .option-btn.correct .option-letter {
+      background-color: var(--success-border);
+      color: #ffffff;
+      border-color: var(--success-border);
+    }
+
+    .option-btn.wrong {
+      background-color: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .option-btn.wrong .option-letter {
+      background-color: var(--danger-border);
+      color: #ffffff;
+      border-color: var(--danger-border);
+    }
+
+    .feedback-box {
+      margin-top: 1.25rem;
+      padding: 1rem 1.15rem;
+      border-radius: var(--radius-md);
+      border-left: 4px solid var(--accent-primary);
+      background-color: var(--bg-primary);
+      font-size: 0.94rem;
+    }
+
+    .feedback-box.is-correct {
+      border-left-color: var(--success-border);
+      background-color: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .feedback-box.is-wrong {
+      border-left-color: var(--danger-border);
+      background-color: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    .feedback-title {
+      font-weight: 800;
+      margin-bottom: 0.25rem;
+      display: block;
+    }
+
+    .quiz-controls {
+      margin-top: 1.5rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-primary);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 0.75rem 1.4rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-tertiary);
+      color: var(--text-primary);
+      font-weight: 700;
+      padding: 0.75rem 1.2rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--border-color);
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* ==========================================================================
+       QUESTION NAVIGATOR DRAWER / GRID
+       ========================================================================== */
+    .nav-grid-wrapper {
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .nav-grid-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .nav-legend {
+      display: flex;
+      gap: 0.85rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 4px;
+    }
+
+    .question-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+      gap: 6px;
+      max-height: 210px;
+      overflow-y: auto;
+      padding: 4px;
+    }
+
+    .q-node {
+      height: 34px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-primary);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .q-node.current {
+      border: 2px solid var(--accent-primary);
+      color: var(--accent-primary);
+      font-weight: 800;
+    }
+
+    .q-node.answered-correct {
+      background-color: var(--success-border);
+      color: #ffffff;
+      border-color: var(--success-border);
+    }
+
+    .q-node.answered-wrong {
+      background-color: var(--danger-border);
+      color: #ffffff;
+      border-color: var(--danger-border);
+    }
+
+    /* ==========================================================================
+       RESULTS SUMMARY SCREEN
+       ========================================================================== */
+    .results-header {
+      text-align: center;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 1.5rem;
+    }
+
+    .score-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      background: linear-gradient(135deg, #0284c7, #10b981);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .score-pct {
+      font-size: 1.9rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .score-sub {
+      font-size: 0.78rem;
+      opacity: 0.9;
+      margin-top: 4px;
+    }
+
+    .category-breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .cat-stat-card {
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.95rem;
+    }
+
+    .cat-stat-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .cat-stat-score {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--accent-primary);
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-top: 1rem;
+      max-height: 450px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .review-item {
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-primary);
+    }
+
+    .review-item.rev-wrong {
+      border-left: 4px solid var(--danger-border);
+    }
+
+    .review-item.rev-correct {
+      border-left: 4px solid var(--success-border);
+    }
+
+    /* ==========================================================================
+       MODAL FOR HTML SOURCE VIEWER / EXPORTER
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+
+    .modal-box {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 780px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-header {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-body {
+      padding: 1.25rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .source-textarea {
+      width: 100%;
+      height: 320px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem;
+      resize: vertical;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background-color: #0f172a;
+      color: #ffffff;
+      padding: 0.75rem 1.2rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      z-index: 200;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- ========================================================================
+       STICKY HEADER
+       ======================================================================== -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🌍</div>
+        <div>
+          <div class="brand-title">World Geography Master</div>
+          <span class="brand-sub">200 Verified Offline Questions</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="btnHome" class="btn-pill" title="Return to Menu">🏠 Menu</button>
+        <button id="btnSource" class="btn-pill" title="View or Download Single-File HTML">📄 HTML Source</button>
+        <button id="btnTheme" class="btn-pill" title="Toggle Dark/Light Theme">🌓 Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ======================================================================
+         SCREEN 1: START MENU & CATEGORY SELECTOR
+         ====================================================================== -->
+    <section id="startScreen" class="card">
+      <div class="hero-banner">
+        <span class="hero-badge">100% Offline • Single-File Web App</span>
+        <h1>Explore Countries, Capitals, Famous Cities &amp; Borders</h1>
+        <p>
+          Test your global knowledge across 200 carefully crafted geography questions evenly divided into 5 core topics (40 questions each).
+        </p>
+      </div>
+
+      <div class="section-label">Choose a Quiz Mode</div>
+      <div class="mode-grid">
+        <button class="mode-card featured" data-mode="ALL">
+          <div class="mode-card-top">
+            <span class="mode-title">🌐 Complete 200-Question Marathon</span>
+            <span class="mode-count">200 Qs</span>
+          </div>
+          <p class="mode-desc">Play through all 200 questions covering every country, capital, landmark city, continent, and border.</p>
+        </button>
+
+        <button class="mode-card" data-mode="QUICK20">
+          <div class="mode-card-top">
+            <span class="mode-title">⚡ Quick 20-Question Challenge</span>
+            <span class="mode-count">20 Qs</span>
+          </div>
+          <p class="mode-desc">A balanced random mix of 4 questions from each of the 5 geography categories.</p>
+        </button>
+
+        <button class="mode-card" data-mode="Country to Capital">
+          <div class="mode-card-top">
+            <span class="mode-title">🏛️ Country → Capital</span>
+            <span class="mode-count">40 Qs</span>
+          </div>
+          <p class="mode-desc">Identify the official capital city for 40 countries across every inhabited continent.</p>
+        </button>
+
+        <button class="mode-card" data-mode="Capital to Country">
+          <div class="mode-card-top">
+            <span class="mode-title">🗺️ Capital → Country</span>
+            <span class="mode-count">40 Qs</span>
+          </div>
+          <p class="mode-desc">Match world capitals—from Ottawa and Canberra to Astana and Rabat—to their nations.</p>
+        </button>
+
+        <button class="mode-card" data-mode="Worldwide Famous Cities">
+          <div class="mode-card-top">
+            <span class="mode-title">🏙️ Worldwide Famous Cities</span>
+            <span class="mode-count">40 Qs</span>
+          </div>
+          <p class="mode-desc">Locate iconic cultural, financial, and historic cities and their world-renowned landmarks.</p>
+        </button>
+
+        <button class="mode-card" data-mode="Continents">
+          <div class="mode-card-top">
+            <span class="mode-title">🧭 Continents &amp; Regions</span>
+            <span class="mode-count">40 Qs</span>
+          </div>
+          <p class="mode-desc">Determine which continent countries, transcontinental nations, and major islands belong to.</p>
+        </button>
+
+        <button class="mode-card" data-mode="Neighbouring Countries">
+          <div class="mode-card-top">
+            <span class="mode-title">🚧 Neighbouring Countries</span>
+            <span class="mode-count">40 Qs</span>
+          </div>
+          <p class="mode-desc">Master international land borders, tri-points, enclaves, and shared frontiers.</p>
+        </button>
+      </div>
+
+      <div class="options-bar">
+        <label class="toggle-label">
+          <input type="checkbox" id="chkShuffleQuestions" />
+          Shuffle Question Order
+        </label>
+        <label class="toggle-label">
+          <input type="checkbox" id="chkShuffleOptions" checked />
+          Shuffle Answer Choices (A–D)
+        </label>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 2: ACTIVE QUIZ SCREEN
+         ====================================================================== -->
+    <section id="quizScreen" class="card hidden">
+      <div class="stats-bar">
+        <div class="stat-box">
+          <div class="stat-label">Progress</div>
+          <div class="stat-value" id="statProgress">1 / 200</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Score</div>
+          <div class="stat-value" id="statScore">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Accuracy</div>
+          <div class="stat-value" id="statAccuracy">0%</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Streak 🔥</div>
+          <div class="stat-value" id="statStreak">0</div>
+        </div>
+      </div>
+
+      <div class="progress-track" aria-label="Quiz Progress">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
+
+      <div class="question-meta">
+        <span class="category-pill" id="qCategory">Category</span>
+        <span class="q-id-tag" id="qNumberTag">Question #1</span>
+      </div>
+
+      <h2 class="question-text" id="questionText">Loading question...</h2>
+
+      <div class="options-list" id="optionsContainer"></div>
+
+      <div id="feedbackBox" class="feedback-box hidden" role="status" aria-live="polite">
+        <span class="feedback-title" id="feedbackTitle"></span>
+        <span id="feedbackFact"></span>
+      </div>
+
+      <div class="quiz-controls">
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button id="btnPrev" class="btn-secondary">← Previous</button>
+          <button id="btnToggleGrid" class="btn-secondary">🔢 Jump Grid</button>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button id="btnFinishEarly" class="btn-secondary">🏁 Finish &amp; Summary</button>
+          <button id="btnNext" class="btn-primary">Next Question →</button>
+        </div>
+      </div>
+
+      <div id="navGridWrapper" class="nav-grid-wrapper">
+        <div class="nav-grid-header">
+          <span class="section-label" style="margin:0;">Question Navigator (Click to Jump)</span>
+          <div class="nav-legend">
+            <span><i class="legend-dot" style="background:var(--success-border);"></i>Correct</span>
+            <span><i class="legend-dot" style="background:var(--danger-border);"></i>Wrong</span>
+            <span><i class="legend-dot" style="border:2px solid var(--accent-primary);"></i>Current</span>
+          </div>
+        </div>
+        <div class="question-grid" id="questionGrid"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 3: FINAL SUMMARY & REVIEW SCREEN
+         ====================================================================== -->
+    <section id="resultScreen" class="card hidden">
+      <div class="results-header">
+        <div class="score-circle">
+          <span class="score-pct" id="finalPct">0%</span>
+          <span class="score-sub" id="finalFraction">0 / 0</span>
+        </div>
+        <h2 id="finalHeading" style="font-size:1.6rem; margin-bottom:0.35rem;">Quiz Completed!</h2>
+        <p id="finalSummaryText" style="color:var(--text-secondary);"></p>
+      </div>
+
+      <div class="section-label">Performance by Category</div>
+      <div class="category-breakdown" id="categoryBreakdown"></div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-top:1.5rem;">
+        <div class="section-label" style="margin:0;">Answer Review</div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button id="btnReviewAll" class="btn-pill">All Answered</button>
+          <button id="btnReviewWrong" class="btn-pill">Missed Only</button>
+          <button id="btnRestartSame" class="btn-primary">🔄 Play Mode Again</button>
+        </div>
+      </div>
+
+      <div class="review-list" id="reviewList"></div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       MODAL: VIEW / COPY / DOWNLOAD COMPLETE HTML SOURCE
+       ======================================================================== -->
+  <div id="sourceModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalTitle" style="font-size:1.1rem; font-weight:800;">Complete Self-Contained HTML Source</h3>
+        <button id="btnCloseModal" class="btn-pill">✕ Close</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:0.85rem;">
+          This entire 200-question geography quiz runs offline in a single HTML file. Copy the code below or download it directly to your device.
+        </p>
+        <textarea id="sourceTextarea" class="source-textarea" readonly></textarea>
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1rem;">
+          <button id="btnCopySource" class="btn-primary">📋 Copy HTML Code</button>
+          <button id="btnDownloadSource" class="btn-secondary">⬇️ Download .html File</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <!-- ========================================================================
+       JAVASCRIPT: 200 EXPLICIT QUESTIONS + QUIZ ENGINE
+       ======================================================================== -->
+  <script>
+    /**
+     * Complete dataset of 200 distinct, verified World Geography questions.
+     * Evenly structured:
+     *   - IDs   1–40  : Country to Capital (40 questions)
+     *   - IDs  41–80  : Capital to Country (40 questions)
+     *   - IDs  81–120 : Worldwide Famous Cities (40 questions)
+     *   - IDs 121–160 : Continents (40 questions)
+     *   - IDs 161–200 : Neighbouring Countries (40 questions)
+     */
+    const QUESTIONS_BANK = [
+      // ======================================================================
+      // CATEGORY 1: COUNTRY TO CAPITAL (40 QUESTIONS: #1 - #40)
+      // ======================================================================
+      { id: 1, category: "Country to Capital", question: "What is the capital city of France?", options: ["Paris", "Lyon", "Marseille", "Nice"], answer: "Paris", fact: "Paris sits along the Seine River and has been France's capital for over a millennium." },
+      { id: 2, category: "Country to Capital", question: "What is the capital city of Japan?", options: ["Tokyo", "Kyoto", "Osaka", "Yokohama"], answer: "Tokyo", fact: "Tokyo became Japan's imperial capital in 1868, replacing Kyoto." },
+      { id: 3, category: "Country to Capital", question: "What is the capital city of Australia?", options: ["Canberra", "Sydney", "Melbourne", "Brisbane"], answer: "Canberra", fact: "Canberra was purpose-built as a compromise between rivals Sydney and Melbourne." },
+      { id: 4, category: "Country to Capital", question: "What is the capital city of Canada?", options: ["Ottawa", "Toronto", "Vancouver", "Montreal"], answer: "Ottawa", fact: "Ottawa lies on the Ontario–Quebec border along the Ottawa River." },
+      { id: 5, category: "Country to Capital", question: "What is the capital city of Brazil?", options: ["Brasília", "Rio de Janeiro", "São Paulo", "Salvador"], answer: "Brasília", fact: "Brasília replaced Rio de Janeiro as Brazil's capital in 1960." },
+      { id: 6, category: "Country to Capital", question: "What is the capital city of India?", options: ["New Delhi", "Mumbai", "Kolkata", "Bengaluru"], answer: "New Delhi", fact: "New Delhi is an urban district within the metropolis of Delhi and serves as India's seat of government." },
+      { id: 7, category: "Country to Capital", question: "What is the capital city of Germany?", options: ["Berlin", "Munich", "Frankfurt", "Hamburg"], answer: "Berlin", fact: "Berlin was reunified as Germany's sole capital in 1990 after the Cold War." },
+      { id: 8, category: "Country to Capital", question: "What is the capital city of Egypt?", options: ["Cairo", "Alexandria", "Giza", "Luxor"], answer: "Cairo", fact: "Cairo is the largest metropolitan area in the Arab world and sits near the Nile Delta." },
+      { id: 9, category: "Country to Capital", question: "What is the capital city of South Korea?", options: ["Seoul", "Busan", "Incheon", "Daegu"], answer: "Seoul", fact: "Seoul is located on the Han River in northwestern South Korea." },
+      { id: 10, category: "Country to Capital", question: "What is the capital city of Argentina?", options: ["Buenos Aires", "Córdoba", "Rosario", "Mendoza"], answer: "Buenos Aires", fact: "Buenos Aires lies on the western shore of the Río de la Plata estuary." },
+      { id: 11, category: "Country to Capital", question: "What is the administrative capital of South Africa?", options: ["Pretoria", "Johannesburg", "Cape Town", "Durban"], answer: "Pretoria", fact: "South Africa has three capitals: Pretoria (executive), Cape Town (legislative), and Bloemfontein (judicial)." },
+      { id: 12, category: "Country to Capital", question: "What is the capital city of Turkey?", options: ["Ankara", "Istanbul", "Izmir", "Antalya"], answer: "Ankara", fact: "Mustafa Kemal Atatürk designated Ankara as Turkey's capital in 1923." },
+      { id: 13, category: "Country to Capital", question: "What is the capital city of Thailand?", options: ["Bangkok", "Chiang Mai", "Phuket", "Pattaya"], answer: "Bangkok", fact: "Bangkok's ceremonial Thai name is the longest city name in the world." },
+      { id: 14, category: "Country to Capital", question: "What is the capital city of Kenya?", options: ["Nairobi", "Mombasa", "Kisumu", "Nakuru"], answer: "Nairobi", fact: "Nairobi is famous for having a major national wildlife park right inside its city limits." },
+      { id: 15, category: "Country to Capital", question: "What is the capital city of Spain?", options: ["Madrid", "Barcelona", "Seville", "Valencia"], answer: "Madrid", fact: "Situated on the Manzanares River, Madrid is Europe's highest-altitude major capital." },
+      { id: 16, category: "Country to Capital", question: "What is the capital city of Italy?", options: ["Rome", "Milan", "Venice", "Naples"], answer: "Rome", fact: "Rome encloses Vatican City, the world's smallest independent state." },
+      { id: 17, category: "Country to Capital", question: "What is the capital city of Mexico?", options: ["Mexico City", "Guadalajara", "Monterrey", "Cancún"], answer: "Mexico City", fact: "Mexico City was built over the ancient Aztec capital of Tenochtitlan in the Valley of Mexico." },
+      { id: 18, category: "Country to Capital", question: "What is the capital city of Sweden?", options: ["Stockholm", "Gothenburg", "Malmö", "Uppsala"], answer: "Stockholm", fact: "Stockholm is spread across 14 islands where Lake Mälaren meets the Baltic Sea." },
+      { id: 19, category: "Country to Capital", question: "What is the capital city of Norway?", options: ["Oslo", "Bergen", "Trondheim", "Stavanger"], answer: "Oslo", fact: "Oslo sits at the northern end of the Oslofjord surrounded by forested hills." },
+      { id: 20, category: "Country to Capital", question: "What is the capital city of Switzerland (de facto)?", options: ["Bern", "Zurich", "Geneva", "Basel"], answer: "Bern", fact: "While Zurich and Geneva are larger, Bern serves as Switzerland's federal city." },
+      { id: 21, category: "Country to Capital", question: "What is the capital city of New Zealand?", options: ["Wellington", "Auckland", "Christchurch", "Queenstown"], answer: "Wellington", fact: "Wellington is the southernmost capital of a sovereign state in the world." },
+      { id: 22, category: "Country to Capital", question: "What is the capital city of Vietnam?", options: ["Hanoi", "Ho Chi Minh City", "Da Nang", "Hue"], answer: "Hanoi", fact: "Hanoi lies on the banks of the Red River in northern Vietnam." },
+      { id: 23, category: "Country to Capital", question: "What is the capital city of Morocco?", options: ["Rabat", "Casablanca", "Marrakech", "Fes"], answer: "Rabat", fact: "Rabat sits on the Atlantic coast at the mouth of the Bou Regreg river." },
+      { id: 24, category: "Country to Capital", question: "What is the capital city of Peru?", options: ["Lima", "Cusco", "Arequipa", "Trujillo"], answer: "Lima", fact: "Lima overlooks the Pacific Ocean and is one of the driest capital cities on Earth." },
+      { id: 25, category: "Country to Capital", question: "What is the capital city of Poland?", options: ["Warsaw", "Kraków", "Gdańsk", "Wrocław"], answer: "Warsaw", fact: "Warsaw's historic Old Town was meticulously rebuilt after World War II." },
+      { id: 26, category: "Country to Capital", question: "What is the capital city of Saudi Arabia?", options: ["Riyadh", "Jeddah", "Mecca", "Medina"], answer: "Riyadh", fact: "Riyadh is located on a desert plateau in the center of the Arabian Peninsula." },
+      { id: 27, category: "Country to Capital", question: "What is the capital city of Greece?", options: ["Athens", "Thessaloniki", "Patras", "Heraklion"], answer: "Athens", fact: "Athens is one of the world's oldest continuously inhabited cities, dominated by the Acropolis." },
+      { id: 28, category: "Country to Capital", question: "What is the capital city of Nigeria?", options: ["Abuja", "Lagos", "Kano", "Ibadan"], answer: "Abuja", fact: "Abuja replaced Lagos as Nigeria's capital in 1991 due to its central location." },
+      { id: 29, category: "Country to Capital", question: "What is the capital city of Chile?", options: ["Santiago", "Valparaíso", "Concepción", "Antofagasta"], answer: "Santiago", fact: "Santiago sits in a valley surrounded by the snow-capped Andes and the Chilean Coast Range." },
+      { id: 30, category: "Country to Capital", question: "What is the capital city of Finland?", options: ["Helsinki", "Tampere", "Turku", "Espoo"], answer: "Helsinki", fact: "Helsinki is a coastal Baltic capital situated on a southern peninsula." },
+      { id: 31, category: "Country to Capital", question: "What is the capital city of Malaysia?", options: ["Kuala Lumpur", "Penang", "Johor Bahru", "Malacca"], answer: "Kuala Lumpur", fact: "Kuala Lumpur is famous for the Petronas Twin Towers, once the tallest buildings in the world." },
+      { id: 32, category: "Country to Capital", question: "What is the capital city of Colombia?", options: ["Bogotá", "Medellín", "Cali", "Cartagena"], answer: "Bogotá", fact: "At roughly 2,640 meters (8,660 ft) above sea level, Bogotá is one of the highest capitals in the world." },
+      { id: 33, category: "Country to Capital", question: "What is the capital city of Pakistan?", options: ["Islamabad", "Karachi", "Lahore", "Rawalpindi"], answer: "Islamabad", fact: "Islamabad was built as a planned capital in the 1960s to replace Karachi." },
+      { id: 34, category: "Country to Capital", question: "What is the capital city of Portugal?", options: ["Lisbon", "Porto", "Braga", "Coimbra"], answer: "Lisbon", fact: "Lisbon is mainland Europe's westernmost capital city, overlooking the Atlantic Ocean." },
+      { id: 35, category: "Country to Capital", question: "What is the capital city of Austria?", options: ["Vienna", "Salzburg", "Innsbruck", "Graz"], answer: "Vienna", fact: "Vienna sits on the Danube River and is celebrated for its classical music heritage." },
+      { id: 36, category: "Country to Capital", question: "What is the capital city of Ethiopia?", options: ["Addis Ababa", "Dire Dawa", "Gondar", "Mekelle"], answer: "Addis Ababa", fact: "Addis Ababa hosts the headquarters of the African Union." },
+      { id: 37, category: "Country to Capital", question: "What is the capital city of Ireland?", options: ["Dublin", "Cork", "Galway", "Limerick"], answer: "Dublin", fact: "Dublin sits at the mouth of the River Liffey on Ireland's east coast." },
+      { id: 38, category: "Country to Capital", question: "What is the capital city of the Philippines?", options: ["Manila", "Cebu City", "Davao City", "Quezon City"], answer: "Manila", fact: "Manila lies on the eastern shore of Manila Bay on the island of Luzon." },
+      { id: 39, category: "Country to Capital", question: "What is the capital city of Hungary?", options: ["Budapest", "Debrecen", "Szeged", "Pécs"], answer: "Budapest", fact: "Budapest was formed in 1873 by merging Buda and Óbuda on the west bank of the Danube with Pest on the east." },
+      { id: 40, category: "Country to Capital", question: "What is the capital city of Kazakhstan?", options: ["Astana", "Almaty", "Shymkent", "Karaganda"], answer: "Astana", fact: "Astana (briefly named Nur-Sultan from 2019 to 2022) replaced Almaty as capital in 1997." },
+
+      // ======================================================================
+      // CATEGORY 2: CAPITAL TO COUNTRY (40 QUESTIONS: #41 - #80)
+      // ======================================================================
+      { id: 41, category: "Capital to Country", question: "Reykjavik is the capital of which country?", options: ["Iceland", "Greenland", "Finland", "Denmark"], answer: "Iceland", fact: "Reykjavik is the world's northernmost capital of a sovereign state." },
+      { id: 42, category: "Capital to Country", question: "Kathmandu is the capital of which country?", options: ["Nepal", "Bhutan", "Bangladesh", "Sri Lanka"], answer: "Nepal", fact: "Kathmandu sits in a bowl-shaped valley in central Nepal surrounded by the Himalayas." },
+      { id: 43, category: "Capital to Country", question: "Lisbon is the capital of which European nation?", options: ["Portugal", "Spain", "Belgium", "Netherlands"], answer: "Portugal", fact: "Lisbon is famous for its hilly neighborhoods, yellow trams, and pastel buildings." },
+      { id: 44, category: "Capital to Country", question: "Jakarta is the capital of which Southeast Asian country?", options: ["Indonesia", "Malaysia", "Brunei", "Timor-Leste"], answer: "Indonesia", fact: "Jakarta is located on the northwest coast of Java, the world's most populous island." },
+      { id: 45, category: "Capital to Country", question: "Prague is the capital of which country?", options: ["Czech Republic (Czechia)", "Slovakia", "Austria", "Hungary"], answer: "Czech Republic (Czechia)", fact: "Prague is nicknamed 'The City of a Hundred Spires' and spans the Vltava River." },
+      { id: 46, category: "Capital to Country", question: "Havana is the capital of which island nation?", options: ["Cuba", "Jamaica", "Dominican Republic", "Haiti"], answer: "Cuba", fact: "Havana is the largest city in the Caribbean region." },
+      { id: 47, category: "Capital to Country", question: "Nairobi is the capital of which East African country?", options: ["Kenya", "Tanzania", "Uganda", "Rwanda"], answer: "Kenya", fact: "Nairobi's name comes from the Maasai phrase 'Enkare Nyrobi', meaning 'place of cool waters'." },
+      { id: 48, category: "Capital to Country", question: "Brussels is the capital of which country?", options: ["Belgium", "Netherlands", "Luxembourg", "Denmark"], answer: "Belgium", fact: "Brussels also serves as the de facto capital of the European Union." },
+      { id: 49, category: "Capital to Country", question: "Copenhagen is the capital of which Scandinavian country?", options: ["Denmark", "Sweden", "Norway", "Iceland"], answer: "Denmark", fact: "Copenhagen sits on the coastal islands of Zealand and Amager." },
+      { id: 50, category: "Capital to Country", question: "Dhaka is the capital of which South Asian country?", options: ["Bangladesh", "Pakistan", "India", "Myanmar"], answer: "Bangladesh", fact: "Dhaka lies on the Buriganga River in the fertile Ganges–Brahmaputra Delta." },
+      { id: 51, category: "Capital to Country", question: "Montevideo is the capital of which South American country?", options: ["Uruguay", "Paraguay", "Bolivia", "Ecuador"], answer: "Uruguay", fact: "Montevideo hosted every single match of the inaugural 1930 FIFA World Cup." },
+      { id: 52, category: "Capital to Country", question: "Accra is the capital of which West African country?", options: ["Ghana", "Nigeria", "Senegal", "Ivory Coast"], answer: "Ghana", fact: "Accra stretches along the Atlantic coast on the Gulf of Guinea." },
+      { id: 53, category: "Capital to Country", question: "Amman is the capital of which Middle Eastern country?", options: ["Jordan", "Lebanon", "Syria", "Iraq"], answer: "Jordan", fact: "Amman was originally built across seven hills, known as jabals." },
+      { id: 54, category: "Capital to Country", question: "Quito is the capital of which South American country?", options: ["Ecuador", "Colombia", "Peru", "Venezuela"], answer: "Ecuador", fact: "Quito sits at 2,850 meters in the Andes, just south of the Equator." },
+      { id: 55, category: "Capital to Country", question: "Zagreb is the capital of which European country?", options: ["Croatia", "Slovenia", "Serbia", "Bosnia and Herzegovina"], answer: "Croatia", fact: "Zagreb lies along the Sava River at the southern slopes of Mount Medvednica." },
+      { id: 56, category: "Capital to Country", question: "Taipei is the capital of which island?", options: ["Taiwan", "Philippines", "Sri Lanka", "Cyprus"], answer: "Taiwan", fact: "Taipei sits in a northern basin of Taiwan and is home to the iconic Taipei 101 skyscraper." },
+      { id: 57, category: "Capital to Country", question: "Caracas is the capital of which country?", options: ["Venezuela", "Colombia", "Guyana", "Panama"], answer: "Venezuela", fact: "Caracas is separated from the Caribbean coast by the steep Cerro El Ávila mountain range." },
+      { id: 58, category: "Capital to Country", question: "Bucharest is the capital of which country?", options: ["Romania", "Bulgaria", "Moldova", "Ukraine"], answer: "Romania", fact: "Bucharest's Palace of the Parliament is one of the heaviest buildings in the world." },
+      { id: 59, category: "Capital to Country", question: "Doha is the capital of which Persian Gulf nation?", options: ["Qatar", "Bahrain", "Kuwait", "Oman"], answer: "Qatar", fact: "Doha is located on the eastern coast of the Qatar Peninsula." },
+      { id: 60, category: "Capital to Country", question: "Tashkent is the capital of which Central Asian country?", options: ["Uzbekistan", "Turkmenistan", "Kyrgyzstan", "Tajikistan"], answer: "Uzbekistan", fact: "Tashkent was a major crossroads along the ancient Silk Road." },
+      { id: 61, category: "Capital to Country", question: "Thimphu is the capital of which Himalayan kingdom?", options: ["Bhutan", "Nepal", "Mongolia", "Laos"], answer: "Bhutan", fact: "Thimphu is one of the very few national capitals in the world with no traffic lights." },
+      { id: 62, category: "Capital to Country", question: "Tallinn is the capital of which Baltic state?", options: ["Estonia", "Latvia", "Lithuania", "Belarus"], answer: "Estonia", fact: "Tallinn sits on the southern shore of the Gulf of Finland, just across from Helsinki." },
+      { id: 63, category: "Capital to Country", question: "Muscat is the capital of which Arabian Peninsula country?", options: ["Oman", "Yemen", "United Arab Emirates", "Kuwait"], answer: "Oman", fact: "Muscat is framed by the rugged Al Hajar Mountains and the Gulf of Oman." },
+      { id: 64, category: "Capital to Country", question: "Baku is the capital of which country on the Caspian Sea?", options: ["Azerbaijan", "Georgia", "Armenia", "Turkmenistan"], answer: "Azerbaijan", fact: "At 28 meters below sea level, Baku is the lowest-lying national capital in the world." },
+      { id: 65, category: "Capital to Country", question: "Sofia is the capital of which Balkan country?", options: ["Bulgaria", "Serbia", "North Macedonia", "Albania"], answer: "Bulgaria", fact: "Sofia lies at the foot of Vitosha Mountain in western Bulgaria." },
+      { id: 66, category: "Capital to Country", question: "Kampala is the capital of which African country?", options: ["Uganda", "Kenya", "Rwanda", "Burundi"], answer: "Uganda", fact: "Kampala borders Lake Victoria, Africa's largest lake by area." },
+      { id: 67, category: "Capital to Country", question: "San José is the capital of which Central American country?", options: ["Costa Rica", "Panama", "Nicaragua", "Honduras"], answer: "Costa Rica", fact: "San José sits in Costa Rica's Central Valley surrounded by mountains and volcanoes." },
+      { id: 68, category: "Capital to Country", question: "Ulaanbaatar is the capital of which landlocked Asian country?", options: ["Mongolia", "Kazakhstan", "Kyrgyzstan", "Laos"], answer: "Mongolia", fact: "Ulaanbaatar is the coldest national capital in the world by average annual temperature." },
+      { id: 69, category: "Capital to Country", question: "Bratislava is the capital of which country?", options: ["Slovakia", "Slovenia", "Czech Republic", "Poland"], answer: "Slovakia", fact: "Bratislava is the only national capital that borders two sovereign countries (Austria and Hungary)." },
+      { id: 70, category: "Capital to Country", question: "Dakar is the capital of which West African country?", options: ["Senegal", "Gambia", "Mali", "Guinea"], answer: "Senegal", fact: "Dakar sits on the Cap-Vert peninsula, the westernmost point of mainland Africa." },
+      { id: 71, category: "Capital to Country", question: "La Paz (administrative) and Sucre (constitutional) are capitals of which country?", options: ["Bolivia", "Paraguay", "Peru", "Chile"], answer: "Bolivia", fact: "La Paz sits at over 3,600 meters, making it the highest administrative capital on Earth." },
+      { id: 72, category: "Capital to Country", question: "Riga is the capital of which Baltic nation?", options: ["Latvia", "Lithuania", "Estonia", "Finland"], answer: "Latvia", fact: "Riga lies at the mouth of the Daugava River on the Baltic Sea." },
+      { id: 73, category: "Capital to Country", question: "Tbilisi is the capital of which Caucasus country?", options: ["Georgia", "Armenia", "Azerbaijan", "Moldova"], answer: "Georgia", fact: "Tbilisi sits along the Kura River and is famous for its sulfur baths and diverse architecture." },
+      { id: 74, category: "Capital to Country", question: "Lusaka is the capital of which Southern African country?", options: ["Zambia", "Zimbabwe", "Malawi", "Botswana"], answer: "Zambia", fact: "Lusaka is located on a central plateau in southern Zambia." },
+      { id: 75, category: "Capital to Country", question: "Vientiane is the capital of which Southeast Asian country?", options: ["Laos", "Cambodia", "Vietnam", "Myanmar"], answer: "Laos", fact: "Vientiane sits on a bend of the Mekong River directly across from Thailand." },
+      { id: 76, category: "Capital to Country", question: "Ljubljana is the capital of which European nation?", options: ["Slovenia", "Slovakia", "Croatia", "Montenegro"], answer: "Slovenia", fact: "Ljubljana is celebrated for its green spaces, pedestrian center, and Dragon Bridge." },
+      { id: 77, category: "Capital to Country", question: "Kingston is the capital of which Caribbean island nation?", options: ["Jamaica", "Barbados", "Bahamas", "Trinidad and Tobago"], answer: "Jamaica", fact: "Kingston sits on Jamaica's southeastern coast facing a large natural harbor protected by the Palisadoes." },
+      { id: 78, category: "Capital to Country", question: "Tunis is the capital of which North African country?", options: ["Tunisia", "Algeria", "Libya", "Morocco"], answer: "Tunisia", fact: "Tunis lies just inland from the Gulf of Tunis near the ancient ruins of Carthage." },
+      { id: 79, category: "Capital to Country", question: "Manama is the capital of which island nation in the Persian Gulf?", options: ["Bahrain", "Qatar", "Kuwait", "Maldives"], answer: "Bahrain", fact: "Manama sits at the northeastern tip of Bahrain Island." },
+      { id: 80, category: "Capital to Country", question: "Vilnius is the capital of which country?", options: ["Lithuania", "Latvia", "Estonia", "Poland"], answer: "Lithuania", fact: "Vilnius is known for its extensive Baroque Old Town, a UNESCO World Heritage site." },
+
+      // ======================================================================
+      // CATEGORY 3: WORLDWIDE FAMOUS CITIES (40 QUESTIONS: #81 - #120)
+      // ======================================================================
+      { id: 81, category: "Worldwide Famous Cities", question: "In which country is the famous city of Rio de Janeiro located?", options: ["Brazil", "Argentina", "Portugal", "Colombia"], answer: "Brazil", fact: "Rio de Janeiro is famous for Copacabana Beach, Sugarloaf Mountain, and Christ the Redeemer." },
+      { id: 82, category: "Worldwide Famous Cities", question: "Which famous city in India is home to the Taj Mahal?", options: ["Agra", "Jaipur", "Varanasi", "Lucknow"], answer: "Agra", fact: "Agra sits on the banks of the Yamuna River in Uttar Pradesh, India." },
+      { id: 83, category: "Worldwide Famous Cities", question: "Which famous Turkish city spans across both Europe and Asia?", options: ["Istanbul", "Ankara", "Izmir", "Bursa"], answer: "Istanbul", fact: "Istanbul straddles the Bosphorus Strait, linking the Black Sea and the Sea of Marmara." },
+      { id: 84, category: "Worldwide Famous Cities", question: "In which country is the canal city of Venice located?", options: ["Italy", "Spain", "Greece", "Croatia"], answer: "Italy", fact: "Venice is built on more than 100 small islands in a lagoon in the Adriatic Sea." },
+      { id: 85, category: "Worldwide Famous Cities", question: "Which famous Australian city is home to the iconic sail-shaped Opera House?", options: ["Sydney", "Melbourne", "Perth", "Adelaide"], answer: "Sydney", fact: "Sydney Opera House sits on Bennelong Point overlooking Sydney Harbour." },
+      { id: 86, category: "Worldwide Famous Cities", question: "In which country is the world-famous financial hub of Zurich located?", options: ["Switzerland", "Germany", "Austria", "Luxembourg"], answer: "Switzerland", fact: "Zurich is Switzerland's largest city and lies at the northern tip of Lake Zurich." },
+      { id: 87, category: "Worldwide Famous Cities", question: "Which famous city in the United Arab Emirates features the Burj Khalifa, the world's tallest building?", options: ["Dubai", "Abu Dhabi", "Sharjah", "Ajman"], answer: "Dubai", fact: "Dubai's Burj Khalifa stands 828 meters (2,717 feet) tall." },
+      { id: 88, category: "Worldwide Famous Cities", question: "In which country is the historic city of Kyoto located?", options: ["Japan", "South Korea", "China", "Taiwan"], answer: "Japan", fact: "Kyoto is renowned for its classical Buddhist temples, gardens, and traditional wooden houses." },
+      { id: 89, category: "Worldwide Famous Cities", question: "Which famous Spanish city is home to Antoni Gaudí's Sagrada Família?", options: ["Barcelona", "Madrid", "Seville", "Bilbao"], answer: "Barcelona", fact: "Barcelona is the capital of Spain's Catalonia region on the Mediterranean coast." },
+      { id: 90, category: "Worldwide Famous Cities", question: "In which country is the ancient city of Marrakech located?", options: ["Morocco", "Egypt", "Tunisia", "Jordan"], answer: "Morocco", fact: "Marrakech is known as the 'Red City' due to its sandstone walls and buildings." },
+      { id: 91, category: "Worldwide Famous Cities", question: "Which famous Canadian city is nicknamed 'Hollywood North' and sits on the Pacific coast?", options: ["Vancouver", "Toronto", "Calgary", "Montreal"], answer: "Vancouver", fact: "Vancouver is framed by the Coast Mountains and the Pacific Ocean in British Columbia." },
+      { id: 92, category: "Worldwide Famous Cities", question: "In which country is the famous port city of Shanghai located?", options: ["China", "Japan", "South Korea", "Singapore"], answer: "China", fact: "Shanghai sits at the mouth of the Yangtze River and is China's largest financial center." },
+      { id: 93, category: "Worldwide Famous Cities", question: "Which famous city in Peru serves as the gateway to Machu Picchu?", options: ["Cusco", "Lima", "Arequipa", "Iquitos"], answer: "Cusco", fact: "Cusco was once the historic capital of the Inca Empire high in the Peruvian Andes." },
+      { id: 94, category: "Worldwide Famous Cities", question: "In which country is the famous Bavarian city of Munich located?", options: ["Germany", "Austria", "Switzerland", "Czech Republic"], answer: "Germany", fact: "Munich is famous for its annual Oktoberfest celebration and historic Marienplatz." },
+      { id: 95, category: "Worldwide Famous Cities", question: "Which famous South African city sits beneath Table Mountain?", options: ["Cape Town", "Johannesburg", "Pretoria", "Port Elizabeth"], answer: "Cape Town", fact: "Cape Town sits on a peninsula near the Cape of Good Hope." },
+      { id: 96, category: "Worldwide Famous Cities", question: "In which country is the famous city of Saint Petersburg located?", options: ["Russia", "Finland", "Estonia", "Ukraine"], answer: "Russia", fact: "Founded by Tsar Peter the Great on the Neva River, it houses the Hermitage Museum." },
+      { id: 97, category: "Worldwide Famous Cities", question: "Which famous US city is known as the 'Windy City' and sits on Lake Michigan?", options: ["Chicago", "New York City", "Boston", "Seattle"], answer: "Chicago", fact: "Chicago is famous for its bold skyline and pioneering skyscraper architecture." },
+      { id: 98, category: "Worldwide Famous Cities", question: "In which country is the fashion and design capital of Milan located?", options: ["Italy", "France", "Spain", "Belgium"], answer: "Italy", fact: "Milan is located in northern Italy's Lombardy region and is home to the Duomo di Milano." },
+      { id: 99, category: "Worldwide Famous Cities", question: "Which famous Indian city is known as the 'Pink City'?", options: ["Jaipur", "Jodhpur", "Udaipur", "Mumbai"], answer: "Jaipur", fact: "Jaipur is the capital of Rajasthan and is famed for Hawa Mahal and Amber Fort." },
+      { id: 100, category: "Worldwide Famous Cities", question: "In which country is the famous city of Casablanca located?", options: ["Morocco", "Spain", "Algeria", "Tunisia"], answer: "Morocco", fact: "Casablanca is Morocco's largest city and home to the grand Hassan II Mosque." },
+      { id: 101, category: "Worldwide Famous Cities", question: "Which famous Scottish city is known for its hilltop castle and annual Arts Festival?", options: ["Edinburgh", "Glasgow", "Aberdeen", "Inverness"], answer: "Edinburgh", fact: "Edinburgh has served as Scotland's capital since at least the 15th century." },
+      { id: 102, category: "Worldwide Famous Cities", question: "In which country is the famous city of Medellín located?", options: ["Colombia", "Mexico", "Venezuela", "Ecuador"], answer: "Colombia", fact: "Medellín is nicknamed the 'City of Eternal Spring' for its pleasant year-round climate." },
+      { id: 103, category: "Worldwide Famous Cities", question: "Which famous city in New Zealand is known globally as the 'Adventure Capital of the World'?", options: ["Queenstown", "Auckland", "Wellington", "Dunedin"], answer: "Queenstown", fact: "Queenstown sits on the shores of Lake Wakatipu on New Zealand's South Island." },
+      { id: 104, category: "Worldwide Famous Cities", question: "In which country is the historic city of Kraków located?", options: ["Poland", "Hungary", "Czech Republic", "Ukraine"], answer: "Poland", fact: "Kraków sits on the Vistula River and was Poland's royal capital until 1596." },
+      { id: 105, category: "Worldwide Famous Cities", question: "Which famous Indian metropolis is home to the Bollywood film industry?", options: ["Mumbai", "Chennai", "Hyderabad", "Kolkata"], answer: "Mumbai", fact: "Mumbai (formerly Bombay) sits on India's western Konkan coast on the Arabian Sea." },
+      { id: 106, category: "Worldwide Famous Cities", question: "In which country is the famous city of Salzburg, birthplace of Mozart, located?", options: ["Austria", "Germany", "Switzerland", "Hungary"], answer: "Austria", fact: "Salzburg lies on the Salzach River right on the border with Germany." },
+      { id: 107, category: "Worldwide Famous Cities", question: "Which famous Brazilian city is South America's most populous city?", options: ["São Paulo", "Rio de Janeiro", "Brasília", "Belo Horizonte"], answer: "São Paulo", fact: "São Paulo is Brazil's economic powerhouse and the largest Portuguese-speaking city in the world." },
+      { id: 108, category: "Worldwide Famous Cities", question: "In which country is the famous city of Busan located?", options: ["South Korea", "Japan", "China", "Vietnam"], answer: "South Korea", fact: "Busan is South Korea's second-largest city and its busiest container port." },
+      { id: 109, category: "Worldwide Famous Cities", question: "Which famous Egyptian Mediterranean city was founded by Alexander the Great?", options: ["Alexandria", "Cairo", "Aswan", "Port Said"], answer: "Alexandria", fact: "Ancient Alexandria was renowned for its Great Library and the Pharos Lighthouse." },
+      { id: 110, category: "Worldwide Famous Cities", question: "In which country is the famous port city of Rotterdam located?", options: ["Netherlands", "Belgium", "Germany", "Denmark"], answer: "Netherlands", fact: "Rotterdam boasts Europe's largest seaport and bold modern architecture." },
+      { id: 111, category: "Worldwide Famous Cities", question: "Which famous US city is home to the Golden Gate Bridge?", options: ["San Francisco", "Los Angeles", "Seattle", "San Diego"], answer: "San Francisco", fact: "The Golden Gate Bridge spans the strait connecting San Francisco Bay to the Pacific Ocean." },
+      { id: 112, category: "Worldwide Famous Cities", question: "In which country is the ancient Nabataean rock-carved city of Petra located?", options: ["Jordan", "Egypt", "Syria", "Saudi Arabia"], answer: "Jordan", fact: "Petra is famous for its Treasury (Al-Khazneh) carved directly into rose-red sandstone cliffs." },
+      { id: 113, category: "Worldwide Famous Cities", question: "Which famous German port city sits on the Elbe River near the North Sea?", options: ["Hamburg", "Frankfurt", "Cologne", "Stuttgart"], answer: "Hamburg", fact: "Hamburg has more bridges than Venice and Amsterdam combined." },
+      { id: 114, category: "Worldwide Famous Cities", question: "In which country is the famous coastal city of Dubrovnik, known as the 'Pearl of the Adriatic', located?", options: ["Croatia", "Italy", "Greece", "Montenegro"], answer: "Croatia", fact: "Dubrovnik is encircled by massive 16th-century stone walls overlooking the Adriatic Sea." },
+      { id: 115, category: "Worldwide Famous Cities", question: "Which famous city in Canada is the largest predominantly French-speaking city in North America?", options: ["Montreal", "Quebec City", "Ottawa", "Halifax"], answer: "Montreal", fact: "Montreal sits on an island in the Saint Lawrence River." },
+      { id: 116, category: "Worldwide Famous Cities", question: "In which country is the famous city of Chiang Mai located?", options: ["Thailand", "Vietnam", "Laos", "Cambodia"], answer: "Thailand", fact: "Chiang Mai is the cultural hub of mountainous northern Thailand." },
+      { id: 117, category: "Worldwide Famous Cities", question: "Which famous city in Nigeria is Africa's largest megacity by population?", options: ["Lagos", "Abuja", "Kano", "Port Harcourt"], answer: "Lagos", fact: "Lagos spans mainland Nigeria and a series of islands in the Lagos Lagoon." },
+      { id: 118, category: "Worldwide Famous Cities", question: "In which country is the famous city of Ho Chi Minh City (formerly Saigon) located?", options: ["Vietnam", "Cambodia", "Thailand", "Malaysia"], answer: "Vietnam", fact: "Ho Chi Minh City is Vietnam's largest city and commercial center in the south." },
+      { id: 119, category: "Worldwide Famous Cities", question: "Which famous Italian city is considered the birthplace of the Renaissance?", options: ["Florence", "Rome", "Venice", "Naples"], answer: "Florence", fact: "Florence is famous for Brunelleschi's Duomo and the Uffizi Gallery." },
+      { id: 120, category: "Worldwide Famous Cities", question: "In which country is the famous Swiss lakeside city of Geneva located?", options: ["Switzerland", "France", "Austria", "Belgium"], answer: "Switzerland", fact: "Geneva hosts the European headquarters of the United Nations and the Red Cross." },
+
+      // ======================================================================
+      // CATEGORY 4: CONTINENTS (40 QUESTIONS: #121 - #160)
+      // ======================================================================
+      { id: 121, category: "Continents", question: "In which continent is Argentina located?", options: ["South America", "North America", "Europe", "Africa"], answer: "South America", fact: "Argentina is the second-largest country in South America after Brazil." },
+      { id: 122, category: "Continents", question: "In which continent is Nigeria located?", options: ["Africa", "Asia", "South America", "Europe"], answer: "Africa", fact: "Nigeria is Africa's most populous country, located in West Africa." },
+      { id: 123, category: "Continents", question: "In which continent is Thailand located?", options: ["Asia", "Oceania", "Africa", "Europe"], answer: "Asia", fact: "Thailand lies at the heart of mainland Southeast Asia." },
+      { id: 124, category: "Continents", question: "In which continent is Poland located?", options: ["Europe", "Asia", "North America", "Africa"], answer: "Europe", fact: "Poland is situated in Central Europe bordering the Baltic Sea." },
+      { id: 125, category: "Continents", question: "In which continent is Costa Rica located?", options: ["North America", "South America", "Europe", "Oceania"], answer: "North America", fact: "Geographically, all of Central America—including Costa Rica—is part of North America." },
+      { id: 126, category: "Continents", question: "In which continent/region is Fiji located?", options: ["Oceania", "Asia", "South America", "Africa"], answer: "Oceania", fact: "Fiji is an archipelago of more than 300 islands in the South Pacific." },
+      { id: 127, category: "Continents", question: "In which continent is Morocco located?", options: ["Africa", "Europe", "Asia", "South America"], answer: "Africa", fact: "Morocco sits in northwestern Africa, separated from Europe by the Strait of Gibraltar." },
+      { id: 128, category: "Continents", question: "In which continent is Kazakhstan primarily located?", options: ["Asia", "Europe", "Africa", "North America"], answer: "Asia", fact: "Kazakhstan is a transcontinental country located mainly in Central Asia, with a small portion west of the Ural River in Eastern Europe." },
+      { id: 129, category: "Continents", question: "In which continent is Peru located?", options: ["South America", "North America", "Africa", "Oceania"], answer: "South America", fact: "Peru lies on the western Pacific coast of South America." },
+      { id: 130, category: "Continents", question: "In which continent is Finland located?", options: ["Europe", "Asia", "North America", "Antarctica"], answer: "Europe", fact: "Finland is a Nordic nation in Northern Europe." },
+      { id: 131, category: "Continents", question: "In which continent is Ethiopia located?", options: ["Africa", "Asia", "South America", "Europe"], answer: "Africa", fact: "Ethiopia is located in the Horn of Africa." },
+      { id: 132, category: "Continents", question: "In which continent is Jordan located?", options: ["Asia", "Africa", "Europe", "Oceania"], answer: "Asia", fact: "Jordan is situated in Western Asia (the Middle East)." },
+      { id: 133, category: "Continents", question: "In which continent is Panama located?", options: ["North America", "South America", "Europe", "Africa"], answer: "North America", fact: "Panama forms the narrow isthmus linking North America and South America." },
+      { id: 134, category: "Continents", question: "In which continent/region is Papua New Guinea located?", options: ["Oceania", "Asia", "South America", "Africa"], answer: "Oceania", fact: "Papua New Guinea occupies the eastern half of the island of New Guinea in Oceania." },
+      { id: 135, category: "Continents", question: "In which continent is Suriname located?", options: ["South America", "Africa", "North America", "Asia"], answer: "South America", fact: "Suriname is the smallest sovereign state by area in South America." },
+      { id: 136, category: "Continents", question: "In which continent is Mongolia located?", options: ["Asia", "Europe", "North America", "Oceania"], answer: "Asia", fact: "Mongolia is a landlocked nation in East Asia bordered by Russia and China." },
+      { id: 137, category: "Continents", question: "In which continent is Madagascar located?", options: ["Africa", "Asia", "Oceania", "South America"], answer: "Africa", fact: "Madagascar is a large island nation off the southeastern coast of Africa in the Indian Ocean." },
+      { id: 138, category: "Continents", question: "In which continent is Croatia located?", options: ["Europe", "Asia", "Africa", "South America"], answer: "Europe", fact: "Croatia sits at the crossroads of Central and Southeast Europe along the Adriatic Sea." },
+      { id: 139, category: "Continents", question: "In which continent is Jamaica located?", options: ["North America", "South America", "Africa", "Oceania"], answer: "North America", fact: "Caribbean island nations like Jamaica belong geographically to North America." },
+      { id: 140, category: "Continents", question: "Which continent contains the largest number of sovereign countries (54)?", options: ["Africa", "Asia", "Europe", "South America"], answer: "Africa", fact: "Africa has 54 UN-recognized sovereign states—more than any other continent." },
+      { id: 141, category: "Continents", question: "Which continent is both the largest by land area and the most populous?", options: ["Asia", "Africa", "North America", "Europe"], answer: "Asia", fact: "Asia covers roughly 30% of Earth's land area and is home to over 4.7 billion people." },
+      { id: 142, category: "Continents", question: "In which continent is Bolivia located?", options: ["South America", "North America", "Africa", "Europe"], answer: "South America", fact: "Bolivia is one of two landlocked countries in South America (alongside Paraguay)." },
+      { id: 143, category: "Continents", question: "In which continent is Oman located?", options: ["Asia", "Africa", "Europe", "Oceania"], answer: "Asia", fact: "Oman sits on the southeastern coast of the Arabian Peninsula in Western Asia." },
+      { id: 144, category: "Continents", question: "In which continent is Iceland geographically located?", options: ["Europe", "North America", "Asia", "Antarctica"], answer: "Europe", fact: "Culturally and politically Iceland is part of Europe, though it straddles the Mid-Atlantic Ridge." },
+      { id: 145, category: "Continents", question: "In which continent is Botswana located?", options: ["Africa", "South America", "Asia", "Oceania"], answer: "Africa", fact: "Botswana is a landlocked nation in Southern Africa famous for the Okavango Delta." },
+      { id: 146, category: "Continents", question: "In which continent is Sri Lanka located?", options: ["Asia", "Africa", "Oceania", "Europe"], answer: "Asia", fact: "Sri Lanka is an island country in South Asia lying southeast of India." },
+      { id: 147, category: "Continents", question: "In which continent is Guyana located?", options: ["South America", "Africa", "North America", "Oceania"], answer: "South America", fact: "Guyana lies on South America's North Atlantic coast and is the only English-speaking nation on the continent." },
+      { id: 148, category: "Continents", question: "In which continent is Albania located?", options: ["Europe", "Asia", "Africa", "South America"], answer: "Europe", fact: "Albania lies on Southeastern Europe's Balkan Peninsula along the Adriatic and Ionian seas." },
+      { id: 149, category: "Continents", question: "In which continent is Guatemala located?", options: ["North America", "South America", "Europe", "Africa"], answer: "North America", fact: "Guatemala is located in Central America, part of the North American continent." },
+      { id: 150, category: "Continents", question: "In which continent/region is Samoa located?", options: ["Oceania", "Asia", "South America", "Africa"], answer: "Oceania", fact: "Samoa is a Polynesian island nation in Oceania." },
+      { id: 151, category: "Continents", question: "Which continent has no permanent human population and no sovereign countries?", options: ["Antarctica", "Oceania", "Europe", "South America"], answer: "Antarctica", fact: "Antarctica is governed internationally under the 1959 Antarctic Treaty System." },
+      { id: 152, category: "Continents", question: "In which continent is Senegal located?", options: ["Africa", "South America", "Asia", "Europe"], answer: "Africa", fact: "Senegal is located on the coast of West Africa." },
+      { id: 153, category: "Continents", question: "In which continent is Georgia (capital Tbilisi) primarily located?", options: ["Asia", "Europe", "Africa", "North America"], answer: "Asia", fact: "Located in the South Caucasus at the intersection of Eastern Europe and Western Asia, Georgia sits mostly south of the Greater Caucasus watershed." },
+      { id: 154, category: "Continents", question: "In which continent is Uruguay located?", options: ["South America", "North America", "Europe", "Africa"], answer: "South America", fact: "Uruguay sits between Argentina and Brazil in southeastern South America." },
+      { id: 155, category: "Continents", question: "In which continent is Cambodia located?", options: ["Asia", "Oceania", "Africa", "South America"], answer: "Asia", fact: "Cambodia is located in mainland Southeast Asia and is home to Angkor Wat." },
+      { id: 156, category: "Continents", question: "In which continent is Estonia located?", options: ["Europe", "Asia", "North America", "Africa"], answer: "Europe", fact: "Estonia is the northernmost of the three Baltic nations in Northern Europe." },
+      { id: 157, category: "Continents", question: "In which continent is Namibia located?", options: ["Africa", "South America", "Oceania", "Asia"], answer: "Africa", fact: "Namibia sits on the southwestern Atlantic coast of Africa and is home to the Namib Desert." },
+      { id: 158, category: "Continents", question: "In which continent is Belize located?", options: ["North America", "South America", "Africa", "Europe"], answer: "North America", fact: "Belize lies on the northeastern coast of Central America in North America." },
+      { id: 159, category: "Continents", question: "Which continent is traversed by the Equator, the Tropic of Cancer, and the Tropic of Capricorn?", options: ["Africa", "South America", "Asia", "North America"], answer: "Africa", fact: "Africa is the only continent spanning all four hemispheres (North, South, East, and West)." },
+      { id: 160, category: "Continents", question: "In which continent is Cyprus geographically located?", options: ["Asia", "Europe", "Africa", "Oceania"], answer: "Asia", fact: "Geographically, Cyprus lies in the Eastern Mediterranean in Western Asia, though it is a member of the European Union." },
+
+      // ======================================================================
+      // CATEGORY 5: NEIGHBOURING COUNTRIES (40 QUESTIONS: #161 - #200)
+      // ======================================================================
+      { id: 161, category: "Neighbouring Countries", question: "Which of the following countries shares a direct land border with Germany?", options: ["Poland", "Spain", "Italy", "Sweden"], answer: "Poland", fact: "Germany borders 9 countries: Denmark, Poland, Czechia, Austria, Switzerland, France, Luxembourg, Belgium, and the Netherlands." },
+      { id: 162, category: "Neighbouring Countries", question: "Which country shares a land border with BOTH India and China?", options: ["Nepal", "Thailand", "Sri Lanka", "Cambodia"], answer: "Nepal", fact: "Nepal is nestled directly between India to the south and China (Tibet) to the north." },
+      { id: 163, category: "Neighbouring Countries", question: "Which two countries share the longest continuous international land border in the world?", options: ["Canada and United States", "Russia and Kazakhstan", "Argentina and Chile", "China and Mongolia"], answer: "Canada and United States", fact: "The US–Canada border stretches 8,891 kilometers (5,525 miles), including Alaska." },
+      { id: 164, category: "Neighbouring Countries", question: "Which of these countries is completely surrounded by South Africa?", options: ["Lesotho", "Eswatini", "Botswana", "Namibia"], answer: "Lesotho", fact: "Lesotho is the world's largest enclaved country, completely encircled by South Africa." },
+      { id: 165, category: "Neighbouring Countries", question: "Which country shares a land border with Portugal?", options: ["Spain", "France", "Morocco", "Italy"], answer: "Spain", fact: "Spain is the only country that shares a land border with Portugal." },
+      { id: 166, category: "Neighbouring Countries", question: "Which of the following South American countries does NOT share a border with Brazil?", options: ["Chile", "Peru", "Colombia", "Argentina"], answer: "Chile", fact: "Brazil borders every South American country except Chile and Ecuador." },
+      { id: 167, category: "Neighbouring Countries", question: "Which country shares a border with BOTH France and Spain high in the Pyrenees mountains?", options: ["Andorra", "Monaco", "Liechtenstein", "San Marino"], answer: "Andorra", fact: "Andorra is a tiny landlocked principality tucked between France and Spain." },
+      { id: 168, category: "Neighbouring Countries", question: "Which country shares a land border with Egypt to the west?", options: ["Libya", "Sudan", "Jordan", "Tunisia"], answer: "Libya", fact: "Egypt borders Libya to the west, Sudan to the south, and Israel/Gaza to the northeast." },
+      { id: 169, category: "Neighbouring Countries", question: "Which country is completely surrounded by Italy?", options: ["San Marino", "Monaco", "Andorra", "Malta"], answer: "San Marino", fact: "Both San Marino and Vatican City are independent microstates enclaved within Italy." },
+      { id: 170, category: "Neighbouring Countries", question: "Which of the following countries borders Norway to the east?", options: ["Sweden", "Denmark", "Germany", "Iceland"], answer: "Sweden", fact: "Norway shares a 1,630 km border with Sweden, plus shorter borders with Finland and Russia." },
+      { id: 171, category: "Neighbouring Countries", question: "Which country shares a land border with South Korea?", options: ["North Korea", "China", "Japan", "Russia"], answer: "North Korea", fact: "South Korea's only land border is the Korean Demilitarized Zone (DMZ) with North Korea." },
+      { id: 172, category: "Neighbouring Countries", question: "Which country borders BOTH Switzerland and Austria, and is doubly landlocked?", options: ["Liechtenstein", "Luxembourg", "Andorra", "Slovakia"], answer: "Liechtenstein", fact: "Liechtenstein and Uzbekistan are the world's only two doubly landlocked countries." },
+      { id: 173, category: "Neighbouring Countries", question: "Which country shares a land border with the United Kingdom?", options: ["Ireland", "France", "Belgium", "Netherlands"], answer: "Ireland", fact: "The UK's only international land border runs between Northern Ireland and the Republic of Ireland." },
+      { id: 174, category: "Neighbouring Countries", question: "Which country shares a border with BOTH Pakistan and India to the west of India?", options: ["None — only Pakistan borders India there, while Afghanistan borders Pakistan", "Iran", "Afghanistan", "Tajikistan"], answer: "Afghanistan", fact: "Afghanistan borders Pakistan along the Durand Line and also touches India's northern claim in Ladakh." },
+      { id: 175, category: "Neighbouring Countries", question: "Which country borders BOTH Thailand and Vietnam?", options: ["Cambodia", "Malaysia", "Myanmar", "Singapore"], answer: "Cambodia", fact: "Both Cambodia and Laos share land borders with Thailand and Vietnam." },
+      { id: 176, category: "Neighbouring Countries", question: "Which country shares a border with Mexico to the southeast?", options: ["Guatemala", "Honduras", "Nicaragua", "Costa Rica"], answer: "Guatemala", fact: "Mexico borders the United States to the north and Guatemala and Belize to the southeast." },
+      { id: 177, category: "Neighbouring Countries", question: "Which country borders Saudi Arabia to the south along the Arabian Sea?", options: ["Yemen", "Jordan", "Iraq", "Kuwait"], answer: "Yemen", fact: "Yemen occupies the southwestern corner of the Arabian Peninsula south of Saudi Arabia." },
+      { id: 178, category: "Neighbouring Countries", question: "Which country shares a land border with Papua New Guinea?", options: ["Indonesia", "Australia", "Malaysia", "Philippines"], answer: "Indonesia", fact: "Indonesia's Papua provinces share the island of New Guinea with Papua New Guinea." },
+      { id: 179, category: "Neighbouring Countries", question: "Which of the following countries borders Turkey to the northwest in Europe?", options: ["Bulgaria", "Romania", "Serbia", "Albania"], answer: "Bulgaria", fact: "Turkey's European territory (East Thrace) borders both Greece and Bulgaria." },
+      { id: 180, category: "Neighbouring Countries", question: "Which country shares a long Andean border with Argentina to the west?", options: ["Chile", "Peru", "Paraguay", "Uruguay"], answer: "Chile", fact: "The Argentina–Chile border is over 5,300 km long, running mainly along the crest of the Andes." },
+      { id: 181, category: "Neighbouring Countries", question: "Which country shares a border with BOTH Russia and China?", options: ["Mongolia", "Uzbekistan", "Japan", "South Korea"], answer: "Mongolia", fact: "Mongolia is sandwiched entirely between Russia to the north and China to the south." },
+      { id: 182, category: "Neighbouring Countries", question: "Which country borders Kenya to the south?", options: ["Tanzania", "Ethiopia", "Somalia", "South Sudan"], answer: "Tanzania", fact: "Tanzania borders Kenya to the south, sharing the Serengeti–Maasai Mara ecosystem." },
+      { id: 183, category: "Neighbouring Countries", question: "Which country shares a border with Poland to the south?", options: ["Czech Republic", "Lithuania", "Belarus", "Germany"], answer: "Czech Republic", fact: "Poland borders Czechia and Slovakia to the south, Germany to the west, and Lithuania, Russia, Belarus, and Ukraine to the east." },
+      { id: 184, category: "Neighbouring Countries", question: "Which country shares a border with Bangladesh on almost all sides?", options: ["India", "China", "Nepal", "Bhutan"], answer: "India", fact: "India surrounds Bangladesh on the west, north, and east, while Myanmar borders its southeastern tip." },
+      { id: 185, category: "Neighbouring Countries", question: "Which country borders Morocco to the east and southeast?", options: ["Algeria", "Tunisia", "Libya", "Mali"], answer: "Algeria", fact: "Algeria is Africa's largest country by area and shares a long border with Morocco." },
+      { id: 186, category: "Neighbouring Countries", question: "Which country shares a land border with Denmark?", options: ["Germany", "Sweden", "Norway", "Poland"], answer: "Germany", fact: "Denmark's only land border is a 68 km frontier with Germany on the Jutland Peninsula." },
+      { id: 187, category: "Neighbouring Countries", question: "Which country shares a border with BOTH Colombia and Brazil in northern South America?", options: ["Venezuela", "Ecuador", "Bolivia", "Paraguay"], answer: "Venezuela", fact: "Venezuela borders Colombia to the west, Brazil to the south, and Guyana to the east." },
+      { id: 188, category: "Neighbouring Countries", question: "Which country borders Greece to the north?", options: ["North Macedonia", "Croatia", "Montenegro", "Serbia"], answer: "North Macedonia", fact: "Greece borders Albania, North Macedonia, Bulgaria, and Turkey." },
+      { id: 189, category: "Neighbouring Countries", question: "Which country shares a border with Iraq to the east?", options: ["Iran", "Syria", "Jordan", "Saudi Arabia"], answer: "Iran", fact: "Iran and Iraq share a 1,599 km border stretching from Turkey to the Persian Gulf." },
+      { id: 190, category: "Neighbouring Countries", question: "Which country shares a land border with Brunei on the island of Borneo?", options: ["Malaysia", "Indonesia", "Singapore", "Philippines"], answer: "Malaysia", fact: "Brunei is completely surrounded on land by the Malaysian state of Sarawak." },
+      { id: 191, category: "Neighbouring Countries", question: "Which country borders Romania to the south across the Danube River?", options: ["Bulgaria", "Ukraine", "Hungary", "Moldova"], answer: "Bulgaria", fact: "The Danube River forms most of the border between Romania and Bulgaria." },
+      { id: 192, category: "Neighbouring Countries", question: "Which country borders Nigeria to the west?", options: ["Benin", "Cameroon", "Chad", "Niger"], answer: "Benin", fact: "Nigeria borders Benin to the west, Niger to the north, Chad to the northeast, and Cameroon to the east." },
+      { id: 193, category: "Neighbouring Countries", question: "Which country shares a border with BOTH Panama and Nicaragua?", options: ["Costa Rica", "Honduras", "El Salvador", "Belize"], answer: "Costa Rica", fact: "Costa Rica lies directly between Nicaragua to the north and Panama to the south." },
+      { id: 194, category: "Neighbouring Countries", question: "Which country shares a border with France, Germany, and Belgium?", options: ["Luxembourg", "Netherlands", "Switzerland", "Austria"], answer: "Luxembourg", fact: "Luxembourg is a landlocked Grand Duchy bordered by Belgium, France, and Germany." },
+      { id: 195, category: "Neighbouring Countries", question: "Which country shares a land border with Qatar?", options: ["Saudi Arabia", "United Arab Emirates", "Bahrain", "Kuwait"], answer: "Saudi Arabia", fact: "Saudi Arabia is the only country that shares a land border with Qatar." },
+      { id: 196, category: "Neighbouring Countries", question: "Which country shares a border with Peru to the north?", options: ["Ecuador", "Chile", "Argentina", "Paraguay"], answer: "Ecuador", fact: "Peru borders Ecuador and Colombia to the north, Brazil and Bolivia to the east, and Chile to the south." },
+      { id: 197, category: "Neighbouring Countries", question: "Which country borders Finland to the east?", options: ["Russia", "Sweden", "Norway", "Estonia"], answer: "Russia", fact: "Finland shares a 1,340 km eastern land border with Russia." },
+      { id: 198, category: "Neighbouring Countries", question: "Which country shares a land border with Monaco?", options: ["France", "Italy", "Spain", "Switzerland"], answer: "France", fact: "Monaco is surrounded on three sides by France and on the fourth by the Mediterranean Sea." },
+      { id: 199, category: "Neighbouring Countries", question: "Which country borders Zimbabwe to the north along the Zambezi River?", options: ["Zambia", "South Africa", "Botswana", "Namibia"], answer: "Zambia", fact: "Zambia and Zimbabwe share Victoria Falls along the Zambezi River." },
+      { id: 200, category: "Neighbouring Countries", question: "Which country shares a border with Austria, Hungary, Croatia, and Italy?", options: ["Slovenia", "Slovakia", "Czech Republic", "Switzerland"], answer: "Slovenia", fact: "Slovenia sits at the heart of Europe bordering Italy, Austria, Hungary, and Croatia." }
+    ];
+
+    // ========================================================================
+    // APPLICATION STATE
+    // ========================================================================
+    const state = {
+      currentMode: "ALL",
+      activeQuestions: [],
+      currentIndex: 0,
+      userAnswers: {}, // { questionId: { selected: string, isCorrect: boolean } }
+      streak: 0,
+      bestStreak: 0,
+      gridVisible: true
+    };
+
+    // ========================================================================
+    // DOM REFERENCES
+    // ========================================================================
+    const startScreen = document.getElementById("startScreen");
+    const quizScreen = document.getElementById("quizScreen");
+    const resultScreen = document.getElementById("resultScreen");
+
+    const statProgress = document.getElementById("statProgress");
+    const statScore = document.getElementById("statScore");
+    const statAccuracy = document.getElementById("statAccuracy");
+    const statStreak = document.getElementById("statStreak");
+    const progressBar = document.getElementById("progressBar");
+
+    const qCategory = document.getElementById("qCategory");
+    const qNumberTag = document.getElementById("qNumberTag");
+    const questionText = document.getElementById("questionText");
+    const optionsContainer = document.getElementById("optionsContainer");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const feedbackTitle = document.getElementById("feedbackTitle");
+    const feedbackFact = document.getElementById("feedbackFact");
+
+    const btnPrev = document.getElementById("btnPrev");
+    const btnNext = document.getElementById("btnNext");
+    const btnToggleGrid = document.getElementById("btnToggleGrid");
+    const btnFinishEarly = document.getElementById("btnFinishEarly");
+    const navGridWrapper = document.getElementById("navGridWrapper");
+    const questionGrid = document.getElementById("questionGrid");
+
+    const toastEl = document.getElementById("toast");
+
+    // ========================================================================
+    // HELPER FUNCTIONS
+    // ========================================================================
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2400);
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function switchScreen(screenName) {
+      startScreen.classList.add("hidden");
+      quizScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+
+      if (screenName === "start") startScreen.classList.remove("hidden");
+      if (screenName === "quiz") quizScreen.classList.remove("hidden");
+      if (screenName === "result") resultScreen.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ========================================================================
+    // INITIALIZE QUIZ SESSION
+    // ========================================================================
+    function startQuiz(mode) {
+      state.currentMode = mode;
+      state.currentIndex = 0;
+      state.userAnswers = {};
+      state.streak = 0;
+      state.bestStreak = 0;
+
+      const shuffleQuestions = document.getElementById("chkShuffleQuestions").checked;
+      const shuffleOptions = document.getElementById("chkShuffleOptions").checked;
+
+      let pool = [];
+
+      if (mode === "ALL") {
+        pool = [...QUESTIONS_BANK];
+      } else if (mode === "QUICK20") {
+        // Pick 4 random questions from each of the 5 categories
+        const categories = [
+          "Country to Capital",
+          "Capital to Country",
+          "Worldwide Famous Cities",
+          "Continents",
+          "Neighbouring Countries"
+        ];
+        categories.forEach(cat => {
+          const catItems = shuffleArray(QUESTIONS_BANK.filter(q => q.category === cat));
+          pool.push(...catItems.slice(0, 4));
+        });
+        pool = shuffleArray(pool);
+      } else {
+        pool = QUESTIONS_BANK.filter(q => q.category === mode);
+      }
+
+      if (shuffleQuestions && mode !== "QUICK20") {
+        pool = shuffleArray(pool);
+      }
+
+      // Prepare option order per question
+      state.activeQuestions = pool.map(q => ({
+        ...q,
+        displayOptions: shuffleOptions ? shuffleArray(q.options) : [...q.options]
+      }));
+
+      buildJumpGrid();
+      renderQuestion();
+      switchScreen("quiz");
+    }
+
+    // ========================================================================
+    // RENDER ACTIVE QUESTION & STATS
+    // ========================================================================
+    function updateStats() {
+      const total = state.activeQuestions.length;
+      const answeredEntries = Object.values(state.userAnswers);
+      const answeredCount = answeredEntries.length;
+      const correctCount = answeredEntries.filter(a => a.isCorrect).length;
+      const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+
+      statProgress.textContent = `${state.currentIndex + 1} / ${total}`;
+      statScore.textContent = `${correctCount}`;
+      statAccuracy.textContent = `${accuracy}%`;
+      statStreak.textContent = `${state.streak}`;
+
+      const pct = total > 0 ? ((answeredCount / total) * 100) : 0;
+      progressBar.style.width = `${pct}%`;
+    }
+
+    function renderQuestion() {
+      const q = state.activeQuestions[state.currentIndex];
+      const existingAnswer = state.userAnswers[q.id];
+      const letters = ["A", "B", "C", "D"];
+
+      qCategory.textContent = q.category;
+      qNumberTag.textContent = `Question ${state.currentIndex + 1} of ${state.activeQuestions.length} (Bank #${q.id})`;
+      questionText.textContent = q.question;
+
+      optionsContainer.innerHTML = "";
+
+      q.displayOptions.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerHTML = `
+          <span class="option-letter">${letters[idx]}</span>
+          <span>${optText}</span>
+        `;
+
+        if (existingAnswer) {
+          btn.disabled = true;
+          if (optText === q.answer) {
+            btn.classList.add("correct");
+          } else if (optText === existingAnswer.selected && !existingAnswer.isCorrect) {
+            btn.classList.add("wrong");
+          }
+        } else {
+          btn.addEventListener("click", () => handleSelectOption(optText));
+        }
+
+        optionsContainer.appendChild(btn);
+      });
+
+      // Render feedback if answered
+      if (existingAnswer) {
+        feedbackBox.classList.remove("hidden", "is-correct", "is-wrong");
+        if (existingAnswer.isCorrect) {
+          feedbackBox.classList.add("is-correct");
+          feedbackTitle.textContent = "✓ Correct!";
+        } else {
+          feedbackBox.classList.add("is-wrong");
+          feedbackTitle.textContent = `✕ Incorrect — Correct answer: ${q.answer}`;
+        }
+        feedbackFact.textContent = q.fact;
+      } else {
+        feedbackBox.classList.add("hidden");
+      }
+
+      // Update Prev/Next button states
+      btnPrev.disabled = state.currentIndex === 0;
+      if (state.currentIndex === state.activeQuestions.length - 1) {
+        btnNext.textContent = "Finish & View Results 🏁";
+      } else {
+        btnNext.textContent = "Next Question →";
+      }
+
+      updateStats();
+      updateJumpGridHighlight();
+    }
+
+    function handleSelectOption(selectedText) {
+      const q = state.activeQuestions[state.currentIndex];
+      if (state.userAnswers[q.id]) return;
+
+      const isCorrect = selectedText === q.answer;
+      state.userAnswers[q.id] = {
+        selected: selectedText,
+        isCorrect
+      };
+
+      if (isCorrect) {
+        state.streak += 1;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+      } else {
+        state.streak = 0;
+      }
+
+      renderQuestion();
+    }
+
+    // ========================================================================
+    // QUESTION NAVIGATOR JUMP GRID
+    // ========================================================================
+    function buildJumpGrid() {
+      questionGrid.innerHTML = "";
+      state.activeQuestions.forEach((q, idx) => {
+        const node = document.createElement("button");
+        node.className = "q-node";
+        node.textContent = idx + 1;
+        node.title = `Jump to Question ${idx + 1}: ${q.category}`;
+        node.addEventListener("click", () => {
+          state.currentIndex = idx;
+          renderQuestion();
+        });
+        questionGrid.appendChild(node);
+      });
+    }
+
+    function updateJumpGridHighlight() {
+      const nodes = questionGrid.querySelectorAll(".q-node");
+      nodes.forEach((node, idx) => {
+        const q = state.activeQuestions[idx];
+        const ans = state.userAnswers[q.id];
+        node.classList.remove("current", "answered-correct", "answered-wrong");
+
+        if (idx === state.currentIndex) {
+          node.classList.add("current");
+        }
+        if (ans) {
+          node.classList.add(ans.isCorrect ? "answered-correct" : "answered-wrong");
+        }
+      });
+    }
+
+    // ========================================================================
+    // FINAL SUMMARY & REVIEW SCREEN
+    // ========================================================================
+    function showResults() {
+      const totalQuestions = state.activeQuestions.length;
+      const answeredCount = Object.keys(state.userAnswers).length;
+      const correctCount = Object.values(state.userAnswers).filter(a => a.isCorrect).length;
+      const pct = totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 100) : 0;
+
+      document.getElementById("finalPct").textContent = `${pct}%`;
+      document.getElementById("finalFraction").textContent = `${correctCount} / ${totalQuestions}`;
+
+      let title = "Great Effort!";
+      if (pct >= 90) title = "🏆 Geography Grandmaster!";
+      else if (pct >= 75) title = "🌟 World Explorer!";
+      else if (pct >= 50) title = "🧭 Solid Navigator!";
+      document.getElementById("finalHeading").textContent = title;
+
+      document.getElementById("finalSummaryText").textContent =
+        `You answered ${answeredCount} of ${totalQuestions} questions with ${correctCount} correct and a best streak of ${state.bestStreak}.`;
+
+      // Category breakdown
+      const breakdownEl = document.getElementById("categoryBreakdown");
+      breakdownEl.innerHTML = "";
+
+      const categories = [
+        "Country to Capital",
+        "Capital to Country",
+        "Worldwide Famous Cities",
+        "Continents",
+        "Neighbouring Countries"
+      ];
+
+      categories.forEach(cat => {
+        const catQuestions = state.activeQuestions.filter(q => q.category === cat);
+        if (catQuestions.length === 0) return;
+        const catCorrect = catQuestions.filter(q => state.userAnswers[q.id]?.isCorrect).length;
+
+        const card = document.createElement("div");
+        card.className = "cat-stat-card";
+        card.innerHTML = `
+          <div class="cat-stat-title">${cat}</div>
+          <div class="cat-stat-score">${catCorrect} / ${catQuestions.length}</div>
+        `;
+        breakdownEl.appendChild(card);
+      });
+
+      renderReviewList(false);
+      switchScreen("result");
+    }
+
+    function renderReviewList(onlyWrong) {
+      const listEl = document.getElementById("reviewList");
+      listEl.innerHTML = "";
+
+      const items = state.activeQuestions.filter(q => {
+        const ans = state.userAnswers[q.id];
+        if (!ans) return false;
+        return onlyWrong ? !ans.isCorrect : true;
+      });
+
+      if (items.length === 0) {
+        listEl.innerHTML = `<p style="color:var(--text-muted); padding:1rem 0;">No questions match this filter.</p>`;
+        return;
+      }
+
+      items.forEach(q => {
+        const ans = state.userAnswers[q.id];
+        const div = document.createElement("div");
+        div.className = `review-item ${ans.isCorrect ? "rev-correct" : "rev-wrong"}`;
+        div.innerHTML = `
+          <div style="font-size:0.78rem; font-weight:700; color:var(--text-muted); margin-bottom:0.25rem;">
+            #${q.id} • ${q.category}
+          </div>
+          <div style="font-weight:700; margin-bottom:0.4rem;">${q.question}</div>
+          <div style="font-size:0.9rem;">
+            Your answer: <strong>${ans.selected}</strong>
+            ${ans.isCorrect ? "✅" : `❌ &nbsp;|&nbsp; Correct: <strong>${q.answer}</strong>`}
+          </div>
+          <div style="font-size:0.84rem; color:var(--text-secondary); margin-top:0.35rem;">${q.fact}</div>
+        `;
+        listEl.appendChild(div);
+      });
+    }
+
+    // ========================================================================
+    // EVENT LISTENERS
+    // ========================================================================
+    document.querySelectorAll(".mode-card").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const mode = btn.getAttribute("data-mode");
+        startQuiz(mode);
+      });
+    });
+
+    btnPrev.addEventListener("click", () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex -= 1;
+        renderQuestion();
+      }
+    });
+
+    btnNext.addEventListener("click", () => {
+      if (state.currentIndex < state.activeQuestions.length - 1) {
+        state.currentIndex += 1;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    });
+
+    btnToggleGrid.addEventListener("click", () => {
+      state.gridVisible = !state.gridVisible;
+      navGridWrapper.classList.toggle("hidden", !state.gridVisible);
+    });
+
+    btnFinishEarly.addEventListener("click", showResults);
+
+    document.getElementById("btnHome").addEventListener("click", () => {
+      switchScreen("start");
+    });
+
+    document.getElementById("btnRestartSame").addEventListener("click", () => {
+      startQuiz(state.currentMode);
+    });
+
+    document.getElementById("btnReviewAll").addEventListener("click", () => renderReviewList(false));
+    document.getElementById("btnReviewWrong").addEventListener("click", () => renderReviewList(true));
+
+    // Theme toggle
+    document.getElementById("btnTheme").addEventListener("click", () => {
+      document.body.classList.toggle("dark-theme");
+      const isDark = document.body.classList.contains("dark-theme");
+      showToast(isDark ? "Dark mode enabled" : "Light mode enabled");
+    });
+
+    // HTML Source Viewer & Downloader
+    const sourceModal = document.getElementById("sourceModal");
+    const sourceTextarea = document.getElementById("sourceTextarea");
+
+    document.getElementById("btnSource").addEventListener("click", () => {
+      sourceTextarea.value = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      sourceModal.classList.remove("hidden");
+    });
+
+    document.getElementById("btnCloseModal").addEventListener("click", () => {
+      sourceModal.classList.add("hidden");
+    });
+
+    sourceModal.addEventListener("click", (e) => {
+      if (e.target === sourceModal) sourceModal.classList.add("hidden");
+    });
+
+    document.getElementById("btnCopySource").addEventListener("click", () => {
+      sourceTextarea.select();
+      document.execCommand("copy");
+      showToast("Complete HTML code copied to clipboard!");
+    });
+
+    document.getElementById("btnDownloadSource").addEventListener("click", () => {
+      const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "world_geography_200_quiz.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Downloading world_geography_200_quiz.html...");
+    });
+  </script>
+</body>
+</html>

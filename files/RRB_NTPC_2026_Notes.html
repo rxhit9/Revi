@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RRB NTPC 2026 Complete Notes — Summits &amp; Folk Dances</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --accent: #2b6cb0;
+      --light-bg: #f4f7fb;
+      --border: #d0dbe8;
+      --text: #1a202c;
+      --muted: #4a5568;
+      --highlight: #edf2f7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background-color: #eef2f7;
+      line-height: 1.55;
+      font-size: 13.5px;
+      padding: 20px;
+    }
+
+    .toolbar {
+      max-width: 900px;
+      margin: 0 auto 16px auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ffffff;
+      padding: 12px 18px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      border: 1px solid var(--border);
+    }
+
+    .toolbar span {
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 14px;
+    }
+
+    .print-btn {
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .print-btn:hover {
+      background-color: var(--accent);
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 36px 42px;
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      border: 1px solid var(--border);
+    }
+
+    .doc-header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 14px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .doc-header h1 {
+      font-size: 24px;
+      color: var(--primary);
+      letter-spacing: 0.3px;
+      margin-bottom: 4px;
+    }
+
+    .doc-header p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .part-banner {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 6px;
+      margin: 26px 0 14px 0;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    .part-banner h2 {
+      font-size: 18px;
+      margin-bottom: 2px;
+    }
+
+    .part-banner .meta {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .section-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      background: #ffffff;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .section-card h3 {
+      font-size: 14.5px;
+      color: var(--primary);
+      margin-bottom: 6px;
+      border-bottom: 1px solid #edf2f7;
+      padding-bottom: 4px;
+    }
+
+    ul {
+      margin-left: 18px;
+      margin-top: 4px;
+    }
+
+    ul ul {
+      margin-top: 3px;
+      margin-bottom: 3px;
+    }
+
+    li {
+      margin-bottom: 3px;
+    }
+
+    strong {
+      color: #0f2540;
+    }
+
+    .static-box {
+      background: var(--light-bg);
+      padding: 6px 10px;
+      border-radius: 4px;
+      margin-top: 6px;
+      font-size: 12.8px;
+      border: 1px solid #e2e8f0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 12.8px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      text-align: left;
+    }
+
+    th {
+      background-color: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) td {
+      background-color: var(--light-bg);
+    }
+
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 700px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .container {
+        padding: 20px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+        font-size: 11.5px;
+        line-height: 1.42;
+      }
+      .toolbar {
+        display: none !important;
+      }
+      .container {
+        max-width: 100%;
+        box-shadow: none;
+        border: none;
+        padding: 12px 16px;
+        border-radius: 0;
+      }
+      .part-banner {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        margin-top: 14px;
+      }
+      th {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .static-box {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .section-card {
+        margin-bottom: 9px;
+        padding: 9px 12px;
+      }
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <span>RRB NTPC 2026 Complete Revision Notes (Print-Ready)</span>
+    <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <div class="container">
+    <div class="doc-header">
+      <h1>RRB NTPC 2026 Complete Notes</h1>
+      <p>Part 1: Summits &amp; Conferences 2026 (Current Affairs) &nbsp;|&nbsp; Part 2: Folk Dances of India (Static GK)</p>
+      <p>Source: Vidyagram — Shubham Ma'am</p>
+    </div>
+
+    <!-- PART 1 -->
+    <div class="part-banner">
+      <h2>Part 1: Summits &amp; Conferences 2026 (Current Affairs)</h2>
+      <div class="meta">Green Signal Series 24/25 &bull; Instructor: Shubham Ma'am</div>
+    </div>
+
+    <div class="section-card">
+      <h3>1. G20 Summit 2026</h3>
+      <ul>
+        <li><strong>Dates:</strong> December 14–15, 2026</li>
+        <li><strong>Host Country &amp; Venue:</strong> USA — Miami, Florida</li>
+        <li><strong>Chair:</strong> US President Donald Trump</li>
+        <li><strong>Major Controversy / News:</strong> Donald Trump banned <strong>South Africa</strong> (President Cyril Ramaphosa) from attending the 2027 G20 meetings/summit in the US due to bilateral disputes/ego clashes. <em>Note:</em> Their overall G20 membership was <strong>not</strong> cancelled, only the invitation/participation for the US-hosted meetings.</li>
+        <li><strong>Related Fact (IDEA International):</strong> India held the chairmanship of IDEA International in 2026 (associated with Gyanesh Kumar), and the chairmanship for <strong>2027</strong> has passed to <strong>South Africa</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="section-card">
+      <h3>2. COP 31 (Climate Summit)</h3>
+      <ul>
+        <li><strong>Host:</strong> Turkey</li>
+        <li><strong>Outcome:</strong> Declared <strong>unsuccessful</strong> due to unresolved disputes regarding <strong>fossil fuels</strong> and terms/policies involving developing countries.</li>
+      </ul>
+    </div>
+
+    <div class="section-card">
+      <h3>3. World Economic Forum (WEF) Annual Meeting 2026</h3>
+      <ul>
+        <li><strong>Dates:</strong> January 19–23, 2026</li>
+        <li><strong>Venue:</strong> Davos-Klosters, Switzerland (held annually in Davos every January)</li>
+        <li><strong>Edition:</strong> <strong>56th</strong> meeting (57th meeting is scheduled for January 2027 in Davos)</li>
+        <li><strong>Theme:</strong> <em>A Spirit of Dialogue</em> (संवाद की भावना)</li>
+        <li><strong>Major Appointment News:</strong> Founder/Chairman Klaus Schwab stepped down after 5 decades (50 years). He was replaced by <strong>Christine Lagarde</strong> (a woman, previously associated with European banking).</li>
+      </ul>
+      <div class="static-box"><strong>Static GK (WEF):</strong> Established: 1971 &bull; Headquarters: Geneva, Switzerland</div>
+    </div>
+
+    <div class="section-card">
+      <h3>4. 39th African Union (AU) Summit 2026</h3>
+      <ul>
+        <li><strong>Date:</strong> February 2026</li>
+        <li><strong>Venue:</strong> Addis Ababa, Ethiopia</li>
+        <li><strong>2026 Chairman:</strong> <strong>Évariste Ndayishimiye</strong>, President of <strong>Burundi</strong></li>
+      </ul>
+      <div class="static-box"><strong>Static GK (AU):</strong> Established: July 2002 &bull; Headquarters: Addis Ababa, Ethiopia</div>
+    </div>
+
+    <div class="section-card">
+      <h3>5. India AI Impact Summit 2026</h3>
+      <ul>
+        <li><strong>Date:</strong> February 2026 &nbsp;|&nbsp; <strong>Venue:</strong> New Delhi, India</li>
+        <li><strong>Major Announcement:</strong> President of Switzerland (<strong>Guy Parmelin</strong>) announced that the next Global AI Summit (<strong>2027</strong>) will be hosted in <strong>Geneva, Switzerland</strong>.</li>
+        <li><strong>AI Summit Timeline:</strong> 2025 — Paris, France &nbsp;|&nbsp; 2026 — New Delhi, India &nbsp;|&nbsp; 2027 — Geneva, Switzerland</li>
+      </ul>
+    </div>
+
+    <div class="section-card">
+      <h3>6. 11th Raisina Dialogue 2026</h3>
+      <ul>
+        <li><strong>Date:</strong> March 2026 &nbsp;|&nbsp; <strong>Venue:</strong> New Delhi, India (inaugurated by PM Narendra Modi)</li>
+        <li><strong>Chief Guest / Keynote Speaker:</strong> <strong>Alexander Stubb</strong>, President of <strong>Finland</strong></li>
+      </ul>
+      <div class="static-box"><strong>Static GK (Finland):</strong> Nordic country &bull; Capital: Helsinki &bull; Currency: Euro</div>
+    </div>
+
+    <div class="section-card">
+      <h3>7. WTO 14th Ministerial Conference (MC14)</h3>
+      <ul>
+        <li><strong>Venue:</strong> Yaoundé, <strong>Cameroon</strong> (second WTO Ministerial Conference hosted in Africa)</li>
+        <li><strong>Chair:</strong> Luc Magloire Mbarga Atangana (Trade Minister of Cameroon)</li>
+        <li><strong>Key Fact Check from MCQs:</strong> Statements claiming the moratorium on customs duties for electronic transmissions had <em>already expired</em> were <strong>incorrect</strong>.</li>
+      </ul>
+      <div class="static-box"><strong>Static GK (WTO):</strong> Replaced GATT &bull; Established: 1995 &bull; Headquarters: Geneva, Switzerland &bull; DG: Ngozi Okonjo-Iweala (first woman DG, re-appointed in 2025 for a second term)</div>
+    </div>
+
+    <div class="section-card">
+      <h3>8. ASEAN Summits 2026 (48th &amp; 49th)</h3>
+      <ul>
+        <li><strong>Host Country:</strong> <strong>Philippines</strong> (both 2026 summits)
+          <ul>
+            <li><strong>48th Summit:</strong> May 2026 — Cebu, Philippines</li>
+            <li><strong>49th Summit:</strong> November 2026 — Manila, Philippines</li>
+          </ul>
+        </li>
+        <li><strong>Theme (2026):</strong> <em>Navigating Our Future, Together</em></li>
+        <li><strong>Related Fact:</strong> The <strong>Quad Summit</strong> also took place alongside in the Philippines.</li>
+      </ul>
+      <div class="static-box"><strong>Static GK (ASEAN):</strong> Established: 1967 (formed in Bangkok, Thailand) &bull; Headquarters: Jakarta, Indonesia</div>
+    </div>
+
+    <div class="section-card">
+      <h3>9. 79th World Health Assembly (WHA) 2026</h3>
+      <ul>
+        <li><strong>Dates:</strong> May 18–23, 2026 &nbsp;|&nbsp; <strong>Venue:</strong> Geneva, Switzerland</li>
+        <li><strong>President Elected:</strong> Dr. Víctor Atallah, Health Minister of the <strong>Dominican Republic</strong></li>
+      </ul>
+      <div class="static-box"><strong>Static GK (WHO):</strong> Established: 1948 &bull; HQ: Geneva, Switzerland &bull; DG: Tedros Adhanom Ghebreyesus &bull; Health Minister of India: J.P. Nadda</div>
+    </div>
+
+    <div class="section-card">
+      <h3>10. 23rd Shangri-La Dialogue 2026</h3>
+      <ul>
+        <li><strong>Dates:</strong> May 29–31, 2026 &nbsp;|&nbsp; <strong>Venue:</strong> Singapore (held annually)</li>
+        <li><strong>Keynote Address:</strong> Delivered by <strong>Tô Lâm</strong>, top leader of <strong>Vietnam</strong></li>
+      </ul>
+      <div class="static-box"><strong>Static GK:</strong> Originated/Established: 1958 &bull; Vietnam Capital: Hanoi &bull; Currency: Vietnamese Dong</div>
+    </div>
+
+    <div class="section-card">
+      <h3>11. 3rd India-Nordic Summit 2026</h3>
+      <ul>
+        <li><strong>Date:</strong> May 19, 2026 &nbsp;|&nbsp; <strong>Venue:</strong> <strong>Oslo, Norway</strong></li>
+        <li><strong>Key Outcome:</strong> India and the 5 Nordic countries agreed on a <em>Green Technology and Innovation Strategic Partnership</em>.</li>
+      </ul>
+      <div class="static-box"><strong>Static GK (Norway):</strong> Capital: Oslo &bull; Currency: Krone</div>
+    </div>
+
+    <div class="section-card">
+      <h3>12. 52nd G7 Summit 2026</h3>
+      <ul>
+        <li><strong>Dates:</strong> June 15–17, 2026 &nbsp;|&nbsp; <strong>Venue:</strong> Évian-les-Bains, <strong>France</strong></li>
+        <li><strong>India's Participation:</strong> India is <strong>not</strong> a permanent G7 member (it was G8 until Russia was expelled in 2014 over Crimea). This was India's <strong>13th overall participation</strong> and <strong>7th consecutive participation</strong>.</li>
+        <li><strong>G7 Host Timeline:</strong> 2025 — Canada &nbsp;|&nbsp; 2026 — France &nbsp;|&nbsp; 2027 — USA</li>
+      </ul>
+    </div>
+
+    <div class="section-card">
+      <h3>13. 11th Governing Council Meeting of NITI Aayog 2026</h3>
+      <ul>
+        <li><strong>Date:</strong> June 2026 &nbsp;|&nbsp; <strong>Venue:</strong> New Delhi (chaired by PM Narendra Modi)</li>
+        <li><strong>Theme:</strong> <em>Inclusive Human Development for Viksit Bharat @2047</em> (explicitly corrected in class from just "Viksit Bharat @47").</li>
+      </ul>
+      <div class="static-box"><strong>Static GK &amp; Appointments (NITI Aayog):</strong> Replaced Planning Commission &bull; Est.: 2015 &bull; HQ: New Delhi &bull; CEO: Anurag Jain (replaced Nidhi Chhibber) &bull; Vice Chairman: Ashok Lahiri (replaced Suman Bery)</div>
+    </div>
+
+    <div class="section-card">
+      <h3>14. NATO Summit 2026</h3>
+      <ul>
+        <li><strong>Dates:</strong> July 7–8, 2026 &nbsp;|&nbsp; <strong>Venue:</strong> Beştepe Presidential Complex, <strong>Ankara, Turkey</strong></li>
+        <li><strong>Key Fact:</strong> <strong>Second</strong> NATO summit hosted by Turkey. The <strong>first</strong> (2004) was held in <strong>Istanbul</strong>.</li>
+      </ul>
+      <div class="static-box"><strong>Static GK (NATO):</strong> North Atlantic Treaty Organization &bull; Established: 1949 &bull; Headquarters: Brussels, Belgium</div>
+    </div>
+
+    <div class="section-card">
+      <h3>15. 16th India-Japan Annual Summit 2026</h3>
+      <ul>
+        <li><strong>Venue:</strong> New Delhi, India</li>
+        <li><strong>Japanese Prime Minister:</strong> <strong>Sanae Takaichi</strong> (attended with PM Narendra Modi; also inaugurated the Shinzo Abe Corridor in Varanasi).</li>
+      </ul>
+    </div>
+
+    <div class="section-card">
+      <h3>16. 26th SCO Council of Heads of State Meeting 2026</h3>
+      <ul>
+        <li><strong>Date:</strong> September 1, 2026 &nbsp;|&nbsp; <strong>Venue:</strong> Bishkek, Kyrgyzstan</li>
+        <li><strong>2026–27 Chairmanship Passed To:</strong> <strong>Pakistan</strong></li>
+      </ul>
+    </div>
+
+    <div class="section-card">
+      <h3>17. 18th BRICS Summit 2026</h3>
+      <ul>
+        <li><strong>Dates:</strong> September 12–13, 2026 &nbsp;|&nbsp; <strong>Venue:</strong> Bharat Mandapam, New Delhi, India</li>
+        <li><strong>India's Chairmanship Count:</strong> <strong>4th</strong> time chairing BRICS</li>
+        <li><strong>Years Hosted by India:</strong> <strong>2012, 2016, 2021, and 2026</strong></li>
+      </ul>
+    </div>
+
+    <div class="section-card">
+      <h3>18. Other Major 2026 Conferences &amp; Host Cities</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Conference / Summit</th>
+            <th>Host City / Venue</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>CBD COP 17</strong> (Biodiversity)</td>
+            <td>Yerevan, Armenia</td>
+          </tr>
+          <tr>
+            <td><strong>11th Our Ocean Conference</strong></td>
+            <td>Mombasa, Kenya</td>
+          </tr>
+          <tr>
+            <td><strong>13th World Urban Forum</strong></td>
+            <td>Baku, Azerbaijan</td>
+          </tr>
+          <tr>
+            <td><strong>152nd IPU Assembly</strong></td>
+            <td>Istanbul, Turkey</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-card">
+      <h3>19. IMF &amp; World Bank Group Annual Meetings 2026</h3>
+      <ul>
+        <li><strong>Date:</strong> October 2026 &nbsp;|&nbsp; <strong>Venue:</strong> <strong>Bangkok, Thailand</strong></li>
+        <li><strong>Rule:</strong> Two consecutive annual meetings are held at the headquarters in <strong>Washington, D.C.</strong>, and the third is hosted in a member country.</li>
+      </ul>
+    </div>
+
+    <div class="section-card">
+      <h3>20. CHOGM 2026 (Commonwealth Heads of Government Meeting)</h3>
+      <ul>
+        <li><strong>Dates:</strong> November 1–4, 2026 &nbsp;|&nbsp; <strong>Venue:</strong> St. John's, <strong>Antigua and Barbuda</strong></li>
+        <li><strong>Theme:</strong> <em>Accelerating Partnerships and Investment for a Prosperous Commonwealth</em></li>
+      </ul>
+    </div>
+
+    <div class="section-card">
+      <h3>21. 9th Assembly of International Solar Alliance (ISA) 2026</h3>
+      <ul>
+        <li><strong>Dates:</strong> November 2–5, 2026 &nbsp;|&nbsp; <strong>Venue:</strong> New Delhi, India</li>
+        <li><strong>Presidency:</strong> India re-elected as President for the <strong>3rd consecutive term</strong> (overall 9th assembly).</li>
+      </ul>
+      <div class="static-box"><strong>Static GK (ISA):</strong> Established: 2015 (India &amp; France initiative) &bull; HQ: Gurugram, Haryana (India) &bull; DG: Ashish Khanna</div>
+    </div>
+
+    <!-- PART 2 -->
+    <div class="page-break"></div>
+    <div class="part-banner">
+      <h2>Part 2: Folk Dances of India (Static GK)</h2>
+      <div class="meta">Green Signal Series 04 &bull; Instructor: Shubham Ma'am</div>
+    </div>
+
+    <div class="section-card">
+      <h3>1. Key Characteristics of Folk Dances</h3>
+      <ul>
+        <li>Unlike <strong>Classical Dances</strong> (which follow strict rules and are limited to specific states), <strong>Folk Dances</strong> have <strong>no strict rules or formal training</strong> required.</li>
+        <li>Performed across <strong>all states of India</strong> (often multiple dances per state).</li>
+        <li><strong>Occasions:</strong> Harvest festivals, weddings, childbirth, celebrations, and regional festivals.</li>
+        <li><strong>Attire:</strong> Some folk dances have fixed traditional attire/costumes.</li>
+      </ul>
+    </div>
+
+    <div class="section-card">
+      <h3>2. Punjab</h3>
+      <ul>
+        <li><strong>Bhangra:</strong> Male-dominated group dance (traditionally ~5 men with a <em>dhol</em> player and singer reciting <em>boliyan</em>).</li>
+        <li><strong>Giddha:</strong> Female counterpart to Bhangra. Performed in groups without major musical instruments (rhythm created by <strong>clapping</strong>). Women recite <em>boliyan</em> covering social issues, daily life, and playful teasing. Attire includes bright salwar suits and heavy jewelry.</li>
+        <li><strong>Jago:</strong> Performed during weddings (mostly by the groom's side), staying awake all night dancing around the neighborhood.</li>
+        <li><strong>Suggi:</strong> Another popular dance of Punjab.</li>
+      </ul>
+    </div>
+
+    <div class="section-card">
+      <h3>3. Gujarat &amp; Rajasthan</h3>
+      <ul>
+        <li><strong>Dandiya Raas (Gujarat &amp; Rajasthan / Western India):</strong> Represents a <strong>mock fight between Goddess Durga and Mahishasura</strong> (victory of good over evil), performed during <strong>Navratri</strong>. Colorful sticks (<em>dandiyas</em>) symbolize swords; also called the <strong>Sword Dance</strong>.</li>
+        <li><strong>Garba (Gujarat):</strong> Performed during Navratri.</li>
+        <li><strong>Ghoomar (Rajasthan):</strong> Known for graceful hand movements and spinning.</li>
+        <li><strong>Kalbelia (Rajasthan):</strong> Famous <strong>Snake Dance</strong> performed by the <em>Sapera</em> (snake-charmer) community. Body movements mimic a snake. Included in <strong>UNESCO's Intangible Cultural Heritage List</strong>.</li>
+        <li><strong>Kachhi Ghodi (Rajasthan):</strong> Commercial/business-oriented dance performed mainly in the <strong>Shekhawati</strong> region.</li>
+        <li><strong>Rathwa ni Gher (Gujarat):</strong> Tribal dance performed by the <strong>Rathwa tribe</strong> during <strong>Holi</strong> (also called <em>Holi Dance</em>). Regions: Chhota Udaipur, Vadodara, and Panchmahal.</li>
+        <li><strong>Siddi Dhamal (Gujarat):</strong> Performed by the <strong>Siddi (Habshi)</strong> community, descendants of people originally from <strong>South Africa</strong> (also found in pockets of Karnataka, Goa, and Maharashtra).</li>
+      </ul>
+    </div>
+
+    <div class="grid-2">
+      <div class="section-card">
+        <h3>4. Goa</h3>
+        <ul>
+          <li><strong>Tarangmel:</strong> Performed during <strong>Holi</strong> (March).</li>
+          <li><strong>Dhalo:</strong> Traditional folk dance of Goa.</li>
+        </ul>
+      </div>
+
+      <div class="section-card">
+        <h3>5. Bihar</h3>
+        <ul>
+          <li><strong>Jat-Jatin:</strong> Performed by married couples representing both <strong>love and playful quarrels</strong> of daily married life (<em>Jat</em> = male character, <em>Jatin</em> = female character).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <h3>6. Haryana</h3>
+      <ul>
+        <li><strong>Saang / Swang:</strong> Ritualistic open-theater folk dance/drama reflecting local culture. Combines <strong>singing (high pitch), dancing, drama, and mimicry</strong>. Men traditionally dress in female attire to play women's roles.</li>
+      </ul>
+    </div>
+
+    <div class="section-card">
+      <h3>7. Uttar Pradesh &amp; Manipur (Raas Leela)</h3>
+      <ul>
+        <li><strong>Raas Leela:</strong> Depicts the love stories of <strong>Radha and Krishna</strong>. Closely associated with Uttar Pradesh (and also forms part of the classical <strong>Manipuri</strong> tradition).</li>
+        <li><em>Related Classical Dance Fact:</em> <strong>Sattriya</strong> (Assam) was started by <strong>Srimanta Sankardev</strong>, associated with the Vaishnava sect and themes of Radha-Krishna.</li>
+      </ul>
+    </div>
+
+    <div class="section-card">
+      <h3>8. Uttarakhand</h3>
+      <ul>
+        <li><strong>Jagar:</strong> Associated with staying awake at night (<em>jagna</em>). Prominent in both <strong>Garhwal</strong> and <strong>Kumaon</strong> regions. Instruments used: <strong>Dhol, Damru, and Hudka</strong>.</li>
+        <li><strong>Other Famous Dances:</strong> <strong>Chholiya</strong> and <strong>Pandav Nritya</strong>.</li>
+        <li><em>Current Affairs Mention:</em> Dhal Singh appointed as the new Governor of Uttarakhand (Oct/Nov 2026).</li>
+      </ul>
+    </div>
+
+    <div class="section-card">
+      <h3>9. Himachal Pradesh</h3>
+      <ul>
+        <li><strong>Kullu Nati:</strong> Entered the <strong>Guinness Book of World Records (2015)</strong> for the largest number of simultaneous dancers at a single venue (9,000+ dancers). Performed during the <strong>Kullu Dussehra</strong> international festival. <em>(Current Affairs: Kullu Dussehra was also observed at Canada's Parliament Hill, attended virtually by HP CM Sukhvinder Singh Sukhu).</em></li>
+        <li><strong>Chharba:</strong> Another folk dance of Himachal Pradesh.</li>
+      </ul>
+    </div>
+
+    <div class="grid-2">
+      <div class="section-card">
+        <h3>10. Jammu &amp; Kashmir</h3>
+        <ul>
+          <li><strong>Dumhal:</strong> Performed by men of the <strong>Wattal tribe</strong> in Kashmir.</li>
+          <li><strong>Rouf:</strong> Performed in groups by women.</li>
+          <li><strong>Other Dances:</strong> <strong>Hikat</strong> and <strong>Kud</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="section-card">
+        <h3>11. Sikkim</h3>
+        <ul>
+          <li><strong>Singhi Chham</strong></li>
+          <li><strong>Maruni</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <h3>12. Madhya Pradesh</h3>
+      <ul>
+        <li><strong>Jawara:</strong> Regional <strong>harvest dance</strong> of the <strong>Bundelkhand</strong> region symbolizing joy and prosperity. Dancers balance baskets filled with harvested grain/rice on their heads.</li>
+        <li><strong>Matki:</strong> Balancing dance where women balance water pots (<em>matkas</em>) on their heads.</li>
+      </ul>
+    </div>
+
+    <div class="section-card">
+      <h3>13. Chhattisgarh</h3>
+      <ul>
+        <li><strong>Gaur Maria:</strong> Performed in the <strong>Bastar</strong> region.</li>
+        <li><strong>Saila:</strong> Performed by tribal communities including <strong>Gond, Baiga, and Yaduvanshi</strong> (also seen in adjoining MP regions).</li>
+        <li><strong>Raut Nacha:</strong> Performed by the <strong>Yaduvanshi</strong> community around <strong>Diwali</strong> in devotion to <strong>Lord Krishna</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="section-card">
+      <h3>14. Chhau Dance (Semi-Classical / War Dance)</h3>
+      <ul>
+        <li><strong>Status:</strong>
+          <ul>
+            <li><strong>Sangeet Natak Akademi</strong> recognizes <strong>8 classical dances</strong> and designates <strong>Chhau</strong> as a <strong>semi-classical dance</strong>.</li>
+            <li><strong>Ministry of Culture</strong> recognizes <strong>9 classical dances</strong> (counting Chhau as a full classical dance).</li>
+          </ul>
+        </li>
+        <li><strong>Nature:</strong> <strong>War dance</strong> involving weapons/spears and masks. Added to <strong>UNESCO's Intangible Cultural Heritage List in 2010</strong>.</li>
+        <li><strong>Origin:</strong> <strong>Jharkhand</strong> (if all three states are listed in an exam question about origin, select Jharkhand).</li>
+      </ul>
+      <table>
+        <thead>
+          <tr>
+            <th>State</th>
+            <th>Name of Chhau</th>
+            <th>Mask Usage</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Odisha</strong></td>
+            <td>Mayurbhanj Chhau</td>
+            <td><strong>No masks</strong> used</td>
+          </tr>
+          <tr>
+            <td><strong>West Bengal</strong></td>
+            <td>Purulia Chhau</td>
+            <td>Masks used</td>
+          </tr>
+          <tr>
+            <td><strong>Jharkhand</strong></td>
+            <td>Seraikela Chhau</td>
+            <td>Masks used</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2">
+      <div class="section-card">
+        <h3>15. Odisha</h3>
+        <ul>
+          <li><strong>Dalkhai / Sambalpuri (Rangabati):</strong> Energetic folk dance performed in the <strong>Sambalpur</strong> and <strong>Kosal</strong> regions, wearing traditional Sambalpuri attire.</li>
+        </ul>
+      </div>
+
+      <div class="section-card">
+        <h3>16. Maharashtra</h3>
+        <ul>
+          <li><strong>Koli:</strong> Performed by men of the <strong>Koli fishermen community</strong>. Depicts fishing activities like <strong>rowing boats and casting nets</strong>. Performers typically wear white attire.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <h3>17. Karnataka</h3>
+      <ul>
+        <li><strong>Yakshagana:</strong> Traditional folk theater combining <strong>drama and dance</strong>. Depicts stories from the <strong>Ramayana and Mahabharata</strong> with bright attire, crowns, and expressive eyes. <em>(Note: It is a folk dance, <strong>not</strong> a classical dance).</em></li>
+        <li><strong>Dollu Kunitha:</strong> Energetic drum dance performed by 10–16 artists, dedicated to <strong>Lord Shiva</strong> (in the form of <strong>Beereshwara / Beerlingeshwara</strong>).</li>
+        <li><strong>Pata Kunitha:</strong> Famous in the <strong>Mysuru</strong> region.</li>
+      </ul>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Polity Lecture 03 - Sequential Interactive Quiz (Q1–Q38)</title>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --accent: #2b6cb0;
+      --success: #2f855a;
+      --success-bg: #f0fff4;
+      --danger: #c53030;
+      --danger-bg: #fff5f5;
+      --bg: #edf2f7;
+      --card: #ffffff;
+      --border: #cbd5e0;
+      --text: #1a202c;
+      --muted: #4a5568;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 16px;
+    }
+
+    .app {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 16px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 18px;
+    }
+    .subtitle {
+      font-size: 12px;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    .stats-bar {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .badge {
+      background: rgba(255,255,255,0.15);
+      padding: 5px 10px;
+      border-radius: 5px;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 6px;
+      background: #e2e8f0;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .content {
+      padding: 22px 24px;
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .q-text {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.45;
+      margin-bottom: 16px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      text-align: left;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 7px;
+      background: #fff;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      color: var(--text);
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #ebf8ff;
+    }
+    .opt-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #22543d;
+      font-weight: 600;
+    }
+    .opt-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: #742a2a;
+    }
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .explanation {
+      margin-top: 16px;
+      padding: 12px 15px;
+      background: #fffaf0;
+      border-left: 4px solid #dd6b20;
+      border-radius: 0 6px 6px 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      display: none;
+    }
+    .explanation strong { color: #9c4221; }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid #e2e8f0;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 9px 18px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn:hover:not(:disabled) { background: var(--primary); }
+    .btn:disabled { background: #a0aec0; cursor: not-allowed; }
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+    .btn-secondary:hover:not(:disabled) { background: #cbd5e0; }
+
+    .jump-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .jump-wrap input {
+      width: 56px;
+      padding: 5px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      text-align: center;
+    }
+
+    .result-box {
+      display: none;
+      text-align: center;
+      padding: 20px 10px;
+    }
+    .score-big {
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 10px 0;
+    }
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 18px 0;
+    }
+    .score-card {
+      background: #f7fafc;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 12px;
+    }
+    .score-card div:first-child { font-size: 12px; color: var(--muted); }
+    .score-card div:last-child { font-size: 20px; font-weight: 700; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1>Polity Lecture 03 – Sequential Quiz</h1>
+        <div class="subtitle">RRB NTPC PYQ Series | All 38 Questions (Part I, Part II, Local Bodies &amp; Cooperatives)</div>
+      </div>
+      <div class="stats-bar">
+        <div class="badge" id="timer">00:00</div>
+        <div class="badge" id="score-badge">Score: 0 / 0</div>
+      </div>
+    </header>
+
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <div class="content" id="quiz-view">
+      <div class="q-meta">
+        <span id="q-topic">Part 1: Union &amp; Its Territory</span>
+        <span id="q-counter">Question 1 of 38</span>
+      </div>
+      <div class="q-text" id="q-text"></div>
+      <div class="options" id="options"></div>
+      <div class="explanation" id="explanation"></div>
+
+      <div class="controls">
+        <button class="btn btn-secondary" id="prev-btn" onclick="prevQuestion()">Previous</button>
+        <div class="jump-wrap">
+          <span>Go to Q:</span>
+          <input type="number" id="jump-input" min="1" max="38" value="1" />
+          <button class="btn btn-secondary" style="padding:5px 10px;font-size:12px;" onclick="jumpTo()">Go</button>
+        </div>
+        <button class="btn" id="next-btn" onclick="nextQuestion()">Next</button>
+      </div>
+    </div>
+
+    <div class="content result-box" id="result-view">
+      <h2>Quiz Completed!</h2>
+      <div class="score-big" id="final-score">0 / 38</div>
+      <div class="score-grid">
+        <div class="score-card">
+          <div>Correct</div>
+          <div style="color:var(--success);" id="res-correct">0</div>
+        </div>
+        <div class="score-card">
+          <div>Wrong</div>
+          <div style="color:var(--danger);" id="res-wrong">0</div>
+        </div>
+        <div class="score-card">
+          <div>Time Taken</div>
+          <div id="res-time">00:00</div>
+        </div>
+      </div>
+      <button class="btn" onclick="restartQuiz()">Restart Quiz</button>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      // PART 1: UNION & ITS TERRITORY (Q1–Q6)
+      {
+        topic: "Part 1: Union & Its Territory (Part I, Arts. 1–4)",
+        q: "1. Which Article of the Constitution empowers Parliament to form new States or alter their boundaries?",
+        opts: [
+          "Article 1",
+          "Article 2",
+          "Article 3",
+          "Article 4"
+        ],
+        ans: 2,
+        exp: "Article 3 deals with formation of new states, altering area/boundaries, or changing names of existing states (e.g., UP→Uttarakhand in 2000, Andhra→Telangana in 2014). Article 2 is for admitting new territories not yet part of India."
+      },
+      {
+        topic: "Part 1: Union & Its Territory (Part I, Arts. 1–4)",
+        q: "2. What type of majority is required to pass laws under Articles 2 and 3 as per Article 4(2)?",
+        opts: [
+          "Special Majority under Article 368",
+          "Simple Majority (not treated as an amendment under Art. 368)",
+          "Special Majority + ratification by half the States",
+          "Two-thirds majority of total membership"
+        ],
+        ans: 1,
+        exp: "Article 4(2) states that laws made under Articles 2 and 3 are passed by a Simple Majority and are NOT considered constitutional amendments under Article 368."
+      },
+      {
+        topic: "Part 1: Union & Its Territory (Part I, Arts. 1–4)",
+        q: "3. Which provisions are covered under Article 4 of the Constitution of India?",
+        opts: [
+          "Emergency provisions",
+          "Fundamental Rights",
+          "Laws for reorganization of States (changes to Schedule 1 & Schedule 4)",
+          "Directive Principles of State Policy"
+        ],
+        ans: 2,
+        exp: "Article 4 covers consequential changes to the 1st Schedule (names/territories) and 4th Schedule (Rajya Sabha seat allocation) when states are reorganized. Emergency is Part XVIII; FRs are Part III."
+      },
+      {
+        topic: "Part 1: Union & Its Territory (Part I, Arts. 1–4)",
+        q: "4. Which Union Territory was added to India by the 14th Constitutional Amendment Act, 1962?",
+        opts: [
+          "Goa, Daman & Diu",
+          "Dadra & Nagar Haveli",
+          "Lakshadweep",
+          "Puducherry"
+        ],
+        ans: 3,
+        exp: "Trick around 12th: 10th = Dadra & Nagar Haveli; 12th = Goa, Daman & Diu (Portuguese, Operation Vijay 1961); 14th (1962) = Puducherry (French). Goa got full statehood via the 56th Amendment (1987)."
+      },
+      {
+        topic: "Part 1: Union & Its Territory (Part I, Arts. 1–4)",
+        q: "5. Article 1 of the Constitution classifies Indian territory into how many distinct categories?",
+        opts: [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        ans: 1,
+        exp: "3 categories: (1) States, (2) Union Territories, and (3) Territories that may be acquired in future. India is an 'Indestructible Union of Destructible States'."
+      },
+      {
+        topic: "Part 1: Union & Its Territory (Part I, Arts. 1–4)",
+        q: "6. The Land Boundary Agreement with Bangladesh was constitutionalized through which Amendment?",
+        opts: [
+          "97th Amendment",
+          "99th Amendment",
+          "100th Amendment",
+          "101st Amendment"
+        ],
+        ans: 2,
+        exp: "100th Amendment Act (exchanged enclaves with Bangladesh). As held in the Berubari Union Case (1960), ceding Indian territory requires a Constitutional Amendment (e.g., 9th Amend for Nehru–Noon Agreement). 97th = Cooperatives; 101st = GST."
+      },
+
+      // PART 2: CITIZENSHIP (Q7–Q21)
+      {
+        topic: "Part 2: Citizenship (Part II, Arts. 5–11)",
+        q: "7. Which Articles deal with citizenship at the time of the commencement of the Constitution (26 Jan 1950)?",
+        opts: [
+          "Articles 1–4",
+          "Articles 5–11",
+          "Articles 12–18",
+          "Articles 19–22"
+        ],
+        ans: 1,
+        exp: "Articles 5–11 (Part II) cover citizenship at commencement. Post-26 Jan 1950 citizenship is governed by the Citizenship Act, 1955."
+      },
+      {
+        topic: "Part 2: Citizenship (Part II, Arts. 5–11)",
+        q: "8. What happens when an Indian citizen voluntarily renounces their citizenship?",
+        opts: [
+          "They automatically become a foreign diplomat",
+          "They lose their Indian citizenship",
+          "They retain dual citizenship",
+          "Nothing changes"
+        ],
+        ans: 1,
+        exp: "They lose their Indian citizenship because India follows Single Citizenship (borrowed from the UK)."
+      },
+      {
+        topic: "Part 2: Citizenship (Part II, Arts. 5–11)",
+        q: "9. Where can Persons of Indian Origin (PIOs) living abroad apply for Indian citizenship under Article 8?",
+        opts: [
+          "Only in New Delhi",
+          "At the Supreme Court of India",
+          "At the Indian Embassy/Consulate in the country where they reside",
+          "At any State High Court"
+        ],
+        ans: 2,
+        exp: "Under Article 8, PIOs living outside India (other than Pakistan) can register at the Indian Embassy/Consulate in the country where they reside."
+      },
+      {
+        topic: "Part 2: Citizenship (Part II, Arts. 5–11)",
+        q: "10. Which Article empowers Parliament to make laws relating to acquisition and termination of Indian citizenship?",
+        opts: [
+          "Article 9",
+          "Article 10",
+          "Article 11",
+          "Article 12"
+        ],
+        ans: 2,
+        exp: "Article 11 empowers ONLY Parliament to make laws on citizenship (Union List, 7th Schedule). Article 12 defines 'State'."
+      },
+      {
+        topic: "Part 2: Citizenship (Part II, Arts. 5–11)",
+        q: "11. Under Article 5, which of the following is NOT required to be considered a citizen at commencement?",
+        opts: [
+          "Domicile in India",
+          "Born in India",
+          "At least one parent born in India",
+          "Holding an Indian passport"
+        ],
+        ans: 3,
+        exp: "Holding an Indian passport is NOT a requirement under Article 5."
+      },
+      {
+        topic: "Part 2: Citizenship (Part II, Arts. 5–11)",
+        q: "12. A person who migrated from Pakistan after 19 July 1948 could become an Indian citizen under Article 6 only if:",
+        opts: [
+          "They were born in India before 1947",
+          "They were registered by an officer of the Dominion of India",
+          "They took an oath of allegiance in Parliament",
+          "They held property in Delhi"
+        ],
+        ans: 1,
+        exp: "Cut-off date under Article 6 is 19 July 1948. Migrants arriving after this date needed registration/permit from an officer appointed by the Government of the Dominion of India."
+      },
+      {
+        topic: "Part 2: Citizenship (Part II, Arts. 5–11)",
+        q: "13. Article 6 of the Constitution deals with persons who migrated to India from:",
+        opts: [
+          "Sri Lanka",
+          "Nepal",
+          "Pakistan",
+          "Myanmar"
+        ],
+        ans: 2,
+        exp: "Article 6 deals with migrants from Pakistan to India. Article 7 deals with migrants from India to Pakistan who later returned (cut-off: 1 March 1947)."
+      },
+      {
+        topic: "Part 2: Citizenship (Part II, Arts. 5–11)",
+        q: "14. Which Article states that a person who voluntarily acquired foreign citizenship shall not be considered a citizen of India at commencement?",
+        opts: [
+          "Article 7",
+          "Article 8",
+          "Article 9",
+          "Article 10"
+        ],
+        ans: 2,
+        exp: "Article 9 ends Indian citizenship if a person voluntarily acquires the citizenship of any foreign state."
+      },
+      {
+        topic: "Part 2: Citizenship Act, 1955 & Amendments",
+        q: "15. Which principle of citizenship did India follow more strictly after the 1987 & 2003 Amendments?",
+        opts: [
+          "Jus Soli (by soil)",
+          "Jus Sanguinis (by blood/descent)",
+          "Dual Citizenship",
+          "Global Citizenship"
+        ],
+        ans: 1,
+        exp: "India shifted from Jus Soli (soil) to Jus Sanguinis (blood) in 1987. The 2003 Amendment made it stricter: one parent must be Indian and the other must NOT be an illegal migrant."
+      },
+      {
+        topic: "Part 2: Citizenship Act, 1955 & Amendments",
+        q: "16. According to the Citizenship Act, how many years must a foreigner ordinarily reside in India to apply by Naturalization?",
+        opts: [
+          "5 years",
+          "7 years",
+          "10 years",
+          "12 years"
+        ],
+        ans: 3,
+        exp: "Naturalization (Sec. 6) requires 12 years (11 yrs + 1 yr continuous immediately preceding application within 14 yrs). Registration (Sec. 5) for Indian origin requires 7 years."
+      },
+      {
+        topic: "Part 2: Citizenship Act, 1955 & Amendments",
+        q: "17. Which agreement is linked to the Citizenship Amendment Act of 1985 (Section 6A)?",
+        opts: [
+          "Shimla Agreement",
+          "Assam Accord",
+          "Tashkent Agreement",
+          "Panchsheel Agreement"
+        ],
+        ans: 1,
+        exp: "Section 6A was added to implement the Assam Accord (cut-off: before 1 Mar 1966 legal; 1966–1971 must prove; after 1971 illegal migrant), forming the basis for NRC."
+      },
+      {
+        topic: "Part 2: Citizenship Act, 1955 & Amendments",
+        q: "18. How many religious communities are covered under the Citizenship Amendment Act (CAA), 2019 (Section 6B)?",
+        opts: [
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        ans: 2,
+        exp: "6 communities (Hindu, Sikh, Buddhist, Jain, Parsi, Christian — Muslims NOT included) from 3 countries (Pakistan, Afghanistan, Bangladesh)."
+      },
+      {
+        topic: "Part 2: Citizenship Act, 1955 & Amendments",
+        q: "19. What was the cut-off date for migrants to be eligible under CAA 2019?",
+        opts: [
+          "15 August 1947",
+          "26 January 1950",
+          "31 December 2014",
+          "31 December 2019"
+        ],
+        ans: 2,
+        exp: "Migrants from the 6 specified communities who entered India on or before 31 December 2014 are eligible for fast-track naturalization (5–6 years instead of 11–12 years). Passport/Visa not required."
+      },
+      {
+        topic: "Part 2: Citizenship Act, 1955 & Amendments",
+        q: "20. What was the main change introduced by the 2015 Amendment of the Citizenship Act?",
+        opts: [
+          "Allowed dual citizenship",
+          "Merged PIO card with OCI card",
+          "Reduced naturalization to 3 years",
+          "Abolished citizenship by descent"
+        ],
+        ans: 1,
+        exp: "The 2015 Amendment merged the Person of Indian Origin (PIO) card with the Overseas Citizen of India (OCI) card. OCI holders cannot buy agricultural land, vote, or contest elections."
+      },
+      {
+        topic: "Part 2: Citizenship Act, 1955 & Amendments",
+        q: "21. If the Government of India revokes an individual's citizenship for fraud or acting against the interest of the country, which Section empowers it?",
+        opts: [
+          "Section 8 (Renunciation)",
+          "Section 9 (Termination)",
+          "Section 10 (Deprivation)",
+          "Section 6A (Assam Accord)"
+        ],
+        ans: 2,
+        exp: "3 ways to lose citizenship: Sec. 8 = Renunciation (voluntary), Sec. 9 = Termination (acquiring foreign citizenship), Sec. 10 = Deprivation (fraud, disloyalty, acting against India)."
+      },
+
+      // PART 3: LOCAL BODIES (Q22–Q38)
+      {
+        topic: "Part 3: Local Bodies (Panchayats & Municipalities)",
+        q: "22. Prior to 1992, what was the status of local governments in India?",
+        opts: [
+          "Mandatory Constitutional status",
+          "Statutory status under State Law",
+          "Under direct control of the President",
+          "Part of the Union List"
+        ],
+        ans: 1,
+        exp: "Before the 73rd & 74th Amendments (1992), local bodies had statutory status under State law (Art. 40 DPSP was non-binding). First adopted on 2 Oct 1959 in Nagaur, Rajasthan."
+      },
+      {
+        topic: "Part 3: Local Bodies (Panchayats & Municipalities)",
+        q: "23. When did the Balwant Rai Mehta Committee submit its report recommending 3-tier Panchayati Raj?",
+        opts: [
+          "1953",
+          "1957",
+          "1977",
+          "1986"
+        ],
+        ans: 1,
+        exp: "Balwant Rai Mehta Committee (1957) recommended 3-tier Panchayati Raj. Ashok Mehta Committee (1977) recommended 2-tier."
+      },
+      {
+        topic: "Part 3: Local Bodies (Panchayats & Municipalities)",
+        q: "24. Following the 73rd Amendment (1992), how frequently is the Gram Sabha expected to meet in a year?",
+        opts: [
+          "Once a year",
+          "At least twice a year",
+          "Four times a year",
+          "Every month"
+        ],
+        ans: 1,
+        exp: "Gram Sabha (Article 243A — A for Assembly/Sabha) is expected to meet at least twice a year."
+      },
+      {
+        topic: "Part 3: Local Bodies (Panchayats & Municipalities)",
+        q: "25. Which correctly represents the 3 tiers of the Panchayati Raj system in India?",
+        opts: [
+          "Gram Panchayat, Block/Panchayat Samiti, Zila Parishad",
+          "Nagar Panchayat, Municipal Council, Municipal Corporation",
+          "Gram Sabha, Cantonment Board, Zila Parishad",
+          "Village Court, Taluka Office, District Magistrate"
+        ],
+        ans: 0,
+        exp: "Under Article 243B: Gram Panchayat (village/grassroots), Block/Panchayat Samiti (intermediate), and Zila Parishad (district)."
+      },
+      {
+        topic: "Part 3: Local Bodies (Panchayats & Municipalities)",
+        q: "26. What is the minimum age to contest in Panchayat elections according to Article 243F?",
+        opts: [
+          "18 years",
+          "21 years",
+          "25 years",
+          "30 years"
+        ],
+        ans: 1,
+        exp: "Minimum age is 21 years under Article 243F (F = Fail / Disqualification)."
+      },
+      {
+        topic: "Part 3: Local Bodies (Panchayats & Municipalities)",
+        q: "27. How are the 1/3rd seats reserved for women distributed in local bodies?",
+        opts: [
+          "Only 1/3rd of general seats",
+          "1/3rd of ALL seats including reserved SC/ST/OBC seats",
+          "Only for leadership positions",
+          "Only in rural Panchayats"
+        ],
+        ans: 1,
+        exp: "1/3rd of ALL seats (including SC/ST/OBC reserved seats) are reserved for women under Article 243D (Panchayats) and Article 243T (Municipalities)."
+      },
+      {
+        topic: "Part 3: Local Bodies (Panchayats & Municipalities)",
+        q: "28. The 11th Schedule of the Constitution (29 functional items) is intended for which level of government?",
+        opts: [
+          "Union Government",
+          "State Governments",
+          "Panchayats (Rural Local Bodies)",
+          "Municipalities (Urban Local Bodies)"
+        ],
+        ans: 2,
+        exp: "11th Schedule (73rd Amend, 1992) = Panchayats (29 items). 12th Schedule (74th Amend, 1992) = Municipalities (18 items)."
+      },
+      {
+        topic: "Part 3: Local Bodies (Panchayats & Municipalities)",
+        q: "29. Which feature ensures continuous functioning if a Panchayat or Municipality is dissolved prematurely?",
+        opts: [
+          "Central Government takes over permanently",
+          "Creation of Lok Adalats",
+          "New elections must be held within 6 months",
+          "Direct funding from RBI"
+        ],
+        ans: 2,
+        exp: "Elections must be held within 6 months of premature dissolution. The newly constituted body serves only for the remainder of the term (unless less than 6 months remained)."
+      },
+      {
+        topic: "Part 3: Local Bodies (Panchayats & Municipalities)",
+        q: "30. When were the Municipal Corporations of Calcutta and Bombay established?",
+        opts: [
+          "1688",
+          "1726",
+          "1872",
+          "1950"
+        ],
+        ans: 1,
+        exp: "Calcutta & Bombay Municipal Corporations were established in 1726 (Charter by King George I). The first Municipal Corporation in India was Madras in 1688."
+      },
+      {
+        topic: "Part 3: Local Bodies (Panchayats & Municipalities)",
+        q: "31. What is the primary function of a Notified Area Committee in India?",
+        opts: [
+          "Overseeing military cantonments",
+          "Managing fast-developing / industrial towns",
+          "Handling major seaports",
+          "Conducting state elections"
+        ],
+        ans: 1,
+        exp: "Notified Area Committees manage fast-developing/industrial towns. Cantonment Boards handle military areas with civilian populations; Port Trusts handle port cities."
+      },
+      {
+        topic: "Part 3: Local Bodies (Panchayats & Municipalities)",
+        q: "32. Who among the following is known as the 'Father of Local Self-Government' in India?",
+        opts: [
+          "Lord Mayo",
+          "Lord Ripon",
+          "Lord Curzon",
+          "Lord Dalhousie"
+        ],
+        ans: 1,
+        exp: "Lord Ripon is known as the Father of Local Self-Government in India."
+      },
+      {
+        topic: "Part 3: Local Bodies (Panchayats & Municipalities)",
+        q: "33. Who is responsible for implementing decisions made by Municipal Corporations, Councils, and Standing Committees?",
+        opts: [
+          "The Mayor",
+          "The Municipal Commissioner",
+          "The Governor",
+          "The Chief Election Commissioner"
+        ],
+        ans: 1,
+        exp: "The Mayor (Mahapaur) is the political head; the Municipal Commissioner is the executive head responsible for implementing decisions."
+      },
+      {
+        topic: "Part 3: Local Bodies (Panchayats & Municipalities)",
+        q: "34. Formation of Ward Committees in Municipalities is provided under which Article?",
+        opts: [
+          "Article 243Q",
+          "Article 243S",
+          "Article 243T",
+          "Article 243W"
+        ],
+        ans: 1,
+        exp: "Article 243S (S = Samiti / Ward Committee). 243T = Reservation; 243W = Powers & Responsibilities."
+      },
+      {
+        topic: "Part 3: Local Bodies (Panchayats & Municipalities)",
+        q: "35. Elections to Panchayats and Municipalities are managed by which body?",
+        opts: [
+          "Election Commission of India",
+          "State Election Commission",
+          "Ministry of Home Affairs",
+          "High Court"
+        ],
+        ans: 1,
+        exp: "State Election Commission manages local body elections (Arts. 243K & 243ZA). ECI manages LS, RS, LA, LC, President & VP elections."
+      },
+      {
+        topic: "Part 3: Local Bodies (Panchayats & Municipalities)",
+        q: "36. Which Articles deal with the Audit of Accounts of Panchayats and Municipalities?",
+        opts: [
+          "Articles 243I & 243Y",
+          "Articles 243J & 243Z",
+          "Articles 243G & 243W",
+          "Articles 243D & 243T"
+        ],
+        ans: 1,
+        exp: "Trick: J = Jaanch (Audit). 243J (Panchayats) & 243Z (Municipalities). Finance Commission is 243I & 243Y (reports to Governor)."
+      },
+      {
+        topic: "Part 3: Local Bodies (Panchayats & Municipalities)",
+        q: "37. Under Article 243Q, the Municipality for a 'transitional area' (rural to urban) is called:",
+        opts: [
+          "Township",
+          "Nagar Panchayat",
+          "Municipal Council",
+          "Municipal Corporation"
+        ],
+        ans: 1,
+        exp: "3 types of Municipalities under Art. 243Q: Nagar Panchayat (transitional area), Municipal Council (small urban area), and Municipal Corporation (large city)."
+      },
+      {
+        topic: "Part 3: Cooperative Societies (Part IX-B)",
+        q: "38. Which Article under Part IX-B (97th Amendment, 2011) mandates regular elections to the board of Cooperative Societies?",
+        opts: [
+          "Article 243ZH",
+          "Article 243ZI",
+          "Article 243ZK",
+          "Article 243ZT"
+        ],
+        ans: 2,
+        exp: "Article 243ZK mandates regular elections to the board of Cooperative Societies (243ZI = Incorporation). Part IX-B runs from 243ZH to 243ZT."
+      }
+    ];
+
+    let current = 0;
+    let userAnswers = new Array(questions.length).fill(null);
+    let seconds = 0;
+    let timerInterval;
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        seconds++;
+        const m = String(Math.floor(seconds / 60)).padStart(2, '0');
+        const s = String(seconds % 60).padStart(2, '0');
+        document.getElementById('timer').textContent = `${m}:${s}`;
+      }, 1000);
+    }
+
+    function updateScoreBadge() {
+      const answered = userAnswers.filter(a => a !== null).length;
+      let correct = 0;
+      userAnswers.forEach((a, i) => {
+        if (a === questions[i].ans) correct++;
+      });
+      document.getElementById('score-badge').textContent = `Score: ${correct} / ${answered}`;
+    }
+
+    function renderQuestion() {
+      const q = questions[current];
+      document.getElementById('q-topic').textContent = q.topic;
+      document.getElementById('q-counter').textContent = `Question ${current + 1} of ${questions.length}`;
+      document.getElementById('q-text').textContent = q.q;
+      document.getElementById('jump-input').value = current + 1;
+      document.getElementById('progress-bar').style.width = `${((current + 1) / questions.length) * 100}%`;
+
+      const optWrap = document.getElementById('options');
+      optWrap.innerHTML = '';
+      const labels = ['A', 'B', 'C', 'D'];
+      const chosen = userAnswers[current];
+
+      q.opts.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.innerHTML = `<strong>(${labels[idx]})</strong> ${opt}`;
+        if (chosen !== null) {
+          btn.disabled = true;
+          if (idx === q.ans) btn.classList.add('correct');
+          else if (idx === chosen) btn.classList.add('wrong');
+        } else {
+          btn.onclick = () => selectAnswer(idx);
+        }
+        optWrap.appendChild(btn);
+      });
+
+      const expEl = document.getElementById('explanation');
+      if (chosen !== null) {
+        expEl.style.display = 'block';
+        expEl.innerHTML = `<strong>Explanation:</strong> ${q.exp}`;
+      } else {
+        expEl.style.display = 'none';
+      }
+
+      document.getElementById('prev-btn').disabled = current === 0;
+      document.getElementById('next-btn').textContent =
+        current === questions.length - 1 ? 'Finish Quiz' : 'Next';
+      updateScoreBadge();
+    }
+
+    function selectAnswer(idx) {
+      if (userAnswers[current] !== null) return;
+      userAnswers[current] = idx;
+      renderQuestion();
+    }
+
+    function nextQuestion() {
+      if (current < questions.length - 1) {
+        current++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function prevQuestion() {
+      if (current > 0) {
+        current--;
+        renderQuestion();
+      }
+    }
+
+    function jumpTo() {
+      const val = parseInt(document.getElementById('jump-input').value, 10);
+      if (val >= 1 && val <= questions.length) {
+        current = val - 1;
+        renderQuestion();
+      }
+    }
+
+    function showResults() {
+      clearInterval(timerInterval);
+      let correct = 0;
+      let wrong = 0;
+      userAnswers.forEach((a, i) => {
+        if (a === questions[i].ans) correct++;
+        else if (a !== null) wrong++;
+      });
+      document.getElementById('quiz-view').style.display = 'none';
+      document.getElementById('result-view').style.display = 'block';
+      document.getElementById('final-score').textContent = `${correct} / ${questions.length}`;
+      document.getElementById('res-correct').textContent = correct;
+      document.getElementById('res-wrong').textContent = wrong;
+      document.getElementById('res-time').textContent = document.getElementById('timer').textContent;
+    }
+
+    function restartQuiz() {
+      current = 0;
+      userAnswers.fill(null);
+      seconds = 0;
+      document.getElementById('timer').textContent = '00:00';
+      document.getElementById('quiz-view').style.display = 'block';
+      document.getElementById('result-view').style.display = 'none';
+      startTimer();
+      renderQuestion();
+    }
+
+    startTimer();
+    renderQuestion();
+  </script>
+</body>
+</html>

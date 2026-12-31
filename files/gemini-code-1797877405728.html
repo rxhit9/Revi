@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RRB NTPC 2026-27 | GK Expected Papers (Lec 1–6) Complete Notes | Parmar Sir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f3d7a;
+      --primary-light: #eef4fc;
+      --secondary: #1d4ed8;
+      --accent: #b91c1c;
+      --accent-bg: #fef2f2;
+      --success: #166534;
+      --success-bg: #f0fdf4;
+      --warn: #92400e;
+      --warn-bg: #fffbeb;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: #f1f5f9;
+      line-height: 1.44;
+      font-size: 11px;
+      padding: 12px;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 20px 24px;
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .print-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+    .print-btn:hover { background: #0b2d5c; }
+
+    .header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .header h1 { font-size: 19px; color: var(--primary); margin-bottom: 2px; }
+    .header .subtitle { font-size: 11.5px; color: var(--muted); }
+    .meta-badge {
+      background: var(--primary-light);
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 10.5px;
+      color: var(--primary);
+      text-align: right;
+    }
+
+    h2.lec-title {
+      background: var(--primary);
+      color: #fff;
+      padding: 6px 11px;
+      border-radius: 5px;
+      font-size: 13px;
+      margin: 16px 0 8px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    .lec-tag {
+      font-size: 10px;
+      background: rgba(255,255,255,0.2);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 7px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 7px; }
+
+    .card {
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--secondary);
+      border-radius: 5px;
+      padding: 6px 8px;
+      background: #fff;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .card h3 {
+      font-size: 11px;
+      color: var(--primary);
+      margin-bottom: 3px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 2px;
+    }
+    .card ul { padding-left: 14px; margin-top: 2px; }
+    .card li { margin-bottom: 1.5px; }
+
+    .ans {
+      color: var(--success);
+      font-weight: 700;
+      background: var(--success-bg);
+      padding: 0 4px;
+      border-radius: 3px;
+      border: 1px solid #bbf7d0;
+    }
+    .trick {
+      background: var(--warn-bg);
+      border-left: 2.5px solid var(--warn);
+      padding: 2px 6px;
+      margin-top: 3px;
+      font-size: 10.2px;
+      border-radius: 0 3px 3px 0;
+    }
+    .note {
+      background: var(--accent-bg);
+      border-left: 2.5px solid var(--accent);
+      padding: 2px 6px;
+      margin-top: 3px;
+      font-size: 10.2px;
+      border-radius: 0 3px 3px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 8px 0;
+      font-size: 10.2px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 3.5px 6px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .footer {
+      margin-top: 16px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 9.8px;
+      color: var(--muted);
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; font-size: 9.3px; }
+      .container { box-shadow: none; padding: 0; max-width: 100%; }
+      .no-print { display: none !important; }
+      h2.lec-title {
+        background: #0f3d7a !important;
+        color: #fff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        margin: 10px 0 5px 0;
+      }
+      .ans, .trick, .note, th, .meta-badge {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .grid-2, .grid-3 { gap: 4.5px; margin-bottom: 4.5px; }
+      .card { padding: 4.5px 6px; }
+      @page { size: A4; margin: 7mm; }
+    }
+    @media (max-width: 720px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <button class="print-btn no-print" onclick="window.print()">🖨️ Print / Save as PDF</button>
+
+    <div class="header">
+      <div>
+        <h1>RRB NTPC 2026-27 | GK Expected Papers (Lectures 01 – 06)</h1>
+        <div class="subtitle">Complete Detailed Notes &amp; Quick Revision • <strong>PARMAR RAILWAY (Parmar Sir)</strong></div>
+      </div>
+      <div class="meta-badge">
+        <strong>Format:</strong> Graduate &amp; UG Level<br />
+        <strong>Coverage:</strong> 6 Full Expected Papers (Dec 2026)
+      </div>
+    </div>
+
+    <!-- LECTURE 01 -->
+    <h2 class="lec-title">
+      <span>LECTURE 01 — GK Expected Paper 01</span>
+      <span class="lec-tag">14 Dec 2026</span>
+    </h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Geography &amp; Environment</h3>
+        <ul>
+          <li><strong>Most widespread Indian vegetation (Monsoon Forests):</strong> <span class="ans">Tropical Deciduous Forests</span> (Dry: 70–150 cm rain, mahua/neem/babool, <em>Parkland landscape</em>; Moist: 150–200 cm, sandalwood).</li>
+          <li><strong>Evergreen Forests:</strong> &gt;200 cm rain &amp; high temp (Western side of Western Ghats, A&amp;N, NE India). Trees: Ebony, Mahogany, Rosewood, Cinchona (quinine for malaria), Aini. Amazon = <em>Lungs of the World</em>.</li>
+          <li><strong>Mangroves (Littoral/Swamp):</strong> Highest in West Bengal; breathing roots = <em>Pneumatophores</em>. Living root bridges = <strong>Meghalaya</strong>.</li>
+          <li><strong>Thorn Forests:</strong> &lt;50 cm rain (babool, khejri, <em>Tussocky grass</em>). Mountain: Foothills (deciduous) → Coniferous/Taiga (chir, pine, deodar — Gymnosperms) → Tundra (lichen — algae+fungus, litmus paper).</li>
+          <li><strong>Mid-Atlantic Ridge &amp; East African Rift:</strong> <span class="ans">Divergent (Constructive)</span> plate boundary. Convergent = destructive (subduction, oceanic crust basaltic/SIMA sinks below continental granitic/SIAL). Transform = conservative (San Andreas Fault). Lithosphere (crust + upper solid mantle, ~200 km) slides on Asthenosphere (~400 km).</li>
+          <li><strong>Western Disturbances:</strong> Originate over <span class="ans">Mediterranean Sea</span> (extra-tropical/frontal cyclones), carried by Jet Streams (9–12 km height), winter rain good for Rabi crops (called <em>Mawat</em> in Rajasthan).</li>
+          <li><strong>High BOD (Biological Oxygen Demand):</strong> Indicates <span class="ans">heavily polluted water with biodegradable organic matter</span> (Eutrophication: P &amp; N enrichment → algal bloom → ↓DO → ↑BOD).</li>
+          <li><strong>Finest Iron Ore:</strong> <span class="ans">Magnetite</span> (up to 70% Fe, magnetic; Karnataka: Kudremukh, Baba Budan hills, Hospet, Sandur). Hematite: Odisha (Mayurbhanj, Keonjhar), Jharkhand (Noamundi, Gua), Chhattisgarh (Bailadila, Dalli-Rajhara).</li>
+          <li><strong>Largest Glacier in Eastern Himalayas (Teesta source):</strong> <span class="ans">Zemu Glacier</span>. (Milam = Goriganga; Bara Shigri = Chandra; Gangotri = Bhagirathi; Satopanth = Alaknanda; Chorabari = Mandakini → Rudraprayag; Chemayungdung = Brahmaputra; Bokharchu = Indus).</li>
+          <li><strong>Kudankulam Nuclear Plant:</strong> <span class="ans">Tamil Nadu</span> (also Kalpakkam — fast breeder reactor). Kaiga = Karnataka; Tarapur = Maharashtra (1st); Narora = UP; Rawatbhata = Rajasthan; Kakrapar = Gujarat. Coolant/moderator = D₂O; Control rods = Boron/Cadmium.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>History, Polity, Economy, Science &amp; Current Affairs</h3>
+        <ul>
+          <li><strong>Portuguese Governor capturing Goa (1510, from Bijapur Sultan):</strong> <span class="ans">Alfonso de Albuquerque</span> (also abolished Sati, built fort at Bhatkal). Almeida = 1st Governor, Blue Water Policy &amp; Cartaze system. Nino da Cunha = shifted capital Cochin → Goa. Vasco da Gama = 1498 (Calicut, Zamorin, ship Gabriel, navigator Abdul Majid), 1502, 1524.</li>
+          <li><strong>Revolt of 1857:</strong> Faizabad = <span class="ans">Maulvi Ahmadullah Shah (Danka Shah)</span>. Bihar = Kunwar Singh; Bareilly = Khan Bahadur Khan; Kanpur = Nana Saheb (suppressed by Campbell); Jhansi = Rani Lakshmibai (suppressed by <span class="ans">Hugh Rose</span>); Delhi = General Bakht Khan (suppressed by John Nicholson/Hudson); Lucknow = Begum Hazrat Mahal; Awadh = Birjis Qadir (annexed on misgovernance, not Doctrine of Lapse).</li>
+          <li><strong>Doctrine of Lapse (1848, Dalhousie):</strong> Satara (1848), Sambalpur (1849), Jaitpur (1849), Jhansi (1853).</li>
+          <li><strong>Pallavas &amp; Chalukyas:</strong> Aihole Prashasti (Meguti Jain temple) written by <strong>Ravikirti</strong> (in Sanskrit) for Pulakesin II (defeated Harsha on Narmada, 618 AD → <em>Dakshinapatheshwara</em>). Pulakesin II was killed by <strong>Narasimhavarman I (Mamalla / Vatapikonda)</strong>, NOT Mahendravarman I.</li>
+          <li><strong>Rashtrakutas:</strong> Founded by <span class="ans">Dantidurga</span> (feudatory of <span class="ans">Chalukyas of Badami</span>; defeated Kirtivarman II; performed <em>Hiranyagarbha</em>). Capital: Malkhed/Manyakheta. Krishna I built Kailasa temple (Ellora Cave 16).</li>
+          <li><strong>Amuktamalyada (Telugu):</strong> <span class="ans">Krishnadevaraya</span> (Tuluva dynasty, Vijayanagar). Also wrote <em>Jambavati Kalyanam</em> (Sanskrit). Travelers: Barbosa &amp; Domingo Paes (Portuguese).</li>
+          <li><strong>Bijak (dohas):</strong> <span class="ans">Kabir</span>. | <strong>Jatin Das:</strong> Died in Lahore Jail (Sep 1929) after <span class="ans">63-day hunger strike</span>.</li>
+          <li><strong>DPSP (Part IV, Art 36–51, Ireland):</strong> Non-justiciable, Social &amp; Economic democracy. Art 40 = Panchayats; 41 = Right to work; <span class="ans">42 = Just &amp; humane work + maternity relief</span>; 43 = Living wage; 43A = Workers' participation; 45 = Early childhood care (86th CAA 2002).</li>
+          <li><strong>Art 243E (Panchayat):</strong> If dissolved early, new Panchayat serves <span class="ans">remainder of the term</span> (Part IX, 11th Schedule, 29 items, Balwant Rai Mehta 3-tier).</li>
+          <li><strong>Economy:</strong> High govt borrowing raising interest rates &amp; reducing private investment = <span class="ans">Crowding Out Effect</span>. Liquidity Trap / Paradox of Thrift (Keynes: transaction, precautionary, speculative motives). New Industrial Policy 1991: reserved industries cut from 17 to <span class="ans">8</span> (1956 IPR: Sch A=17, B=12, C=rest). <strong>NABARD:</strong> Est. <span class="ans">12 July 1982</span> (B. Sivaraman Committee; SHG-Bank Linkage 1992).</li>
+          <li><strong>Science:</strong> Open system = energy+matter; <span class="ans">Closed system</span> = energy only; Isolated = neither. Acidic salt (pH &lt; 7): <span class="ans">Ammonium Chloride (NH₄Cl)</span>. Secondary pollutant in sunlight: <span class="ans">Ozone (O₃)</span> / PAN / photochemical smog.</li>
+          <li><strong>Culture &amp; Current Affairs:</strong> Borgeet (Srimanta Sankardev &amp; Madhavdev) = <span class="ans">Assam (Sattriya)</span>. Photocontrollable Cas12f = <span class="ans">Stanford Univ.</span> National Quantum Mission T-Hub (Sensing &amp; Metrology) = <span class="ans">IIT Bombay</span> (Delhi=Materials, IISc=Computing, Madras=Comm.). Ebola DRC 2026 = <span class="ans">Bundibugyo virus</span>. 72nd National Film Awards Dadasaheb Phalke = <span class="ans">Anant Nag</span> (for 2024). COP 30 = <span class="ans">Belém, Brazil</span> (COP 31: Antalya, Turkey; COP 32: Addis Ababa, Ethiopia). PM Surya Ghar = <span class="ans">300 units/month</span> (1 cr households, MNRE). World Wetlands Day 2026 (2 Feb) theme: <em>Wetlands &amp; Traditional Knowledge</em> (99th: Sheikha Jheel; 100th: Surha Tal/JP Narayan; 101st: Glow Lake, Arunachal; 102nd: Sukhna Lake, Chandigarh). ESTIC 2026 theme: <em>Creative Minds, Catalyzing Science, Empowering Technologies</em>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- LECTURE 02 -->
+    <h2 class="lec-title">
+      <span>LECTURE 02 — GK Expected Paper 02</span>
+      <span class="lec-tag">15 Dec 2026</span>
+    </h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Geography, Rivers &amp; Static GK</h3>
+        <ul>
+          <li><strong>Peninsular Rivers Origin:</strong> Godavari = Tryambakeshwar (Dakshin Ganga; tributaries: Manjira, Sabari, Wainganga, Wardha, Indravati, Purna, Penganga, Pranhita); Krishna = Mahabaleshwar (Tungabhadra, Musi [Hyderabad], Koyna, Ghataprabha, Malaprabha, Dudhganga); Kaveri = Talakaveri/Brahmagiri (Kabini, Bhavani, Hemavati, Amravati); Narmada = Amarkantak (West flowing, rift valley between Vindhya &amp; Satpura); <span class="ans">Mahanadi = Sihawa Hills, Chhattisgarh (NOT Amarkantak)</span>.</li>
+          <li><strong>Indus River System:</strong> Origin Bokharchu glacier (Singi Khamban). Right: Shyok (Nubra), Kabul. Left: Zanskar + Panchnad (Jhelum [Verinag/Vitasta/Hydaspes], Chenab [Baralacha La/Asikni — largest tributary], Ravi [Rohtang/Parushni], <span class="ans">Beas [Rohtang/Vipasha — flows entirely in India, meets Sutlej at Harike]</span>, Sutlej [Rakas Tal/Shutudri — longest tributary]).</li>
+          <li><strong>Karst (Groundwater) Landforms:</strong> Erosional = sinkhole, doline, uvala, lapies. <span class="ans">Depositional = Stalagmite</span> (floor), Stalactite (ceiling), Pillar (joined).</li>
+          <li><strong>Monsoon &amp; Crops:</strong> SW Monsoon onset = <span class="ans">Kerala</span> (1st week June). Coffee = <span class="ans">Western Ghats</span> (Baba Budan hills, Karnataka; Arabica, Robusta, Liberica; <em>Blossom Showers</em>). Mundra UMPP = <span class="ans">Gujarat (Kutch)</span>. Ruhr of India = <span class="ans">Chota Nagpur Plateau</span>.</li>
+          <li><strong>Dance &amp; Music:</strong> Darpana Academy (1949, Ahmedabad) = <span class="ans">Mrinalini Sarabhai</span> (Bharatanatyam &amp; Kathakali). Kalbelia = <span class="ans">Rajasthan</span> (snake tribe, Gulabo Sapera, UNESCO 2010). 1st Musician Bharat Ratna = <span class="ans">M. S. Subbulakshmi (1998)</span>; Ravi Shankar (1999, sitar); Bismillah Khan (2001, shehnai). Carnatic Trinity = Tyagaraja, Muthuswami Dikshitar, Shyama Shastri.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>History, Polity, Science &amp; Current Affairs</h3>
+        <ul>
+          <li><strong>Delhi Sultanate Taxes:</strong> Kharaj = land tax on produce; Jizya = tax on non-Muslims; Zakat = religious tax on affluent Muslims; Khums = 1/5th of war booty.</li>
+          <li><strong>Chennakeshava Temple (Belur):</strong> <span class="ans">Hoysala Dynasty</span> (12th cent., star-shaped/stellate plan, soapstone, capital Halebidu/Dwarasamudram).</li>
+          <li><strong>Modern History:</strong> 1907 Surat Split President = <span class="ans">Rash Behari Ghosh</span> (1905 Banaras: Gokhale; 1906 Calcutta: Dadabhai Naoroji; 1916 Lucknow Reunion: Ambica Charan Mazumdar; 1925 Kanpur: Sarojini Naidu). <strong>Early Vedic Bali:</strong> <span class="ans">Voluntary offering to Rajan</span> (Later Vedic: 1/6th compulsory = <em>Bhaga</em>). <strong>Humayun-nama:</strong> <span class="ans">Gulbadan Begum</span>.</li>
+          <li><strong>Polity &amp; Acts:</strong> 3rd Schedule = <span class="ans">Oaths &amp; Affirmations</span> (2nd = Emoluments; 5th = Scheduled Areas; 7th = Federal Lists). <strong>61st CAA (1988):</strong> Voting age <span class="ans">21 → 18</span>. <strong>Part XVIII:</strong> <span class="ans">Emergency Provisions</span> (Art 352, 356, 360; 20 &amp; 21 never suspended). <strong>Art 143:</strong> Advisory jurisdiction of SC (from Canada). <strong>Art 279A:</strong> GST Council (101st CAA, Chair = <span class="ans">Union Finance Minister</span>, 33 members, 3/4th majority). <strong>Charter Act 1833:</strong> Governor-General of Bengal → <span class="ans">Governor-General of India</span> (William Bentinck).</li>
+          <li><strong>Science:</strong> Color vision cells in retina = <span class="ans">Cone cells</span> (Rods = black &amp; white). Optical fibre = <span class="ans">Total Internal Reflection (TIR)</span>. Food transport in phloem = <span class="ans">Sucrose</span> (stored as starch). Falling object mechanical energy = <span class="ans">Constant/conserved</span>.</li>
+          <li><strong>Current Affairs:</strong> Lakhpati Didi = <span class="ans">₹1 lakh/yr</span>. G20 2025 Host = <span class="ans">South Africa</span>. DDU-GKY Ministry = <span class="ans">Rural Development</span>. Global Gender Gap 2026 #1 = <span class="ans">Iceland</span> (India: 131st). SDG NIF report = <span class="ans">MoSPI</span>. NIRF 2025 Universities #1 = <span class="ans">IISc Bengaluru</span>. BRICS 2027 Chair = <span class="ans">China</span> (2026: India, New Delhi). ASEAN 49th Summit (Nov 2026) = <span class="ans">Philippines</span>. BioE3 = <em>Biotechnology for Economy, Environment &amp; Employment</em>. 56th Tiger Reserve (Guru Ghasidas–Tamor Pingla) = <span class="ans">Chhattisgarh</span>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- LECTURE 03 -->
+    <h2 class="lec-title">
+      <span>LECTURE 03 — GK Expected Paper 03</span>
+      <span class="lec-tag">16 Dec 2026</span>
+    </h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Geography, Ecology, Computer &amp; Static GK</h3>
+        <ul>
+          <li><strong>Max population habitat can support:</strong> <span class="ans">Carrying Capacity</span>.</li>
+          <li><strong>Slash &amp; Burn called "Kumari":</strong> <span class="ans">Western Ghats</span> (NE: Jhum; MP: Bewar/Dahiya; Jharkhand: Kuruwa; AP: Podu/Penda; Odisha: Pama Dabi; Raj: Waltre; Bastar/A&amp;N: Dipa; World: Conuco [Venezuela], Roca [Brazil], Chena [Sri Lanka], Milpa [Mexico], Ladang [Indonesia]).</li>
+          <li><strong>Longest Land Border:</strong> <span class="ans">Bangladesh (4,096 km)</span> — trick: <em>BACHPAN me MBA</em>. Shortest: Afghanistan (106 km).</li>
+          <li><strong>10° Channel:</strong> Separates <span class="ans">Andaman &amp; Nicobar</span>. (9°: Lakshadweep–Minicoy; 8°: Minicoy–Maldives; Duncan: South &amp; Little Andaman).</li>
+          <li><strong>National Waterway 1 (NW-1):</strong> <span class="ans">Prayagraj to Haldia</span> (Ganga-Bhagirathi-Hooghly). NW-2: Brahmaputra (Dhubri–Sadiya); NW-3: Kerala.</li>
+          <li><strong>Census 2011:</strong> Child Sex Ratio (0–6 yrs) = <span class="ans">919</span> (2001: 927; Adult 2011: 943). Literacy: 74.04% (M: 82.14%, F: 65.46%).</li>
+          <li><strong>Uranus blue-green color:</strong> <span class="ans">Methane (CH₄)</span>. Venus &amp; Uranus rotate East to West.</li>
+          <li><strong>Computer:</strong> 2nd Gen component = <span class="ans">Transistors</span> (1st: Vacuum tubes; 3rd: ICs; 4th: Microprocessors; 5th: AI). Rename file/folder key = <span class="ans">F2</span>. Major limitation of computer = <span class="ans">Lack of intelligence (no IQ)</span>.</li>
+          <li><strong>Culture:</strong> Kalakshetra (1936, Chennai) = <span class="ans">Rukmini Devi Arundale</span>. Silappadikaram = <span class="ans">Ilango Adigal</span>. Charminar is <span class="ans">NOT inside Qutub Minar complex</span> (Hyderabad, Quli Qutb Shah).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>History, Polity, Economy, Science &amp; Current Affairs</h3>
+        <ul>
+          <li><strong>Modern History:</strong> Gandhi's South Africa newspaper (1903) = <span class="ans">Indian Opinion</span> (Harijan: 1933; Navjeevan/Young India: 1919). <strong>Champaran (1917):</strong> Invited by <span class="ans">Rajkumar Shukla</span> (Tinkathia 3/20th). 1st Indian in Viceroy's Exec. Council (1909 Act) = <span class="ans">Satyendra Prasad Sinha</span>.</li>
+          <li><strong>Ancient &amp; Medieval:</strong> Sangam patrons = <span class="ans">Pandyas</span> (1st &amp; 3rd Madurai; 2nd Kapatapuram — <em>Tolkappiyam</em>). Sijda &amp; Paibos = <span class="ans">Balban</span> (Blood &amp; Iron, ended Chahalgani). Post-Gupta <strong>Agrahara</strong> = <span class="ans">Tax-free land to Brahmins</span>. Chola land to temples = <span class="ans">Devadana</span> (Shalabhoga: schools; Pallichchhandam: Jain monks; Vellanvagai: non-Brahmins). Bhakti Alvars = <span class="ans">Vishnu</span> (Nayanars = Shiva).</li>
+          <li><strong>Polity:</strong> Admin Tribunals = <span class="ans">Art 323A</span> (Part XIV-A, 42nd CAA). Part II = <span class="ans">Citizenship (Art 5–11)</span>. CoM collectively responsible to = <span class="ans">Lok Sabha (Art 75(3))</span>. Art 368 = <span class="ans">Constitutional Amendment</span> (Part XX, South Africa).</li>
+          <li><strong>Economy:</strong> Sugar manufacturing = <span class="ans">Secondary Sector</span>. SDG India Index = <span class="ans">NITI Aayog</span>. 16th Finance Commission state fiscal deficit ceiling = <span class="ans">3% of GSDP</span>.</li>
+          <li><strong>Science:</strong> Electron (1897, CRT) = <span class="ans">J. J. Thomson</span> (Trick: <em>Eent par naach</em>). Atomizer/carburetor = <span class="ans">Bernoulli's Principle</span>. Equinox direct rays = <span class="ans">Equator</span> (21 Mar &amp; 23 Sep). Pellagra (3Ds) = <span class="ans">Vitamin B3 (Niacin)</span>. Stomata opening/closing = <span class="ans">Potassium (K⁺)</span>. Pencil bent in water = <span class="ans">Refraction</span>.</li>
+          <li><strong>Current Affairs:</strong> 14th LG of A&amp;N (Sep 2026) = <span class="ans">Dinesh Sharma</span>. Men's T20 WC 2026 = <span class="ans">India</span> (beat NZ by 96 runs). Gujarat HC barred AI in judgments (Apr 2026). 20th Governor of Karnataka (Oct 2026) = <span class="ans">Dr. Sudha Yadav</span>. Indian Railways route length (31 Mar 2025) = <span class="ans">69,439 km</span>. Swachh Vayu Survekshan 2026 (&gt;10L) = <span class="ans">Lucknow #1</span> (corrected at end of lecture).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- LECTURE 04 -->
+    <h2 class="lec-title">
+      <span>LECTURE 04 — GK Expected Paper 04</span>
+      <span class="lec-tag">17 Dec 2026</span>
+    </h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>History, Culture, Geography &amp; Computer</h3>
+        <ul>
+          <li><strong>1931 Karachi INC Session (Pres: Patel):</strong> Fundamental Rights &amp; Economic Policy resolution drafted by <span class="ans">Jawaharlal Nehru</span> (also endorsed Gandhi-Irwin Pact).</li>
+          <li><strong>Hindu Widows' Remarriage Act 1856:</strong> <span class="ans">Ishwar Chandra Vidyasagar</span>. Servants of India Society (1905) = <span class="ans">Gopal Krishna Gokhale</span> (not Lala Lajpat Rai). Theosophical Society (1875, NY) = HP Blavatsky &amp; HS Olcott (Annie Besant was not a founding member).</li>
+          <li><strong>Gupta District Council (Damodarpur plates):</strong> Head of artisans guild = <span class="ans">Prathama-kulika</span> (Kayastha = chief scribe; Nagara-sreshthi = chief banker; Sarthavaha = caravan leader).</li>
+          <li><strong>Battle of Bedara (1759):</strong> <span class="ans">British defeated Dutch</span>. | <strong>Books:</strong> Mitakshara = Vijnaneshwara; Dayabhaga = Jimutavahana; Dashakumaracharita = Dandin.</li>
+          <li><strong>Architecture:</strong> Double dome earliest = <span class="ans">Sikandar Lodi tomb</span>; Humayun's tomb architect = Mirza Ghiyas; Gol Gumbaz = Yaqut of Dabul. Dilwara Temples (Mt Abu) = <span class="ans">White marble</span> (Maru-Gurjara/Solanki).</li>
+          <li><strong>Classical Languages:</strong> 2014 = <span class="ans">Odia</span> (2024 added: Pali, Prakrit, Bengali, Marathi, Assamese — total 11). <strong>Terah Taali:</strong> <span class="ans">Baba Ramdev ji</span> (Kamar community, Rajasthan).</li>
+          <li><strong>Geography:</strong> Rubber Board HQ = Kottayam (Kerala); Coffee Board HQ = Bengaluru. Tarapur (1969, US, BWR); Rajasthan (Canada); Kaiga (PHWR). Bailadila hills = <span class="ans">Iron ore</span>. Hawaiian volcanoes = <span class="ans">Shield volcanoes</span>. Charanka Solar Park = <span class="ans">Gujarat</span> (Largest: Bhadla, Rajasthan).</li>
+          <li><strong>Computer:</strong> Single-user single-tasking OS = <span class="ans">MS-DOS</span>. New folder shortcut in Windows Explorer = <span class="ans">Ctrl + Shift + N</span>.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Polity, Science &amp; Current Affairs</h3>
+        <ul>
+          <li><strong>Preamble "Republic":</strong> <span class="ans">Elected Head of State for fixed term</span> (not hereditary).</li>
+          <li><strong>Art 51A (Fundamental Duties):</strong> Voting in elections is <span class="ans">NOT a Fundamental Duty</span> (42nd CAA added 10; 86th CAA added 11th).</li>
+          <li><strong>Art 16:</strong> Reservation in public employment for backward classes. <strong>Art 263:</strong> <span class="ans">Inter-State Council</span> (Sarkaria Commission 1983, est. 1990). <strong>Vice President removal:</strong> Initiated <span class="ans">only in Rajya Sabha</span> (effective majority), not either house.</li>
+          <li><strong>Science:</strong> Concave mirror virtual, erect &amp; magnified image = object <span class="ans">between P &amp; F</span>. Concave mirror same-size image at 30 cm ⇒ <strong>f = 15 cm</strong>. Chadwick (1932) discovered neutron by bombarding <span class="ans">Beryllium</span>. Alkaline earth metals (Grp 2) exclude <span class="ans">Potassium (K)</span>. Steam at 100°C burns more = <span class="ans">Latent heat</span>. Graham's Law: rate ∝ <span class="ans">1/√(molar mass)</span>. Lipid/steroid synthesis &amp; detox = <span class="ans">Smooth ER</span>.</li>
+          <li><strong>Current Affairs:</strong> Shubhanshu Shukla ISS mission = <span class="ans">Axiom-4</span> (SpaceX Falcon 9). INSV Kaundinya maiden voyage = Porbandar to <span class="ans">Muscat, Oman</span>. World Mental Health Day 2026 (10 Oct) theme: <em>Lived Experiences Heard: Real Voices, Real Change</em>. NexCAR19 (CAR-T cell) = TMC + ImmunoACT + <span class="ans">IIT Bombay</span>. PMGSY-IV target = <span class="ans">25,000 habitations</span> (₹70,125 cr). Ballon d'Or 2024 = <span class="ans">Rodri</span>. Pancham WhatsApp chatbot = Min. of Panchayati Raj + UNICEF.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- LECTURE 05 -->
+    <h2 class="lec-title">
+      <span>LECTURE 05 — GK Expected Paper 05</span>
+      <span class="lec-tag">18 Dec 2026</span>
+    </h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Polity, Economy, History &amp; Geography</h3>
+        <ul>
+          <li><strong>ICJ (The Hague) judges tenure:</strong> <span class="ans">9 years</span> (15 judges, 1/3rd elected every 3 yrs).</li>
+          <li><strong>MP privileges without being MP:</strong> <span class="ans">Attorney General (Art 76 &amp; 88)</span> (current: R. Venkataramani; 1st: M.C. Setalvad).</li>
+          <li><strong>Art 139:</strong> Parliament may empower SC to issue writs for purposes other than Fundamental Rights. <strong>Art 243ZD:</strong> DPC — not less than <span class="ans">4/5th</span> elected members. <strong>105th CAA:</strong> Restored states' power for SEBC lists (Art 342A).</li>
+          <li><strong>Economy:</strong> SIDBI est. <span class="ans">1990 (HQ: Lucknow)</span>; SEBI est. 1988 (Act 1992). 5th FYP goal = <span class="ans">Garibi Hatao &amp; Self-reliance</span> (D.P. Dhar model). Effective Revenue Deficit = Revenue Deficit minus <span class="ans">grants for creation of capital assets</span>.</li>
+          <li><strong>History:</strong> Junagadh Rock Inscription (Sudarshana Lake rebuilt under Rudradaman I) by <span class="ans">Suvishakha</span>. Mauryan revenue collector = <span class="ans">Samaharta</span> (Sannidhata = Chief Treasury Officer). Gurjara-Pratihara ruler making Kannauj capital = <span class="ans">Nagabhata II</span>. Order: Transfer Cochin→Goa (1530) → Defeat of Portuguese (1612) → Golden Farman (1632) → 1st French factory Surat (1668).</li>
+          <li><strong>Art &amp; Culture:</strong> Barrel-vaulted shikhara (Vaital Deula / Teli ka Mandir) = <span class="ans">Valabhi (Khakhara Deula)</span>. <strong>Gavaksha:</strong> Horseshoe-shaped arched opening for light. <strong>Jal Tarang:</strong> Ghana vadya (idiophone, not avanaddha). Sun Temple Konark = <span class="ans">Eastern Ganga (Narasimhadeva I)</span>. Rani ki Vav (Gujarat) = 11th cent. stepwell. Bhavaiyya folk music = <span class="ans">North Bengal &amp; Western Assam</span>.</li>
+          <li><strong>Geography &amp; Environment:</strong> Bhili language = <span class="ans">Indo-Aryan</span>. Intensive subsistence farming = high pop pressure, high inputs on small land. Basel Convention (1989/1992) = <span class="ans">Transboundary hazardous waste</span>. World Wildlife Day = <span class="ans">3 March</span>. Older alluvium (kankar) = <span class="ans">Bhangar</span> (newer = Khadar). NDRI HQ = <span class="ans">Karnal, Haryana</span>.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Science, Computer &amp; Current Affairs</h3>
+        <ul>
+          <li><strong>Science:</strong> Force to keep 5 kg moving at constant 12 m/s on frictionless surface = <span class="ans">0 N</span> (Newton's 1st Law). Universal Gravitation: <span class="ans">F ∝ m₁m₂/r²</span> (G = 6.67×10⁻¹¹ N·m²/kg²). Baking powder = baking soda + <span class="ans">tartaric acid</span>.</li>
+          <li><strong>Computer:</strong> Unidirectional memory address bus = <span class="ans">Address Bus</span>. PowerPoint start slideshow from current slide = <span class="ans">Shift + F5</span>. Open File Explorer = <span class="ans">Win + E</span>.</li>
+          <li><strong>Current Affairs:</strong> PM Ujjwala Yojana = 1 May 2016, Ballia, UP (<em>Swachh Indhan, Behtar Jeevan</em>). Memoir <em>On the World Stage</em> = <span class="ans">Ruchira Kamboj</span>. BIMSTEC HQ = <span class="ans">Dhaka, Bangladesh</span>. Operation Sard Hawa (Jan 2026) = <span class="ans">BSF (Rajasthan border)</span>. HDI 2026: India <span class="ans">127th (0.700, High category)</span>. SDG Index 2026: India <span class="ans">94th</span>. GFRA 2025 (FAO): India <span class="ans">9th</span> globally in forest area. 69th Commonwealth Parliamentary Conf. = <span class="ans">South Africa (Cape Town)</span>. VB-G RAM G Act 2025 came into force = <span class="ans">1 July 2026</span> (125 days, ₹300 floor). 1st National SARAS Mela outside NCR = <span class="ans">Vijayawada</span>. Men's Junior Asia Cup Hockey 2026 = <span class="ans">India</span> (beat South Korea 4–1).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- LECTURE 06 -->
+    <h2 class="lec-title">
+      <span>LECTURE 06 — GK Expected Paper 06</span>
+      <span class="lec-tag">21 Dec 2026</span>
+    </h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Current Affairs, Defence &amp; Sports</h3>
+        <ul>
+          <li><strong>World Heritage Day 2026:</strong> <span class="ans">18 April</span> (Theme: <em>Response for Living in Contexts of Conflicts and Disasters</em>).</li>
+          <li><strong>ITBP DG (additional charge, Nov 2026):</strong> <span class="ans">Sanjay Singhal</span> (BSF: Praveen Kumar; CISF: Praveer Ranjan; NSG: B. Srinivasan).</li>
+          <li><strong>1st Tiger Reserve to introduce African cheetahs:</strong> <span class="ans">Veerangana Durgavati Tiger Reserve (MP)</span>.</li>
+          <li><strong>Ramsar Sites Latest:</strong> 99th = Sheikha Jheel (Aligarh); 100th = Surha Tal / JP Narayan (Ballia); 101st = Glow Lake (Arunachal); 102nd = Sukhna Lake (Chandigarh).</li>
+          <li><strong>HDI 2026 (UNDP):</strong> India <span class="ans">127th</span> (score 0.700; 2025: 130th). Top: <strong>Iceland</strong>.</li>
+          <li><strong>Global Vibrancy Index 2026 (Stanford HAI):</strong> 2nd in economic competitiveness = China (1st: USA; India: 3rd).</li>
+          <li><strong>International Space Summit 2026:</strong> <span class="ans">Paris, France</span>.</li>
+          <li><strong>Asian Wrestling Championship 2026 (Bishkek):</strong> India won <span class="ans">17 medals</span> (2G: Sujeet Kalkal &amp; Abhimanyu Mandwal, 6S, 9B).</li>
+          <li><strong>Padma Vibhushan 2026 (5 total):</strong> Dharmendra Deol (Art), V.S. Achuthanandan (Public Affairs, post.), K.T. Thomas (Public Affairs), N. Rajam (Art–Violin), P. Narayanan (Literature).</li>
+          <li><strong>Wimbledon 2026 Men's Singles:</strong> <span class="ans">Jannik Sinner</span> (Italy) beat Alexander Zverev (Germany; won French &amp; US Open 2026). Women's Wimbledon = Linda Nosková.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Science, Geography, Culture &amp; Computer</h3>
+        <ul>
+          <li><strong>Real-Time Operating System (RTOS):</strong> Executes tasks within <span class="ans">strict predetermined guaranteed time constraints</span>.</li>
+          <li><strong>Numerical (Energy Conservation):</strong> 2 kg projected up at 20 m/s (g=10). Total ME = ½mv² = 400 J. Where KE = ⅓PE ⇒ 4PE/3 = 400 ⇒ PE = 300 J ⇒ mgh = 300 ⇒ <strong>h = 15 m</strong>.</li>
+          <li><strong>Non-metallic Minerals:</strong> <span class="ans">Gypsum (CaSO₄·2H₂O), Mica, Dolomite</span>. (Bauxite = Al ore, Chromite = FeCr₂O₄ are metallic).</li>
+          <li><strong>Eutrophication limiting nutrients:</strong> Freshwater = <span class="ans">Phosphorus</span>; Marine = <span class="ans">Nitrogen</span>.</li>
+          <li><strong>RNA nitrogenous base instead of Thymine:</strong> <span class="ans">Uracil</span>.</li>
+          <li><strong>Kudremukh Iron Ore (Western Ghats):</strong> Slurry piped to port near <span class="ans">Mangaluru (Karnataka)</span>.</li>
+          <li><strong>Pepa wind instrument (bamboo + buffalo horn):</strong> <span class="ans">Assam</span> (Bihu).</li>
+          <li><strong>Book <em>The Sage Who Reimagined Hinduism</em> (Narayana Guru):</strong> <span class="ans">Shashi Tharoor</span> (SNDP movement: <em>One Caste, One Religion, One God</em>).</li>
+          <li><strong>Festivals (Pakke Paga Hornbill, Oriah, Torgya):</strong> <span class="ans">Arunachal Pradesh</span>. (Main Hornbill = Nagaland, 1–10 Dec).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer">
+      <strong>Source Video Links (PARMAR RAILWAY):</strong><br />
+      Lec 01: http://www.youtube.com/watch?v=K8imRhK1zrk &nbsp;|&nbsp;
+      Lec 02: http://www.youtube.com/watch?v=80CNsy6xVXY &nbsp;|&nbsp;
+      Lec 03: http://www.youtube.com/watch?v=9yiNTQw0_08<br />
+      Lec 04: http://www.youtube.com/watch?v=Ajd4IFsaYrs &nbsp;|&nbsp;
+      Lec 05: http://www.youtube.com/watch?v=p2ifLko3CQY &nbsp;|&nbsp;
+      Lec 06: http://www.youtube.com/watch?v=aJOdbltlVFc
+    </div>
+  </div>
+</body>
+</html>

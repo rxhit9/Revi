@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mensuration 2D (Class-1) - Complete Notes & Tricks | Prashant Sir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f3d7a;
+      --primary-light: #eef4fc;
+      --secondary: #1d4ed8;
+      --accent: #b91c1c;
+      --accent-bg: #fef2f2;
+      --success: #166534;
+      --success-bg: #f0fdf4;
+      --warn: #92400e;
+      --warn-bg: #fffbeb;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+      color: var(--text);
+      background: #f1f5f9;
+      line-height: 1.48;
+      font-size: 11.8px;
+      padding: 14px;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 22px 26px;
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .print-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+    .print-btn:hover { background: #0b2d5c; }
+
+    .header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .header h1 { font-size: 20px; color: var(--primary); margin-bottom: 3px; }
+    .header .subtitle { font-size: 12px; color: var(--muted); }
+    .meta-badge {
+      background: var(--primary-light);
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 11px;
+      color: var(--primary);
+      text-align: right;
+    }
+
+    h2.section-title {
+      background: var(--primary);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 5px;
+      font-size: 13.5px;
+      margin: 16px 0 8px 0;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 9px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 9px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 9px; }
+
+    .box {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      background: #fff;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .box h3 {
+      font-size: 12px;
+      color: var(--secondary);
+      margin-bottom: 5px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 2px;
+    }
+    .box ul { padding-left: 15px; margin-top: 3px; }
+    .box li { margin-bottom: 2px; }
+
+    .svg-wrap {
+      text-align: center;
+      margin: 5px 0;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 5px;
+      padding: 4px;
+    }
+
+    .formula {
+      background: var(--success-bg);
+      border: 1px solid #bbf7d0;
+      color: var(--success);
+      font-weight: 700;
+      padding: 3px 6px;
+      border-radius: 4px;
+      display: inline-block;
+      margin: 2px 0;
+      font-size: 11px;
+    }
+
+    .trick {
+      background: var(--warn-bg);
+      border-left: 3px solid var(--warn);
+      padding: 4px 8px;
+      margin-top: 5px;
+      font-size: 11px;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .note {
+      background: var(--accent-bg);
+      border-left: 3px solid var(--accent);
+      padding: 4px 8px;
+      margin-top: 5px;
+      font-size: 11px;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .q-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 5px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      background: #fff;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+    .q-num { font-weight: 700; color: var(--primary); font-size: 12px; }
+    .q-tag {
+      font-size: 10px;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .q-text { font-size: 11.4px; margin-bottom: 4px; }
+    .q-sol {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 5px 8px;
+      font-size: 11.2px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .ans {
+      color: var(--success);
+      font-weight: 700;
+      background: var(--success-bg);
+      border: 1px solid #bbf7d0;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+    }
+
+    .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: 0.92em; line-height: 1.05; margin: 0 2px; }
+    .frac .top { border-bottom: 1px solid currentColor; padding: 0 2px; }
+    .frac .bot { padding: 0 2px; }
+
+    .footer {
+      margin-top: 18px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 10.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; font-size: 9.8px; }
+      .container { box-shadow: none; padding: 0; max-width: 100%; }
+      .no-print { display: none !important; }
+      h2.section-title {
+        background: #0f3d7a !important;
+        color: #fff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        margin: 10px 0 5px 0;
+      }
+      .formula, .trick, .note, .ans, .q-tag, .meta-badge, .svg-wrap, .q-sol {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .grid-2, .grid-3, .grid-4 { gap: 5px; }
+      .box, .q-card { padding: 5px 7px; margin-bottom: 5px; }
+      @page { size: A4; margin: 8mm; }
+    }
+    @media (max-width: 720px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .q-sol { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <button class="print-btn no-print" onclick="window.print()">🖨️ Print / Save as PDF</button>
+
+    <!-- Header -->
+    <div class="header">
+      <div>
+        <h1>Mensuration 2D — Class 1 (Complete Notes &amp; Tricks)</h1>
+        <div class="subtitle">SSC Repeater Batch 2026 (Pre + Mains) • Day-12 • <strong>Prashant Sir (SSC CHSL AIR-99)</strong></div>
+      </div>
+      <div class="meta-badge">
+        <strong>Topics:</strong> Triangles &amp; Quadrilaterals<br />
+        <strong>Total Questions:</strong> 33 (Q.1 – Q.33)
+      </div>
+    </div>
+
+    <!-- Section 1: Roadmap -->
+    <h2 class="section-title">1. Mensuration Roadmap (2-D vs 3-D)</h2>
+    <div class="grid-2">
+      <div class="box">
+        <h3>2-D (Area &amp; Perimeter)</h3>
+        <ul>
+          <li><strong>Triangle</strong> (त्रिभुज)</li>
+          <li><strong>Quadrilateral</strong> (चतुर्भुज)</li>
+          <li><strong>Circle</strong> (वृत्त)</li>
+          <li><strong>Polygon</strong> (बहुभुज)</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>3-D (Volume, CSA, TSA)</h3>
+        <ul>
+          <li><strong>Cube / Cuboid</strong> (घन / घनाभ)</li>
+          <li><strong>Cylinder / Hollow Cylinder</strong> (बेलन / खोखला बेलन)</li>
+          <li><strong>Cone / Frustum</strong> (शंकु / छिन्नक)</li>
+          <li><strong>Sphere / Hemisphere</strong>, <strong>Pyramid / Prism</strong>, <strong>Parallelepiped</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Section 2: Triangle Formulas & Diagrams -->
+    <h2 class="section-title">2. Triangles (त्रिभुज) — All Formulas, Diagrams &amp; Tricks</h2>
+    <div class="grid-3">
+      <div class="box">
+        <h3>Scalene Triangle (विषमबाहु)</h3>
+        <div class="svg-wrap">
+          <svg width="160" height="82" viewBox="0 0 160 82">
+            <polygon points="20,72 145,72 70,12" fill="#eef4fc" stroke="#0f3d7a" stroke-width="2"/>
+            <text x="38" y="40" font-size="11" font-weight="bold">a</text>
+            <text x="112" y="40" font-size="11" font-weight="bold">b</text>
+            <text x="80" y="81" font-size="11" font-weight="bold">c</text>
+            <path d="M59,21 A14,14 0 0,0 79,19" fill="none" stroke="#b91c1c"/>
+            <text x="67" y="31" font-size="9" fill="#b91c1c">θ</text>
+          </svg>
+        </div>
+        <ul>
+          <li><strong>Perimeter</strong> = a + b + c; <strong>s</strong> = (a+b+c)/2</li>
+          <li><strong>Heron's:</strong> <span class="formula">Δ = √[s(s−a)(s−b)(s−c)]</span></li>
+          <li><strong>Sine Rule:</strong> <span class="formula">Δ = ½ab·sinθ = ½ac·sinγ = ½bc·sinβ</span></li>
+          <li><strong>Inradius:</strong> <span class="formula">r = Δ / s</span> | <strong>Circumradius:</strong> <span class="formula">R = abc / 4Δ</span></li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h3>Base–Height &amp; Area Equate</h3>
+        <div class="svg-wrap">
+          <svg width="160" height="82" viewBox="0 0 160 82">
+            <polygon points="15,72 145,72 75,12" fill="#eef4fc" stroke="#0f3d7a" stroke-width="2"/>
+            <line x1="75" y1="12" x2="75" y2="72" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="3,2"/>
+            <line x1="15" y1="72" x2="112" y2="43" stroke="#166534" stroke-width="1.2" stroke-dasharray="3,2"/>
+            <line x1="145" y1="72" x2="47" y2="40" stroke="#92400e" stroke-width="1.2" stroke-dasharray="3,2"/>
+            <text x="77" y="45" font-size="9" fill="#b91c1c">h₁</text>
+            <text x="80" y="81" font-size="10">b₁</text>
+            <text x="118" y="38" font-size="10">b₂</text>
+            <text x="32" y="38" font-size="10">b₃</text>
+          </svg>
+        </div>
+        <ul>
+          <li><span class="formula">Δ = ½ × base × height</span></li>
+          <li><strong>Area Equate Trick:</strong><br><span class="formula">½·b₁·h₁ = ½·b₂·h₂ = ½·b₃·h₃</span></li>
+          <li><strong>Ratio Trick:</strong> b₁ : b₂ : b₃ = 1/h₁ : 1/h₂ : 1/h₃</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h3>Isosceles &amp; Isosceles Right Δ</h3>
+        <div class="svg-wrap">
+          <svg width="160" height="82" viewBox="0 0 160 82">
+            <polygon points="12,72 75,72 44,14" fill="#eef4fc" stroke="#0f3d7a" stroke-width="1.8"/>
+            <line x1="44" y1="14" x2="44" y2="72" stroke="#b91c1c" stroke-dasharray="2,2"/>
+            <text x="20" y="44" font-size="10">a</text>
+            <text x="62" y="44" font-size="10">a</text>
+            <text x="41" y="81" font-size="10">b</text>
+            <text x="46" y="48" font-size="9" fill="#b91c1c">h</text>
+            <polygon points="95,72 145,72 95,22" fill="#f0fdf4" stroke="#166534" stroke-width="1.8"/>
+            <text x="85" y="50" font-size="10">a</text>
+            <text x="117" y="81" font-size="10">a</text>
+            <text x="122" y="45" font-size="10" fill="#166534">a√2</text>
+          </svg>
+        </div>
+        <ul>
+          <li><strong>Isosceles (समद्विबाहु):</strong> <span class="formula">h = √(4a²−b²) / 2</span><br><span class="formula">Area = ½ × b × h</span></li>
+          <li><strong>Isosceles Right (45°-45°-90°):</strong> Sides = a, a, a√2<br><span class="formula">P = 2a+a√2 = √2·a(√2+1)</span> | <span class="formula">Area = a²/2</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="box">
+        <h3>Equilateral Triangle (समबाहु)</h3>
+        <div class="svg-wrap">
+          <svg width="150" height="78" viewBox="0 0 150 78">
+            <polygon points="20,68 130,68 75,10" fill="#eef4fc" stroke="#0f3d7a" stroke-width="2"/>
+            <line x1="75" y1="10" x2="75" y2="68" stroke="#b91c1c" stroke-dasharray="3,2"/>
+            <circle cx="75" cy="49" r="19" fill="none" stroke="#166534" stroke-width="1.2"/>
+            <text x="38" y="38" font-size="10">a</text>
+            <text x="108" y="38" font-size="10">a</text>
+            <text x="72" y="77" font-size="10">a</text>
+            <text x="77" y="42" font-size="9" fill="#b91c1c">h</text>
+          </svg>
+        </div>
+        <ul>
+          <li><span class="formula">Area = (√3/4)a²</span> | <strong>P = 3a</strong></li>
+          <li><span class="formula">h = (√3/2)a</span></li>
+          <li><span class="formula">r = a / (2√3)</span> | <span class="formula">R = a / √3</span></li>
+          <li><strong>Ratio:</strong> r : R : h = <strong>1 : 2 : 3</strong></li>
+          <li>If P is any interior point: <span class="formula">h = h₁+h₂+h₃ = (√3/2)a</span></li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h3>Right-Angled Triangle (समकोण)</h3>
+        <div class="svg-wrap">
+          <svg width="150" height="78" viewBox="0 0 150 78">
+            <polygon points="25,68 125,68 25,12" fill="#eef4fc" stroke="#0f3d7a" stroke-width="2"/>
+            <rect x="25" y="59" width="9" height="9" fill="none" stroke="#0f3d7a"/>
+            <text x="14" y="44" font-size="10">a</text>
+            <text x="72" y="77" font-size="10">b</text>
+            <text x="80" y="36" font-size="10">c</text>
+          </svg>
+        </div>
+        <ul>
+          <li><span class="formula">c² = a² + b²</span> | <span class="formula">Area = ½ab</span></li>
+          <li><strong>Inradius:</strong> <span class="formula">r = (a + b − c) / 2</span></li>
+          <li><strong>Circumradius:</strong> <span class="formula">R = c / 2</span></li>
+          <li><strong>Remember Triplet:</strong> 13, 14, 15 ⇒ <strong>Δ = 84, r = 4</strong></li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h3>Fencing vs Ploughing Rule</h3>
+        <ul>
+          <li><strong>Fencing / Rope (बाड़ लगाना / रस्सी):</strong><br>Use <strong>Perimeter (परिमाप)</strong></li>
+          <li><strong>Ploughing / Painting / Plating (जुताई / सिंचाई):</strong><br>Use <strong>Area (क्षेत्रफल)</strong></li>
+        </ul>
+        <div class="trick"><strong>Common Triplets:</strong> (3,4,5), (5,12,13), (8,15,17), (7,24,25), (9,40,41), (11,60,61), (20,21,29), (48,55,73 → ×2 = 96,110,146).</div>
+      </div>
+    </div>
+
+    <!-- Inscribed Squares Tricks -->
+    <div class="box" style="margin-bottom:9px;">
+      <h3>🔥 Super Tricks: Square Inscribed Inside a Triangle (Pages 5–7)</h3>
+      <div class="grid-4">
+        <div style="text-align:center;">
+          <svg width="120" height="72" viewBox="0 0 120 72">
+            <polygon points="10,64 110,64 60,8" fill="#eef4fc" stroke="#0f3d7a" stroke-width="1.5"/>
+            <rect x="37" y="31" width="46" height="33" fill="#fef08a" stroke="#92400e" stroke-width="1.2"/>
+            <text x="57" y="51" font-size="10">x</text>
+          </svg><br>
+          <span class="formula">x = (a·h) / (a+h)</span><br>
+          <small>General: x = b·h₁/(b+h₁)</small>
+        </div>
+        <div style="text-align:center;">
+          <svg width="120" height="72" viewBox="0 0 120 72">
+            <polygon points="15,64 105,64 15,10" fill="#eef4fc" stroke="#0f3d7a" stroke-width="1.5"/>
+            <rect x="15" y="37" width="27" height="27" fill="#fef08a" stroke="#92400e" stroke-width="1.2"/>
+            <text x="26" y="54" font-size="10">x</text>
+          </svg><br>
+          <span class="formula">x = (a·b) / (a+b)</span><br>
+          <small>Vertex at 90° angle</small>
+        </div>
+        <div style="text-align:center;">
+          <svg width="120" height="72" viewBox="0 0 120 72">
+            <polygon points="15,64 105,64 15,10" fill="#eef4fc" stroke="#0f3d7a" stroke-width="1.5"/>
+            <rect x="35" y="29" width="28" height="28" transform="rotate(31 35 29)" fill="#fef08a" stroke="#92400e" stroke-width="1.2"/>
+          </svg><br>
+          <span class="formula">x = (a·b·c) / (a²+b²+ab)</span><br>
+          <small>Base on hypotenuse c</small>
+        </div>
+        <div style="text-align:center;">
+          <svg width="120" height="72" viewBox="0 0 120 72">
+            <polygon points="15,64 105,64 15,10" fill="#eef4fc" stroke="#0f3d7a" stroke-width="1.5"/>
+            <line x1="15" y1="64" x2="61" y2="38" stroke="#b91c1c" stroke-width="1.5"/>
+            <text x="38" y="45" font-size="9" fill="#b91c1c">x</text>
+          </svg><br>
+          <span class="formula">x = (a·b) / √(a²+b²)</span><br>
+          <small>Altitude on hyp. | If split: x=√ab</small>
+        </div>
+      </div>
+      <div class="trick"><strong>Proof of x = ab / √(a²+b²):</strong> sinθ = x/b, cosθ = x/a ⇒ sin²θ + cos²θ = 1 ⇒ x²/b² + x²/a² = 1 ⇒ x²(a²+b²) = a²b² ⇒ <strong>x = ab/√(a²+b²)</strong>.</div>
+      <div class="trick"><strong>Area Base / Ratio Trick:</strong> If two triangles share the same vertex A with sides (a, b) and (c, d) along AB and AC, then <span class="formula">Ar(△ABC) / Ar(△AEF) = (a×b) / (c×d)</span> (since ½·sinA cancels!).</div>
+    </div>
+
+    <!-- Section 3: Quadrilaterals -->
+    <h2 class="section-title">3. Quadrilaterals (चतुर्भुज) — All Formulas &amp; Properties</h2>
+    <div class="grid-3">
+      <div class="box">
+        <h3>General Quadrilateral</h3>
+        <ul>
+          <li><span class="formula">Area = ½ × d₁ × d₂ × sinθ</span></li>
+          <li>With diagonal AC &amp; offsets h₁, h₂:<br><span class="formula">Area = ½ × AC × (h₁ + h₂)</span></li>
+          <li><strong>Diagonals split area into A₁, A₂, A₃, A₄:</strong><br><span class="formula">A₁ × A₃ = A₂ × A₄</span></li>
+          <li>If opposite sides parallel / midpoint: <span class="formula">A₁ + A₃ = A₂ + A₄</span></li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Rectangle (आयत) &amp; Square (वर्ग)</h3>
+        <ul>
+          <li><strong>Rectangle:</strong> Area = l×b | P = 2(l+b) | d = √(l²+b²)</li>
+          <li>Any point P on AB: <span class="formula">Ar(△PCD) = ½ × Ar(ABCD)</span></li>
+          <li><strong>Square:</strong> Area = a² | P = 4a | d = a√2</li>
+          <li>Note: <span class="formula">a = d / √2 ⇒ Area = d² / 2</span></li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Parallelogram (समांतर चतुर्भुज)</h3>
+        <ul>
+          <li><span class="formula">Area = base × height</span> | P = 2(a+b)</li>
+          <li><strong>Area Equate:</strong> <span class="formula">a × h₁ = b × h₂</span></li>
+          <li>Any interior point O: <span class="formula">Ar(△AOD) + Ar(△BOC) = Ar(△AOB) + Ar(△DOC) = ½ Area</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid-3">
+      <div class="box">
+        <h3>Rhombus (समचतुर्भुज)</h3>
+        <ul>
+          <li>P = 4a | Area = b × h = <span class="formula">½ × d₁ × d₂</span></li>
+          <li><strong>Diagonal Relation:</strong> <span class="formula">d₁² + d₂² = 4a²</span></li>
+          <li>With acute angle θ: <span class="formula">Area = a²·sinθ</span></li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Trapezium (समलम्ब)</h3>
+        <ul>
+          <li><span class="formula">Area = ½ × (Sum of parallel sides) × h</span></li>
+          <li>Height h = perpendicular distance between parallel sides.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Kite (पतंग)</h3>
+        <ul>
+          <li><span class="formula">Area = ½ × d₁ × d₂</span></li>
+          <li>Diagonals intersect at 90°.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Section 4: All 33 Questions -->
+    <h2 class="section-title">4. All 33 Practice Questions with Tricks &amp; Diagrams (Sequential)</h2>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q.1</span><span class="q-tag">SSC CHSL 2025</span></div>
+      <div class="q-text">An equilateral triangular plot has side 75 m. A rope is put around it at ₹15/m. Find total expense. (एक समबाहु त्रिभुजाकार भूखंड की भुजा 75 मी है। ₹15/मी से चारों ओर रस्सी लगाने का खर्च?)</div>
+      <div class="q-sol"><span><strong>Trick:</strong> Fencing = Perimeter = 3a = 3×75 = 225 m ⇒ Cost = 225 × 15 = <strong>₹3,375</strong>.</span><span class="ans">Ans: (c) ₹3,375</span></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q.2</span><span class="q-tag">SSC CHSL 09/03/2023</span></div>
+      <div class="q-text">Sides of a triangle are 13, 15, and 14 inches. Find its area. (भुजाएँ 13, 15, 14 इंच वाले त्रिभुज का क्षेत्रफल?)</div>
+      <div class="q-sol"><span><strong>Direct Memory Trick:</strong> Standard triangle (13, 14, 15) always has <strong>Δ = 84 sq. units</strong> and <strong>r = 4</strong>.</span><span class="ans">Ans: (a) 84 sq. in</span></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q.3</span><span class="q-tag">SSC CHSL 2023</span></div>
+      <div class="q-text">In a triangular field with sides 30m, 72m, 78m, find the altitude to side 72m. (भुजाएँ 30, 72, 78 मी हैं, 72 मी पर बने लंब की लंबाई?)</div>
+      <div class="q-sol"><span><strong>Trick:</strong> 30, 72, 78 is 6×(5, 12, 13) right-angled Δ! Altitude to 72m is directly the other perpendicular side <strong>30 m</strong> (½×30×72 = ½×72×h).</span><span class="ans">Ans: (c) 30 m</span></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q.4</span><span class="q-tag">Mensuration</span></div>
+      <div class="q-text">Perimeter of a triangle is 40 cm and area is 60 cm². If largest side is 17 cm, find the smallest side. (परिमाप 40 सेमी, क्षेत्रफल 60 सेमी², सबसे बड़ी भुजा 17 सेमी ⇒ सबसे छोटी भुजा?)</div>
+      <div class="q-sol"><span><strong>Trick:</strong> s = 20, a+b = 23. Using Heron's: 60 = √[20(20−a)(20−b)(3)] ⇒ (20−a)(20−b) = 60. Hit &amp; trial / Triplet (8, 15, 17): <strong>a = 15, b = 8</strong>.</span><span class="ans">Ans: (d) 8 cm</span></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q.5</span><span class="q-tag">Mensuration</span></div>
+      <div class="q-text">Sides of a right-angled triangle are in AP. If inradius is √5 cm, find the area of the triangle. (समकोण त्रिभुज की भुजाएँ AP में, अन्तः त्रिज्या √5 सेमी ⇒ क्षेत्रफल?)</div>
+      <div class="q-sol"><span><strong>Trick:</strong> Sides in AP = 3d, 4d, 5d ⇒ r = (3d+4d−5d)/2 = d = √5. So sides = 3√5, 4√5, 5√5 ⇒ Area = ½×3√5×4√5 = 6×5 = <strong>30 cm²</strong>.</span><span class="ans">Ans: (c) 30</span></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q.6</span><span class="q-tag">SSC CGL 18/07/2023</span></div>
+      <div class="q-text">In an isosceles Δ, ratio of each equal side to third side is 3:5. If area is 30√11 cm², find the third side. (समान भुजा : तीसरी भुजा = 3:5, क्षेत्रफल 30√11 सेमी² ⇒ तीसरी भुजा?)</div>
+      <div class="q-sol"><span><strong>Sol:</strong> Let sides = 3x, 3x, 5x ⇒ h = √(9x² − 25x²/4) = (√11/2)x. Area = ½·5x·(√11/2)x = 30√11 ⇒ x² = 24 ⇒ x = 2√6 ⇒ 3rd side = 5x = <strong>10√6</strong>.</span><span class="ans">Ans: (a) 10√6</span></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q.7</span><span class="q-tag">SSC CHSL 13/03/2023</span></div>
+      <div class="q-text">X, Y, Z are equilateral Δs such that Area(X) + Area(Y) = Area(Z). If sides of X and Y are 6 cm and 8 cm, find side of Z.</div>
+      <div class="q-sol"><span><strong>Trick:</strong> (√3/4) cancels ⇒ x² + y² = z² ⇒ 6² + 8² = z² ⇒ <strong>z = 10 cm</strong> (3-4-5 triplet).</span><span class="ans">Ans: (b) 10 cm</span></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q.8</span><span class="q-tag">SSC CHSL 15/03/2023</span></div>
+      <div class="q-text">Square of product of 3 sides of a Δ is 1024 and area of circumcircle is 16π. Find area of Δ. ((abc)²=1024, परिवृत्त का क्षेत्रफल = 16π ⇒ △?)</div>
+      <div class="q-sol"><span><strong>Sol:</strong> abc = √1024 = 32. πR² = 16π ⇒ R = 4. Using R = abc/(4Δ) ⇒ 4 = 32/(4Δ) ⇒ <strong>Δ = 2 sq. units</strong>.</span><span class="ans">Ans: (a) 2 sq. units</span></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q.9</span><span class="q-tag">SSC CGL Tier-II 2022</span></div>
+      <div class="q-text">Perimeter of an isosceles right Δ is 8(√2+1) cm. Find length of hypotenuse. (परिमाप 8(√2+1) सेमी ⇒ विकर्ण/कर्ण?)</div>
+      <div class="q-sol"><span><strong>Trick:</strong> P = √2·a(√2+1) = 8(√2+1) ⇒ hypotenuse <strong>a√2 = 8 cm</strong> directly!</span><span class="ans">Ans: (b) 8 cm</span></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q.10</span><span class="q-tag">SSC CGL Tier-II 2020</span></div>
+      <div class="q-text">In △ABC, AB = BC, AC = √2·AB, perimeter = 8(2+√2) cm. Find area of △ABC.</div>
+      <div class="q-sol"><span><strong>Sol:</strong> √2·a(√2+1) = 8√2(√2+1) ⇒ a = 8 cm. Area = ½ × 8 × 8 = <strong>32 cm²</strong>.</span><span class="ans">Ans: (c) 32 cm²</span></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q.11</span><span class="q-tag">SSC CGL Tier-II 2018</span></div>
+      <div class="q-text">In right △ABC, AB = 12, AC = 15. A square is inscribed with one vertex at B (90°). Find max area of square.</div>
+      <div class="q-sol"><span><strong>Trick:</strong> BC = 9 (triplet 9,12,15). Side x = ab/(a+b) = (12×9)/(12+9) = 108/21 = 36/7 ⇒ Area = x² = <strong>1296/49</strong>.</span><span class="ans">Ans: (a) 1296/49</span></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q.12</span><span class="q-tag">SSC CGL Tier-II 2018</span></div>
+      <div class="q-text">An equilateral Δ of side 12 cm has the largest square drawn inside it. Find area of square.</div>
+      <div class="q-sol"><span><strong>Trick:</strong> h = (√3/2)×12 = 6√3. Side x = ah/(a+h) = (12×6√3)/(12+6√3) = 12√3/(2+√3). Area = 432/(7+4√3) = 432(7−4√3) = <strong>3024 − 1728√3</strong>.</span><span class="ans">Ans: (b) 3024−1728√3</span></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q.13</span><span class="q-tag">Equilateral Midpoint</span></div>
+      <div class="q-text">ABC is equilateral Δ, R &amp; Q are midpoints of AB &amp; AC. P is centroid. AP and RQ intersect at S. Find AS/AP.</div>
+      <div class="q-sol"><span><strong>Trick:</strong> Let median AD = 3 units. Centroid splits AP:PD = 2:1. Midpoint line RQ splits AD in half ⇒ AS = SD = 1.5, SP = 0.5. So AS/AP = 1.5/2 = <strong>3:4</strong>.</span><span class="ans">Ans: (a) 3:4</span></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q.14</span><span class="q-tag">Midpoint Similarity</span></div>
+      <div class="q-text">R &amp; Q are midpoints of AB &amp; AC in △ABC. BQ &amp; CR intersect at O. Find Ar(△ROQ) : Ar(△ABC).</div>
+      <div class="q-sol"><span><strong>Trick:</strong> RQ = ½BC ⇒ △ROQ ~ △COB ⇒ Ar(COB):Ar(ROQ) = 4:1. Total centroid split makes △ROQ = <strong>1/12</strong> of △ABC.</span><span class="ans">Ans: (a) 1:12</span></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q.15</span><span class="q-tag">Area Ratio</span></div>
+      <div class="q-text">In △ABC, AE/EB = FC/AF = 1/2 and ED = FD. Find ratio of shaded area (△BDC) to total area △ABC.</div>
+      <div class="q-sol"><span><strong>Trick:</strong> Ar(ABC)/Ar(AEF) = (3×3)/(1×2) = 9/2 ⇒ If Ar(AEF)=2, Ar(ABC)=9. By midpoint/symmetry, shaded △BDC = 4.5 ⇒ 4.5/9 = <strong>1:2</strong>.</span><span class="ans">Ans: (c) 1:2</span></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q.16</span><span class="q-tag">SSC CHSL 2025</span></div>
+      <div class="q-text">Area of rectangle is 48 cm² more than a square. l = a+4, b = a−2. Find perimeters of square and rectangle.</div>
+      <div class="q-sol"><span><strong>Sol:</strong> (a+4)(a−2) = a²+48 ⇒ 2a−8 = 48 ⇒ a = 28. Square P = 4×28 = <strong>112 cm</strong>; Rectangle P = 2(2a+2) = 2×58 = <strong>116 cm</strong>.</span><span class="ans">Ans: (b) 112, 116 cm</span></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q.17</span><span class="q-tag">SSC CHSL 2025</span></div>
+      <div class="q-text">Find area of trapezium with parallel sides 8.4 cm, 10.8 cm and height 7.5 cm.</div>
+      <div class="q-sol"><span><strong>Sol:</strong> Area = ½ × (8.4 + 10.8) × 7.5 = ½ × 19.2 × 7.5 = 9.6 × 7.5 = <strong>72 cm²</strong>.</span><span class="ans">Ans: (d) 72 cm²</span></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q.18</span><span class="q-tag">SSC CHSL 2025</span></div>
+      <div class="q-text">Diagonal of a square is 2√34 cm. Find its side and exact area.</div>
+      <div class="q-sol"><span><strong>Sol:</strong> a√2 = 2√34 ⇒ a = <strong>2√17 cm</strong>. Area = a² = 4×17 = <strong>68 cm²</strong>.</span><span class="ans">Ans: (b) 2√17, 68</span></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q.19</span><span class="q-tag">SSC CHSL 2025</span></div>
+      <div class="q-text">Ratio of length to perimeter of a rectangle is 7:22. If area is 1792 cm², find breadth.</div>
+      <div class="q-sol"><span><strong>Sol:</strong> l / [2(l+b)] = 7/22 ⇒ 11l = 7l+7b ⇒ l:b = 7k:4k. Area = 28k² = 1792 ⇒ k² = 64 ⇒ k = 8 ⇒ b = 4×8 = <strong>32 cm</strong>.</span><span class="ans">Ans: (b) 32 cm</span></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q.20</span><span class="q-tag">SSC CHSL 2025</span></div>
+      <div class="q-text">Perimeter of a rectangle is 28√2 cm and area is 96 cm². Find |l − b|.</div>
+      <div class="q-sol"><span><strong>Trick:</strong> l+b = 14√2, lb = 96. l−b = √[(l+b)² − 4lb] = √(392 − 384) = √8 = <strong>2√2 cm</strong>.</span><span class="ans">Ans: (c) 2√2 cm</span></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q.21</span><span class="q-tag">SSC CPO 2025</span></div>
+      <div class="q-text">Trapezium height = 10 cm, area = 180 cm², one parallel side = 12 cm. Find other parallel side.</div>
+      <div class="q-sol"><span><strong>Sol:</strong> 180 = ½(12+x)×10 ⇒ 36 = 12+x ⇒ <strong>x = 24 cm</strong>.</span><span class="ans">Ans: (b) 24 cm</span></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q.22</span><span class="q-tag">SSC CPO 2025</span></div>
+      <div class="q-text">A rectangle (8×6 cm) and rhombus (side 8 cm, acute angle 60°) share an 8 cm side. Find ratio of their areas (rect : rhombus).</div>
+      <div class="q-sol"><span><strong>Trick:</strong> (8×6) : (8×8×sin60°) = 6 : 8(√3/2) = 6 : 4√3 = 3 : 2√3 = <strong>√3 : 2</strong>.</span><span class="ans">Ans: (c) √3 : 2</span></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q.23</span><span class="q-tag">SSC CGL 19/09/2024</span></div>
+      <div class="q-text">For a rectangle, a+b = 9 cm and area ab = 18 cm². Find (a² − ab + b²).</div>
+      <div class="q-sol"><span><strong>Trick:</strong> a² − ab + b² = (a+b)² − 3ab = 9² − 3(18) = 81 − 54 = <strong>27</strong>.</span><span class="ans">Ans: (d) 27</span></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q.24</span><span class="q-tag">SSC CGL 10/09/2024</span></div>
+      <div class="q-text">Area of a square is 16x² + 40x + 25 sq. units. Find its perimeter.</div>
+      <div class="q-sol"><span><strong>Sol:</strong> a² = (4x+5)² ⇒ a = 4x+5. Perimeter = 4(4x+5) = <strong>2(8x+10)</strong>.</span><span class="ans">Ans: (c) 2(8x+10)</span></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q.25</span><span class="q-tag">Shaded Area</span></div>
+      <div class="q-text">ABCD and PBQO are squares; Q, P are midpoints of BC, AB. Find ratio of shaded region (DPOQ) to square ABCD.</div>
+      <div class="q-sol"><span><strong>Trick:</strong> Let side = 2 (total = 4). Small square = 1. Unshaded = △DCQ (1) + △ADP (1) + PBQO (1) = 3. Shaded = 4−3 = 1 ⇒ <strong>1:4</strong>.</span><span class="ans">Ans: (a) 1:4</span></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q.26</span><span class="q-tag">Shaded Area</span></div>
+      <div class="q-text">ABCD (side 8 cm) and BEFG (side 6 cm) are squares. Find area of shaded region DFEG.</div>
+      <div class="q-sol"><span><strong>Sol:</strong> Shaded = 8² − ½(8×2) − ½(8×2) − 6² = 64 − 8 − 8 − 36 = <strong>12 cm²</strong>.</span><span class="ans">Ans: (b) 12</span></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q.27</span><span class="q-tag">SSC CPO 29/06/2024</span></div>
+      <div class="q-text">A rectangular playground is 224m × 160m. Which option CANNOT be a similar playground?</div>
+      <div class="q-sol"><span><strong>Trick:</strong> Ratio l:b = 224/160 = <strong>7:5</strong>. Check options: (b) 273/195=7/5, (c) 210/150=7/5, (d) 168/120=7/5, (a) 343/255 ≠ 7/5.</span><span class="ans">Ans: (a) 343m, 255m</span></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q.28</span><span class="q-tag">SSC MTS 03/05/2023</span></div>
+      <div class="q-text">Trapezium land: parallel sides 6.32 &amp; 7.68 yards, height 5.50 yards. Ploughing cost ₹1200/sq. yd. Find total cost.</div>
+      <div class="q-sol"><span><strong>Sol:</strong> Area = ½(6.32+7.68)×5.5 = 7×5.5 = 38.5 sq. yds. Cost = 38.5 × 1200 = <strong>₹46,200</strong>.</span><span class="ans">Ans: (d) ₹46,200</span></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q.29</span><span class="q-tag">SSC CHSL 21/03/2023</span></div>
+      <div class="q-text">Trapezium plate: parallel sides 15 &amp; 9 cm, height 6 cm. Copper plating cost ₹3/cm². Find total cost.</div>
+      <div class="q-sol"><span><strong>Sol:</strong> Area = ½(15+9)×6 = 12×6 = 72 cm². Cost = 72 × 3 = <strong>₹216</strong>.</span><span class="ans">Ans: (b) ₹216</span></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q.30</span><span class="q-tag">SSC MTS 04/05/2023</span></div>
+      <div class="q-text">Adjacent sides of a parallelogram are 12 cm &amp; 5 cm, diagonal is 13 cm. Find area.</div>
+      <div class="q-sol"><span><strong>Trick:</strong> 5, 12, 13 is a right triplet! Half Δ area = ½×5×12 = 30. Total parallelogram = 30 × 2 = <strong>60 cm²</strong>.</span><span class="ans">Ans: (a) 60</span></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q.31</span><span class="q-tag">SSC MTS 15/06/2023</span></div>
+      <div class="q-text">One diagonal of a rhombus is 70% of the other. Find ratio of area to square of larger diagonal.</div>
+      <div class="q-sol"><span><strong>Trick:</strong> d₁:d₂ = 7:10. Area : d₂² = (½×7x×10x) : (10x×10x) = 35 : 100 = <strong>7:20</strong>.</span><span class="ans">Ans: (b) 7:20</span></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q.32</span><span class="q-tag">SSC MTS 14/07/2022</span></div>
+      <div class="q-text">Larger diagonal of a rhombus is 150% of smaller diagonal, area = 432 cm². Find side of rhombus.</div>
+      <div class="q-sol"><span><strong>Trick:</strong> d₁:d₂ = 3x:2x. ½(3x)(2x) = 432 ⇒ 3x² = 432 ⇒ x = 12. So d₁=36, d₂=24. 4a² = 12²(3²+2²) ⇒ 4a² = 144×13 ⇒ a² = 36×13 ⇒ <strong>a = 6√13</strong>.</span><span class="ans">Ans: (c) 6√13</span></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q.33</span><span class="q-tag">SSC CHSL 16/04/2021</span></div>
+      <div class="q-text">Area of triangular field (96m, 110m, 146m) equals rectangular park (sides ratio 3:2). Find perimeter of park.</div>
+      <div class="q-sol"><span><strong>Trick:</strong> 96, 110, 146 = 2×(48, 55, 73) right triplet! ½×96×110 = 3x×2x ⇒ 880 = x² ⇒ x = 4√55. P = 2(5x) = 10×4√55 = <strong>40√55 m</strong>.</span><span class="ans">Ans: (b) 40√55</span></div>
+    </div>
+
+    <div class="footer">
+      <span><strong>Source:</strong> 0023_Mensuration Class-1 Notes.pdf — SSC Repeater Batch 2026 (Prashant Sir)</span>
+      <span>Print-Ready 2D Mensuration Notes • All 33 Questions &amp; Tricks Covered</span>
+    </div>
+  </div>
+</body>
+</html>

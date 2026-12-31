@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPSC APFC 2026 Current Affairs Marathon Notes (May–Sept 2026) | Anuj Jindal</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #dbeafe;
+      --accent: #b45309;
+      --accent-light: #fef3c7;
+      --teal: #0f766e;
+      --teal-light: #ccfbf1;
+      --purple: #5b21b6;
+      --purple-light: #ede9fe;
+      --rose: #9f1239;
+      --rose-light: #ffe4e6;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #d1d5db;
+      --bg: #ffffff;
+      --card-bg: #f8fafc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: #e5e7eb;
+      line-height: 1.44;
+      font-size: 12.2px;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      background: var(--bg);
+      padding: 26px 32px;
+      border-radius: 10px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.09);
+    }
+
+    .print-bar { text-align: right; margin-bottom: 12px; }
+    .print-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .print-btn:hover { background: #1e40af; }
+
+    header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    header h1 { font-size: 24px; color: var(--primary); letter-spacing: -0.3px; }
+    header .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    header .source-box { text-align: right; font-size: 11px; color: var(--muted); }
+    header .source-box a { color: var(--primary); text-decoration: none; font-weight: 600; }
+
+    h2 {
+      font-size: 14.8px;
+      color: #fff;
+      background: var(--primary);
+      padding: 6px 12px;
+      border-radius: 5px;
+      margin: 18px 0 9px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    h3 {
+      font-size: 13px;
+      color: var(--primary);
+      border-left: 4px solid var(--accent);
+      padding-left: 8px;
+      margin: 10px 0 5px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    h4 { font-size: 11.8px; color: var(--teal); margin: 4px 0 2px; }
+
+    p { margin-bottom: 4px; }
+    ul, ol { margin: 3px 0 6px 18px; }
+    li { margin-bottom: 2px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 7px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 7px 0; }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .card-teal {
+      background: var(--teal-light);
+      border-left: 4px solid var(--teal);
+      border-radius: 6px;
+      padding: 7px 10px;
+      margin: 6px 0;
+      break-inside: avoid;
+    }
+
+    .card-amber {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 7px 10px;
+      margin: 6px 0;
+      break-inside: avoid;
+    }
+
+    .card-blue {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      padding: 7px 10px;
+      margin: 6px 0;
+      break-inside: avoid;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-right: 3px;
+      vertical-align: middle;
+    }
+    .b-blue { background: var(--primary-light); color: var(--primary); border: 1px solid #93c5fd; }
+    .b-amber { background: var(--accent-light); color: var(--accent); border: 1px solid #fcd34d; }
+    .b-teal { background: var(--teal-light); color: var(--teal); border: 1px solid #5eead4; }
+    .b-purple { background: var(--purple-light); color: var(--purple); border: 1px solid #c4b5fd; }
+    .b-rose { background: var(--rose-light); color: var(--rose); border: 1px solid #fda4af; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 10px;
+      font-size: 11px;
+    }
+    thead { display: table-header-group; }
+    tr { break-inside: avoid; page-break-inside: avoid; }
+    th {
+      background: #1f2937;
+      color: #fff;
+      text-align: left;
+      padding: 4.5px 7px;
+      font-weight: 600;
+    }
+    td {
+      border: 1px solid var(--border);
+      padding: 4px 6.5px;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #f9fafb; }
+
+    footer {
+      margin-top: 18px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; font-size: 8.6pt; line-height: 1.28; }
+      .container { box-shadow: none; padding: 0; max-width: 100%; }
+      .print-bar { display: none; }
+      h2, th, .card, .card-teal, .card-amber, .card-blue, .badge {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      a { color: var(--text); text-decoration: none; }
+      @page { size: A4; margin: 9mm; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="print-bar">
+    <button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+  </div>
+
+  <header>
+    <div>
+      <h1>UPSC APFC 2026 Current Affairs Marathon</h1>
+      <div class="subtitle">Complete Detailed Notes: May, June, July, August &amp; September 2026 | Schemes, Labour/EPFO, Economy, Polity, IR, Science, Defence, Environment, Awards &amp; Sports</div>
+    </div>
+    <div class="source-box">
+      <strong>Source:</strong> UPSC by Anuj Jindal (Live Marathon)<br />
+      <a href="http://www.youtube.com/watch?v=dLWNbzsu_Ec" target="_blank">youtube.com/watch?v=dLWNbzsu_Ec</a><br />
+      <strong>Duration:</strong> 7h 52m 18s (Oct–Nov &amp; Budget deferred)
+    </div>
+  </header>
+
+  <!-- ======================== MAY 2026 ======================== -->
+  <h2>1. MAY 2026 — Schemes, Labour, Economy, IR, Defence &amp; Tech</h2>
+
+  <h3>A. Government Schemes, Labour Laws &amp; Social Security</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:24%;">Scheme / Initiative</th>
+        <th style="width:20%;">Ministry / Agency</th>
+        <th style="width:56%;">Key Features, Targets &amp; Exam Facts</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Jan Suraksha Schemes</strong><br /><span class="badge b-blue">11 yrs complete</span></td>
+        <td><strong>Ministry of Finance</strong><br />Regulator: <strong>PFRDA</strong></td>
+        <td>3 schemes: <strong>PMJJBY</strong> (life insurance; ₹2 lakh cover for death due to any cause), <strong>PMSBY</strong> (accidental insurance; ₹2 lakh cover for accidental death/permanent disability), <strong>APY</strong> (Atal Pension Yojana; guaranteed old-age pension after age 60 for unorganized/informal workers).</td>
+      </tr>
+      <tr>
+        <td><strong>ECLGS 5.0</strong></td>
+        <td>Finance / MSME</td>
+        <td>Emergency Credit Line Guarantee Scheme for MSMEs; <strong>90%–100% guarantee coverage</strong> on low-cost collateral-free working capital loans.</td>
+      </tr>
+      <tr>
+        <td><strong>Surface Coal / Lignite Gasification</strong></td>
+        <td><strong>Ministry of Coal</strong></td>
+        <td>Union Cabinet approved direct coal-to-gas conversion to cut pollution. Target: <strong>100 million tonnes by 2030</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>COSOP 2026–2033</strong></td>
+        <td><strong>IFAD + Govt. of India</strong></td>
+        <td>Country Strategic Opportunities Programme for agriculture &amp; rural transformation, sustainable livelihoods.</td>
+      </tr>
+      <tr>
+        <td><strong>SEHAT Mission</strong></td>
+        <td><strong>Agri + Health</strong> (ICAR &amp; ICMR)</td>
+        <td>Links agriculture, nutrition, and public health via sustainable food chains.</td>
+      </tr>
+      <tr>
+        <td><strong>SHE-Mart Initiative</strong></td>
+        <td><strong>Min. of Rural Dev.</strong> (Budget 2026)</td>
+        <td>Market access &amp; enterprise development (digital marketing, haats) for rural women / SHGs.</td>
+      </tr>
+      <tr>
+        <td><strong>BHAVYA</strong><br />(Bharat Audyogik Vikas Yojana)</td>
+        <td><strong>Ministry of Commerce</strong></td>
+        <td>Central Sector Scheme (<strong>2026–2031, 6 yrs</strong>) to develop <strong>100 industrial parks</strong> (min. <strong>100 acres</strong> in plains; <strong>25 acres</strong> in hilly/NE states &amp; UTs).</td>
+      </tr>
+      <tr>
+        <td><strong>Mission for Cotton Productivity</strong></td>
+        <td><strong>Agri + Textiles</strong></td>
+        <td>Central Sector (2026–2031); covers <strong>140 cotton-growing districts</strong> (5F focus). Targets: <strong>498 lakh bales</strong> by 2031; yield <strong>440 → 755 kg/ha</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>NMSA</strong></td>
+        <td>Min. of Agriculture</td>
+        <td>1 of the 8 missions under National Action Plan on Climate Change (drip irrigation, sustainable farming).</td>
+      </tr>
+      <tr>
+        <td><strong>TEAM Initiative</strong></td>
+        <td><strong>Ministry of MSME</strong></td>
+        <td>Digital market access for MSMEs via <strong>ONDC</strong> (Open Network for Digital Commerce).</td>
+      </tr>
+      <tr>
+        <td><strong>PM-FME</strong> (2020)</td>
+        <td>Min. of Food Processing</td>
+        <td>Centrally Sponsored; formalization of micro food processing enterprises.</td>
+      </tr>
+      <tr>
+        <td><strong>ABDM</strong> (Ayushman Bharat Digital Mission)</td>
+        <td><strong>NHA</strong> (under Min. of Health)</td>
+        <td><strong>14-digit ABHA</strong> (Ayushman Bharat Health Account) ID (vs. 12-digit Aadhaar).</td>
+      </tr>
+      <tr>
+        <td><strong>SARTHAK PDS</strong></td>
+        <td>16th Finance Comm. / NFSA 2013</td>
+        <td>Integrates 2 schemes into a single framework for intra-state movement &amp; FPS dealer margins.</td>
+      </tr>
+      <tr>
+        <td><strong>UMMEED Program</strong></td>
+        <td><strong>Dept. of Biotechnology</strong> (Min. of Science)</td>
+        <td>Treatment/support for rare <strong>inherited / genetic disorders</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>PM-AJAY</strong></td>
+        <td><strong>Min. of Social Justice</strong></td>
+        <td>Pradhan Mantri Anusuchit Jaati Abhyuday Yojana — holistic development of Scheduled Castes (mobile app launched).</td>
+      </tr>
+      <tr>
+        <td><strong>PM-SETU</strong></td>
+        <td><strong>Min. of Skill Dev.</strong></td>
+        <td>Upgrade <strong>1,000 ITIs</strong> via <strong>Hub &amp; Spoke model</strong> (200 hubs + 800 spokes). Outlay: <strong>₹16,000 crore</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>Project Saksham</strong></td>
+        <td><strong>NHAI</strong></td>
+        <td>Training &amp; livelihood for communities living along National Highways.</td>
+      </tr>
+      <tr>
+        <td><strong>e-Prapti Portal</strong> <span class="badge b-amber">EPFO</span></td>
+        <td><strong>EPFO</strong> (Min. of Labour)</td>
+        <td>Aadhaar-based portal to trace &amp; activate old/inoperative EPF accounts not linked to UAN.</td>
+      </tr>
+      <tr>
+        <td><strong>VB-G RAM G Act, 2025</strong> <span class="badge b-teal">Replaces MGNREGA</span></td>
+        <td><strong>Min. of Rural Dev.</strong></td>
+        <td>Unskilled rural wage employment raised from <strong>100 → 125 days/household</strong>. Centrally Sponsored (<strong>90:10</strong> NE/Himalayan, <strong>60:40</strong> others; 100% UTs w/o legislature). 15-day guarantee or unemployment allowance (by State). <strong>60-day pause</strong> during peak harvest.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>B. Economy Concepts &amp; Indices (May 2026)</h3>
+      <ul>
+        <li><strong>Orange Economy</strong> (Budget 2026): Content creation, creativity, intellectual property, knowledge-based activities.</li>
+        <li><strong>Parametric Insurance:</strong> Pays out automatically for extreme weather events (cyclone, cloudburst, earthquake) when pre-defined parameters are met.</li>
+        <li><strong>IPO Terms:</strong> <em>IPO</em> (1st listing) vs. <em>FPO</em> (follow-on); <strong>Grey Market Premium</strong> (unofficial extra amount over issue price); <strong>QIBs</strong> (banks, mutual funds, insurers).</li>
+        <li><strong>IIP Base Year Revised:</strong> Changed from <strong>2011–12 → 2022–23</strong> (monthly, by <strong>NSO / MoSPI</strong>; highest weight: Manufacturing). <strong>9th Core Industry added: Iron Ore.</strong></li>
+        <li><strong>1st Index of Services Production (ISP):</strong> Monthly, by MoSPI; base year <strong>2024</strong> (19 service sectors).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>C. IR, Environment, Defence &amp; Tech (May 2026)</h3>
+      <ul>
+        <li><strong>3rd India–Nordic Summit:</strong> Trick <strong>FINDS</strong> (Finland, Iceland, Norway, Denmark, Sweden).</li>
+        <li><strong>Bilateral Ties:</strong> <strong>VOYAGES</strong> (India–South Korea shipyard/maritime); <strong>India–EU</strong> EV battery recycling; <strong>India–South Africa</strong> astronomy collaboration.</li>
+        <li><strong>FAO Agricola Medal:</strong> Awarded to <strong>PM Modi</strong> (2nd Indian PM after Manmohan Singh in 2008).</li>
+        <li><strong>International Big Cat Alliance (2023, HQ: New Delhi):</strong> 50 yrs of Project Tiger (1973); 7 big cats (Tiger, Lion, Leopard, Snow Leopard, Cheetah [reintroduced], Jaguar, Puma). Open to non-range countries.</li>
+        <li><strong>India's 1st Green Methanol Plant:</strong> <strong>Deendayal Port Authority (Gujarat)</strong>.</li>
+        <li><strong>Small Hydro Power Dev. Scheme (MNRE):</strong> 1–25 MW projects; target <strong>1,500 MW</strong> (Large &gt;25 MW under Min. of Power).</li>
+        <li><strong>Whitley Award ("Green Oscar"):</strong> <strong>Praveen Shaikh</strong> (Indian Skimmer bird) &amp; <strong>Barkha Subba</strong> (Himalayan Salamander).</li>
+        <li><strong>Defence:</strong> <em>Operation Netra</em> (Indian Army high-altitude eye camps); <em>Project Deepak</em> (BRO roads in Western Himalayas); <em>CDS</em> (4-star, N.S. Raja Subramani; Secretary DMA; <strong>no individual command</strong>); <em>SIPRI</em> (India <strong>5th</strong> largest spender: USA, China, Russia, Germany, India).</li>
+        <li><strong>Exercises:</strong> <strong>CINBAX</strong> (India–Cambodia), <strong>Pragati</strong> (multilateral), <strong>PASSEX</strong> (India–Netherlands, Kerala).</li>
+        <li><strong>Tech &amp; Space:</strong> <strong>BharatGen</strong> (DST + IIT Bombay multimodal Indian-language AI); <strong>Atlas</strong> drone swarm (China) vs. <strong>Bhargavastra</strong> (India's counter-drone system); <strong>Vikram-1</strong> (Skyroot Aerospace — India's 1st privately built orbital rocket).</li>
+        <li><strong>AI Terms:</strong> <em>GPT</em> (Generative Pre-trained Transformer), <em>Turing Test</em>, <em>Hallucination</em> (false confident output), <em>Multimodal AI</em>, <em>Frontier AI</em>, <em>LAM</em> (Large Action Model).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ======================== JUNE 2026 ======================== -->
+  <h2>2. JUNE 2026 — Polity, IR, Economy, Science, Defence &amp; Sports</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>A. Polity, Schemes &amp; IR</h3>
+      <ul>
+        <li><strong>Tushar Mehta:</strong> Reappointed <strong>Solicitor General of India</strong> (2nd highest law officer; neither constitutional nor statutory) for 3 yrs. <em>AG (Art. 76)</em> = highest law officer (constitutional); State = Advocate General.</li>
+        <li><strong>SC Judges (5 appointed):</strong> Art. <strong>124(2)</strong> appointment (Collegium: CJI + 4 senior-most judges); <strong>124(3)</strong> qualification (citizen + 5 yrs HC judge OR 10 yrs HC advocate OR distinguished jurist; retire at <strong>65 yrs</strong>, no min. age); <strong>124(4)</strong> removal (proved misbehaviour/incapacity; special majority; Judges Inquiry Act 1968).</li>
+        <li><strong>PM Surakshit Matritva Abhiyan (2016 → 10 yrs):</strong> Min. of Health; free antenatal checkup on <strong>9th of every month</strong>.</li>
+        <li><strong>29th National Conf. on e-Governance:</strong> <strong>Jaipur Declaration</strong> (Rajasthan; MeitY). Theme: <em>Viksit Bharat 2047: AI-enabled, Data-driven, Secure Digital Governance</em>.</li>
+        <li><strong>NDB (BRICS Bank, 2015, HQ: Shanghai):</strong> <strong>Uzbekistan</strong> became <strong>10th member</strong> (BRICS 5 + Bangladesh, UAE, Egypt, Algeria, Uzbekistan).</li>
+        <li><strong>18th BRICS Summit (New Delhi):</strong> Theme: <em>Building for Resilience, Innovation, Cooperation &amp; Sustainability</em>. <strong>11 BRICS members:</strong> 5 original + Egypt, Ethiopia, Iran, Indonesia, UAE, Saudi Arabia.</li>
+        <li><strong>81st UNGA President:</strong> <strong>Khalilur Rahman</strong> (Bangladesh).</li>
+        <li><strong>QS World Univ. Ranking:</strong> Top = <strong>MIT</strong>; India top = <strong>IIT Delhi (#118)</strong>. <em>Times:</em> Oxford.</li>
+        <li><strong>52nd G7 Summit (France):</strong> Trick <strong>JUICE with GF</strong> (Japan, USA, Italy, Canada, UK, Germany, France); 53rd in <strong>USA</strong>.</li>
+        <li><strong>UNSC Non-Permanent (5 elected):</strong> Austria, Kyrgyzstan, Portugal, Trinidad &amp; Tobago, Zimbabwe.</li>
+        <li><strong>FATF (1989, Paris):</strong> <strong>Vivek Agrawal</strong> (1st Indian Vice President); President: <strong>Giles Thomson</strong>.</li>
+        <li><strong>Operation Amistad:</strong> India sent <strong>BHISHM Cube</strong> portable hospital to earthquake-hit <strong>Venezuela</strong>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>B. Economy, Science, Environment &amp; Sports</h3>
+      <ul>
+        <li><strong>NFHS-6 (Min. of Health):</strong> India <strong>TFR = 2.0</strong> (below replacement 2.1); Highest: <strong>Bihar (2.7)</strong>; Lowest: <strong>A&amp;N Islands (0.9)</strong>; Institutional delivery: <strong>90.6%</strong>.</li>
+        <li><strong>Critical Minerals:</strong> <em>India–UK</em> supply chain; <em>MSP</em> (US-led, India member); <em>SCRI</em> (India, Australia, Japan); <em>Quad Critical Minerals</em>.</li>
+        <li><strong>E85 Flex Fuel:</strong> Launched June 5 (80–85% ethanol); blending program started 2003.</li>
+        <li><strong>Container Port Performance Index (World Bank + S&amp;P):</strong> India top = <strong>JNPT (#22 global)</strong>; #1 global = China's Fuzhou.</li>
+        <li><strong>1st Offshore Airport:</strong> Maharashtra. <strong>1st Nuclear Heat Hydrogen Plant:</strong> <strong>Kalpakkam (TN)</strong>. <strong>1st Commercial Coal-to-Ammonium Nitrate:</strong> Odisha.</li>
+        <li><strong>Earth Prize:</strong> Indian teens <strong>Vihaan Chhawaria, Haryana Aggarwal &amp; Mehta</strong> (tamarind-based microplastic absorber).</li>
+        <li><strong>NPCI + ACLEDA Bank:</strong> Cross-border UPI in <strong>Cambodia</strong>.</li>
+        <li><strong>Artemis III (NASA, 2027):</strong> Crewed LEO demo; Artemis IV = Moon landing.</li>
+        <li><strong>Project Ganga (UP):</strong> High-speed rural internet connectivity.</li>
+        <li><strong>Defence:</strong> <strong>Rudram-II</strong> (air-to-surface missile); <strong>Ex Khaan Quest</strong> (UN peacekeeping, host: <strong>Mongolia</strong>; bilateral w/ Mongolia = <em>Nomadic Elephant</em>); <strong>BrahMos</strong> (supersonic cruise, 290 km, 1st buyer: <strong>Philippines</strong>).</li>
+        <li><strong>Ramsar Sites (Total 103):</strong> <strong>100th = Jai Prakash Narayan / Surha Tal (Ballia, UP)</strong>; Saman/Sauj Jheel (Mainpuri, UP); <strong>Glow Lake (Arunachal, 1st in NE)</strong>; Sukhna (Chandigarh). Max: <strong>TN (20)</strong>, 2nd: UP.</li>
+        <li><strong>Culture &amp; Ports:</strong> 12 Major Ports (6 West, 6 East; V.O. Chidambaranar TN cut net carbon 45%); <em>Mission Swarnajiri</em> (Muga silk, Assam); <em>Hemis Festival</em> (Ladakh); <strong>Sudarsan Pattnaik</strong> (Russia Grand Sand Master Cup; Census 2027 brand ambassador).</li>
+        <li><strong>Sports &amp; Indices:</strong> <strong>French Open:</strong> Alexander Zverev (GER) &amp; Mirra Andreeva (RUS). <strong>1st Indian Athletics Awards:</strong> Neeraj Chopra (M) &amp; Parul Chaudhary (F). <strong>Men's U-18 Asia Cup Hockey:</strong> India beat Japan. <strong>SAFF Women's:</strong> India beat Bangladesh (Goa). <strong>Harmanpreet Kaur:</strong> 1st to play 200 T20Is. <strong>Global Peace Index (IEP):</strong> #1 Iceland, India <strong>#127</strong>, last Russia (#163).</li>
+        <li><strong>Important Days &amp; Books:</strong> <strong>June 5</strong> Environment Day (<em>host: Azerbaijan</em>); <strong>June 17</strong> Desertification Day; <strong>June 19</strong> Sickle Cell Day (eliminate by 2047); <strong>June 21</strong> Yoga Day (Kolkata; <em>"Yoga for Healthy Ageing"</em>); <strong>June 23</strong> Olympic Day. <strong>Geetika Talukdar</strong> (1st female FIFA photojournalist); <strong>Shubhanshu Shukla's book:</strong> <em>The Second Orbit</em>; <strong>Order of White Double Cross (Slovakia):</strong> PM Modi; <strong>Jonathan</strong> (194-yr-old tortoise).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ======================== JULY 2026 ======================== -->
+  <h2>3. JULY 2026 — High-Yield Month (EPFO, Polity, Sports, Awards &amp; Tech)</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>A. Polity, EPFO Schemes &amp; Economy</h3>
+      <ul>
+        <li><strong>Public Examinations Amendment Act, 2026:</strong> Paper-leak penalties — Individual: 5–10 yrs / ₹50L; Service Provider: 8 yrs / ₹5 Cr; Organized group: 7–10 yrs / ₹10 Cr. Investigation (2 mo) + Trial (3 mo) = <strong>5 months</strong>.</li>
+        <li><strong>UCC (Art. 44, DPSP, Concurrent List Entry 5):</strong> <strong>MP</strong> = 4th state (after UK, Gujarat, Assam).</li>
+        <li><strong>National Honour Amendment Act:</strong> Added <strong>National Song (Vande Mataram)</strong> alongside Flag, Anthem (Jana Gana Mana) &amp; Constitution (150 yrs of Vande Mataram). <strong>Flag adopted: 22 July 1947</strong> (designed by <strong>Pingali Venkayya</strong>, 1921 Vijayawada).</li>
+        <li><strong>NITI Aayog:</strong> New CEO <strong>Anurag Jain</strong>. <strong>Investment Friendliness Index (1st):</strong> Large = <strong>Gujarat</strong>, Hilly/NE = <strong>Uttarakhand</strong>, UT/City = <strong>Goa</strong>.</li>
+        <li><strong>Bhavya Rasayan (2026–31):</strong> <strong>3 chemical parks</strong> (min. 8 sq km; ₹1,000 Cr Centre + ₹500 Cr State per park).</li>
+        <li><strong>EPFO VISHWAS Scheme <span class="badge b-amber">Must Know</span>:</strong> Under Code on Social Security; 1-time dispute resolution for delayed PF dues (pre-14 June 2024 default). Reduced damages: ≤2 mo = <strong>0.25%/mo</strong>; 2–4 mo = <strong>0.50%/mo</strong>; &gt;4 mo = <strong>1%/mo</strong>. Excludes fraud.</li>
+        <li><strong>EPFO AMNESTY Scheme <span class="badge b-amber">Must Know</span>:</strong> 1-time regularization for legacy private PF trusts lacking formal exemption under EPF Act.</li>
+        <li><strong>AISHE 2023–24 (Min. of Ed.):</strong> Higher Ed. <strong>GER = 30%</strong> (female 31.2%); <strong>GPI = 1.08</strong>.</li>
+        <li><strong>Committees &amp; State:</strong> <strong>Nandan Nilekani Task Force</strong> (exam reforms); <em>Mission Kayakalp</em> &amp; <em>Parivartan</em> (Delhi); <em>Dipti Yojana</em> (Chhattisgarh solar didis).</li>
+        <li><strong>IR:</strong> <strong>Indonesia</strong> = 3rd BrahMos buyer (Ph, VN, ID); <strong>I2C Cable</strong> (India, Singapore, Malaysia); <strong>Andy Burnham</strong> = new UK PM (Labour); <strong>Mahatma Gandhi statue</strong> unveiled in <strong>North Macedonia</strong> (Skopje).</li>
+        <li><strong>GST Day (1 July):</strong> Art. <strong>279A</strong> (101st Amend. 2016; effective 1 July 2017). Slabs: 5%, 12%, 18%, 40% (sin/luxury). Council voting: <strong>3/4 weighted majority</strong> (Centre 1/3, States 2/3); quorum 50%.</li>
+        <li><strong>PLFS 2025 (NSO):</strong> Unemployment overall = <strong>3.1%</strong> (Rural 2.4%, Urban 4.8%); LFPR = <strong>59.3%</strong>.</li>
+        <li><strong>Ports &amp; Logistics:</strong> 1st Made-in-India EXIM container (<strong>Dadri, UP</strong>); 1st direct rail cargo to Nepal (Kolkata → Biratnagar); Railways electrification: India <strong>2nd global</strong> (Switzerland #1; <strong>Haryana 100%</strong>); <strong>Kamarajar/Ennore Port (TN)</strong> = 2nd 18m draft port (after Vizag).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>B. Science, Defence, Heritage, Sports &amp; Awards</h3>
+      <ul>
+        <li><strong>GAGAN:</strong> India's 1st satellite-based navigation system (<strong>ISRO + AAI</strong>). <em>Global:</em> GPS (US), GLONASS (RU), Galileo (EU), BeiDou (CN). <em>Regional:</em> NavIC (IN), QZSS (JP).</li>
+        <li><strong>Mobile Mfg. Scheme (MeitY, 2026–31):</strong> ₹62,000 Cr; <strong>1st Telecom Mfg. Zone: Gwalior (MP)</strong>; 10th IMC in New Delhi.</li>
+        <li><strong>Vaccines &amp; Tech:</strong> <strong>Qdenga</strong> (1st approved dengue vaccine, Takeda Japan, CDSCO); <strong>Namo Green Rail</strong> (1st H₂ train, <strong>Jind–Sonipat</strong>; byproduct = water vapour); <strong>Bohr</strong> (US, 1st commercial nuclear-powered satellite); <strong>Awiqli</strong> (Denmark, 1st once-weekly basal insulin); <strong>Kanishk Narayan</strong> (UK's 1st AI Minister, Bihar-born); <strong>Semicon 2.0</strong> (Budget 2026, ₹12,27,500 Cr per video).</li>
+        <li><strong>Defence:</strong> <em>Samudra Pradakshina</em> (INSV Triveni, 9 women officers, 314 days); <strong>Astra Mk-I</strong> (air-to-air; 1st buyer: <strong>Indonesia</strong>); <strong>NIDAAR 2.0</strong> (MeitY + Drone Fed.); <strong>Kargil Vijay Diwas</strong> (26 July / cited 12 July); <strong>Baaz Battalion</strong> (Army UAVs); <strong>INS Mahendragiri</strong> (Project 17A, Nilgiri class, Mazagon Dock); <strong>Kusha</strong> (long-range surface-to-air missile); <strong>WDMMA Air Power:</strong> IAF <strong>#3</strong> (US #1, RU #2).</li>
+        <li><strong>Environment &amp; Culture:</strong> <strong>Bozoli Wetland</strong> (Assam, wild rice BHS); 1st deepest geothermal well (<strong>Puga Valley, Ladakh</strong>); 1st AI bird sanctuary (Thane Creek, MH); <strong>EPI (Yale):</strong> India <strong>#176</strong>, #1 Estonia; 700-yr-old banyan tree (Munger, Bihar). <strong>45th World Heritage Site: Sarnath (UP)</strong> (Total: 37 Cultural, 7 Natural, 1 Mixed [Khangchendzonga]). GI Tag: <strong>Unjha cumin &amp; fennel (Gujarat)</strong>. 1st Santali film National Award: <strong><em>Baha</em></strong>.</li>
+        <li><strong>FIFA World Cup 2026 (US, CA, MX · 48 teams, 104 matches):</strong> Winner <strong>Spain</strong> (beat Argentina 1–0); 3rd England. Golden Boot: <strong>Kylian Mbappé</strong> (FR); Silver Boot &amp; Silver Ball: <strong>Lionel Messi</strong> (AR); Golden Ball: <strong>Rodri</strong> (ES); Fair Play: Netherlands. <strong>2030 Host: Morocco, Spain &amp; Portugal.</strong></li>
+        <li><strong>Other Sports:</strong> <strong>Women's T20 WC (ENG):</strong> Australia beat England; <strong>Wimbledon:</strong> Jannik Sinner &amp; Linda Nosková; <strong>Japan Open (Badminton):</strong> <strong>PV Sindhu</strong>; <strong>Commonwealth TT (Delhi):</strong> Ankur Bhattacharjee &amp; Yashaswini Ghorpade (Gold); <strong>CWG 2026 (Glasgow):</strong> Mirabai Chanu (1st Gold, 48 kg), Jhandu Kumar (1st medal, Bronze); <strong>Vaibhav Suryavanshi</strong> (youngest male int'l cricketer, 15y 99d); <strong>Fields Medal:</strong> Hong Wang (1st Chinese woman); <strong>World Jr. Squash:</strong> <strong>Anahat Singh</strong>.</li>
+        <li><strong>Awards &amp; Days:</strong> <strong>60th Jnanpith:</strong> R. Vairamuthu (Tamil); <strong>35th Saraswati Samman:</strong> Ram Kumar Mukhopadhyay; <strong>Int'l Booker Prize:</strong> <em>Taiwan Travelogue</em>; <strong>Bintang Adipura (Indonesia):</strong> PM Modi; <strong>72nd National Film Awards:</strong> Best Feature <em>Article 370</em>, Actor <strong>Kartik Aaryan</strong> (<em>Chandu Champion</em>), Actress <strong>Yami Gautam</strong> (<em>Article 370</em>), Hindi <em>Srikkanth</em>; <strong>July 11</strong> Population Day; <strong>July 29</strong> Tiger Day (58 TRs; MP max; Corbett densest). <strong>Next AI Summit: Geneva.</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ======================== AUGUST 2026 ======================== -->
+  <h2>4. AUGUST 2026 — Appointments, Schemes, Defence, CWG &amp; Awards</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>A. Polity, Schemes, Economy &amp; IR</h3>
+      <ul>
+        <li><strong>CVC Chairperson:</strong> <strong>A.S. Rajeev</strong> (1 + 2 members; 4 yrs / 65 yrs; no reappointment; Committee: PM, HM, LoP).</li>
+        <li><strong>NCBC Chairperson:</strong> <strong>Sadhvi Niranjan Jyoti</strong> (Art. <strong>338B</strong>; 338 SC, 338A ST).</li>
+        <li><strong>80th Independence Day (15 Aug 2026):</strong> 79 yrs complete. Theme: <em>Yuva Shakti for Viksit Bharat @2047</em>. PM Modi's 13th speech (Nehru: 17).</li>
+        <li><strong>PM Surya Sarovar Yojana:</strong> Floating solar + storage (<strong>₹5,070 Cr</strong>; <strong>5,000 MW</strong> + <strong>10,000 MWh</strong> min. 2-hr storage). <em>Largest solar park:</em> Bhadla (RJ); <em>Floating:</em> Omkareshwar (MP). Net Zero target: <strong>2070</strong>.</li>
+        <li><strong>Annapurna Super Six (TN):</strong> 6 free LPG cylinders/yr.</li>
+        <li><strong>School Education Quality Report (NITI Aayog):</strong> <strong>Punjab #1</strong> (overtook Kerala).</li>
+        <li><strong>IR:</strong> <strong>Fawara–UPI</strong> (Maldives); <strong>Mecca Joint Defence Agreement / Sunni Triple Alliance</strong> (Saudi Arabia, Turkey, Pakistan); <strong>Mirza Fakhrul Islam Alamgir</strong> (Bangladesh President); <strong>Uzbekistan's highest award</strong> to PM Modi.</li>
+        <li><strong>Samudra Manthan Scheme:</strong> Offshore oil &amp; gas exploration (Min. of Petroleum, Central Sector, <strong>₹84,840 Cr</strong>, 6 yrs, 60 deep/ultra-deep wells).</li>
+        <li><strong>PM Viksit Bharat Rozgar Yojana:</strong> <strong>3.5 Cr jobs in 2 yrs</strong>; ₹15,000 incentive for 1st-time private employees (Min. of Labour).</li>
+        <li><strong>PM-KISAN (2019):</strong> Extended to 2030–31 (₹6,000/yr in 3 instalments; Min. of Agriculture).</li>
+        <li><strong>RBI MPC:</strong> 6 members (3 RBI + 3 Govt; Governor casting vote). <em>Hawkish</em> (high rates) vs. <em>Dovish</em> (low rates).</li>
+        <li><strong>ADB Loan:</strong> $1B for India's urban development (ADB: 1966, HQ Manila, 69 members).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>B. Science, Defence, Environment, Sports &amp; Books</h3>
+      <ul>
+        <li><strong>PARAM Pragya Supercomputer:</strong> Installed at <strong>IIT Sonipat</strong> (NSM launched 2015). <strong>1st Quantum &amp; AI Univ.:</strong> Amaravati (AP).</li>
+        <li><strong>RSVC-Amrit Platform:</strong> Rural innovation (launched by PSA; developed by <strong>NABARD</strong>).</li>
+        <li><strong>Defence:</strong> <strong>Bhawana Kanth</strong> (1st woman fighter combat course); <strong>Javelin ATGM</strong> (US, fire-and-forget); <strong>Maitree</strong> (Thailand), <strong>Pitch Black</strong> (Australia, multilateral), <strong>Udara Shakti</strong> (Malaysia), <strong>Hop Tac</strong> (Vietnam).</li>
+        <li><strong>Environment:</strong> <strong>17th UNCCD COP (Ulaanbaatar, Mongolia)</strong>; <strong>2026 = Int'l Year of Rangelands &amp; Pastoralists</strong>. <strong>Bonn Challenge (2011):</strong> India restored 21M / 26M ha target. <strong>Asia's 1st Desert Night Safari:</strong> Gujarat. <strong>GI Tag:</strong> Pithora painting (Gujarat).</li>
+        <li><strong>National Sports Awards:</strong> Khel Ratna = <strong>None</strong>; Arjuna = 17; Dronacharya = Parvir Singh, Chhote Lal Yadav, Neha Chauhan.</li>
+        <li><strong>CWG 2026 (Glasgow, Scotland):</strong> Mascot: <em>Finnie</em>. India: <strong>39 medals (13G, 17S, 9B), 4th place</strong> (Australia #1). <strong>2030 Host: Ahmedabad (100th yr).</strong></li>
+        <li><strong>Hockey WC:</strong> Women = <strong>Argentina</strong> (India 5th); Men = <strong>Germany</strong> (India 8th; Harmanpreet Singh top scorer).</li>
+        <li><strong>Awards &amp; Appointments:</strong> <strong>Cospar Vikram Sarabhai Medal:</strong> Annapurni Subramaniam; <strong>Reena Sonowal</strong> (1st woman DG Doordarshan); <strong>Varsha Aglawe</strong> (1st woman DG GSI).</li>
+        <li><strong>Books &amp; Days:</strong> <em>Triumph of Indian Republic</em> (Ram Nath Kovind); <em>Bringing Cheetah Back to India</em> (Prashant Agarwal); <strong>Aug 7</strong> Javelin &amp; Handloom Day; <strong>Aug 23</strong> National Space Day; <strong>Aug 29</strong> National Sports Day.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ======================== SEPTEMBER 2026 ======================== -->
+  <h2>5. SEPTEMBER 2026 — Constitutional Bodies, 18th BRICS, Space &amp; Awards</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>A. Polity, Schemes, IR &amp; Economy</h3>
+      <ul>
+        <li><strong>FSSAI (2006 Act, Min. of Health):</strong> Proposed front-of-pack warning labels (HFSS). Initiatives: <em>Eat Right, RUCO, BHOG, FoSCoS, Heart Attack Rewind</em>.</li>
+        <li><strong>PM Fasal Bima Yojana (2016):</strong> Premiums — Kharif <strong>2%</strong>, Rabi <strong>1.5%</strong>, Commercial/Horti <strong>5%</strong>; post-harvest cover = <strong>14 days</strong>.</li>
+        <li><strong>26th SCO Summit (Bishkek, Kyrgyzstan):</strong> 25 yrs of SCO (HQ: <strong>Beijing</strong>, 10 members). Next chair: <strong>Pakistan</strong> (Lahore = cultural capital).</li>
+        <li><strong>18th BRICS Summit (New Delhi, 4th time hosted):</strong> <em>New Delhi Declaration</em>; <strong>Jaipur Consensus</strong> (MSMEs); <strong>BRICS Risk Lab</strong> (GIFT City); <strong>BRICS Grain Exchange</strong> (2027); <em>Ezulwini Consensus &amp; Sirte Decl.</em> (UNSC reform). <strong>19th Summit: China (2027).</strong></li>
+        <li><strong>ICC vs. ICJ (Both HQ: The Hague):</strong> <em>ICC</em> (independent, Rome Statute, prosecutes individuals); <em>ICJ</em> (UN organ, states only). <strong>IAEA (1957, Vienna; Nobel 2005)</strong> referred Iran to UNSC.</li>
+        <li><strong>NPCI UPI MDR:</strong> <strong>0.04%</strong> on P2M transactions <strong>&gt;₹2,000</strong> (P2P exempt; ₹5 flat for rail/telecom/insurance; ₹300 cap ≥₹75k).</li>
+        <li><strong>Global Gender Gap Index (WEF):</strong> India <strong>#131 / 145</strong> (#1 Iceland, #2 Finland).</li>
+        <li><strong>Western DFC fully operational:</strong> Dadri (UP) → JNPT (MH); Eastern: Ludhiana → Sonnagar.</li>
+        <li><strong>PM-KMY (2019):</strong> Pension ₹3,000/mo at 60 (entry 18–40 yrs, &lt;2 ha farmers).</li>
+        <li><strong>DDU-GKY 2.0 (2014):</strong> Rural youth (15–35 yrs) under <strong>Min. of Rural Dev.</strong></li>
+        <li><strong>PM-JAY (2018 → 8 yrs):</strong> ₹5L/household secondary/tertiary cover (60:40 / 90:10).</li>
+        <li><strong>US–Denmark Greenland Arctic Security Agreement;</strong> <strong>Partners for Multilateralism</strong> (NYC).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>B. Science, Defence, Environment, Culture &amp; Sports</h3>
+      <ul>
+        <li><strong>C-DOT Quantum Products:</strong> <em>Q-Vikram, Q-Parakram, Q-Amogh</em>. Concepts: QKD, Post-Quantum Cryptography, Qubit, Superposition, Decoherence.</li>
+        <li><strong>EOS-05 (ISRO, GSLV-F17):</strong> 1st dedicated geosynchronous earth observation satellite (36,000 km).</li>
+        <li><strong>TRISHNA Mission:</strong> India (ISRO) + France (CNES) — sun-synchronous orbit.</li>
+        <li><strong>Gaganyaan:</strong> 3 astronauts, 3 days, 400 km LEO, LVM3. <strong>Bharatiya Antariksh Station:</strong> 2035 (1st module 2028).</li>
+        <li><strong>Bhutan:</strong> Declared <strong>Rabies-free</strong> by WHO (2 yrs zero human deaths).</li>
+        <li><strong>Swachh Vayu Survekshan (NCAP, 130 cities):</strong> &gt;10L = <strong>Lucknow</strong>; 3–10L = <strong>Rourkela</strong>; &lt;3L = <strong>Kalinganagar</strong>.</li>
+        <li><strong>1st Carbon Garden:</strong> Delhi University. <strong>India's Oscar Entry 2027:</strong> Marathi film <strong><em>Gondhal</em></strong>.</li>
+        <li><strong>Defence:</strong> <em>BrahMos Belt Strategy</em> (PH, VN, ID); <strong>Yudh Abhyas</strong> (US), <strong>Samudra Laxmana</strong> (MY), <strong>JIMEX</strong> (JP), <strong>Eager Lion</strong> (US–Jordan), <strong>SLINEX</strong> (SL); <strong>Navya Shekhawat</strong> (1st woman Army ADC to President).</li>
+        <li><strong>Awards:</strong> <strong>Dadasaheb Phalke (2024):</strong> <strong>Anant Nag</strong> (Kannada); <strong>Ramon Magsaysay 2026:</strong> Tommy Koh (SG), Ruhul Khan (BD), Boky (MM) — <em>1st Indian NGO ever: Educate Girls (2025)</em>.</li>
+        <li><strong>Sports:</strong> <strong>US Open:</strong> Alexander Zverev &amp; Elena Rybakina (KZ); <strong>20th Asian Games:</strong> Aichi–Nagoya (Japan); <strong>Duleep Trophy (Cricket):</strong> East Zone; <strong>6th World Nomad Games:</strong> Bishkek (Kyrgyzstan).</li>
+        <li><strong>Days:</strong> <strong>Sept 8</strong> Int'l Literacy Day; <strong>Sept 14</strong> Hindi Diwas (Art. 343); <strong>Sept 16</strong> World Ozone Day.</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    Compiled from UPSC by Anuj Jindal's <em>UPSC APFC 2026 Current Affairs Marathon</em> · <a href="http://www.youtube.com/watch?v=dLWNbzsu_Ec">http://www.youtube.com/watch?v=dLWNbzsu_Ec</a> · Ready for A4 Printing
+  </footer>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>20 High-Powered MCQs – India Year Book 2026</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --correct-bg: #dcfce7;
+      --correct-text: #166534;
+      --wrong-bg: #fee2e2;
+      --wrong-text: #991b1b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary), #0f172a);
+      color: #fff;
+      padding: 28px 24px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    header h1 { font-size: 1.6rem; margin-bottom: 6px; }
+    header p { font-size: 0.95rem; opacity: 0.9; }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--card);
+      padding: 14px 20px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+      position: sticky;
+      top: 10px;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .score { font-weight: 700; color: var(--primary); font-size: 1rem; }
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: #1d4ed8; }
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .mcq-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+    .q-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+    .q-statements {
+      margin: 8px 0 14px 20px;
+      font-size: 0.96rem;
+    }
+    .q-statements li { margin-bottom: 4px; }
+    .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.94rem;
+      transition: all 0.15s;
+      background: #fff;
+    }
+    .option:hover { border-color: var(--primary-light); background: #f1f5f9; }
+    .option.selected { border-color: var(--primary); background: #eff6ff; font-weight: 600; }
+    .option.correct { background: var(--correct-bg); border-color: #22c55e; color: var(--correct-text); font-weight: 600; }
+    .option.wrong { background: var(--wrong-bg); border-color: #ef4444; color: var(--wrong-text); font-weight: 600; }
+    .explanation {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      border-radius: 4px;
+      font-size: 0.92rem;
+      color: #334155;
+    }
+    .explanation.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>20 High-Powered MCQs — India Year Book 2026</h1>
+      <p>Interactive UPSC Prelims Practice Quiz with Instant Evaluation &amp; Explanations</p>
+    </header>
+
+    <div class="toolbar">
+      <div class="score" id="scoreDisplay">Answered: 0 / 20 | Score: 0</div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn" onclick="submitQuiz()">Submit &amp; Check All</button>
+        <button class="btn btn-secondary" onclick="showAllExplanations()">Show Explanations</button>
+        <button class="btn btn-secondary" onclick="resetQuiz()">Reset</button>
+      </div>
+    </div>
+
+    <div id="quizContainer"></div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        q: "1. With reference to the Geography and Demographics of India, consider the following statements:",
+        stmts: [
+          "The Total Fertility Rate (TFR) of India declined below the replacement level of 2.1 to reach 1.9 in 2023.",
+          "India accounts for 2.4% of the world’s land area and approximately 17.7% of the global population as per Census 2011.",
+          "The Child Sex Ratio (0–6 years) improved from 919 in 2001 to 927 in 2011."
+        ],
+        prompt: "Which of the statements given above is/are correct?",
+        opts: ["(a) 1 and 2 only", "(b) 2 and 3 only", "(c) 1 and 3 only", "(d) 1, 2 and 3"],
+        ans: 0,
+        exp: "Answer: (a) — Statement 3 is reversed: Child Sex Ratio deteriorated from 927 (2001) to 919 (2011)."
+      },
+      {
+        q: "2. Consider the following statements regarding the Parliamentary Committees and Union Executive:",
+        stmts: [
+          "The Estimates Committee consists exclusively of members from the Lok Sabha.",
+          "The Solicitor General of India is a statutory post created under the Advocates Act, 1961.",
+          "The National e-Vidhan Application (NeVA) is a Mission Mode Project aimed at digitalising all 37 state/UT legislatures."
+        ],
+        prompt: "Which of the statements given above is/are correct?",
+        opts: ["(a) 1 only", "(b) 1 and 3 only", "(c) 2 and 3 only", "(d) 1, 2 and 3"],
+        ans: 1,
+        exp: "Answer: (b) — Statement 2 is incorrect: Solicitor General is NOT a statutory post (appointed under the Law Officers Rules, 1987)."
+      },
+      {
+        q: "3. With reference to the new Criminal Laws in India (in force from July 1, 2024), consider the following pairs:",
+        stmts: [
+          "Bharatiya Nyaya Sanhita, 2023 — Replaces Code of Criminal Procedure, 1973",
+          "Bharatiya Nagarik Suraksha Sanhita, 2023 — Replaces Indian Penal Code, 1860",
+          "Bharatiya Sakshya Adhiniyam, 2023 — Replaces Indian Evidence Act, 1872"
+        ],
+        prompt: "How many of the pairs given above are correctly matched?",
+        opts: ["(a) Only one", "(b) Only two", "(c) All three", "(d) None"],
+        ans: 0,
+        exp: "Answer: (a) — Only pair 3 is correct. BNS replaces IPC 1860, and BNSS replaces CrPC 1973."
+      },
+      {
+        q: "4. Consider the following statements about India’s Defence sector in 2025:",
+        stmts: [
+          "2025 was declared as the 'Year of Reforms' for the Ministry of Defence.",
+          "Operation Sindoor was launched in May 2025 targeting terrorist camps in Pakistan and PoK following the Pahalgam terror attack.",
+          "India’s defence exports in FY 2024–25 crossed ₹50,000 crore for the first time."
+        ],
+        prompt: "Which of the statements given above is/are correct?",
+        opts: ["(a) 1 and 2 only", "(b) 2 and 3 only", "(c) 1 and 3 only", "(d) 1, 2 and 3"],
+        ans: 0,
+        exp: "Answer: (a) — Statement 3 is incorrect: FY 2024–25 defence exports reached ₹23,622 crore; ₹50,000 crore is the 2029 target."
+      },
+      {
+        q: "5. With reference to the Election Laws and Constitutional Amendments, consider the following statements:",
+        stmts: [
+          "The 104th Constitutional Amendment Act, 2020 extended SC/ST reservation till 2030 and abolished reserved seats for the Anglo-Indian community.",
+          "The 106th Constitutional Amendment Act provides for 1/3rd reservation of seats for women in Parliament, State Legislatures, and the NCT of Delhi, to be implemented after the next census and delimitation.",
+          "Under the CEC and Other ECs (Appointment) Act, 2023, the Selection Committee comprises the Prime Minister, the Chief Justice of India, and the Leader of Opposition in the Lok Sabha."
+        ],
+        prompt: "Which of the statements given above is/are correct?",
+        opts: ["(a) 1 and 2 only", "(b) 2 and 3 only", "(c) 1 and 3 only", "(d) 1, 2 and 3"],
+        ans: 0,
+        exp: "Answer: (a) — Statement 3 is incorrect: The Selection Committee consists of PM, a Union Cabinet Minister, and LoP (Lok Sabha) — NOT the CJI."
+      },
+      {
+        q: "6. Consider the following statements regarding the Unified Pension Scheme (UPS):",
+        stmts: [
+          "It is effective from April 1, 2025, and is optional for central government employees under the National Pension System (NPS).",
+          "It provides an assured payout of 50% of the average basic pay of the last 12 months after a minimum of 25 years of qualifying service.",
+          "It guarantees a minimum assured payout of ₹10,000 per month after at least 10 years of service."
+        ],
+        prompt: "Which of the statements given above are correct?",
+        opts: ["(a) 1 and 2 only", "(b) 2 and 3 only", "(c) 1 and 3 only", "(d) 1, 2 and 3"],
+        ans: 3,
+        exp: "Answer: (d) — All three statements are correct."
+      },
+      {
+        q: "7. With reference to the National Cooperative Policy 2025 and the Ministry of Cooperation, consider the following statements:",
+        stmts: [
+          "The policy aims to triple the cooperative sector's contribution to India's GDP by 2034.",
+          "'Tribhuvan' Sahkari University, India's first national-level cooperative university, is located in Anand, Gujarat.",
+          "White Revolution 2.0 targets increasing milk procurement to 1,007 lakh kg per day by 2028–29."
+        ],
+        prompt: "Which of the statements given above are correct?",
+        opts: ["(a) 1 and 2 only", "(b) 2 and 3 only", "(c) 1 and 3 only", "(d) 1, 2 and 3"],
+        ans: 3,
+        exp: "Answer: (d) — All three statements are correct."
+      },
+      {
+        q: "8. Consider the following statements about India’s Energy sector (as of late 2025):",
+        stmts: [
+          "India crossed 1 billion tonnes of annual coal production for the first time in FY 2024–25.",
+          "Non-fossil fuel sources crossed 50% of India’s total installed electricity capacity, five years ahead of the 2030 NDC target.",
+          "The Green Hydrogen Certification Scheme of India (GHCI) was launched in April 2025 under the Ministry of Power."
+        ],
+        prompt: "Which of the statements given above is/are correct?",
+        opts: ["(a) 1 and 2 only", "(b) 2 and 3 only", "(c) 1 and 3 only", "(d) 1, 2 and 3"],
+        ans: 0,
+        exp: "Answer: (a) — Statement 3 is incorrect: GHCI is under the Ministry of New and Renewable Energy (MNRE), not Power."
+      },
+      {
+        q: "9. With reference to the SHANTI Act, 2025 (Sustainable Harnessing and Advancement of Nuclear Energy for Transforming India), consider the following statements:",
+        stmts: [
+          "It repeals both the Atomic Energy Act, 1962 and the Civil Liability for Nuclear Damage Act, 2010.",
+          "It enables private companies and joint ventures to build, own, operate, and decommission nuclear power plants under government licence."
+        ],
+        prompt: "Which of the statements given above is/are correct?",
+        opts: ["(a) 1 only", "(b) 2 only", "(c) Both 1 and 2", "(d) Neither 1 nor 2"],
+        ans: 2,
+        exp: "Answer: (c) — Both statements are correct."
+      },
+      {
+        q: "10. Consider the following statements regarding Indian Space Missions in 2025:",
+        stmts: [
+          "Through the SpaDeX mission in January 2025, India became the fourth country in the world to achieve unmanned space docking.",
+          "Group Captain Shubhanshu Shukla became the first Indian to visit the International Space Station (ISS) aboard NASA’s Axiom-4 mission.",
+          "The NISAR satellite, launched by GSLV-F16, carries a dual-frequency radar consisting of ISRO’s L-band and NASA’s S-band."
+        ],
+        prompt: "Which of the statements given above is/are correct?",
+        opts: ["(a) 1 and 2 only", "(b) 2 and 3 only", "(c) 1 and 3 only", "(d) 1, 2 and 3"],
+        ans: 0,
+        exp: "Answer: (a) — Statement 3 is reversed: NISAR carries NASA’s L-band and ISRO’s S-band."
+      },
+      {
+        q: "11. With reference to the Environment and Biodiversity Conservation in India, consider the following statements:",
+        stmts: [
+          "Cold Desert Biosphere Reserve (Himachal Pradesh) was included in UNESCO’s World Network of Biosphere Reserves (WNBR) in 2025.",
+          "Udaipur and Indore became India’s first Wetland Cities under the Ramsar Convention in January 2025.",
+          "The International Big Cat Alliance (IBCA) focuses on the conservation of 7 big cats, including the Puma, Jaguar, and Cheetah."
+        ],
+        prompt: "Which of the statements given above are correct?",
+        opts: ["(a) 1 and 2 only", "(b) 2 and 3 only", "(c) 1 and 3 only", "(d) 1, 2 and 3"],
+        ans: 3,
+        exp: "Answer: (d) — All three statements are correct."
+      },
+      {
+        q: "12. Consider the following statements regarding the Indus Waters Treaty (IWT), 1960:",
+        stmts: [
+          "Under the treaty, the Eastern Rivers (Ravi, Beas, Sutlej) are allocated entirely to India.",
+          "Following the Pahalgam terror attack in April 2025, India formally terminated the treaty permanently."
+        ],
+        prompt: "Which of the statements given above is/are correct?",
+        opts: ["(a) 1 only", "(b) 2 only", "(c) Both 1 and 2", "(d) Neither 1 nor 2"],
+        ans: 0,
+        exp: "Answer: (a) — Statement 2 is incorrect: India suspended / held it in abeyance (since April 23, 2025), rather than permanently terminating it."
+      },
+      {
+        q: "13. With reference to the Viksit Bharat—Guarantee for Rozgar and Ajeevika Mission (Gramin) [VB–G RAM G] Act, 2025, consider the following statements:",
+        stmts: [
+          "It replaces the Mahatma Gandhi National Rural Employment Guarantee Act (MGNREGA), 2005.",
+          "It increases the statutory guarantee of rural employment from 100 days to 125 days per year."
+        ],
+        prompt: "Which of the statements given above is/are correct?",
+        opts: ["(a) 1 only", "(b) 2 only", "(c) Both 1 and 2", "(d) Neither 1 nor 2"],
+        ans: 2,
+        exp: "Answer: (c) — Both statements are correct."
+      },
+      {
+        q: "14. Consider the following statements about India’s MSME Classification (updated April 2025):",
+        stmts: [
+          "A 'Micro' enterprise is defined as having investment in plant & machinery up to ₹2.5 crore and turnover up to ₹10 crore.",
+          "A 'Medium' enterprise is defined as having investment up to ₹125 crore and turnover up to ₹500 crore.",
+          "Retail and wholesale trades are excluded from the MSME definition."
+        ],
+        prompt: "Which of the statements given above is/are correct?",
+        opts: ["(a) 1 and 2 only", "(b) 2 and 3 only", "(c) 1 and 3 only", "(d) 1, 2 and 3"],
+        ans: 0,
+        exp: "Answer: (a) — Statement 3 is incorrect: Retail and wholesale trades were included as MSMEs from 2021."
+      },
+      {
+        q: "15. With reference to Digital Public Infrastructure and Postal Reforms, consider the following statements:",
+        stmts: [
+          "DIGIPIN is a 10-character alphanumeric code dividing India into approximately 4m × 4m squares.",
+          "The Post Office Act, 2023 (in force June 2024) retains the exclusive monopoly of the Department of Posts over letter delivery.",
+          "The Digital Address Code (DAC) framework is empowered under the Post Office Act, 2023."
+        ],
+        prompt: "Which of the statements given above is/are correct?",
+        opts: ["(a) 1 and 2 only", "(b) 1 and 3 only", "(c) 2 and 3 only", "(d) 1, 2 and 3"],
+        ans: 1,
+        exp: "Answer: (b) — Statement 2 is incorrect: The Post Office Act, 2023 removed the monopoly of the Post Office."
+      },
+      {
+        q: "16. Consider the following statements regarding the National Sports Governance Act, 2025:",
+        stmts: [
+          "It is India’s first dedicated law for sports administration.",
+          "It establishes a National Sports Board and a National Sports Tribunal.",
+          "It sets India’s vision to achieve a Top 5 Olympic finish by 2036 and Top 10 by 2047."
+        ],
+        prompt: "Which of the statements given above is/are correct?",
+        opts: ["(a) 1 and 2 only", "(b) 2 and 3 only", "(c) 1 and 3 only", "(d) 1, 2 and 3"],
+        ans: 0,
+        exp: "Answer: (a) — Statement 3 is reversed: The vision is Top 10 by 2036 and Top 5 by 2047."
+      },
+      {
+        q: "17. With reference to India’s Foreign Policy Operations in 2025, match the following:",
+        stmts: [
+          "Operation Brahma — Relief assistance after the Myanmar earthquake (March 2025)",
+          "Operation Sindhu — Evacuation of Indian nationals from Iran and Israel (June 2025)",
+          "Vision MAHASAGAR — Launched during PM’s visit to Mauritius (March 2025)"
+        ],
+        prompt: "How many of the pairs given above are correctly matched?",
+        opts: ["(a) Only one", "(b) Only two", "(c) All three", "(d) None"],
+        ans: 2,
+        exp: "Answer: (c) — All three pairs are correctly matched."
+      },
+      {
+        q: "18. Consider the following statements regarding the Waqf (Amendment) Act, 2025:",
+        stmts: [
+          "It applies the Limitation Act, 1963 to Waqf property claims.",
+          "It mandates annual audits for Waqf institutions earning more than ₹1 lakh.",
+          "It protects women's inheritance rights in family waqf."
+        ],
+        prompt: "Which of the statements given above are correct?",
+        opts: ["(a) 1 and 2 only", "(b) 2 and 3 only", "(c) 1 and 3 only", "(d) 1, 2 and 3"],
+        ans: 3,
+        exp: "Answer: (d) — All three statements are correct."
+      },
+      {
+        q: "19. With reference to India’s UNESCO recognitions in 2025, consider the following statements:",
+        stmts: [
+          "Maratha Military Landscapes of India were inscribed as a UNESCO World Heritage Site.",
+          "Lucknow was nominated to the UNESCO Creative Cities Network (UCCN) as a City of Music.",
+          "The manuscripts of the Bhagavadgita and Natyashastra were inscribed on UNESCO's Memory of the World International Register."
+        ],
+        prompt: "Which of the statements given above is/are correct?",
+        opts: ["(a) 1 and 2 only", "(b) 1 and 3 only", "(c) 2 and 3 only", "(d) 1, 2 and 3"],
+        ans: 1,
+        exp: "Answer: (b) — Statement 2 is incorrect: Lucknow was nominated as a City of Gastronomy; Kozhikode was nominated as a City of Music."
+      },
+      {
+        q: "20. Consider the following statements regarding the Warrant of Precedence in India:",
+        stmts: [
+          "Holders of the Bharat Ratna decoration rank higher than the Judges of the Supreme Court.",
+          "The Attorney General of India, Cabinet Secretary, and Lieutenant Governors (within their respective UTs) occupy the same rank (Position 11).",
+          "Former Prime Ministers rank at Position 7, alongside Cabinet Ministers of the Union and Leaders of Opposition in the Lok Sabha and Rajya Sabha."
+        ],
+        prompt: "Which of the statements given above are correct?",
+        opts: ["(a) 1 and 2 only", "(b) 2 and 3 only", "(c) 1 and 3 only", "(d) 1, 2 and 3"],
+        ans: 3,
+        exp: "Answer: (d) — All three statements are correct (Bharat Ratna = 7A, SC Judges = 9)."
+      }
+    ];
+
+    const userAnswers = {};
+
+    function renderQuiz() {
+      const container = document.getElementById("quizContainer");
+      container.innerHTML = "";
+      questions.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "mcq-card";
+        card.id = `card-${idx}`;
+        const stmtsHtml = item.stmts.map(s => `<li>${s}</li>`).join("");
+        const optsHtml = item.opts.map((opt, oIdx) =>
+          `<div class="option" id="opt-${idx}-${oIdx}" onclick="selectOption(${idx}, ${oIdx})">${opt}</div>`
+        ).join("");
+        card.innerHTML = `
+          <div class="q-title">${item.q}</div>
+          <ol class="q-statements">${stmtsHtml}</ol>
+          <div style="font-weight:600; font-size:0.95rem;">${item.prompt}</div>
+          <div class="options">${optsHtml}</div>
+          <div class="explanation" id="exp-${idx}">${item.exp}</div>
+        `;
+        container.appendChild(card);
+      });
+      updateScore();
+    }
+
+    function selectOption(qIdx, oIdx) {
+      userAnswers[qIdx] = oIdx;
+      const item = questions[qIdx];
+      item.opts.forEach((_, i) => {
+        const el = document.getElementById(`opt-${qIdx}-${i}`);
+        el.classList.remove("selected", "correct", "wrong");
+        if (i === oIdx) el.classList.add("selected");
+      });
+      updateScore();
+    }
+
+    function submitQuiz() {
+      let score = 0;
+      questions.forEach((item, idx) => {
+        const chosen = userAnswers[idx];
+        item.opts.forEach((_, i) => {
+          const el = document.getElementById(`opt-${idx}-${i}`);
+          el.classList.remove("selected", "correct", "wrong");
+          if (i === item.ans) el.classList.add("correct");
+          else if (i === chosen && chosen !== item.ans) el.classList.add("wrong");
+        });
+        if (chosen === item.ans) score++;
+        document.getElementById(`exp-${idx}`).classList.add("show");
+      });
+      document.getElementById("scoreDisplay").textContent =
+        `Answered: ${Object.keys(userAnswers).length} / ${questions.length} | Score: ${score} / ${questions.length}`;
+    }
+
+    function showAllExplanations() {
+      questions.forEach((_, idx) => {
+        document.getElementById(`exp-${idx}`).classList.add("show");
+      });
+    }
+
+    function resetQuiz() {
+      for (const k in userAnswers) delete userAnswers[k];
+      renderQuiz();
+    }
+
+    function updateScore() {
+      document.getElementById("scoreDisplay").textContent =
+        `Answered: ${Object.keys(userAnswers).length} / ${questions.length}`;
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>

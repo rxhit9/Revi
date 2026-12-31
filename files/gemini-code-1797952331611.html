@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RRB NTPC Science PYQ Notes (Physics, Chemistry, Biology) | Parmar Sir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f3d7a;
+      --primary-light: #eef4fc;
+      --chem: #6b21a8;
+      --chem-light: #f5f3ff;
+      --bio: #166534;
+      --bio-light: #f0fdf4;
+      --accent: #b91c1c;
+      --accent-bg: #fef2f2;
+      --warn: #92400e;
+      --warn-bg: #fffbeb;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: #f1f5f9;
+      line-height: 1.44;
+      font-size: 10.8px;
+      padding: 12px;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 18px 22px;
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .print-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    .print-btn:hover { background: #0b2d5c; }
+
+    .header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .header h1 { font-size: 18.5px; color: var(--primary); margin-bottom: 2px; }
+    .header .subtitle { font-size: 11px; color: var(--muted); }
+    .meta-badge {
+      background: var(--primary-light);
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 10px;
+      color: var(--primary);
+      text-align: right;
+    }
+
+    h2.subject-title {
+      color: #fff;
+      padding: 6px 11px;
+      border-radius: 5px;
+      font-size: 13px;
+      margin: 14px 0 7px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    h2.phy { background: var(--primary); }
+    h2.chem { background: var(--chem); }
+    h2.bio { background: var(--bio); }
+    .tag {
+      font-size: 9.8px;
+      background: rgba(255,255,255,0.22);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 6px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 6px; }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 6px 8px;
+      background: #fff;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .card.phy { border-left: 3px solid var(--primary); }
+    .card.chem { border-left: 3px solid var(--chem); }
+    .card.bio { border-left: 3px solid var(--bio); }
+
+    .card h3 {
+      font-size: 10.8px;
+      margin-bottom: 3px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 2px;
+    }
+    .card.phy h3 { color: var(--primary); }
+    .card.chem h3 { color: var(--chem); }
+    .card.bio h3 { color: var(--bio); }
+
+    .card ul { padding-left: 14px; margin-top: 2px; }
+    .card li { margin-bottom: 1.5px; }
+
+    .ans {
+      color: var(--bio);
+      font-weight: 700;
+      background: var(--bio-light);
+      padding: 0 4px;
+      border-radius: 3px;
+      border: 1px solid #bbf7d0;
+    }
+    .formula {
+      font-family: 'Inter', monospace;
+      font-weight: 700;
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+      border: 1px solid #cbd5e1;
+      font-size: 10px;
+    }
+    .trick {
+      background: var(--warn-bg);
+      border-left: 2.5px solid var(--warn);
+      padding: 2px 6px;
+      margin-top: 3px;
+      font-size: 9.9px;
+      border-radius: 0 3px 3px 0;
+    }
+    .note {
+      background: var(--accent-bg);
+      border-left: 2.5px solid var(--accent);
+      padding: 2px 6px;
+      margin-top: 3px;
+      font-size: 9.9px;
+      border-radius: 0 3px 3px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 4px 0 6px 0;
+      font-size: 9.8px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 3px 5px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--primary-light); color: var(--primary); font-weight: 700; }
+
+    .footer {
+      margin-top: 14px;
+      padding-top: 7px;
+      border-top: 1px solid var(--border);
+      font-size: 9.5px;
+      color: var(--muted);
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; font-size: 9px; }
+      .container { box-shadow: none; padding: 0; max-width: 100%; }
+      .no-print { display: none !important; }
+      h2.phy { background: #0f3d7a !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      h2.chem { background: #6b21a8 !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      h2.bio { background: #166534 !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .ans, .trick, .note, .formula, th, .meta-badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .grid-2, .grid-3 { gap: 4px; margin-bottom: 4px; }
+      .card { padding: 4px 6px; }
+      @page { size: A4; margin: 7mm; }
+    }
+    @media (max-width: 720px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <button class="print-btn no-print" onclick="window.print()">🖨️ Print / Save as PDF</button>
+
+    <div class="header">
+      <div>
+        <h1>RRB NTPC 2026-27 | Complete Science PYQ Series Notes</h1>
+        <div class="subtitle">Physics • Chemistry • Biology • All Concepts, Formulas, Tricks &amp; Sir's Key Insights • <strong>PARMAR RAILWAY (Parmar Sir)</strong></div>
+      </div>
+      <div class="meta-badge">
+        <strong>Format:</strong> Graduate &amp; UG Level<br />
+        <strong>Total:</strong> 3 Complete Marathon Lectures
+      </div>
+    </div>
+
+    <!-- ==================== PART 1: PHYSICS ==================== -->
+    <h2 class="subject-title phy">
+      <span>PART 1: PHYSICS — Complete PYQ Series</span>
+      <span class="tag">11 Dec 2026 • 2h 17m</span>
+    </h2>
+
+    <div class="grid-2">
+      <div class="card phy">
+        <h3>1. Motion, Kinematics &amp; Laws of Motion</h3>
+        <ul>
+          <li><strong>Scalar vs Vector:</strong> Scalar = magnitude only (time, distance, speed, energy, work). Vector = magnitude + direction (velocity, displacement, acceleration). <span class="trick">Trick: V for Velocity = V for Vector</span></li>
+          <li><strong>Displacement:</strong> Shortest distance between initial &amp; final point; <strong>can be zero</strong> even when body is in motion (if it returns to start).</li>
+          <li><strong>Free Fall:</strong> Initial velocity <span class="formula">u = 0</span>; motion is <strong>uniformly accelerated</strong> (due to gravity <em>g</em>). Velocity at highest point when thrown upward = <strong>0</strong>.</li>
+          <li><strong>Law of Inertia:</strong> First established experimentally by <span class="ans">Galileo Galilei</span> (inclined plane); formalized in Newton's 1st Law. <strong>Inertia ∝ Mass</strong>. Three types: Rest, Motion, Direction.</li>
+          <li><strong>Newton's 2nd Law:</strong> <span class="formula">F = Δp/Δt = m·a</span>. Linear Momentum: <span class="formula">p = m·v</span> (unit: kg·m/s). Uniform velocity ⇒ a = 0 ⇒ Net Force = <strong>0 N</strong>.</li>
+          <li><strong>Impulse (J):</strong> Force acting for a very short time (<span class="formula">J = F·Δt</span>, e.g., slap).</li>
+          <li><strong>Newton's 3rd Law:</strong> Action &amp; reaction act on <strong>two different bodies</strong>.</li>
+          <li><strong>Modern Mechanics:</strong> Einstein examined Newtonian mechanics (Special Relativity 1905; General Relativity 1915). <em>Nobel (1921)</em> was for <strong>Photoelectric Effect</strong> (discovered by Heinrich Hertz).</li>
+        </ul>
+      </div>
+
+      <div class="card phy">
+        <h3>2. Friction, Gravitation, Work, Energy &amp; Power</h3>
+        <ul>
+          <li><strong>Friction Order:</strong> <span class="ans">Static &gt; Sliding (Kinetic) &gt; Rolling</span>. Direction: always opposite to relative motion. Static opposes <em>impending</em> motion; Kinetic opposes <em>actual</em> motion.</li>
+          <li><strong>Thermometric Property:</strong> Must change uniformly with temp — <span class="ans">Color of a substance</span> (note: in Q.18 options given, Sir selected Color of a substance).</li>
+          <li><strong>Non-contact Force:</strong> Gravitational force (others: spring, friction, tension are contact).</li>
+          <li><strong>Conservative vs Non-Conservative:</strong> Conservative = path-independent, closed-loop work = 0 (generally non-contact + spring force). Non-conservative = path-dependent (e.g., friction; work done by friction is always negative).</li>
+          <li><strong>Work &amp; Energy:</strong> Unit = <strong>Joule (J)</strong>, Dimension = <span class="formula">[ML²T⁻²]</span>. <span class="formula">W = Fs·cosθ</span>. Zero work at θ = 90° (coolie) or s = 0 (pushing wall). Negative work for 90°–180° (anti-parallel).</li>
+          <li><strong>Power:</strong> <span class="formula">P = F·v = W/t = E/t</span> (Unit: Watt).</li>
+          <li><strong>Kinetic &amp; Potential Energy:</strong> <span class="formula">KE = ½mv² = p²/2m</span> (doubling p ⇒ KE quadruples). <span class="formula">PE = mgh</span>. Mechanical Energy = KE + PE (conserved in free fall; top: PE max/KE 0; bottom: KE max/PE 0).</li>
+          <li><strong>Energy Conversion:</strong> Generator/Dynamo: Mechanical → Electrical. Motor: Electrical → Mechanical. Flashlight: Chemical → Electrical → Light + Thermal.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card phy">
+        <h3>3. Waves, Sound &amp; Acoustics</h3>
+        <ul>
+          <li><strong>String Waves:</strong> Generated by <strong>periodic oscillatory motion</strong>; form <strong>transverse waves</strong> when plucked. Sinusoidal wave = <strong>S-shaped</strong>.</li>
+          <li><strong>Longitudinal Wave:</strong> Particles vibrate <em>parallel</em> to wave propagation (e.g., <strong>Sound waves</strong>). Regions: <strong>Compression</strong> (high density/pressure, crest) &amp; <strong>Rarefaction</strong> (low density/pressure, trough).</li>
+          <li><strong>Transverse Wave:</strong> Particles vibrate <em>perpendicular</em> (e.g., <strong>Light waves</strong>). Only transverse waves can be <strong>polarized</strong>.</li>
+          <li><strong>Standing / Stationary Waves:</strong> Interference of two identical waves moving in opposite directions.</li>
+          <li><strong>Frequency &amp; Speed:</strong> <span class="formula">f = 1/T</span> (Hz / s⁻¹). <span class="formula">v = f·λ = λ/T</span>.</li>
+          <li><strong>Speed of Sound:</strong> Solid &gt; Liquid &gt; Gas (no vacuum). At 20°C in air ≈ <strong>343 m/s</strong>. Aluminum/Copper ≈ <strong>6420 m/s</strong>; Steel ≈ <strong>5940 m/s</strong>; Ethanol ≈ <strong>1207 m/s</strong>.</li>
+          <li><strong>Laplace Correction (1816):</strong> Modified Newton's formula (which assumed isothermal) to <strong>adiabatic compression</strong>.</li>
+          <li><strong>Mach Number (Object speed / Sound speed):</strong> Subsonic (&lt;1), Transonic (~1), Supersonic (1–5, e.g., 4×), Hypersonic (≥5).</li>
+          <li><strong>Sound Properties:</strong> Loudness depends on <strong>amplitude</strong> (unit: dB). Pitch depends on <strong>frequency</strong> (mosquito &gt; lion pitch). Intensity = <span class="formula">Energy/(Area·Time) = Power/Area</span> (W/m²).</li>
+          <li><strong>Audible Range:</strong> Infrasonic (&lt;20 Hz: elephants, whales, earthquakes), Audible (20 Hz–20 kHz), Ultrasonic (&gt;20 kHz: bats, dolphins, dogs, rats).</li>
+          <li><strong>Echo &amp; Acoustics:</strong> Min distance = <strong>17.2 m</strong>; min time gap = <strong>0.1 s</strong>. If air temp ↑ ⇒ speed ↑ ⇒ min distance ↑, time ↓. Repeated reflection = <strong>Reverberation</strong> (stethoscope). Hearing behind wall = <strong>Diffraction</strong>. <strong>SONAR</strong> (Sound Navigation &amp; Ranging).</li>
+        </ul>
+      </div>
+
+      <div class="card phy">
+        <h3>4. Optics (Light, Mirrors, Lenses &amp; Human Eye)</h3>
+        <ul>
+          <li><strong>Speed of Light:</strong> <span class="formula">c = 3×10⁸ m/s</span>. First accurate measurement using rotating mirror (1862): <span class="ans">Léon Foucault</span>.</li>
+          <li><strong>Reflection Laws:</strong> (1) Incident, reflected &amp; normal lie in same plane. (2) ∠i = ∠r.</li>
+          <li><strong>Plane Mirror:</strong> f = ∞, Power = 0. Image: virtual, erect, same size, same distance, laterally inverted.</li>
+          <li><strong>Curved Mirror Example:</strong> Shining spoon (inner = concave, outer = convex).</li>
+          <li><strong>Concave Mirror (f negative):</strong> Real &amp; inverted for all positions <em>except</em> between <strong>P &amp; F</strong> (virtual, erect, enlarged). Mirror formula: <span class="formula">1/v + 1/u = 1/f</span>; Magnification: <span class="formula">m = hᵢ/hₒ = −v/u</span>.</li>
+          <li><strong>Refraction:</strong> Rarer → Denser ⇒ slows down, bends <em>toward</em> normal. Denser → Rarer ⇒ speeds up, bends <em>away</em>. <strong>Snell's Law:</strong> <span class="formula">sin i / sin r = μ = c / v</span>.</li>
+          <li><strong>Refractive Index (μ):</strong> Vacuum = 1, Air ≈ 1.0003, Water = 1.33, Glass ≈ 1.5, Diamond = 2.42. <strong>Turpentine</strong> has high optical density but low mass density.</li>
+          <li><strong>Simple Microscope:</strong> Uses <strong>biconvex lens</strong>.</li>
+          <li><strong>Dispersion (Prism):</strong> White light splits into VIBGYOR (Red: max λ, least deviation; Violet: min λ, max deviation).</li>
+          <li><strong>TIR (Total Internal Reflection):</strong> Conditions: Denser → Rarer &amp; ∠i &gt; Critical angle. Diamond critical angle = <strong>24.4°</strong>. Ex: Mirage, Optical fibre.</li>
+          <li><strong>Wave Optics:</strong> Isotropic point source wavefront = <strong>spherical</strong>. Secondary wavelets = <strong>Huygens' Principle</strong>. Energy in interference/diffraction is <strong>redistributed</strong> (conserved). Polaroids halve light intensity &amp; prove transverse nature. Photon energy = electromagnetic energy.</li>
+          <li><strong>Human Eye Defects:</strong> <strong>Myopia</strong> (short-sighted; image before retina) ⇒ <strong>Concave lens (−D)</strong>. <strong>Hypermetropia</strong> (far-sighted; image beyond retina) ⇒ <strong>Convex lens (+D)</strong>. <strong>Presbyopia</strong> ⇒ <strong>Bifocal lens</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card phy">
+        <h3>5. Heat, Thermodynamics &amp; Radiation</h3>
+        <ul>
+          <li><strong>SI Temp Unit:</strong> <strong>Kelvin (K)</strong>. <span class="formula">0 K = −273°C</span>. <span class="formula">F = (9/5)C + 32</span>. Equal at <strong>−40°</strong>.</li>
+          <li><strong>Thermometer Ranges:</strong> Lab = <strong>−10°C to 110°C</strong>. Clinical = <strong>94°F to 108°F</strong>.</li>
+          <li><strong>Triple Point of Water:</strong> <strong>0.01°C</strong> (solid, liquid, gas coexist).</li>
+          <li><strong>Anomalous Expansion of Water:</strong> Cooling 4°C → 0°C ⇒ <strong>expands</strong> (volume ↑, density ↓). Allows aquatic life to survive under frozen lakes.</li>
+          <li><strong>Regelation:</strong> Wire passes through ice block without splitting it; water refreezes behind it.</li>
+          <li><strong>Specific Heat of Copper:</strong> <strong>386.4 J/kg·K</strong>. <strong>Latent Heat:</strong> <span class="formula">Q = mL</span> (phase change at constant temp; steam burns worse than water).</li>
+          <li><strong>Heat Transfer:</strong> <strong>Conduction</strong> (solids, no particle travel), <strong>Convection</strong> (fluids, warm air rises), <strong>Radiation</strong> (EM waves, vacuum, Sun → Earth). Dark surfaces absorb &amp; emit more heat.</li>
+          <li><strong>Stefan-Boltzmann Constant:</strong> <span class="formula">5.67×10⁻⁸ W·m⁻²·K⁻⁴</span>.</li>
+          <li><strong>Wien's Displacement Law:</strong> Explains color of blackbodies/stars from temp.</li>
+          <li><strong>Thermodynamics:</strong> Caloric theory replaced <strong>Phlogiston theory</strong>. Zeroth Law (thermal equilibrium) = <strong>Ralph H. Fowler (1931)</strong>. Open (both E &amp; M), Closed (E only), Isolated (neither). Diathermic wall allows heat; Adiabatic blocks heat. <strong>Work</strong> is a <em>path function</em> (not state variable). <strong>Carnot Engine:</strong> Sadi Carnot (1824). Spontaneity: <strong>Gibbs Free Energy (ΔG)</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="card phy">
+        <h3>6. Electricity, Magnetism, Modern Physics &amp; Units</h3>
+        <ul>
+          <li><strong>Charge &amp; Current:</strong> <span class="formula">I = Q/t</span> (Ampere = C/s). <span class="formula">Q = ne</span> (1e⁻ = <strong>1.6×10⁻¹⁹ C</strong>).</li>
+          <li><strong>Instruments:</strong> <strong>Ammeter</strong> (in series, magnitude only), <strong>Galvanometer</strong> (magnitude + direction), <strong>Voltmeter</strong> (in parallel, potential difference), <strong>Rheostat</strong> (variable resistance).</li>
+          <li><strong>Ohm's Law (1827):</strong> <span class="formula">V = IR</span> ⇒ 1 Ω = 1 V/A. Conductors = low resistivity, high conductivity.</li>
+          <li><strong>Joule's Heating &amp; Power:</strong> <span class="formula">H = I²Rt</span> (doubling I ⇒ 4× heat). <span class="formula">P = VI = I²R = V²/R</span>. Bulb filament = <strong>Tungsten</strong> (high MP, high R); Fuse (high R, low MP).</li>
+          <li><strong>Gauss's Law:</strong> Electric field calculation with high symmetry.</li>
+          <li><strong>Magnetism:</strong> Discovered by <strong>Oersted (1820)</strong>. Lines: N → S outside, S → N inside, never intersect; closeness = field strength. Lorentz force: <span class="formula">F = qvB·sinθ</span> (θ=0°/180° straight; θ=90° circular; 0°&lt;θ&lt;90° <strong>helical</strong>). Kinetic energy remains unchanged in magnetic field. <strong>Ampère's book:</strong> 1827.</li>
+          <li><strong>EMI:</strong> Lenz's Law = opposes change in flux. Self-induction = own current change. Solenoid = max &amp; constant field inside (soft iron core ⇒ electromagnet). <strong>Meissner Effect</strong> = superconducting state.</li>
+          <li><strong>Modern &amp; Nuclear Physics:</strong> Quantum mechanics (1925) = <strong>Heisenberg</strong>. Exclusion principle &amp; neutrino prediction (1931) = <strong>Pauli</strong>. 1 Roentgen = <span class="formula">2.58×10⁻⁴ C/kg</span>. 1 Curie = <span class="formula">3.7×10¹⁰ disintegrations/s</span>.</li>
+          <li><strong>Units &amp; Fluids:</strong> 7 base SI units. 1 ton = 1000 kg. 1 carat = 200 mg. Nano = 10⁻⁹. Luminous efficacy (540×10¹² Hz) = <strong>683 lm/W</strong>. Sig figs in 0.00200 = <strong>3</strong>. Water pressure: <span class="formula">P = ρgh</span> (20 m ⇒ <strong>196,000 Pa</strong>). Hydraulic lift/brakes = <strong>Pascal's Law</strong>. Buoyancy: <span class="formula">F = ρVg</span> (Archimedes).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ==================== PART 2: CHEMISTRY ==================== -->
+    <h2 class="subject-title chem">
+      <span>PART 2: CHEMISTRY — Complete PYQ Series</span>
+      <span class="tag">10 Dec 2026 • 1h 53m</span>
+    </h2>
+
+    <div class="grid-2">
+      <div class="card chem">
+        <h3>1. Matter, Gas Laws, Solutions &amp; Separation</h3>
+        <ul>
+          <li><strong>States of Matter:</strong> Heating increases particle KE &amp; decreases intermolecular force. Solids = rigid, fixed shape &amp; volume. Liquids = fixed volume only. Gases = neither fixed, high compressibility.</li>
+          <li><strong>Phase Changes:</strong> Solid → Liquid = <em>Fusion</em>; Liquid → Gas = <em>Vaporization</em>; Solid → Gas = <em>Sublimation</em> (camphor, naphthalene); Gas → Solid = <em>Deposition</em>; Gas → Liquid = <em>Condensation</em>.</li>
+          <li><strong>4th State (Plasma):</strong> Superheated ionized gas. <strong>5th State (BEC):</strong> Supercooled to ~0 K (S.N. Bose 1921, Einstein 1924-25). Rubidium BEC (1995): <strong>Cornell &amp; Wieman</strong>. Sodium BEC: <strong>Ketterle</strong> (Nobel 2001).</li>
+          <li><strong>Gas Laws:</strong> <strong>Boyle's Law (1662):</strong> P ∝ 1/V at const. T (chips packet on plane). <strong>Gay-Lussac:</strong> P ∝ T at const. V. <strong>Charles:</strong> V ∝ T at const. P. <strong>Avogadro:</strong> V ∝ n. Ideal gas: <span class="formula">PV = nRT</span> (real gases act ideal at high T, low P).</li>
+          <li><strong>Solid State (11/12th PYQ):</strong> BCC coordination number = <strong>8</strong>. Unit cell density = <span class="formula">(Z·M) / (a³·Nₐ)</span>.</li>
+          <li><strong>Mixtures:</strong> <strong>Homogeneous (Solution)</strong>: &lt;1 nm, uniform, stable, no Tyndall effect (e.g., ethyl alcohol + water, alloys). <strong>Colloid</strong>: 1–1000 nm, <em>appears</em> homogeneous but is <strong>heterogeneous</strong>, shows Tyndall effect (milk, starch). <strong>Suspension</strong>: &gt;1000 nm, unstable.</li>
+          <li><strong>Food/Industry Processes:</strong> Mayonnaise = <strong>Emulsification</strong>. Lemon in milk (paneer/cottage cheese) = <strong>Coagulation</strong>. Soda bottles sealed at high P to increase <strong>CO₂ solubility</strong> (CO₂ turns lime water milky).</li>
+          <li><strong>Mass % Formula:</strong> <span class="formula">(Mass of solute / Mass of solution) × 100</span> (15g salt in 585g water ⇒ 15/600×100 = <strong>2.5%</strong>).</li>
+          <li><strong>Separation Techniques:</strong> <strong>Crystallization</strong> (pure crystals, e.g., sugar from juice; physical change only). <strong>Chromatography</strong> (colors of dye, drugs from blood). <strong>Separating funnel</strong> (immiscible: oil + water). <strong>Fractional distillation</strong> (miscible, BP diff &lt; 25 K: petroleum, air components).</li>
+        </ul>
+      </div>
+
+      <div class="card chem">
+        <h3>2. Atoms, Moles, Bonding &amp; Reactions</h3>
+        <ul>
+          <li><strong>Physical vs Chemical Change:</strong> Physical = reversible, state change only (crystallization, melting ice). Chemical = irreversible, new bonds (burning wood). <strong>Burning of candle</strong> = <em>both</em>.</li>
+          <li><strong>Laws of Chemical Combination:</strong> <strong>Conservation of Mass:</strong> Lavoisier (1789). <strong>Definite Proportion:</strong> Proust (H₂O = 1:8 by mass). <strong>Multiple Proportion:</strong> Dalton (CO &amp; CO₂).</li>
+          <li><strong>Dalton's Atomic Theory (1808):</strong> Gave concept of atomic mass; "atoms are indivisible" was proven <em>wrong</em> by discovery of subatomic particles.</li>
+          <li><strong>Subatomic Particles (<span class="trick" style="display:inline;padding:0 4px;">Eent par naach</span>):</strong> Electron (J.J. Thomson, 1897; e/m = <span class="formula">1.7×10¹¹ C/kg</span>, m = 9.1×10⁻³¹ kg). Proton (Goldstein canal rays / Rutherford naming). Neutron (Chadwick, 1932).</li>
+          <li><strong>Rutherford Gold Foil (1911):</strong> Geiger &amp; Marsden; α-particles (He²⁺) ⇒ discovered <strong>nucleus</strong> (most space empty).</li>
+          <li><strong>Bohr Model:</strong> Shells K, L, M, N; max e⁻ = <span class="formula">2n²</span>. Phosphorus (Z=15) = <strong>2, 8, 5</strong>.</li>
+          <li><strong>Isotopes:</strong> Cl (17p, 18n → Cl-35 &amp; 17p, 20n → Cl-37) in 3:1 ratio ⇒ avg mass <strong>35.5</strong>.</li>
+          <li><strong>Atomicity &amp; Moles:</strong> O₂ = 2, O₃ = 3, P₄ = 4, S₈ = 8, Noble gases = 1. 2 moles CO₂ = <span class="formula">1.2×10²⁴</span> molecules. 5.6 L O₂ at STP = 0.25 mol = <span class="formula">1.5×10²³</span> molecules (molar vol = 22.4 L).</li>
+          <li><strong>Empirical Formula:</strong> CH₂ with molar mass 56 ⇒ <span class="formula">C₄H₈</span>. Aluminium Sulphate = <strong>Al₂(SO₄)₃</strong>.</li>
+          <li><strong>Bonding:</strong> <strong>Ionic/Electrovalent</strong> (metal + non-metal, e⁻ transfer; high MP/BP; conducts in molten state only). <strong>Covalent</strong> (non-metal + non-metal, e⁻ sharing).</li>
+          <li><strong>Stoichiometry &amp; Equilibrium:</strong> Quantitative study of reactions; requires balanced equation. Mole ratio uses exact coefficients (2:2, not reduced to 1:1). Law of Mass Action (1864): <strong>Guldberg &amp; Waage</strong>. Gibbs Energy: ΔG &lt; 0 (spontaneous), = 0 (equilibrium), &gt; 0 (non-spontaneous).</li>
+          <li><strong>Reaction Types:</strong> Decomposition (AgBr/AgCl in B&amp;W photo; Pb(NO₃)₂ → brown <strong>NO₂</strong> fumes). Water electrolysis: <strong>H₂:O₂ = 2:1</strong>. Displacement: Fe + CuSO₄ (blue) → FeSO₄ (light green) + Cu (reddish brown). Double Displacement (ion exchange): BaCl₂ + Na₂SO₄ → <strong>BaSO₄↓</strong> (white solid precipitate).</li>
+          <li><strong>Redox &amp; Disproportionation:</strong> Oxidation = loss of e⁻, gain of O, loss of H. <span class="formula">Cl₂ + H₂O → HCl + HOCl</span> (same element Cl goes 0 → −1 &amp; +1).</li>
+          <li><strong>Combustion, Corrosion &amp; Rancidity:</strong> Gas stove = rapid combustion; saturated (alkanes, CₙH₂ₙ₊₂) burn <strong>blue</strong>; black vessel = incomplete combustion. Rust = <span class="formula">Fe₂O₃·xH₂O</span> (prevent by galvanization/zinc). Chips flushed with <strong>N₂</strong> to remove O₂ &amp; prevent rancidity.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card chem">
+        <h3>3. Metals, Non-Metals, Metallurgy &amp; Processes</h3>
+        <ul>
+          <li><strong>Properties:</strong> Malleable (sheets), Ductile (wires; 1 g Gold → 2 km), Sonorous. Exceptions: Na/K soft, Hg liquid metal, <strong>Br liquid non-metal</strong>, F/Cl gas halogens (Grp 17). Noble gases (Grp 18) are gases due to weak intermolecular forces.</li>
+          <li><strong>Reactivity Series:</strong> <span class="trick" style="display:inline;padding:0 4px;">Katrina ne car mangi Alto Zen Ferrari (K, Na, Ca, Mg, Al, Zn, Fe, Pb, Cu, Hg, Ag, Au)</span> K/Na react violently with <strong>cold water</strong>; Mg/Ca hot water; Al/Zn/Fe steam.</li>
+          <li><strong>Bleaching Powder:</strong> <span class="formula">CaOCl₂</span> (disinfectant, oxidizing/bleaching agent).</li>
+          <li><strong>Metallurgy:</strong> Carbonate ore (absence of air) = <strong>Calcination</strong>. Sulphide ore (excess air) = <strong>Roasting</strong>. <strong>Thermite Reaction:</strong> <span class="formula">Fe₂O₃ + 2Al → 2Fe + Al₂O₃</span>.</li>
+          <li><strong>Alloys &amp; Uses:</strong> Steel hardened by <strong>Manganese</strong>. Standard resistors = <strong>Manganin</strong> (Cu 85%, Mn 12%, Ni 3%; high resistivity). Transmission lines = Cu/Al (Ag too expensive).</li>
+          <li><strong>Industrial Processes:</strong> <strong>Haber Process (NH₃):</strong> Iron catalyst. <strong>Contact Process (H₂SO₄):</strong> V₂O₅ catalyst, intermediate <strong>Oleum (H₂S₂O₇)</strong>. <strong>Ostwald:</strong> HNO₃. <strong>Chlor-Alkali (brine/NaCl):</strong> NaOH + H₂ at cathode, Cl₂ at anode.</li>
+        </ul>
+      </div>
+
+      <div class="card chem">
+        <h3>4. Acids, Bases, Salts &amp; Theories</h3>
+        <ul>
+          <li><strong>Basics:</strong> Acids = sour, turn <strong>blue litmus → red</strong>, release H⁺ (H₃O⁺). Bases = bitter, red → blue, release OH⁻. Litmus = purple dye from <strong>Lichen</strong> (Thallophyta).</li>
+          <li><strong>Dilution Rule:</strong> Always add <strong>acid to water</strong> slowly with stirring (highly exothermic; prevents localized heating).</li>
+          <li><strong>Brønsted–Lowry Theory (1923):</strong> Acid = <strong>proton (H⁺) donor</strong>; Base = <strong>proton acceptor</strong>.</li>
+          <li><strong>Lewis Theory:</strong> Acid = <strong>e⁻ pair acceptor</strong> (e.g., BF₃); Base = <strong>e⁻ pair donor</strong> (e.g., NH₃).</li>
+          <li><strong>Conjugate Acid–Base Pairs:</strong> Differ by one H⁺ (e.g., NH₃ / NH₄⁺; HCl / Cl⁻). Weak acid (HF) ⇒ <strong>strong conjugate base</strong> (F⁻).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ==================== PART 3: BIOLOGY ==================== -->
+    <h2 class="subject-title bio">
+      <span>PART 3: BIOLOGY — Complete PYQ Series</span>
+      <span class="tag">09 Dec 2026 • 3h 04m</span>
+    </h2>
+
+    <div class="grid-2">
+      <div class="card bio">
+        <h3>1. Cell Biology, Organelles, Transport &amp; Division</h3>
+        <ul>
+          <li><strong>Cell Membrane:</strong> Living, flexible, selectively permeable; 50% protein + 50% lipid (phospholipids). Forms barrier controlling entry/exit.</li>
+          <li><strong>Cell Wall:</strong> Non-living, rigid, freely permeable. Plants = <strong>cellulose</strong>; Bacteria = <strong>peptidoglycan</strong>; Fungi = <strong>chitin</strong>.</li>
+          <li><strong>Organelles:</strong> <strong>Nucleus</strong> (Robert Brown, brain of cell). <strong>Golgi</strong> (post office, packaging/dispatch). <strong>Cytoskeleton</strong> (shape/support, centrioles). <strong>Peroxisome</strong> (oxidative crystals, detox). <strong>Lysosome</strong> (suicide bag, made in Golgi; hydrolytic enzymes made in RER). <strong>RER</strong> (ribosomes, protein synthesis). <strong>SER</strong> (lipids/fats synthesis). <strong>Mitochondria &amp; Plastids</strong> (own DNA + ribosomes).</li>
+          <li><strong>Osmosis:</strong> Water moves high → low concentration across semi-permeable membrane (e.g., raw mango in salt solution). <strong>Plasmolysis</strong> (shrinks in hypertonic); <strong>Turgidity</strong> (swells in hypotonic). <strong>Active Transport:</strong> low → high, needs ATP.</li>
+          <li><strong>Mitosis vs Meiosis:</strong> <strong>Mitosis</strong> (somatic cells, 2 diploid cells; PMAT: Prophase condenses, Metaphase equator, Anaphase separates chromatids, Telophase reforms envelope). <strong>Meiosis</strong> (reproductive cells, 4 haploid cells, halves chromosome count).</li>
+        </ul>
+      </div>
+
+      <div class="card bio">
+        <h3>2. Plant &amp; Animal Tissues, Skeleton &amp; Joints</h3>
+        <ul>
+          <li><strong>Meristematic Tissue:</strong> Active division, thin wall, dense cytoplasm, prominent nucleus, <em>no large vacuole</em>. Types: Apical (tips), Intercalary (nodes), Lateral (width).</li>
+          <li><strong>Permanent Tissue:</strong> <em>Simple:</em> <strong>Parenchyma</strong> (food storage; pith; chlorenchyma &amp; aerenchyma), <strong>Collenchyma</strong> (flexibility, tendrils), <strong>Sclerenchyma</strong> (dead, lignin, rigidity; coconut husk, leaf veins). <em>Complex:</em> <strong>Xylem</strong> (water, unidirectional; tracheids/vessels) &amp; <strong>Phloem</strong> (food, bidirectional; sieve tubes/companion cells).</li>
+          <li><strong>Vascular &amp; Epidermal:</strong> Conjoint = xylem &amp; phloem on <em>same radius</em>. Dicot root tissue between xylem &amp; phloem = <strong>Conjunctive tissue</strong>. Subsidiary cells support guard cells (stomata). <strong>Trichomes</strong> = multicellular, may be secretory.</li>
+          <li><strong>Animal Tissues:</strong> <strong>Aorta tissue</strong> = elastomer (elastin). <strong>Smooth muscles</strong> (GI tract: slow, involuntary, unstriated, uninucleate). <strong>Skeletal</strong> (voluntary, striated, multinucleate). <strong>Cardiac</strong> (involuntary, striated, branched, uninucleate). <strong>Adipose</strong> (fat storage).</li>
+          <li><strong>Skeletal System:</strong> Skull = <strong>22 bones</strong> (8 cranial + 14 facial; mandible strongest jaw). Smallest bone = <strong>Stapes</strong> (stirrup); longest = <strong>Femur</strong>. Ribs = 12 pairs (1–7 true, <strong>8–10 false</strong> above floating, 11–12 floating).</li>
+          <li><strong>Joints:</strong> Ball &amp; socket (shoulder/hip, 360°), Hinge (elbow), Pivot (neck), Saddle (thumb), Gliding (wrist).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card bio">
+        <h3>3. Plant Kingdom, Photosynthesis &amp; Animal Kingdom</h3>
+        <ul>
+          <li><strong>Plant Kingdom:</strong> <strong>Thallophyta</strong> (algae, no differentiated root/shoot). <strong>Bryophyta</strong> (<em>amphibians of plant kingdom</em>; moss/Funaria, Marchantia, Riccia, hornwort; form embryo from zygote). <strong>Pteridophyta</strong> (1st terrestrial with vascular tissue; ferns, Marsilea, horsetail). <strong>Gymnosperms</strong> (naked seeds, conifers). <strong>Angiosperms</strong> (flowering; Monocot = fibrous root, parallel venation, e.g., bamboo; Dicot = tap root, reticulate).</li>
+          <li><strong>Modifications:</strong> <strong>Cladode</strong> (flattened green stem doing photosynthesis, e.g., cactus/xerophytes). <strong>Phyllode</strong> (modified petiole in Acacia). <strong>Bracks</strong> (Bougainvillea). <strong>Heterophylly</strong> = plasticity.</li>
+          <li><strong>Parts &amp; Pigments:</strong> Pomegranate edible part = <strong>seed coat</strong>. Latex = sticky milky defense fluid. <strong>Anthocyanin</strong> (red-purple in acid), <strong>Carotene</strong> (orange), <strong>Xanthophyll</strong> (yellow), <strong>Lycopene</strong> (red). Fenugreek (methi) = <em>Trigonella foenum-graecum</em> (Fabaceae).</li>
+          <li><strong>Photosynthesis:</strong> Occurs in chloroplast. Light reaction in <strong>grana/thylakoid</strong> (splits H₂O → ATP + NADPH + O₂). Dark reaction (Calvin cycle) in <strong>stroma</strong> (fixes CO₂ → glucose). Chlorophyll absorbs blue/red, reflects green (central ion: <strong>Mg²⁺</strong>). Most abundant protein in biosphere = <strong>RuBisCO</strong> (animals: collagen). C4 plants lack <strong>photorespiration</strong>.</li>
+          <li><strong>Animal Kingdom:</strong> Fungi = haploid-dominant life cycle. <strong>Euglena</strong> = both autotrophic &amp; heterotrophic (flagellum). <strong>Paramecium</strong> = cilia. <strong>Echinoderms</strong> (starfish) = water vascular system for locomotion/feeding. <strong>Reptiles</strong> = cold-blooded, scaly skin, 3-chambered heart (crocodile = 4).</li>
+        </ul>
+      </div>
+
+      <div class="card bio">
+        <h3>4. Human Systems (Nervous, Endocrine, Digestive, Resp., Circ., Excretory)</h3>
+        <ul>
+          <li><strong>Nervous System:</strong> <strong>Afferent</strong> = sensory → CNS; <strong>Efferent</strong> = motor → muscles. Neuron gap = <strong>Synaptic cleft</strong> (neurotransmitters). <strong>Neurofilament protein</strong> maintains axon caliber. <strong>Medulla</strong> = involuntary actions (BP, heartbeat, breathing). <strong>Cerebellum</strong> = balance. <strong>Cerebrum</strong> = memory/thinking. <strong>Gustatory</strong> receptors = taste.</li>
+          <li><strong>Pancreas (Islets of Langerhans):</strong> Alpha = <strong>Glucagon</strong> (raises blood glucose); Beta = <strong>Insulin</strong> (lowers glucose → glycogen); Delta = Somatostatin. <strong>Zinc</strong> helps insulin granule formation.</li>
+          <li><strong>Reproduction (Flower):</strong> Male = Androecium (stamen); Female = Gynoecium (pistil/carpel). Ovary → Fruit; Ovule → Seed.</li>
+          <li><strong>Digestion:</strong> Order: Ingestion → Absorption → Assimilation → Egestion. Salivary amylase (starch), Pepsin (stomach, acidic, proteins), Trypsin (pancreas, alkaline, proteins → amino acids), Lipase (fats → fatty acids). <strong>Bile</strong> (made by liver, stored in gallbladder) emulsifies fats in <strong>duodenum</strong>. Large intestine colon absorbs water.</li>
+          <li><strong>Respiration:</strong> <strong>Alveoli</strong> (large surface area, thin capillary barrier; diffusion). <strong>Spirometer</strong> measures lung volume. <strong>Aerobic</strong> (mitochondria: 36 ATP + 2 ATP glycolysis); <strong>Anaerobic</strong> (yeast: ethanol; muscles: lactic acid).</li>
+          <li><strong>Circulation:</strong> Arteries carry oxygenated blood (exception: pulmonary artery). Heart natural pacemaker = <strong>SA node</strong>. Blood clotting protein = <strong>Fibrinogen</strong> (Vitamin K, platelets). <strong>Stethoscope</strong> listens to heart/lung sounds.</li>
+          <li><strong>Excretion:</strong> <strong>Loop of Henle</strong> creates osmotic gradient to concentrate urine. Failure to reabsorb glucose = <strong>Glycosuria</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card bio">
+        <h3>5. Nutrients, Vitamins &amp; Human Diseases</h3>
+        <ul>
+          <li><strong>Macronutrients:</strong> Carbs (energy; excess stored as fat), Proteins (growth/repair; 20 amino acids: 9 essential), Fats (insulation). <strong>Dietary Fiber (Roughage):</strong> Aids digestion &amp; prevents constipation (oats, red/unpolished rice).</li>
+          <li><strong>Vitamins:</strong> Fat-soluble = <strong>K, E, D, A</strong> (can cause toxicity). Water-soluble = <strong>B-complex (8 types), C</strong>. Vitamin D = calcium absorption / bone health (sunshine). Blocked bile duct ⇒ <strong>Vitamin A/D/E/K deficiency</strong>. Oxygen transport mineral = <strong>Iron</strong>.</li>
+          <li><strong>Protozoal:</strong> Malaria (<em>Plasmodium falciparum</em> deadliest; merozoite rupture of RBCs causes cyclical fever; female <em>Anopheles</em>), Amoebiasis (<em>Entamoeba histolytica</em>), Sleeping sickness (<em>Trypanosoma</em>, tsetse fly), Kala-azar (<em>Leishmania</em>, sandfly).</li>
+          <li><strong>Viral:</strong> Common cold (<strong>rhinovirus</strong>, upper respiratory only), AIDS (HIV, 1981, ELISA test), Measles, Influenza, Polio, Chickenpox (Varicella zoster).</li>
+          <li><strong>Bacterial:</strong> Typhoid (<em>Salmonella typhi</em>, Widal test), Cholera (<em>Vibrio cholerae</em>), Plague (<em>Yersinia pestis</em>), TB, Pneumonia.</li>
+          <li><strong>Other Disorders:</strong> <strong>Diabetes mellitus</strong> (lack of insulin; frequent urination). <strong>Diabetes insipidus</strong> (lack of ADH/vasopressin). <strong>GBS</strong> (affects peripheral nervous system). <strong>Tay-Sachs</strong> (lipid accumulation in brain). <strong>Emphysema</strong> (alveoli burst). <strong>Anorexia nervosa</strong> (severe restriction/weight loss).</li>
+        </ul>
+      </div>
+
+      <div class="card bio">
+        <h3>6. Genetics, Biomolecules &amp; Molecular Biology</h3>
+        <ul>
+          <li><strong>Mendel (Pea plant — <em>Pisum sativum</em>):</strong> 3 Laws: (1) Dominance, (2) Segregation, (3) Independent Assortment. Short phenotype = <strong>tt</strong>. F₂ monohybrid phenotypic ratio = <strong>3:1</strong>. <strong>Punnett square</strong> predicts genetic cross outcomes. Pink F₁ from Red × White = <strong>Incomplete Dominance</strong>.</li>
+          <li><strong>DNA &amp; RNA:</strong> DNA discovered by Friedrich Miescher; double helix by <strong>Watson &amp; Crick</strong>. Sugar-phosphate backbone (phosphate gives negative charge). <strong>A=T</strong> (2 H-bonds), <strong>G≡C</strong> (3 H-bonds). RNA has <strong>Uracil</strong> (energetically cheaper).</li>
+          <li><strong>Replication Enzymes:</strong> <strong>Helicase</strong> (unwinds helix), <strong>DNA Polymerase</strong> (synthesizes new strand), <strong>Ligase</strong> (joins Okazaki fragments).</li>
+          <li><strong>RNA Types:</strong> mRNA (messenger), tRNA (adapter), rRNA (ribosomal/protein synthesis).</li>
+          <li><strong>Key Experiments &amp; Projects:</strong> <strong>Hershey–Chase (1952)</strong> proved DNA is genetic material. <strong>Human Genome Project (1990–2003)</strong> sequenced ~3 billion base pairs → began <strong>Genomics</strong>. Smallest DNA length = <strong>ΦX174 bacteriophage</strong> (5,386 nucleotides).</li>
+          <li><strong>Biomolecules &amp; Enzymes:</strong> Plant storage = <strong>Starch</strong>; Animal = <strong>Glycogen</strong>. Unsaturated fatty acids liquid due to <em>cis</em> double-bond kinks. <strong>Induced Fit Model:</strong> substrate binding causes conformational change in active site. Enzymes lower <strong>activation energy</strong>. Michaelis constant (<strong>Kₘ</strong>) = substrate concentration at ½ Vₘₐₓ.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer">
+      <strong>Source Video Links (PARMAR RAILWAY):</strong>
+      Physics: http://www.youtube.com/watch?v=sb_IeGGkPuM &nbsp;|&nbsp;
+      Chemistry: http://www.youtube.com/watch?v=byZ8REZqG7w &nbsp;|&nbsp;
+      Biology: http://www.youtube.com/watch?v=ayqrtWpj_Qo
+    </div>
+  </div>
+</body>
+</html>

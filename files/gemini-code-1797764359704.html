@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Polity Lecture 01 - Detailed Printable Notes (RRB NTPC PYQ Series)</title>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --accent: #2b6cb0;
+      --bg-light: #f7fafc;
+      --border: #cbd5e0;
+      --text: #1a202c;
+      --muted: #4a5568;
+      --ans-bg: #ebf8ff;
+      --ans-border: #3182ce;
+      --note-bg: #fffaf0;
+      --note-border: #dd6b20;
+      --table-head: #2c5282;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text);
+      line-height: 1.5;
+      margin: 0;
+      padding: 20px;
+      background: #edf2f7;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 28px 34px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 24px;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    header p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .print-btn {
+      display: block;
+      margin: 0 auto 18px;
+      padding: 9px 20px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: var(--primary); }
+
+    h2.topic-title {
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 5px;
+      font-size: 17px;
+      margin: 26px 0 12px;
+      page-break-after: avoid;
+    }
+
+    h3.sub-title {
+      color: var(--accent);
+      border-left: 4px solid var(--accent);
+      padding-left: 8px;
+      font-size: 15px;
+      margin: 16px 0 8px;
+      page-break-after: avoid;
+    }
+
+    .concept-box {
+      background: var(--note-bg);
+      border-left: 4px solid var(--note-border);
+      padding: 10px 14px;
+      margin: 10px 0 16px;
+      font-size: 13px;
+      border-radius: 0 4px 4px 0;
+      page-break-inside: avoid;
+    }
+    .concept-box strong { color: #9c4221; }
+
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 11px 14px;
+      margin-bottom: 12px;
+      background: #fff;
+      page-break-inside: avoid;
+    }
+    .q-head {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: #000;
+      margin-bottom: 6px;
+    }
+    .q-num {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      padding: 1px 7px;
+      border-radius: 3px;
+      font-size: 12px;
+      margin-right: 6px;
+    }
+    .options {
+      margin: 4px 0 6px 18px;
+      padding: 0;
+      font-size: 13px;
+    }
+    .options li { margin-bottom: 2px; }
+    .answer {
+      background: var(--ans-bg);
+      border-left: 3px solid var(--ans-border);
+      padding: 5px 10px;
+      font-size: 12.8px;
+      margin-top: 6px;
+      border-radius: 0 3px 3px 0;
+    }
+    .answer strong { color: #1a365d; }
+    .detail {
+      margin-top: 6px;
+      font-size: 12.6px;
+      color: #2d3748;
+    }
+    .detail ul {
+      margin: 4px 0 0 18px;
+      padding: 0;
+    }
+    .detail li { margin-bottom: 2px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px;
+      font-size: 12.2px;
+      page-break-inside: avoid;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--table-head);
+      color: #fff;
+      font-weight: 600;
+    }
+    tr:nth-child(even) td { background: var(--bg-light); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 24px;
+      padding-top: 10px;
+    }
+
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      body { background: #fff; padding: 0; font-size: 11px; }
+      .container { box-shadow: none; padding: 0; max-width: 100%; }
+      .print-btn { display: none; }
+      h2.topic-title { background: #1a365d !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      th { background: #2c5282 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .concept-box, .answer { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .q-card { border-color: #a0aec0; margin-bottom: 9px; padding: 8px 11px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+
+    <header>
+      <h1>Indian Polity – Lecture 01 (Complete PYQ Notes)</h1>
+      <p><strong>Series:</strong> RRB NTPC 2026–27 (Grad &amp; UG) | <strong>Faculty:</strong> Parmar Sir (Parmar Railway)</p>
+      <p><strong>Topics Covered:</strong> 1. Salient Features of the Constitution &nbsp;|&nbsp; 2. Preamble &nbsp;|&nbsp; 3. Fundamental Rights</p>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- TOPIC 1: SALIENT FEATURES OF THE CONSTITUTION             -->
+    <!-- ========================================================= -->
+    <h2 class="topic-title">PART 1: Salient Features of the Constitution (संविधान की विशेषताएँ)</h2>
+
+    <div class="concept-box">
+      <strong>Core Foundations:</strong>
+      <ul>
+        <li><strong>Constitutionalism (संवैधानिकता):</strong> Forming a set of laws which act as a <em>restriction / check on the powers of the government</em>.</li>
+        <li><strong>Written vs. Unwritten Constitution:</strong>
+          <ul>
+            <li><strong>Written Constitution (e.g., India):</strong> Codified by a Constituent Assembly (India's took <strong>2 years, 11 months, 18 days</strong>). It is <em>harder to amend</em>.</li>
+            <li><strong>Unwritten Constitution (e.g., UK / Britain):</strong> Not literally unwritten—based on customs/rules/traditions. It is <em>easier to amend</em>.</li>
+          </ul>
+        </li>
+        <li><strong>Largest Source of Indian Constitution:</strong> <strong>Government of India Act, 1935</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q1</span> Which example best reflects the need for a Constitution in daily life?</div>
+      <ul class="options">
+        <li>(A) Celebrating festivals</li>
+        <li>(B) Resolving a family dispute</li>
+        <li>(C) Buying groceries from a local shop</li>
+        <li>(D) Deciding rules for representation and resource sharing</li>
+      </ul>
+      <div class="answer"><strong>Answer:</strong> (D) Deciding rules for representation and resource sharing</div>
+      <div class="detail">A Constitution provides fundamental rules for governance, representation, and distribution of resources across society rather than handling personal/family matters.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q2</span> Which of the following features of the Constitution of India is NOT borrowed from the UK?</div>
+      <ul class="options">
+        <li>(A) Speaker of Lok Sabha</li>
+        <li>(B) Single Citizenship</li>
+        <li>(C) Bicameral Parliament</li>
+        <li>(D) Appointment of State Governor by the Centre</li>
+      </ul>
+      <div class="answer"><strong>Answer:</strong> (D) Appointment of State Governor by the Centre</div>
+      <div class="detail">
+        <ul>
+          <li><strong>Borrowed from Canada (Trick: C = Centre, C = Canada):</strong> (1) Appointment of State Governor by the Centre, (2) Federation with a strong Centre, (3) Residuary powers vested with the Centre.</li>
+          <li><strong>Borrowed from UK (Britain):</strong> Speaker of Lok Sabha, Single Citizenship, Bicameral Parliament (Lok Sabha &amp; Rajya Sabha), Parliamentary System, <strong>Martial Law (Military Rule)</strong>, and <strong>First-Past-the-Post (FPTP)</strong> election system.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q3</span> Which of the following provisions requires ratification by the legislatures of not less than half of the States for amendment under Article 368(2), making it a rigid feature?</div>
+      <ul class="options">
+        <li>(A) Composition of the Council of Ministers</li>
+        <li>(B) Manner of election of President of India</li>
+        <li>(C) Duration of the term of Lok Sabha</li>
+        <li>(D) Citizenship provisions</li>
+      </ul>
+      <div class="answer"><strong>Answer:</strong> (B) Manner of election of President of India</div>
+      <div class="detail">
+        <ul>
+          <li><strong>Constitutional Amendment:</strong> <strong>Part XX, Article 368</strong> (borrowed from <strong>South Africa</strong>).</li>
+          <li><strong>Three Ways to Change the Constitution:</strong>
+            <ol>
+              <li><strong>Simple Majority (Flexible):</strong> <em>Not</em> counted as an amendment under Art. 368 (e.g., Articles 2 &amp; 3, Citizenship provisions, creating/abolishing Legislative Councils, quorum).</li>
+              <li><strong>Special Majority (Rigid – Art. 368):</strong> Used for Fundamental Rights, DPSP, etc.</li>
+              <li><strong>Special Majority in Parliament + Ratification by at least ½ of States by Simple Majority (Rigid – Art. 368(2)):</strong> Used for federal provisions (e.g., <strong>Manner of Election of President – Article 55</strong>, since elected MLAs participate).</li>
+            </ol>
+          </li>
+          <li><em>Note:</em> Technically, Article 368 mentions only <strong>2 types</strong> of amendments (Simple Majority is outside Art. 368).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q4</span> Under Article 371A of the Constitution of India, special status/privileges are accorded to Nagaland. This represents which type of federalism?</div>
+      <div class="answer"><strong>Answer:</strong> Asymmetric Federalism</div>
+      <div class="detail">
+        <ul>
+          <li><strong>Federalism (संघवाद):</strong> <em>Division of powers</em> between Union and States. India has a <strong>Federation with a strong Centre</strong>.</li>
+          <li><strong>Famous Commentaries on Indian Federalism:</strong>
+            <ul>
+              <li><strong>Quasi-Federal:</strong> K.C. Wheare</li>
+              <li><strong>Cooperative Federalism:</strong> Granville Austin</li>
+              <li><strong>Bargaining Federalism:</strong> Morris Jones</li>
+              <li><strong>Federation with a strong centralizing tendency:</strong> Ivor Jennings</li>
+            </ul>
+          </li>
+          <li><strong>Asymmetric Federalism:</strong> Power is distributed to states, but some states (like Nagaland under Art. 371A) receive special/extra provisions.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q5</span> What is one of the key advantages of the Parliamentary system in ensuring smooth governance?</div>
+      <div class="answer"><strong>Answer:</strong> It ensures harmony and cooperation between the Legislature and the Executive.</div>
+      <div class="detail">
+        <ul>
+          <li><strong>Parliamentary System:</strong> Borrowed from the UK, also called the <strong>Westminster Model</strong>. Based on <strong>accountability</strong>—the Council of Ministers (Executive) is drawn from and is collectively responsible/answerable to the Lok Sabha (Legislature).</li>
+          <li><strong>Opposite:</strong> Presidential System (USA), which has strict Separation of Powers.</li>
+          <li><strong>3 Organs of Government (Separation of Powers):</strong> Legislature (makes laws), Executive (implements laws), Judiciary (reviews/interprets laws). India does <em>not</em> have a strict Separation of Powers.</li>
+          <li><strong>Division of Powers vs. Separation of Powers:</strong> Division is vertical (Centre–State–Local Govt via 73rd/74th Amendments); Separation is horizontal (Legislature–Executive–Judiciary).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q6</span> What is a Unitary feature of the Constitution of India?</div>
+      <ul class="options">
+        <li>(A) Supremacy of the Constitution</li>
+        <li>(B) Dual Government</li>
+        <li>(C) Bicameral Legislature</li>
+        <li>(D) Integrated Judiciary</li>
+      </ul>
+      <div class="answer"><strong>Answer:</strong> (D) Integrated Judiciary</div>
+      <div class="detail">
+        <ul>
+          <li><strong>Golden Rule:</strong> Features giving power to <em>States</em> = <strong>Federal</strong>; features giving power to <em>Centre</em> = <strong>Unitary</strong>.</li>
+          <li><strong>Integrated Judiciary:</strong> Single judicial hierarchy—both Supreme Court and High Courts can review Centre as well as State laws (unlike USA's dual court system). <em>Note:</em> Judicial Review &amp; Judicial Independence are borrowed from the USA, NOT Integrated Judiciary.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q7</span> Which of the following is NOT a feature of India's federal system, thereby reflecting its unitary character?</div>
+      <ul class="options">
+        <li>(A) Single citizenship for the entire country</li>
+        <li>(B) Requirement of ratification by States for certain amendments</li>
+        <li>(C) Upper House of Parliament (Rajya Sabha)</li>
+        <li>(D) Division of powers between Centre and States</li>
+      </ul>
+      <div class="answer"><strong>Answer:</strong> (A) Single citizenship for the entire country</div>
+      <div class="detail">
+        <ul>
+          <li><strong>Other Unitary Features:</strong> Single Constitution, Appointment of Governor by Centre, Residuary powers with Centre, <strong>All India Services (Art. 312 – IAS, IPS, IFoS)</strong>, and <strong>Flexibility</strong> of the Constitution.</li>
+          <li><strong>Federal Features:</strong> Dual Citizenship (in USA), Rigidity of Constitution, Rajya Sabha (represents states), Supremacy of Constitution, Division of Powers.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q8</span> What makes basic rules in the Constitution effective?</div>
+      <div class="answer"><strong>Answer:</strong> They are legally enforceable.</div>
+      <div class="detail">Rules based only on popular customs are not effective; legal enforceability gives the Constitution binding authority.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q9</span> Which Part of the Constitution deals specifically with the Union Executive structure?</div>
+      <div class="answer"><strong>Answer:</strong> Part V (The Union)</div>
+      <div class="detail"><strong>Quick Reference:</strong> Part III = Fundamental Rights | Part IV = DPSP | Part V = Union | Part VI = States.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q10</span> The division of subjects between the Union and the States is laid down in which Schedule of the Constitution?</div>
+      <div class="answer"><strong>Answer:</strong> 7th Schedule (सातवीं अनुसूची)</div>
+      <div class="detail">Originally there were <strong>8 Schedules</strong>; at present there are <strong>12 Schedules</strong>.</div>
+    </div>
+
+    <h3 class="sub-title">Complete Reference: 12 Schedules of the Constitution (Trick: TEARS OF OLD PM)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:10%;">Schedule</th>
+          <th style="width:12%;">Letter</th>
+          <th>Subject &amp; Key Exam Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>1st</strong></td><td>T</td><td><strong>Territories:</strong> Names &amp; territorial jurisdiction of States and UTs.</td></tr>
+        <tr><td><strong>2nd</strong></td><td>E</td><td><strong>Emoluments (Salaries/Allowances):</strong> President, VP, Speaker, Chairman, Judges, CAG. (<em>Ministers NOT here</em>).</td></tr>
+        <tr><td><strong>3rd</strong></td><td>A</td><td><strong>Affirmations &amp; Oaths:</strong> Judges, Ministers, etc. (<em>President &amp; VP NOT here</em>).</td></tr>
+        <tr><td><strong>4th</strong></td><td>R</td><td><strong>Rajya Sabha:</strong> Allocation of seats in Rajya Sabha.</td></tr>
+        <tr><td><strong>5th</strong></td><td>S</td><td><strong>Scheduled &amp; Tribal Areas:</strong> Administration (10 states currently; declared by President; <em>Tribal Advisory Council</em> – advisory only).</td></tr>
+        <tr><td><strong>6th</strong></td><td>O</td><td><strong>Other Scheduled Areas:</strong> Administration of <strong>4 States: Assam, Tripura, Meghalaya, Mizoram</strong> (<em>Trick: ATM Money — Manipur NOT included</em>). Has <strong>Autonomous District Councils (ADCs)</strong> with legislative, judicial &amp; financial powers.</td></tr>
+        <tr><td><strong>7th</strong></td><td>F</td><td><strong>Federal Provisions (3 Lists):</strong> Union List (97 → <strong>100</strong>), State List (66 → <strong>61</strong>), Concurrent List (47 → <strong>52</strong>).</td></tr>
+        <tr><td><strong>8th</strong></td><td>O</td><td><strong>Official Languages:</strong> Originally <strong>14</strong>, now <strong>22</strong>.<br>
+          • <strong>21st Amend:</strong> Sindhi | <strong>71st Amend:</strong> Konkani, Nepali, Manipuri (KNM) | <strong>92nd Amend:</strong> Bodo, Dogri, Santhali, Maithili (BDSM).</td></tr>
+        <tr><td><strong>9th</strong></td><td>L</td><td><strong>Land Reforms:</strong> Added by <strong>1st Amendment (1951)</strong>.</td></tr>
+        <tr><td><strong>10th</strong></td><td>D</td><td><strong>Defection (Anti-Defection Law):</strong> Added by <strong>52nd Amendment (1985)</strong>.</td></tr>
+        <tr><td><strong>11th</strong></td><td>P</td><td><strong>Panchayats:</strong> Added by <strong>73rd Amendment (1992)</strong> (enforced 1993) — <strong>29 functional items</strong>.</td></tr>
+        <tr><td><strong>12th</strong></td><td>M</td><td><strong>Municipalities:</strong> Added by <strong>74th Amendment (1992)</strong> — <strong>18 functional items</strong>.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="concept-box">
+      <strong>7th Schedule Extra Notes:</strong>
+      <ul>
+        <li><strong>42nd Amendment:</strong> Transferred <strong>5 subjects</strong> from State List to Concurrent List: (1) Education, (2) Forests, (3) Weights &amp; Measures, (4) Protection of Wild Animals &amp; Birds, (5) Administration of Justice.</li>
+        <li><strong>Doctrine of Repugnancy (Art. 254):</strong> On Concurrent List conflicts, Parliament's law prevails (State law prevails only if reserved for and given assent by the President, though Parliament can still override it).</li>
+        <li><strong>Residuary Powers:</strong> Subjects not in any of the 3 lists go to Parliament (borrowed from Canada).</li>
+      </ul>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q11</span> Which Part of the Constitution deals with Special Provisions for SC, ST, and OBC?</div>
+      <div class="answer"><strong>Answer:</strong> Part XVI (Articles 330 – 342A)</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q12</span> Which Part of the Constitution deals with Official Languages?</div>
+      <div class="answer"><strong>Answer:</strong> Part XVII (Articles 343 – 351)</div>
+      <div class="detail">
+        <ul>
+          <li>Ch. I: Language of the Union (343–344) | Ch. II: Regional Languages (345–347) | Ch. III: Language of Courts | Ch. IV: Special Directives (e.g., Arts. 350–351: promote mother tongue in primary education).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q13</span> What does the 11th Schedule of the Constitution deal with?</div>
+      <div class="answer"><strong>Answer:</strong> Panchayats (29 functional items; added by 73rd Amendment, 1992)</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q14</span> Which Schedule deals with the administration and control of Scheduled Areas and Scheduled Tribes?</div>
+      <div class="answer"><strong>Answer:</strong> 5th Schedule (6th Schedule is specifically for Assam, Tripura, Meghalaya, Mizoram)</div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TOPIC 2: PREAMBLE                                         -->
+    <!-- ========================================================= -->
+    <h2 class="topic-title">PART 2: The Preamble (प्रस्तावना / उद्देशिका)</h2>
+
+    <div class="concept-box">
+      <strong>Preamble Summary &amp; 4 Key Components (Borrowed from USA):</strong>
+      <ol>
+        <li><strong>Source of Power:</strong> <em>"We, the People of India"</em></li>
+        <li><strong>Nature of Indian State (exact order):</strong> <strong>Sovereign, Socialist, Secular, Democratic, Republic</strong></li>
+        <li><strong>Objectives:</strong>
+          <ul>
+            <li><strong>Justice (3 types):</strong> Social, Economic, Political (borrowed from <strong>Russian Revolution</strong>).</li>
+            <li><strong>Liberty (5 types):</strong> Thought, Expression, Belief, Faith, Worship.</li>
+            <li><strong>Equality (2 types):</strong> Status, Opportunity.</li>
+            <li><strong>Fraternity (1 type):</strong> Assuring dignity of the individual and unity &amp; integrity of the nation.</li>
+            <li><em>(Liberty, Equality, Fraternity borrowed from <strong>French Revolution</strong>; Republic from France.)</em></li>
+          </ul>
+        </li>
+        <li><strong>Date of Adoption:</strong> <strong>26 November 1949</strong> (celebrated as <em>Constitution Day</em>). Enforced on: <strong>26 January 1950</strong>.</li>
+      </ol>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q15</span> The Preamble primarily serves as which of the following?</div>
+      <div class="answer"><strong>Answer:</strong> A guiding principle of interpretation (<em>Non-enforceable</em> in a court of law).</div>
+      <div class="detail">
+        <ul>
+          <li><strong>N.A. Palkhivala:</strong> Called it the <em>"Identity Card of the Constitution"</em>.</li>
+          <li><strong>K.M. Munshi:</strong> Called it the <em>"Political Horoscope"</em> of the Constitution.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q16</span> What does the term "Sovereign" in the Preamble signify for India?</div>
+      <div class="answer"><strong>Answer:</strong> Independence from external controls (India is free to take its own internal &amp; external decisions).</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q17</span> Which Constitutional Amendment inserted the word "Socialist" into the Preamble?</div>
+      <div class="answer"><strong>Answer:</strong> 42nd Constitutional Amendment Act, 1976 (also called "Mini-Constitution")</div>
+      <div class="detail">The Preamble has been amended <strong>only once</strong>, adding <strong>3 words</strong>: <strong>Socialist, Secular, Integrity</strong> (<em>Note: "Sovereign" was already there, not added!</em>).</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q18</span> The Preamble declares India to be a "Secular" state. What does this mean?</div>
+      <div class="answer"><strong>Answer:</strong> The State protects all religions equally (India has no official state religion).</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q19</span> In what exact order does the Preamble declare the nature of India?</div>
+      <div class="answer"><strong>Answer:</strong> Sovereign, Socialist, Secular, Democratic, Republic</div>
+      <div class="detail">Terms like <em>Federal</em> or <em>Union</em> do <strong>not</strong> appear in the Preamble.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q20</span> Which term in the Preamble indicates that India has an elected Head of State, not a hereditary head?</div>
+      <div class="answer"><strong>Answer:</strong> Republic (गणराज्य)</div>
+      <div class="detail">India's President is indirectly elected (ultimate power with the people). Contrast with the UK, which is a hereditary monarchy (not a republic). <em>Socialist</em> = means of production controlled by government (opposite: Capitalism).</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q21</span> Social, Economic, and Political Justice in the Preamble are borrowed from which revolution?</div>
+      <div class="answer"><strong>Answer:</strong> Russian Revolution (Liberty, Equality &amp; Fraternity are from the French Revolution)</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q22</span> Which four objectives of the Constitution are explicitly mentioned in the Preamble?</div>
+      <div class="answer"><strong>Answer:</strong> Justice, Liberty, Equality, and Fraternity</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q23</span> By which amendment were Socialist, Secular, and Integrity added to the Preamble?</div>
+      <div class="answer"><strong>Answer:</strong> 42nd Amendment (1976)</div>
+      <div class="detail"><em>Extra:</em> <strong>61st Amendment</strong> reduced voting age from 21 to 18 years; <strong>52nd Amendment</strong> added 10th Schedule (Anti-Defection).</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q24</span> Which case for the first time held that the Preamble is a part of the Constitution?</div>
+      <div class="answer"><strong>Answer:</strong> Kesavananda Bharati Case (1973)</div>
+      <div class="detail">
+        <ul>
+          <li><strong>Berubari Union Case (1960):</strong> Held that Preamble is <em>NOT</em> a part of the Constitution (hence cannot be amended).</li>
+          <li><strong>Kesavananda Bharati Case (1973):</strong> Overruled Berubari; held Preamble <em>IS</em> a part of the Constitution and can be amended (without violating the Basic Structure).</li>
+          <li><strong>S.R. Bommai Case:</strong> Held that President's Rule should be used only as a <em>last resort</em>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q25</span> The Preamble is primarily based on which resolution drafted and introduced by Pandit Jawaharlal Nehru?</div>
+      <div class="answer"><strong>Answer:</strong> Objective Resolution</div>
+      <div class="detail">Introduced in the Constituent Assembly on <strong>13 December 1946</strong> (4 days after the first meeting on 9 Dec 1946 with 211 members) and adopted on <strong>22 January 1947</strong>.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q26</span> For the development of Cooperative Societies, which Part of the Constitution was amended through the 97th Amendment (2011)?</div>
+      <div class="answer"><strong>Answer:</strong> Part IX-B (Cooperative Societies)</div>
+      <div class="detail">Part IX = Panchayats | Part IX-A = Municipalities | Part IX-B = Cooperative Societies | Part XI = Centre–State Relations (Arts. 245–263) | Part XII = Finance, Property, Contracts &amp; Suits.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q27</span> Special provisions for certain States (e.g., Art. 371 series) are covered under which Part of the Constitution?</div>
+      <div class="answer"><strong>Answer:</strong> Part XXI</div>
+      <div class="detail">Part XIX = Miscellaneous | Part XX = Amendments (Art. 368). Originally there were <strong>22 Parts</strong>; now there are <strong>25 Parts</strong> (4 added, 1 deleted — <strong>Part VII</strong> deleted by 7th Amendment).</div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TOPIC 3: FUNDAMENTAL RIGHTS                               -->
+    <!-- ========================================================= -->
+    <h2 class="topic-title">PART 3: Fundamental Rights (मौलिक अधिकार) — Part III, Arts. 12–35</h2>
+
+    <div class="concept-box">
+      <strong>Basics:</strong> Borrowed from the <strong>USA (Bill of Rights)</strong>. Originally <strong>7</strong> Fundamental Rights; currently <strong>6</strong> (Right to Property deleted).
+      <br><strong>Categories:</strong>
+      (1) Right to Equality (14–18) &nbsp;|&nbsp;
+      (2) Right to Freedom (19–22) &nbsp;|&nbsp;
+      (3) Right against Exploitation (23–24) &nbsp;|&nbsp;
+      (4) Freedom of Religion (25–28) &nbsp;|&nbsp;
+      (5) Cultural &amp; Educational Rights (29–30) &nbsp;|&nbsp;
+      (6) Right to Constitutional Remedies (32).
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q28</span> Under how many broad categories are Fundamental Rights guaranteed by the Constitution of India?</div>
+      <div class="answer"><strong>Answer:</strong> 6 categories (originally 7)</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q29</span> Which of the following statements is INCORRECT about Fundamental Rights?</div>
+      <div class="answer"><strong>Answer:</strong> "They are absolute" (INCORRECT)</div>
+      <div class="detail">Fundamental Rights are <strong>NOT absolute</strong>—they come with <em>reasonable restrictions</em>. They are also <strong>NOT sacrosanct/permanent</strong> (can be amended, and suspended during emergency—except Arts. 20 &amp; 21). They are <strong>enforceable</strong> by courts.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q30</span> Consider: (1) Article 13 provides judicial review for pre- and post-constitutional laws. (2) Laws inconsistent with Fundamental Rights are void.</div>
+      <div class="answer"><strong>Answer:</strong> Both (1) and (2) are correct</div>
+      <div class="detail">
+        <ul>
+          <li><strong>Article 12:</strong> Defines <em>"State"</em> (Parliament, State Legislatures, Union Govt, State Govts, Local Authorities).</li>
+          <li><strong>Article 13:</strong> Any law (pre- or post-constitution) violating Fundamental Rights can be declared <strong>null and void</strong> via Judicial Review.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q31</span> Equality before Law and Equal Protection of Laws are provided in which Article?</div>
+      <div class="answer"><strong>Answer:</strong> Article 14</div>
+      <div class="detail">
+        <ul>
+          <li><strong>Equality before Law:</strong> <em>Negative concept</em>, borrowed from <strong>UK</strong>, based on <em>Rule of Law</em> (by <strong>A.V. Dicey</strong>).</li>
+          <li><strong>Equal Protection of Laws:</strong> <em>Positive concept</em>, borrowed from <strong>USA</strong> — <em>"like should be treated alike"</em> (allows reasonable classification, e.g., progressive taxation).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q32</span> Which provisions were inserted by the 103rd Amendment Act, 2019 to enable EWS reservation?</div>
+      <div class="answer"><strong>Answer:</strong> Article 15(6) and Article 16(6)</div>
+      <div class="detail">
+        <ul>
+          <li><strong>Article 15 (No discrimination only on 5 grounds: Religion, Race, Caste, Sex, Place of Birth):</strong>
+            15(2) Equal access to public places | 15(3) Special provisions for women &amp; children | 15(4) SEBC reservation (added by <strong>1st Amend 1951</strong> after <em>Champakam Dorairajan case</em>) | 15(5) Reservation in educational institutions | <strong>15(6) EWS</strong>.</li>
+          <li><strong>Article 16 (Equality in Public Employment):</strong>
+            16(2) No discrimination on religion, race, caste, sex, place of birth, <strong>descent</strong> | 16(3) Parliament may prescribe residence | 16(4) Reservation for backward classes | <strong>16(4A)</strong> Reservation in promotion (<strong>77th Amend</strong>) | <strong>16(4B)</strong> Carry-forward rule (<strong>81st Amend</strong>) | 16(5) Religious requirement for religious institutions | <strong>16(6) EWS</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q33</span> What was the Untouchability (Offences) Act, 1955 renamed as in 1976?</div>
+      <div class="answer"><strong>Answer:</strong> Protection of Civil Rights Act, 1955 (linked to Article 17 – Abolition of Untouchability)</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q34</span> Which Article prohibits Indian citizens from accepting any title from a foreign state?</div>
+      <div class="answer"><strong>Answer:</strong> Article 18 (Abolition of Titles)</div>
+      <div class="detail">Academic/military titles (Dr., Eng.) are allowed. <strong>Bharat Ratna, Padma Vibhushan, Padma Shri</strong> are treated as <em>decorations</em>, not titles.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q35</span> Which Article allows citizens to reside and settle in any part of the territory of India?</div>
+      <div class="answer"><strong>Answer:</strong> Article 19(1)(e) — Trick for 19(1) freedoms: <em>SAMRO</em></div>
+      <div class="detail">
+        <strong>19(1)(a)</strong> Speech &amp; Expression &nbsp;|&nbsp;
+        <strong>(b)</strong> Assemble peacefully without arms &nbsp;|&nbsp;
+        <strong>(c)</strong> Form Associations &nbsp;|&nbsp;
+        <strong>(d)</strong> Move freely &nbsp;|&nbsp;
+        <strong>(e)</strong> Reside &amp; settle &nbsp;|&nbsp;
+        <strong>(f)</strong> <em>Right to Property [DELETED by 44th Amend 1978 → now Legal/Constitutional Right in Part XII, Art. 300A]</em> &nbsp;|&nbsp;
+        <strong>(g)</strong> Occupation / Profession.
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q36</span> Which Fundamental Right was subjected to additional restrictions by the 1st Amendment Act, 1951?</div>
+      <div class="answer"><strong>Answer:</strong> Right to Freedom of Speech &amp; Expression — Article 19(1)(a)</div>
+      <div class="detail">Added 3 reasonable restrictions in <strong>Art. 19(2)</strong> after <em>Romesh Thappar vs. State of Madras (1951)</em>: <strong>Public Order, Friendly relations with foreign states, Incitement to an offence</strong> (Total 8 restrictions in 19(2), including defamation, contempt of court, morality, etc.).</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q37</span> Protection in respect of conviction for offences (including double jeopardy &amp; self-incrimination) is under which Article?</div>
+      <div class="answer"><strong>Answer:</strong> Article 20</div>
+      <div class="detail">
+        <ul>
+          <li><strong>Art. 20(1):</strong> No Ex-post facto law (punishment as per law at the time of offence).</li>
+          <li><strong>Art. 20(2):</strong> No Double Jeopardy (cannot be punished twice for the same offence).</li>
+          <li><strong>Art. 20(3):</strong> No Self-Incrimination (cannot be forced to be a witness against oneself; <em>exceptions:</em> blood specimen, handwriting, thumb impression).</li>
+          <li><strong>Extra – Article 22 (Protection against Arrest &amp; Detention):</strong>
+            <strong>Clauses 1–3 (Punitive):</strong> Produced before magistrate within <strong>24 hrs</strong>, know grounds of arrest, right to legal practitioner.<br>
+            <strong>Clauses 4–7 (Preventive):</strong> Max <strong>3 months</strong> without Advisory Board (HC judges) approval; both Parliament &amp; State Legislature can make laws on preventive detention (22(7)).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q38</span> In which case did the Supreme Court uphold the Right to Privacy as a Fundamental Right (2017)?</div>
+      <div class="answer"><strong>Answer:</strong> K.S. Puttaswamy vs. Union of India (Aadhaar Case) — under Article 21</div>
+      <div class="detail">
+        <ul>
+          <li><strong>Shreya Singhal vs. UOI:</strong> Struck down Section 66A of IT Act, 2000 (Free speech online). <em>Anuradha Bhasin (2019):</em> Right to Internet.</li>
+          <li><strong>Indra Sawhney vs. UOI (1992 – Mandal Case):</strong> Upheld OBC reservation (Mandal Commission 1979; 1st BC Commission was Kaka Kalelkar 1953); introduced Creamy Layer &amp; 50% cap.</li>
+          <li><strong>Navtej Singh Johar vs. UOI (2018):</strong> Decriminalized homosexuality (IPC Sec. 377).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q39</span> Right to free and compulsory education for children aged 6 to 14 years is provided under which Article?</div>
+      <div class="answer"><strong>Answer:</strong> Article 21A (added by 86th Constitutional Amendment Act, 2002)</div>
+      <div class="detail">
+        <ul>
+          <li><strong>Article 21:</strong> Life &amp; Personal Liberty except according to <em>"Procedure Established by Law"</em> (borrowed from <strong>Japan</strong>).</li>
+          <li><strong>A.K. Gopalan (1951) &amp; ADM Jabalpur cases:</strong> Narrow view.</li>
+          <li><strong>Maneka Gandhi Case (1978):</strong> Broad view — introduced <em>"Due Process of Law"</em> (law must also be just &amp; fair) and Right to Go Abroad.</li>
+          <li><strong>Articles 20 &amp; 21 can NEVER be suspended</strong> even during a National Emergency.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q40</span> In Vihaan Kumar vs. State of Haryana (2025), which violation led the Supreme Court to declare the arrest illegal?</div>
+      <div class="answer"><strong>Answer:</strong> Violation of Article 22 (Failure to inform the grounds of arrest)</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q41</span> Which Article provides the right to profess, practice, and propagate religion?</div>
+      <div class="answer"><strong>Answer:</strong> Article 25 (Freedom of conscience, profess, practice &amp; propagate — restricted by public order, health, morality)</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q42</span> Which Articles deal with the Right against Exploitation?</div>
+      <div class="answer"><strong>Answer:</strong> Articles 23 and 24</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q43</span> Which Article gives religious denominations the authority to conduct their religious affairs?</div>
+      <div class="answer"><strong>Answer:</strong> Article 26(b)</div>
+      <div class="detail">
+        <strong>Art. 26 (Religious Denominations):</strong> Establish &amp; maintain institutions, manage religious affairs, own/acquire property, administer property.<br>
+        <strong>Art. 27:</strong> No tax for promotion of religion. &nbsp;|&nbsp; <strong>Art. 28:</strong> No religious instruction in fully government-funded institutions.
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q44</span> Which Article permits minorities based on religion or language to establish and administer educational institutions?</div>
+      <div class="answer"><strong>Answer:</strong> Article 30</div>
+      <div class="detail"><strong>Art. 29:</strong> Any section of citizens can protect distinct language, script &amp; culture; no denial of admission in state-funded institutions on grounds of religion/race/caste/language. The term <em>"minority"</em> is <strong>not defined</strong> anywhere in the Constitution.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q45</span> Article 31B was introduced to protect which type of laws from court challenges?</div>
+      <div class="answer"><strong>Answer:</strong> Land Reform Laws (via 9th Schedule)</div>
+      <div class="detail">Arts. 31A &amp; 31B added by <strong>1st Amendment (1951)</strong>. In <strong>I.R. Coelho Case (2007)</strong>, SC ruled that laws placed in the 9th Schedule after <strong>24 April 1973</strong> (Kesavananda Bharati date) are open to judicial review.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q46</span> Which Article grants the Right to Constitutional Remedies (move the Supreme Court)?</div>
+      <div class="answer"><strong>Answer:</strong> Article 32 — Dr. B.R. Ambedkar called it the <em>"Heart and Soul of the Constitution"</em></div>
+      <div class="detail"><strong>Art. 32 (SC) vs. Art. 226 (HC):</strong> High Court's writ jurisdiction is <strong>wider</strong> (covers both Fundamental Rights &amp; Legal Rights), but HC can refuse to issue writs. Supreme Court covers only Fundamental Rights, and cannot refuse (since Art. 32 is itself a FR).</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q47</span> How many types of Writs are provided in the Indian Constitution?</div>
+      <div class="answer"><strong>Answer:</strong> 5 Writs (Habeas Corpus, Mandamus, Prohibition, Certiorari, Quo Warranto)</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q48</span> Which Writ protects the Right to Life and Personal Liberty against unlawful detention?</div>
+      <div class="answer"><strong>Answer:</strong> Habeas Corpus ("to have the body of")</div>
+      <div class="detail">
+        <ul>
+          <li><strong>Habeas Corpus:</strong> Against unlawful detention; <em>Locus Standi</em> does NOT apply (anyone can file). Famous case: <strong>ADM Jabalpur vs. Shivkant Shukla</strong>.</li>
+          <li><strong>Mandamus ("we command"):</strong> Orders a public authority/official to perform a mandatory duty.</li>
+          <li><strong>Prohibition:</strong> Superior court stops inferior court from exceeding jurisdiction.</li>
+          <li><strong>Certiorari ("to be certified"):</strong> Superior court quashes an order already passed by an inferior court exceeding jurisdiction.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q49</span> Which Article authorizes Parliament to alter/restrict the applicability of Fundamental Rights for Armed Forces?</div>
+      <div class="answer"><strong>Answer:</strong> Article 33</div>
+      <div class="detail"><strong>Article 34:</strong> Restriction of FRs during <em>Martial Law</em>. &nbsp;|&nbsp; <strong>Article 35:</strong> <em>Only Parliament</em> can make laws to give effect to Fundamental Rights.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q50</span> What major change was made to the Right to Property by the 44th Amendment Act, 1978?</div>
+      <div class="answer"><strong>Answer:</strong> Removed from Fundamental Rights (Arts. 31 &amp; 19(1)(f)) and made a Legal/Constitutional Right under Article 300A (Part XII).</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q51</span> The Supreme Court described itself as a "Sentinel on the Qui Vive" (watchman) in relation to what?</div>
+      <div class="answer"><strong>Answer:</strong> Protection of Fundamental Rights (<em>State of Madras vs. V.G. Row, 1952</em>)</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q52 (HW)</span> In which case did the Court restrict Parliament from curtailing any Fundamental Right?</div>
+      <div class="answer"><strong>Homework Question:</strong> Answer to be discussed at the start of Lecture 02 (<em>Golaknath Case, 1967</em> — to be covered in detail alongside DPSP &amp; Fundamental Rights conflict).</div>
+      <div class="detail"><strong>Next Lecture Topics:</strong> DPSP, Fundamental Duties, and Official Languages.</div>
+    </div>
+
+    <footer>
+      Printed Notes compiled from Parmar Railway — RRB NTPC PYQ Series (Polity Lecture 01) | Video: youtube.com/live/pd44U8bQpaA
+    </footer>
+  </div>
+</body>
+</html>

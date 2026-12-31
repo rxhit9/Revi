@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Economy & Agriculture - Lecture Tracker (Bookstawa UPSC)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+        /* Smooth accordion transition */
+        .accordion-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.3s ease-out;
+        }
+        .accordion-item[data-open="true"] .accordion-content {
+            grid-template-rows: 1fr;
+        }
+        .accordion-inner {
+            overflow: hidden;
+        }
+        .chevron {
+            transition: transform 0.25s ease;
+        }
+        .accordion-item[data-open="true"] .chevron {
+            transform: rotate(180deg);
+        }
+        /* Custom checkbox styling */
+        input[type="checkbox"]:checked + span {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen antialiased">
+
+    <!-- Main Container -->
+    <div class="max-w-4xl mx-auto px-4 py-6 sm:py-10">
+        
+        <!-- Header Section -->
+        <header class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+                <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+                    Indian Economy & Agriculture
+                </h1>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                    Video Lectures Index &bull; Bookstawa UPSC Tracker
+                </p>
+            </div>
+            
+            <div class="flex items-center gap-2 self-start sm:self-auto">
+                <!-- Dark/Light Mode Toggle -->
+                <button id="themeToggle" type="button" aria-label="Toggle Dark Mode"
+                    class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 shadow-sm transition">
+                    <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                    <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
+                </button>
+                
+                <!-- Reset Progress Button -->
+                <button id="resetBtn" type="button"
+                    class="px-4 py-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/50 text-sm font-medium shadow-sm transition">
+                    Reset Progress
+                </button>
+            </div>
+        </header>
+
+        <!-- Overall Progress Card -->
+        <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm mb-6">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-sm font-semibold text-slate-700 dark:text-slate-300">Overall Progress</span>
+                <span class="text-sm font-bold text-indigo-600 dark:text-indigo-400">
+                    <span id="completedCount">0</span> / <span id="totalCount">0</span> 
+                    (<span id="progressPercent">0%</span>)
+                </span>
+            </div>
+            <div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div id="overallProgressBar" class="h-full bg-indigo-600 dark:bg-indigo-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </section>
+
+        <!-- Search & Filters Bar -->
+        <section class="flex flex-col sm:flex-row gap-3 mb-6">
+            <!-- Search Input -->
+            <div class="relative flex-1">
+                <svg class="w-5 h-5 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+                <input id="searchInput" type="text" placeholder="Search lectures or sections..."
+                    class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white transition">
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="flex items-center bg-slate-200/70 dark:bg-slate-800 p-1 rounded-xl self-start sm:self-auto w-full sm:w-auto">
+                <button data-filter="all" class="filter-btn flex-1 sm:flex-initial px-4 py-1.5 rounded-lg text-sm font-medium bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition">
+                    All
+                </button>
+                <button data-filter="completed" class="filter-btn flex-1 sm:flex-initial px-4 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
+                    Completed
+                </button>
+                <button data-filter="pending" class="filter-btn flex-1 sm:flex-initial px-4 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
+                    Pending
+                </button>
+            </div>
+        </section>
+
+        <!-- Accordion Controls -->
+        <div class="flex justify-end gap-3 mb-3 text-xs font-medium text-slate-500 dark:text-slate-400">
+            <button id="expandAllBtn" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Expand All</button>
+            <span>&bull;</span>
+            <button id="collapseAllBtn" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Collapse All</button>
+        </div>
+
+        <!-- Sections Container -->
+        <main id="sectionsContainer" class="space-y-3"></main>
+
+        <!-- Empty State (shown when search/filter yields no results) -->
+        <div id="emptyState" class="hidden text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500 dark:text-slate-400 text-sm">No lectures match your current search or filter.</p>
+        </div>
+
+    </div>
+
+    <!-- Custom Confirmation Modal (No native confirm/alert used) -->
+    <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-sm w-full p-6 shadow-xl">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Reset all progress?</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">
+                This will uncheck all completed lectures across all 18 sections. This action cannot be undone.
+            </p>
+            <div class="flex justify-end gap-3 mt-6">
+                <button id="cancelResetBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                    Cancel
+                </button>
+                <button id="confirmResetBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-medium bg-rose-600 text-white hover:bg-rose-700 transition">
+                    Yes, Reset
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Complete Data for all 18 sections and every lecture
+        const syllabusData = [
+            {
+                id: "s01",
+                title: "01 National Income",
+                lectures: [
+                    "1. GDP - National Income",
+                    "2. GDP at Factor Cost vs GDP at Market Price",
+                    "3. Real GDP vs Nominal GDP",
+                    "4. National Income",
+                    "5. GDP vs GNP - Gross National Product",
+                    "6. NDP, NNP & Depreciation - Net Domestic Product, Net National Product",
+                    "7. Which is Best? GDP vs GNP vs NDP vs NNP",
+                    "8. Last Video on National Income & Economic Growth",
+                    "9. Recession vs Contraction vs Depression",
+                    "10. Why are we still poor even after becoming 5th biggest economy in World?"
+                ]
+            },
+            {
+                id: "s02",
+                title: "02 Economic Development",
+                lectures: [
+                    "1. Economic Development vs Economic Growth",
+                    "2. HDI - Human Development Index",
+                    "3. HDI Calculation Method",
+                    "4. World Happiness Report"
+                ]
+            },
+            {
+                id: "s03",
+                title: "03 Inflation",
+                lectures: [
+                    "1. Inflation Explained",
+                    "2. Cost Push Inflation & Demand Pull Inflation",
+                    "3. WPI - Wholesale Price Index | How Inflation is measured",
+                    "4. CPI - Consumer Price Index",
+                    "5. Inflation Tax & Inflation Gap",
+                    "6. Philips curve | NAIRU - Natural Rate of Unemployment",
+                    "7. FPI - Food Price Index",
+                    "8. HPI - House Price Index",
+                    "9. SPI - Service Price Index",
+                    "10. Inflation Targeting",
+                    "11. Headline Inflation vs Core Inflation",
+                    "12. Base Effect",
+                    "13. STAGFLATION",
+                    "14. SKEWFLATION",
+                    "15. Reflation vs Disinflation vs Deflation vs Inflation"
+                ]
+            },
+            {
+                id: "s04",
+                title: "04 Financial Market",
+                lectures: [
+                    "1. Financial Market | Un-organised Money Market",
+                    "2. COMPLETE Money Market Instruments",
+                    "3. Capital Market - Government Security Market & Bond Yields",
+                    "4. Institutional Financing | Project Financing | AIFIs"
+                ]
+            },
+            {
+                id: "s05",
+                title: "05 Security Market",
+                lectures: [
+                    "1. Corporate Bonds | Securities Market",
+                    "2. CDS | Credit Default Swap",
+                    "3. Funding for business startups-Shares & Debentures-Angel Investor VC Funding",
+                    "4. Public Issue - IPO vs FPO - Initial Public Offering vs Follow-on Public Offering",
+                    "5. What is SENSEX and Stock Market?",
+                    "6. INDIAN Depository CDSL, NSDL, IDR, GDR, and ADR",
+                    "7. Types of Foreign Investors - FII, FDI, FPI, QFI & P-Notes - Participatory Notes",
+                    "8. P-Notes - Participatory Notes & their MISUSE",
+                    "9. Mutual Funds | Open Ended vs Close Ended",
+                    "10. ETFs vs REIT vs InvITs vs Mutual Funds | Exchange Traded Funds",
+                    "11. Hedging - F&O - Futures and Options EXPLAINED | Derivatives",
+                    "12. Options Trading - F&O - Future and Options EXPLAINED | Derivatives",
+                    "13. Stock Market | Economy Disconnect"
+                ]
+            },
+            {
+                id: "s06",
+                title: "06 Banking",
+                lectures: [
+                    "1. Banking History | RBI - Presidency Banks & Imperial Bank of India",
+                    "2. Emergence of SBI and Associates Bank",
+                    "3. 100% Sarkaar | Banking Nationalisation",
+                    "4. Narasimham Committee | CFS - Committee on Financial Sector Reforms",
+                    "5. RBI - Monetary Policy Committee - MPC",
+                    "6. Monetary Policy of RBI",
+                    "7. CRR and SLR | Cash Reserve Ratio & Statutory Liquidity Ratio",
+                    "8. Repo Rate, Reverse Repo & LAF - Liquidity Adjustment Facility",
+                    "9. MSF - Marginal Standing Facility | Monetary Policy of RBI",
+                    "10. Why RBI switched from Bank Rate to Repo Rate",
+                    "11. Base Rate & BPLR",
+                    "12. MCLR - Marginal Cost of Funds Based Lending Rate",
+                    "12a. EBLR",
+                    "13. Scheduled Banks and Non Scheduled Banks | Types of Banks",
+                    "14. Cooperative Banks | Primary Credit Society - UCBs vs SCBs vs DCCBS",
+                    "15. Problem with Cooperative Banks",
+                    "16. RRB - Regional Rural Bank",
+                    "17. Differentiated Banks | Small Banks and Payment Banks",
+                    "18. What is NBFC | NBFCs vs Banks",
+                    "19. Different Types of NBFCs - EXPLAINED",
+                    "20. Mudra Bank and PMMY - EXPLAINED",
+                    "21. Basel Norms & CAR/ CRAR - Capital Adequacy Ratio",
+                    "22. BASEL Norms & CAR/ CRAR - Capital Adequacy Ratio & Risk Weighted Assets",
+                    "23. M0 - High Power Money & Money Multiplier",
+                    "24. M0 M1 M2 M3 M4 Money Supply - Money Aggregates - Stock of Money | Narrow Money & Broad Money",
+                    "25. NPA & Twin Balance Sheet Syndrome | Non Performing Assets",
+                    "26. Wilful Defaulters | RBI Guidelines",
+                    "27. SARFAESI Act 2002 | Non Performing Asset",
+                    "28. NPA Resolution Schemes S4A, SDR, 5/25 Refinancing, AQR & Asset Reconstruction Companies",
+                    "29. IBC Code 2016 | Insolvency and Bankruptcy Code 2016",
+                    "30. Priority Sector Lending | Banking Awareness"
+                ]
+            },
+            {
+                id: "s07",
+                title: "07 External Sector in India",
+                lectures: [
+                    "1. Balance of Payment | External Sector in India",
+                    "2. J Curve | Exchange Rates vs Balance of Payment",
+                    "3. Bretton Woods System-Pegging of Currency-History of Exchange Rates in India",
+                    "4. NEER & Pegged Regime | Fixed Exchange Rate Regime",
+                    "5. Floating Exchange Rate | Depreciation & Devaluation",
+                    "6. LERMS",
+                    "7. Inflation vs Exchange Rate",
+                    "8. NEER vs REER",
+                    "9. What is Forex Reserve?",
+                    "10. Forex Reserve - Facts & Data Analysis",
+                    "11. External Debt",
+                    "12. Convertibility",
+                    "13. ECB - External Commercial Borrowings",
+                    "14. Attracting Foreign Investments - FTA, RTA, PTA, BIPA and BITS",
+                    "15. India's Foreign trade Policy (FTP)",
+                    "16. Export Promotion Schemes",
+                    "17. De-Globalisation",
+                    "18. Impact of De-Globalisation on INDIA",
+                    "19. Impact of US FED Rate cuts and Rate Hikes on INDIA's Exports",
+                    "20. Settlement of Trade in INR using Vostro Accounts"
+                ]
+            },
+            {
+                id: "s08",
+                title: "08 Public Finance, Budget & Fiscal Policy",
+                lectures: [
+                    "1. Public Finance, Budget & Fiscal Policy",
+                    "2. Budget Deficit, Fiscal Deficit and Primary Deficit",
+                    "3. Deficit Financing",
+                    "4. Fiscal History of India",
+                    "5. FRBM Act 2003",
+                    "6. NK Singh Committee",
+                    "7. Methods of Budgeting | Zero-Based, Output Outcome etc",
+                    "8. Budget Enactment & Cut Motions",
+                    "9. Change in Fiscal Year",
+                    "10. Fiscal Stance",
+                    "11. Fiscal Stimulus - with Covid 19 Example",
+                    "12. Direct Benefit Transfer & JAM Number Trinity Solution",
+                    "13. Opportunity Cost vs DBT",
+                    "14. Public Debt, Adjusted Debt & General Govt Debt",
+                    "15. Independent Debt Management - PDMA"
+                ]
+            },
+            {
+                id: "s09",
+                title: "09 Impossible Trinity",
+                lectures: [
+                    "1. Impossible Trinity"
+                ]
+            },
+            {
+                id: "s10",
+                title: "10 Tax Structure in India",
+                lectures: [
+                    "1. Introduction - Tax Structure of India",
+                    "2. Direct and Indirect Taxes",
+                    "3. Tax Shifting - Forward & Backward",
+                    "4. Tax Shifting vs Elasticity of Demand",
+                    "5. Tax Buoyancy & Tax Elasticity",
+                    "6. Characteristics of a Good Tax System",
+                    "7. Methods of Taxation",
+                    "8. Modes of Govt. Expenditure",
+                    "9. BEPS - Tax Inversion, Transfer Pricing and Tax Havens",
+                    "10. Equalisation Levy to Tackle BEPS",
+                    "11. Round Tripping",
+                    "12. VAT & its Need",
+                    "13. GST [Goods and Services TAX]",
+                    "14. Timeline - Evolution of India's Tax System",
+                    "15. GST - E-Way Bill - Combating Tax Evasion",
+                    "16. GST - Introducing Voluntary Compliance",
+                    "17. Capital Gains Tax",
+                    "18. Commodities Transaction Tax (CTT)",
+                    "19. Securities Transaction Tax - STT",
+                    "20. Angel Tax",
+                    "21. Dividend Distribution Tax",
+                    "22. Corporate Tax Reforms - Minimum Alternate Tax (MAT) & Corporate Income Tax (CIT)",
+                    "23. Pigouvian Tax",
+                    "24. Tobin Tax",
+                    "25. Countervailing Duty vs Anti-Dumping",
+                    "26. Legitimacy & Taxation",
+                    "27. Ease of Paying Taxes",
+                    "28. Tax Administration Reforms",
+                    "29. Need of TAX Ombudsman",
+                    "30. 15th Finance Commission"
+                ]
+            },
+            {
+                id: "s11",
+                title: "11 Economic Organisations",
+                lectures: [
+                    "1. IMS - International Monetary System",
+                    "2. IMF (International Monetary Fund)",
+                    "3. Reforms Needed in IMF",
+                    "4. World Bank",
+                    "5. Reforms Needed in World Bank",
+                    "6. WTO - World Trade Organisation",
+                    "7. ABU DHABI Deal",
+                    "8. OECD - Org. For Economic Co-operation and Development",
+                    "9. ADB - Asian Development Bank",
+                    "10. BRICS Bank - NDB",
+                    "11. AIIB - Asian Infrastructure Investment Bank"
+                ]
+            },
+            {
+                id: "s12",
+                title: "12 Agriculture Sector",
+                lectures: [
+                    "1. Agriculture Sector - Challenges After Independence",
+                    "2. Agriculture - Terms & Units",
+                    "3. Cropping Pattern",
+                    "4.1. Cropping Pattern - Rice & Wheat",
+                    "4.2. Cropping Pattern - Pulses",
+                    "4.3. Cropping Pattern - MILLETS",
+                    "4.4. Cropping Pattern - Oil Seeds",
+                    "4.5. Cropping Pattern - Cash Crops",
+                    "4.6. Cropping Pattern - Horticulture Crops",
+                    "5. Crop Diversification",
+                    "6. Organic Farming vs Conventional Farming",
+                    "7. Natural Farming vs Organic Farming",
+                    "8.1. Introduction: Agriculture & Allied Activities",
+                    "8.2. Animal Rearing & Dairy Farming",
+                    "8.3. Poultry Farming",
+                    "8.4. Fisheries",
+                    "8.5. Beekeeping",
+                    "8.6. Growth & Challenges - Allied Sectors of Agriculture",
+                    "9. Introduction: MSP & PDS System",
+                    "10. MSP - Minimum Support Price",
+                    "11. Impact of MSP",
+                    "12.1. PDS - Procurement & Storage",
+                    "12.2. FCI - Storage Stock & Capacity",
+                    "12.3. PDS - Beneficiaries - NFSA 2013",
+                    "12.4. PMGKY - Free Foodgrain Scheme",
+                    "13. Economic Cost of Foodgrains",
+                    "14. Shanta Kumar Committee",
+                    "15. Reforms in India's PDS",
+                    "16. INDIA's PDS - Challenges & Issues",
+                    "17.1. Food & Farm Subsidies - Introduction",
+                    "17.2. Fertilisers - Farm Subsidies",
+                    "17.3. Fertilisers - Concerns & Improvements",
+                    "17.4. Pesticides - Farm Subsidies",
+                    "17.5. Irrigation & Related Concerns",
+                    "17.6. Micro-Irrigation - Solution to India's Irrigation Problem",
+                    "17.7. Farm Mechanisation",
+                    "17.8. Agriculture Credit",
+                    "17.9. Seed Development & Agri-Research",
+                    "17.10. Crop Insurance",
+                    "17.11. DIRECT & INDIRECT - Farm Subsidies & WTO",
+                    "18.1. State APMC Acts",
+                    "18.2. Issues - State APMC Acts",
+                    "18.3. Model APMC Act - 2003",
+                    "18.4. SINGLE AGRI MARKET",
+                    "18.5. Agri Commodity Trading",
+                    "18.6. Contract Farming",
+                    "19.1. Supply Chain Management",
+                    "19.2. Upstream & Downstream",
+                    "19.3. Importance of Food Processing Sector",
+                    "19.4. Low penetration of Food processing in INDIA",
+                    "19.5. PMKSY - PM Kisan Sampada Yojana",
+                    "19.6. Food Processing Institutions & Boards",
+                    "19.7. Schemes - Operation Greens",
+                    "19.8. Schemes - PM-FME & PLI"
+                ]
+            },
+            {
+                id: "s13",
+                title: "13 Sustainability & Climate Change",
+                lectures: [
+                    "1. Intro - Sustainability & Climate Change",
+                    "2. Sustainable Development Goals (SDGs)",
+                    "3. India and the SDGs - Monitoring",
+                    "4.1. UNFCCC & COP",
+                    "4.2. Paris Agreement (COP 21)",
+                    "5.1. India's NDCs - Nationally Determined Contributions",
+                    "5.2. NAPCC- National Action Plan on Climate Change",
+                    "5.3. CCAP - Climate Change Action Program",
+                    "5.4. India's Forests",
+                    "5.5. India & Wildlife Protection",
+                    "6. Global Climate Finance Mechanisms",
+                    "7. Issues with Global Funds for Climate Change",
+                    "8. India's Green Finance Framework",
+                    "9. Circular Economy"
+                ]
+            },
+            {
+                id: "s14",
+                title: "14 INDUSTRY & INFRASTRUCTURE",
+                lectures: [
+                    "1. Introduction - Industry & Infrastructure",
+                    "2. Industrial Policy of India [1948 & 1956]",
+                    "3. Industrial Policy Statement, 1969",
+                    "4. Industrial Policy Statement, 1973",
+                    "5. Industrial Policy Statement, 1977",
+                    "6. Industrial Policy Resolution, 1980",
+                    "7. Industrial Policy Resolution, 1985 & 1986",
+                    "8. Economic Crisis of 1991",
+                    "9. New Industrial Policy, 1991",
+                    "10. Disinvestment",
+                    "11. MSME Sector",
+                    "12. PLI Scheme",
+                    "13.1. Intro - Industrial Sectors",
+                    "13.2. Details - Industrial Sectors",
+                    "14.1. Indian Infrastructure - Power",
+                    "14.2. Indian Infrastructure - ROADS",
+                    "14.3. Indian Infrastructure - RAILWAYS",
+                    "14.4. Indian Infrastructure - CIVIL AVIATION",
+                    "14.5. Indian Infrastructure - TELECOM",
+                    "14.6. Indian Infrastructure - DIGITAL INFRASTRUCTURE",
+                    "15. PPP Models"
+                ]
+            },
+            {
+                id: "s15",
+                title: "15 Poverty & Inclusive Growth",
+                lectures: [
+                    "1. Focus on Human Development",
+                    "2. Poverty Estimates & Multi-Dimensional Poverty",
+                    "3. Global Multidimensional Poverty Index",
+                    "4. National Multidimensional Poverty Index (NMPI)",
+                    "5. National Health Policy - 2017",
+                    "6. Ayushman Bharat",
+                    "7. Education for All",
+                    "8. NEP - National Education Policy 2020",
+                    "9. Housing for All"
+                ]
+            },
+            {
+                id: "s16",
+                title: "16 Evolution, Reforms & Planning of Indian Economy",
+                lectures: [
+                    "1. PMF - Prime Moving Force",
+                    "2. Planned & Mixed Economy",
+                    "3. Planning Commission",
+                    "4. NDC - National Development Council",
+                    "5. 1st Five Year PLAN",
+                    "6. 2nd Five Year PLAN",
+                    "7. 3rd Five Year Plan",
+                    "8. 4th Five Year Plan",
+                    "9. 5th Five Year Plan",
+                    "10. 6th Five Year Plan",
+                    "11. 7th Five Year Plan",
+                    "12. LPG Reforms - Economic Reforms of 1991",
+                    "13. 8th Five Year Plan",
+                    "14. 9th Five Year Plan",
+                    "15. 10th Five Year PLAN",
+                    "16. 11th Five Year PLAN",
+                    "17. 12th Five Year PLAN",
+                    "18. Niti Aayog & End of Planning Commission"
+                ]
+            },
+            {
+                id: "s17",
+                title: "17 Services",
+                lectures: [
+                    "1. Introduction - Service Sector",
+                    "2. Service Sector Performance",
+                    "3. IT Services & GCCs",
+                    "4. Tourism & Hotels",
+                    "5. Real Estate",
+                    "6. E-commerce, Digital Finance and Dematerialisation",
+                    "7. Transport Services",
+                    "8. Space"
+                ]
+            },
+            {
+                id: "s18",
+                title: "18 INSURANCE",
+                lectures: [
+                    "1. Video 1",
+                    "2. Video 2",
+                    "3. Video 3",
+                    "4. Video 4",
+                    "5. Video 5",
+                    "6. Video 6",
+                    "7. Video 7",
+                    "8. Video 8"
+                ]
+            }
+        ];
+
+        const STORAGE_KEY = 'bookstawa_economy_tracker_v1';
+        const THEME_KEY = 'bookstawa_economy_theme';
+
+        // State
+        let checkedLectures = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        let currentFilter = 'all';
+        let searchQuery = '';
+
+        // DOM Elements
+        const sectionsContainer = document.getElementById('sectionsContainer');
+        const emptyState = document.getElementById('emptyState');
+        const searchInput = document.getElementById('searchInput');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const completedCountEl = document.getElementById('completedCount');
+        const totalCountEl = document.getElementById('totalCount');
+        const progressPercentEl = document.getElementById('progressPercent');
+        const overallProgressBar = document.getElementById('overallProgressBar');
+        const themeToggle = document.getElementById('themeToggle');
+        const resetBtn = document.getElementById('resetBtn');
+        const resetModal = document.getElementById('resetModal');
+        const cancelResetBtn = document.getElementById('cancelResetBtn');
+        const confirmResetBtn = document.getElementById('confirmResetBtn');
+        const expandAllBtn = document.getElementById('expandAllBtn');
+        const collapseAllBtn = document.getElementById('collapseAllBtn');
+
+        // Helper: Generate unique key for a lecture
+        const getLectureId = (sectionId, index) => `${sectionId}_${index}`;
+
+        // Save state to localStorage
+        function saveState() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedLectures));
+            updateOverallStats();
+        }
+
+        // Update overall progress bar and counts
+        function updateOverallStats() {
+            let total = 0;
+            let completed = 0;
+
+            syllabusData.forEach(section => {
+                total += section.lectures.length;
+                section.lectures.forEach((_, idx) => {
+                    if (checkedLectures[getLectureId(section.id, idx)]) {
+                        completed++;
+                    }
+                });
+            });
+
+            const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+            completedCountEl.textContent = completed;
+            totalCountEl.textContent = total;
+            progressPercentEl.textContent = `${percent}%`;
+            overallProgressBar.style.width = `${percent}%`;
+        }
+
+        // Render all sections based on search and filter
+        function render() {
+            sectionsContainer.innerHTML = '';
+            let visibleSectionsCount = 0;
+            const query = searchQuery.trim().toLowerCase();
+
+            syllabusData.forEach((section, secIdx) => {
+                const sectionMatchesQuery = section.title.toLowerCase().includes(query);
+                
+                // Filter lectures in this section
+                const filteredLectures = section.lectures
+                    .map((title, idx) => ({
+                        id: getLectureId(section.id, idx),
+                        title,
+                        isChecked: !!checkedLectures[getLectureId(section.id, idx)]
+                    }))
+                    .filter(lec => {
+                        const matchesFilter =
+                            currentFilter === 'all' ||
+                            (currentFilter === 'completed' && lec.isChecked) ||
+                            (currentFilter === 'pending' && !lec.isChecked);
+                        const matchesSearch = !query || sectionMatchesQuery || lec.title.toLowerCase().includes(query);
+                        return matchesFilter && matchesSearch;
+                    });
+
+                if (filteredLectures.length === 0) return;
+                visibleSectionsCount++;
+
+                // Calculate section progress (always based on ALL lectures in the section)
+                const totalInSection = section.lectures.length;
+                const completedInSection = section.lectures.filter((_, idx) => checkedLectures[getLectureId(section.id, idx)]).length;
+                const allDone = completedInSection === totalInSection && totalInSection > 0;
+
+                // Create Accordion Card
+                const card = document.createElement('div');
+                card.className = 'accordion-item bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden transition';
+                // Open first section by default or when searching/filtering
+                card.setAttribute('data-open', (query || currentFilter !== 'all' || secIdx === 0) ? 'true' : 'false');
+
+                // Header
+                const header = document.createElement('div');
+                header.className = 'flex items-center justify-between gap-3 p-4 cursor-pointer select-none hover:bg-slate-50 dark:hover:bg-slate-800/50 transition';
+                header.innerHTML = `
+                    <div class="flex items-center gap-3 min-w-0 flex-1">
+                        <svg class="chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                        <h2 class="font-semibold text-sm sm:text-base text-slate-900 dark:text-white truncate">
+                            ${section.title}
+                        </h2>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-semibold ${
+                            allDone
+                                ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400'
+                                : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
+                        }">
+                            ${completedInSection}/${totalInSection}
+                        </span>
+                        <button type="button" class="toggle-all-btn px-2.5 py-1 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-indigo-50 hover:text-indigo-600 hover:border-indigo-200 dark:hover:bg-indigo-950/40 dark:hover:text-indigo-400 transition">
+                            ${allDone ? 'Unmark All' : 'Mark All'}
+                        </button>
+                    </div>
+                `;
+
+                // Toggle accordion on header click (except when clicking the Mark All button)
+                header.addEventListener('click', (e) => {
+                    if (e.target.closest('.toggle-all-btn')) return;
+                    const isOpen = card.getAttribute('data-open') === 'true';
+                    card.setAttribute('data-open', isOpen ? 'false' : 'true');
+                });
+
+                // Mark All / Unmark All button logic
+                const toggleAllBtn = header.querySelector('.toggle-all-btn');
+                toggleAllBtn.addEventListener('click', () => {
+                    const shouldCheck = !allDone;
+                    section.lectures.forEach((_, idx) => {
+                        const id = getLectureId(section.id, idx);
+                        if (shouldCheck) {
+                            checkedLectures[id] = true;
+                        } else {
+                            delete checkedLectures[id];
+                        }
+                    });
+                    saveState();
+                    render();
+                });
+
+                // Content
+                const content = document.createElement('div');
+                content.className = 'accordion-content';
+                const inner = document.createElement('div');
+                inner.className = 'accordion-inner border-t border-slate-100 dark:border-slate-800 divide-y divide-slate-100 dark:divide-slate-800/70';
+
+                filteredLectures.forEach(lec => {
+                    const label = document.createElement('label');
+                    label.className = 'flex items-start gap-3 px-4 py-3 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/40 transition';
+                    label.innerHTML = `
+                        <input type="checkbox" ${lec.isChecked ? 'checked' : ''}
+                            class="mt-0.5 w-4 h-4 rounded border-slate-300 dark:border-slate-600 text-indigo-600 focus:ring-indigo-500 cursor-pointer shrink-0">
+                        <span class="text-sm text-slate-700 dark:text-slate-300 leading-snug transition-opacity">
+                            ${lec.title}
+                        </span>
+                    `;
+
+                    const checkbox = label.querySelector('input[type="checkbox"]');
+                    checkbox.addEventListener('change', () => {
+                        if (checkbox.checked) {
+                            checkedLectures[lec.id] = true;
+                        } else {
+                            delete checkedLectures[lec.id];
+                        }
+                        saveState();
+                        // Re-render to keep section badges and filters accurate
+                        render();
+                    });
+
+                    inner.appendChild(label);
+                });
+
+                content.appendChild(inner);
+                card.appendChild(header);
+                card.appendChild(content);
+                sectionsContainer.appendChild(card);
+            });
+
+            emptyState.classList.toggle('hidden', visibleSectionsCount > 0);
+            updateOverallStats();
+        }
+
+        // Event Listeners: Search
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            render();
+        });
+
+        // Event Listeners: Filters
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.className = 'filter-btn flex-1 sm:flex-initial px-4 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition';
+                });
+                btn.className = 'filter-btn flex-1 sm:flex-initial px-4 py-1.5 rounded-lg text-sm font-medium bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition';
+                currentFilter = btn.dataset.filter;
+                render();
+            });
+        });
+
+        // Expand / Collapse All
+        expandAllBtn.addEventListener('click', () => {
+            document.querySelectorAll('.accordion-item').forEach(el => el.setAttribute('data-open', 'true'));
+        });
+        collapseAllBtn.addEventListener('click', () => {
+            document.querySelectorAll('.accordion-item').forEach(el => el.setAttribute('data-open', 'false'));
+        });
+
+        // Reset Modal
+        resetBtn.addEventListener('click', () => {
+            resetModal.classList.remove('hidden');
+            resetModal.classList.add('flex');
+        });
+        cancelResetBtn.addEventListener('click', () => {
+            resetModal.classList.add('hidden');
+            resetModal.classList.remove('flex');
+        });
+        confirmResetBtn.addEventListener('click', () => {
+            checkedLectures = {};
+            saveState();
+            render();
+            resetModal.classList.add('hidden');
+            resetModal.classList.remove('flex');
+        });
+        resetModal.addEventListener('click', (e) => {
+            if (e.target === resetModal) {
+                resetModal.classList.add('hidden');
+                resetModal.classList.remove('flex');
+            }
+        });
+
+        // Theme Management
+        function applyTheme(isDark) {
+            if (isDark) {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem(THEME_KEY, 'dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem(THEME_KEY, 'light');
+            }
+        }
+
+        const savedTheme = localStorage.getItem(THEME_KEY);
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            applyTheme(true);
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.documentElement.classList.contains('dark');
+            applyTheme(!isDark);
+        });
+
+        // Initial Render
+        render();
+    </script>
+</body>
+</html>

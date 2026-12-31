@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Economic Survey 2026: Fiscal Policy, Debt Management &amp; Ratings | Bookstawa</title>
+  <style>
+    :root {
+      --primary: #0f4c5c;
+      --primary-light: #e0f2fe;
+      --accent: #b45309;
+      --accent-light: #fef3c7;
+      --teal: #0f766e;
+      --teal-light: #ccfbf1;
+      --purple: #5b21b6;
+      --purple-light: #ede9fe;
+      --rose: #9f1239;
+      --rose-light: #ffe4e6;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #d1d5db;
+      --bg: #ffffff;
+      --card-bg: #f8fafc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: #e5e7eb;
+      line-height: 1.48;
+      font-size: 13px;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      background: var(--bg);
+      padding: 28px 34px;
+      border-radius: 10px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.09);
+    }
+
+    .print-bar { text-align: right; margin-bottom: 12px; }
+    .print-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .print-btn:hover { background: #0b3a47; }
+
+    header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    header h1 { font-size: 24px; color: var(--primary); letter-spacing: -0.3px; }
+    header .subtitle { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+    header .source-box { text-align: right; font-size: 11.5px; color: var(--muted); }
+    header .source-box a { color: var(--primary); text-decoration: none; font-weight: 600; }
+
+    h2 {
+      font-size: 15.5px;
+      color: #fff;
+      background: var(--primary);
+      padding: 6px 12px;
+      border-radius: 5px;
+      margin: 20px 0 10px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    h3 {
+      font-size: 13.8px;
+      color: var(--primary);
+      border-left: 4px solid var(--accent);
+      padding-left: 8px;
+      margin: 12px 0 6px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    h4 { font-size: 12.5px; color: var(--teal); margin: 6px 0 3px; }
+
+    p { margin-bottom: 5px; }
+    ul, ol { margin: 4px 0 7px 19px; }
+    li { margin-bottom: 2.5px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin: 9px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin: 9px 0; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin: 9px 0; }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 9px 11px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .stat-card {
+      background: var(--primary-light);
+      border: 1px solid #bae6fd;
+      border-top: 3px solid var(--primary);
+      border-radius: 6px;
+      padding: 8px 10px;
+      text-align: center;
+      break-inside: avoid;
+    }
+    .stat-card .num { font-size: 19px; font-weight: 800; color: var(--primary); }
+    .stat-card .lbl { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.25; }
+
+    .card-amber {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 8px 11px;
+      margin: 8px 0;
+      break-inside: avoid;
+    }
+
+    .card-teal {
+      background: var(--teal-light);
+      border-left: 4px solid var(--teal);
+      border-radius: 6px;
+      padding: 8px 11px;
+      margin: 8px 0;
+      break-inside: avoid;
+    }
+
+    .card-rose {
+      background: var(--rose-light);
+      border-left: 4px solid var(--rose);
+      border-radius: 6px;
+      padding: 8px 11px;
+      margin: 8px 0;
+      break-inside: avoid;
+    }
+
+    .formula {
+      font-family: "Consolas", "Courier New", monospace;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 11.8px;
+      font-weight: 700;
+      color: #0f172a;
+      display: inline-block;
+      margin: 3px 0;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .b-blue { background: var(--primary-light); color: var(--primary); border: 1px solid #7dd3fc; }
+    .b-amber { background: var(--accent-light); color: var(--accent); border: 1px solid #fcd34d; }
+    .b-teal { background: var(--teal-light); color: var(--teal); border: 1px solid #5eead4; }
+    .b-rose { background: var(--rose-light); color: var(--rose); border: 1px solid #fda4af; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px;
+      font-size: 11.8px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    th {
+      background: #1f2937;
+      color: #fff;
+      text-align: left;
+      padding: 6px 8px;
+      font-weight: 600;
+    }
+    td { border: 1px solid var(--border); padding: 5px 8px; vertical-align: top; }
+    tr:nth-child(even) td { background: #f9fafb; }
+
+    .flow {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .flow span {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 4px 8px;
+      border-radius: 4px;
+      border: 1px solid #7dd3fc;
+    }
+    .flow .arrow { background: none; border: none; color: var(--muted); padding: 0; font-size: 14px; }
+
+    .rating-scale {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 10px 0;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .rating-scale div { flex: 1; padding: 7px 6px; }
+    .r-junk { background: #fee2e2; color: #991b1b; }
+    .r-line { flex: 0 0 4px !important; padding: 0 !important; background: #111827; }
+    .r-inv { background: #dcfce7; color: #166534; }
+    .r-up { background: #bbf7d0; color: #14532d; border-left: 1px dashed #16a34a; }
+    .r-plus { background: #86efac; color: #14532d; border-left: 1px dashed #16a34a; }
+
+    footer {
+      margin-top: 20px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; font-size: 9.8pt; line-height: 1.35; }
+      .container { box-shadow: none; padding: 0; max-width: 100%; }
+      .print-bar { display: none; }
+      h2, th, .card, .stat-card, .card-amber, .card-teal, .card-rose, .badge, .flow span, .rating-scale div {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      a { color: var(--text); text-decoration: none; }
+      @page { size: A4; margin: 11mm; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="print-bar">
+    <button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+  </div>
+
+  <header>
+    <div>
+      <h1>Economic Survey 2026: Fiscal Policy &amp; Debt</h1>
+      <div class="subtitle">Deficits, FRBM Glide Path, Government Debt, WAM, Switch/Buyback, Yield Curve &amp; Sovereign Credit Ratings</div>
+    </div>
+    <div class="source-box">
+      <strong>Source:</strong> Bookstawa (UPSC Economy)<br />
+      <a href="http://www.youtube.com/watch?v=clD2bUaNEi8" target="_blank">youtube.com/watch?v=clD2bUaNEi8</a><br />
+      <strong>Published:</strong> May 2026 · 28m 01s
+    </div>
+  </header>
+
+  <!-- AT-A-GLANCE DASHBOARD -->
+  <div class="grid-4">
+    <div class="stat-card">
+      <div class="num">0.8%</div>
+      <div class="lbl">Primary Deficit (% of GDP)<br />FY 2026</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">71.5%</div>
+      <div class="lbl">Share of Fiscal Deficit used for<br />Capex (FY 2026)</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">₹185 L Cr</div>
+      <div class="lbl">Total Govt Debt<br />(37% of rev. goes to interest)</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">13.66 yrs</div>
+      <div class="lbl">Weighted Average Maturity (WAM)<br />FY 2025</div>
+    </div>
+  </div>
+
+  <!-- 1. OPENING CONCEPT CHECK -->
+  <h2>1. Opening UPSC Concept Check (From Video Intro)</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h4>Q1: India's Debt Management</h4>
+      <ol>
+        <li>In FY 2025, India's WAM is 13.66 years. <span class="badge b-teal">Correct</span></li>
+        <li>Higher WAM indicates greater rollover risk. <span class="badge b-rose">Incorrect</span> <em>(Lower rollover risk)</em></li>
+        <li>Switch operations reduce rollover risk. <span class="badge b-teal">Correct</span></li>
+        <li>Buyback operations increase interest burden. <span class="badge b-rose">Incorrect</span> <em>(Reduce interest burden)</em></li>
+      </ol>
+      <p><strong>Verdict:</strong> Statements <strong>1 and 3</strong> are correct.</p>
+    </div>
+    <div class="card">
+      <h4>Q2: India's Bond Market</h4>
+      <p>Tests conceptual clarity on bond yields, the 10-year benchmark, and US–India yield spread (covered in Section 6 below).</p>
+      <p><strong>Verdict:</strong> Statements <strong>2 and 3</strong> are correct; Statements <strong>1 and 4</strong> are incorrect.</p>
+    </div>
+  </div>
+
+  <!-- 2. THREE TYPES OF DEFICITS -->
+  <h2>2. Government Budget Deficits &amp; Fiscal Quality</h2>
+  <p>In the government budget, expenditure typically exceeds receipts — creating a <strong>deficit budget</strong>. There are three core types of deficits:</p>
+
+  <div class="grid-3">
+    <div class="card">
+      <h3>1. Fiscal Deficit (FD)</h3>
+      <div class="formula">Total Exp − Total Receipts (excl. borrowing)</div>
+      <p>Represents the gap between government spending and earnings — i.e., the government's <strong>overall borrowing requirement</strong>.</p>
+    </div>
+    <div class="card">
+      <h3>2. Revenue Deficit (RD)</h3>
+      <div class="formula">Revenue Exp − Revenue Receipts</div>
+      <p>Shows whether day-to-day expenses (<strong>salaries, subsidies, pensions</strong>) are covered by regular income.</p>
+      <ul>
+        <li>If RD &gt; 0: borrowing needed even for basic expenses.</li>
+        <li>If <strong>Revenue Surplus</strong>: extra funds go into capital investment / infrastructure.</li>
+        <li><strong>Survey Highlight:</strong> In <strong>FY 2025</strong>, RD hit its <strong>lowest level since FY 2009</strong>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>3. Primary Deficit (PD)</h3>
+      <div class="formula">Fiscal Deficit − Interest Payments</div>
+      <p>Strips out interest on past debt to show the <strong>current government's true fiscal health</strong> without legacy burden.</p>
+      <ul>
+        <li>Steadily declining post-COVID.</li>
+        <li><strong>FY 2026:</strong> Dropped to <strong>0.8% of GDP</strong> (~nearly zero).</li>
+        <li><em>Zero PD meaning:</em> Govt is borrowing only to pay interest on old loans — no extra debt burden from new spending.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card-teal">
+    <strong>Dramatic Shift in Fiscal Quality (Asset Creation vs. Consumption):</strong><br />
+    Borrowing for <strong>asset creation (Capex)</strong> is considered healthy; borrowing for <strong>revenue spending (consumption)</strong> is risky.
+    <ul>
+      <li><strong>FY 2020:</strong> <strong>71.4%</strong> of the Fiscal Deficit was Revenue Deficit (borrowing funded consumption).</li>
+      <li><strong>FY 2026:</strong> <strong>71.5%</strong> of the Fiscal Deficit went into <strong>Capital Expenditure (Capex)</strong> (funding investment &amp; asset creation).</li>
+    </ul>
+  </div>
+
+  <!-- 3. FRBM ACT & GLIDE PATH -->
+  <h2>3. FRBM Act 2003, Escape Clause &amp; The Glide Path</h2>
+  <ul>
+    <li><strong>FRBM Act 2003:</strong> Set a fiscal deficit ceiling of <strong>3% of GDP</strong> to prevent persistently high, unsustainable deficits.</li>
+    <li><strong>Historical Performance:</strong> India never hit the 3% mark. Closest was <strong>3.4% of GDP in FY 2019</strong>.</li>
+    <li><strong>COVID-19 Shock:</strong> In <strong>FY 2021</strong>, fiscal deficit spiked to <strong>9.2% of GDP</strong>. Government invoked the FRBM Act's <strong>Escape Clause</strong>, legally suspending the 3% target.</li>
+    <li><strong>The Glide Path (FY 2022 Union Budget):</strong> Instead of returning abruptly to 3%, the government chose to reduce FD gradually to <strong>below 4.5% of GDP by FY 2026</strong>. Economic Survey notes India is <em>well on track</em> to meet this target.</li>
+    <li><strong>New Long-Term Fiscal Goal (FY 2026 Budget):</strong> Shift focus from FD alone to Debt-to-GDP — Central Government aims to bring its <strong>Debt-to-GDP ratio to 50% ± 1% by FY 2031</strong>.</li>
+  </ul>
+
+  <!-- 4. GOVERNMENT DEBT -->
+  <h2>4. Government Debt &amp; Debt-to-GDP Ratio</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Relation: Fiscal Deficit vs. Government Debt</h3>
+      <ul>
+        <li><strong>Fiscal Deficit:</strong> Annual borrowing needed <em>this year</em>.</li>
+        <li><strong>Government Debt:</strong> Total <strong>accumulated, unpaid borrowings</strong> from all past fiscal deficits.</li>
+        <li><strong>Total Debt:</strong> <strong>₹185 lakh crore</strong>.</li>
+        <li><strong>Interest Burden:</strong> <strong>37% of total government revenue</strong> goes solely toward paying interest on existing debt (not even principal repayment).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Why Debt-to-GDP Ratio (Not Absolute Debt)?</h3>
+      <ul>
+        <li>Larger economies can safely carry more debt (analogy: a ₹10 lakh loan is risky for a small businessman, while a ₹1,000 crore loan is manageable for <em>Infosys</em>).</li>
+        <li><strong>Current Ratio:</strong> <strong>81.1% of GDP</strong> (declining over the last 3–4 years).</li>
+        <li><strong>Post-2020 Reduction:</strong> Down by <strong>7.1%</strong> since 2020 — achieved <em>without sacrificing growth</em> and while maintaining high investment.</li>
+        <li><strong>Global Outlier:</strong> Most major economies saw Debt-to-GDP rise post-COVID, whereas India reduced it via strong GDP growth.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. HOW GOVT BORROWS & DEBT MANAGEMENT -->
+  <h2>5. Government Borrowing, Refinancing &amp; Debt Management</h2>
+  <div class="flow">
+    <span>Govt issues Bonds</span><span class="arrow">→</span>
+    <span>Banks/Institutions/Public buy them</span><span class="arrow">→</span>
+    <span>2 Promises: (1) Fixed annual interest = <em>Coupon</em>, (2) Principal at maturity</span><span class="arrow">→</span>
+    <span>At maturity: issue new bonds to repay old principal = <em>Refinancing</em></span>
+  </div>
+
+  <div class="card-amber">
+    <strong>The 3 Core Problems of Debt Management</strong> — solved using <strong>Switch</strong> and <strong>Buyback</strong> operations:
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:22%;">Problem</th>
+        <th style="width:38%;">What It Means / Why It's Risky</th>
+        <th style="width:40%;">How India Solves / Measures It</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. High Interest Burden</strong></td>
+        <td>37% of total government revenue is spent purely on servicing interest on existing debt.</td>
+        <td>
+          • <strong>Switch Operations:</strong> Replace short-term bonds with long-term bonds (at lower interest rates when market conditions permit).<br />
+          • <strong>Buyback Operations:</strong> Buy back old high-interest bonds <em>before</em> maturity to cut interest costs.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>2. Rollover Risk</strong></td>
+        <td>If too many bonds mature in a single year, heavy refinancing creates <em>bond supply &gt; demand</em> → govt must offer higher coupon rates → borrowing costs spike ("danger zone").</td>
+        <td>
+          • Measured by <strong>WAM (Weighted Average Maturity)</strong>: average maturity of outstanding debt.<br />
+          • Low WAM = short maturity = high risk.<br />
+          • <strong>High WAM = spread-out repayments = low risk.</strong><br />
+          • <strong>India (FY 2025): WAM = 13.66 years</strong>. Only <strong>27%</strong> of bonds mature in the next 5 years; <strong>73%</strong> are locked beyond 5 years — achieved via continuous switch &amp; buyback operations.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>3. Liquidity &amp; Yield Curve Management</strong></td>
+        <td>Govt must issue bonds across all tenors (not cluster in one year) to keep the yield curve smooth and predictable.</td>
+        <td>• Ensures smooth monetary policy transmission across home loans, corporate borrowing, and bank deposit rates (see Section 6).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 6. YIELD CURVE & US-INDIA SPREAD -->
+  <h2>6. Yield Curve, 10-Year Benchmark &amp; India–US Bond Spread</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>What is the Yield Curve?</h3>
+      <ul>
+        <li>Plot of interest rates (yields) on government bonds across tenors (1 yr, 5 yr, 10 yr, 30 yr).</li>
+        <li><strong>Normal shape:</strong> <strong>Upward sloping</strong> (longer tenor = higher risk = higher yield).</li>
+        <li>Serves as the <strong>benchmark interest rate</strong> for the whole economy (home loans, corporate loans, bank deposits).</li>
+        <li><strong>Monetary Policy Transmission:</strong> When RBI cuts policy rates → signal hits the <strong>bond market first</strong> → flows into the broader economy.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Why the 10-Year Bond Yield Is the Global Standard</h3>
+      <ul>
+        <li>Short-term yields are heavily influenced by the central bank.</li>
+        <li>Very long-term bonds are not heavily traded (less reliable signal).</li>
+        <li><strong>10-year bond:</strong> Most liquid, most traded, issued by almost all countries, best reflection of market expectations.</li>
+      </ul>
+      <h4>India–US 10-Year Yield Spread</h4>
+      <div class="formula">Spread = Indian 10Y Yield − US 10Y Yield</div>
+      <p><strong>US Treasury bonds</strong> are treated as the world's safest (risk-free) baseline. Higher spread = higher perceived risk = higher return demanded. <strong>Economic Survey 2026:</strong> India's 10Y spread over US bonds has <strong>significantly narrowed</strong> → global investors see India as less risky.</p>
+    </div>
+  </div>
+
+  <div class="card-teal">
+    <strong>Why Is the India–US Bond Yield Spread Falling? (6 Drivers from Economic Survey)</strong>
+    <ol>
+      <li>Consistent reduction in <strong>Fiscal Deficit</strong> (controlled borrowing &amp; fiscal discipline).</li>
+      <li>Improved <strong>Revenue Buoyancy</strong> (better tax collections → stronger repayment ability).</li>
+      <li>Rising <strong>Capex Investment</strong> (quality of expenditure).</li>
+      <li>Greater <strong>Fiscal Transparency</strong>.</li>
+      <li>Credible adherence to the <strong>Fiscal Glide Path</strong>.</li>
+      <li>Effective <strong>Debt Management</strong> (reducing interest rates &amp; rollover risk via switch/buyback &amp; high WAM).</li>
+    </ol>
+  </div>
+
+  <!-- 7. SOVEREIGN CREDIT RATINGS -->
+  <h2>7. Sovereign Credit Rating Upgrades (2025)</h2>
+  <p><strong>Credit Rating Agencies (CRAs)</strong> are independent bodies analyzing a country's economy, finances, institutions, and policies to assign a letter grade. Beyond numbers, they evaluate <strong>predictability, credibility, and consistency</strong>. Higher rating = safer lending = lower borrowing cost.</p>
+
+  <div class="rating-scale">
+    <div class="r-junk">BB+ &amp; below<br /><span style="font-weight:400;">Junk / Speculative Grade</span></div>
+    <div class="r-line" title="Critical Dividing Line"></div>
+    <div class="r-inv">BBB−<br /><span style="font-weight:400;">India (until 2025) · Lowest Inv. Grade</span></div>
+    <div class="r-up">BBB<br /><span style="font-weight:400;">S&amp;P Upgrade (2025)</span></div>
+    <div class="r-plus">BBB+<br /><span style="font-weight:400;">CareEdge Global (2025)</span></div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:28%;">Credit Rating Agency</th>
+        <th style="width:22%;">Action / Origin</th>
+        <th style="width:50%;">Details from Economic Survey 2026</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. S&amp;P Global Ratings</strong></td>
+        <td><span class="badge b-teal">Upgraded (2025)</span></td>
+        <td>Upgraded India one notch from <strong>BBB− → BBB</strong> (climbing out of the lowest investment-grade rung into a safer zone).</td>
+      </tr>
+      <tr>
+        <td><strong>2. Morningstar DBRS</strong></td>
+        <td><span class="badge b-teal">Upgraded (2025)</span></td>
+        <td>One of the 3 major CRAs that upgraded India's sovereign rating in 2025.</td>
+      </tr>
+      <tr>
+        <td><strong>3. R&amp;I</strong> (Rating &amp; Investment Information)</td>
+        <td><span class="badge b-teal">Upgraded (2025)</span> · Japan</td>
+        <td>Japan-based agency; also upgraded India's sovereign credit rating in 2025.</td>
+      </tr>
+      <tr>
+        <td><strong>4. CareEdge Global</strong></td>
+        <td><span class="badge b-blue">Initiated (2025)</span> · India</td>
+        <td>Global arm of Indian agency CareEdge; began covering India in 2025 with a rating of <strong>BBB+</strong> (one step higher than the others).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <footer>
+    Compiled from Bookstawa's <em>Economic Survey 2026 for UPSC</em> · <a href="http://www.youtube.com/watch?v=clD2bUaNEi8">http://www.youtube.com/watch?v=clD2bUaNEi8</a>
+  </footer>
+</div>
+
+</body>
+</html>

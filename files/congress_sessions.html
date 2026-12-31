@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All INC Congress Sessions (1885–1946) | Complete Notes (Bookstawa)</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #dbeafe;
+      --accent: #b45309;
+      --accent-light: #fef3c7;
+      --teal: #0f766e;
+      --teal-light: #ccfbf1;
+      --rose: #9f1239;
+      --rose-light: #ffe4e6;
+      --purple: #5b21b6;
+      --purple-light: #ede9fe;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #d1d5db;
+      --bg: #ffffff;
+      --card-bg: #f8fafc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: #e5e7eb;
+      line-height: 1.46;
+      font-size: 12.6px;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      background: var(--bg);
+      padding: 28px 34px;
+      border-radius: 10px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.09);
+    }
+
+    .print-bar { text-align: right; margin-bottom: 12px; }
+    .print-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .print-btn:hover { background: #1e40af; }
+
+    header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    header h1 { font-size: 25px; color: var(--primary); letter-spacing: -0.3px; }
+    header .subtitle { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+    header .source-box { text-align: right; font-size: 11.5px; color: var(--muted); }
+    header .source-box a { color: var(--primary); text-decoration: none; font-weight: 600; }
+
+    h2 {
+      font-size: 15.5px;
+      color: #fff;
+      background: var(--primary);
+      padding: 6px 12px;
+      border-radius: 5px;
+      margin: 20px 0 10px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    h3 {
+      font-size: 13.5px;
+      color: var(--primary);
+      border-left: 4px solid var(--accent);
+      padding-left: 8px;
+      margin: 12px 0 6px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    p { margin-bottom: 5px; }
+    ul, ol { margin: 3px 0 6px 18px; }
+    li { margin-bottom: 2px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin: 9px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin: 9px 0; }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 9px 11px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .card-amber {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 8px 11px;
+      margin: 8px 0;
+      break-inside: avoid;
+    }
+
+    .card-teal {
+      background: var(--teal-light);
+      border-left: 4px solid var(--teal);
+      border-radius: 6px;
+      padding: 8px 11px;
+      margin: 8px 0;
+      break-inside: avoid;
+    }
+
+    .card-rose {
+      background: var(--rose-light);
+      border-left: 4px solid var(--rose);
+      border-radius: 6px;
+      padding: 8px 11px;
+      margin: 8px 0;
+      break-inside: avoid;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .b-blue { background: var(--primary-light); color: var(--primary); border: 1px solid #93c5fd; }
+    .b-amber { background: var(--accent-light); color: var(--accent); border: 1px solid #fcd34d; }
+    .b-teal { background: var(--teal-light); color: var(--teal); border: 1px solid #5eead4; }
+    .b-rose { background: var(--rose-light); color: var(--rose); border: 1px solid #fda4af; }
+
+    .flow {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .flow span {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 4px 8px;
+      border-radius: 4px;
+      border: 1px solid #93c5fd;
+    }
+    .flow .arrow { background: none; border: none; color: var(--muted); padding: 0; font-size: 14px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px;
+      font-size: 11.4px;
+    }
+    thead { display: table-header-group; }
+    tr { break-inside: avoid; page-break-inside: avoid; }
+    th {
+      background: #1f2937;
+      color: #fff;
+      text-align: left;
+      padding: 6px 8px;
+      font-weight: 600;
+    }
+    td {
+      border: 1px solid var(--border);
+      padding: 5px 8px;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #f9fafb; }
+
+    .yr { font-weight: 700; color: var(--primary); white-space: nowrap; }
+
+    footer {
+      margin-top: 20px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; font-size: 9.2pt; line-height: 1.32; }
+      .container { box-shadow: none; padding: 0; max-width: 100%; }
+      .print-bar { display: none; }
+      h2, th, .card, .card-amber, .card-teal, .card-rose, .badge, .flow span {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      a { color: var(--text); text-decoration: none; }
+      @page { size: A4; margin: 10mm; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="print-bar">
+    <button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+  </div>
+
+  <header>
+    <div>
+      <h1>All INC Congress Sessions (1885–1946)</h1>
+      <div class="subtitle">Complete Detailed Notes for UPSC | Modern Indian History (Viceroy, Venue, President, Context &amp; Resolutions)</div>
+    </div>
+    <div class="source-box">
+      <strong>Source:</strong> Bookstawa (Marathon Series)<br />
+      <a href="http://www.youtube.com/watch?v=qmQBF-eEKoQ" target="_blank">youtube.com/watch?v=qmQBF-eEKoQ</a><br />
+      <strong>Published:</strong> Oct 2025 · 42m 34s
+    </div>
+  </header>
+
+  <!-- 1. FRAMEWORK -->
+  <h2>1. The Five-Step Annual Proceeding Framework (Decided at 1st Session, 1885)</h2>
+  <div class="flow">
+    <span>1. Annual Meeting (End of Year)</span><span class="arrow">→</span>
+    <span>2. Elect a President</span><span class="arrow">→</span>
+    <span>3. Discuss National Issues</span><span class="arrow">→</span>
+    <span>4. Pass Resolutions by Voting</span><span class="arrow">→</span>
+    <span>5. Send Demands to Government</span>
+  </div>
+  <p><em>Approach for every session below:</em> Identify the <strong>Viceroy</strong>, the <strong>national issues/events of that year</strong>, and the <strong>key decisions/resolutions passed</strong>.</p>
+
+  <!-- 2. PHASE I: 1885-1905 -->
+  <h2>2. Phase I: Moderate Era (1885–1905)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:13%;">Year &amp; Venue</th>
+        <th style="width:16%;">President &amp; Viceroy</th>
+        <th style="width:30%;">National Context / Background</th>
+        <th style="width:41%;">Key Decisions, Resolutions &amp; Highlights</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="yr">1885</span><br />Bombay<br />(1st Session)</td>
+        <td><strong>W.C. Bonnerjee</strong><br />Viceroy: <strong>Lord Dufferin</strong></td>
+        <td>British annexed <strong>Upper Burma</strong> (1885). Upper age limit for ICS exam lowered to <strong>19</strong> to keep Indians out.</td>
+        <td>
+          • Criticized annexation of Upper Burma; demanded cut in <strong>military expenditure</strong>.<br />
+          • Demanded ICS reforms &amp; a <strong>Royal Commission of Inquiry</strong> to examine Indian administration.<br />
+          • <strong>72 delegates</strong> attended (only <strong>2 Muslims</strong>).
+        </td>
+      </tr>
+      <tr>
+        <td><span class="yr">1886</span><br />Calcutta<br />(2nd Session)</td>
+        <td><strong>Dadabhai Naoroji</strong><br />Viceroy: Lord Dufferin</td>
+        <td>Govt had already appointed the <strong>Aitchison Committee</strong> on civil service reforms. <strong>Sir Syed Ahmad Khan</strong> criticized INC as a "Hindu party" (low Muslim participation).</td>
+        <td>
+          • Decided INC would limit activities to <strong>political matters only</strong> (stay out of social reforms).<br />
+          • Decided to set up <strong>Provincial Congress Committees</strong> across India to strengthen organization.<br />
+          • <strong>434 delegates</strong> total (<strong>33 Muslims</strong>).
+        </td>
+      </tr>
+      <tr>
+        <td><span class="yr">1887</span><br />Madras<br />(3rd Session)</td>
+        <td><strong>Badruddin Tyabji</strong><br /><span class="badge b-teal">1st Muslim Pres.</span><br />Viceroy: Lord Dufferin</td>
+        <td>Sir Syed continued urging Muslims to boycott INC. Craftsmen, small businessmen &amp; workers attended as delegates (did not know English).</td>
+        <td>
+          • Tyabji appealed to Muslims that INC is not a Hindu party and urged them to join.<br />
+          • <strong>1st session using vernacular (local) languages</strong>; pamphlets distributed in <strong>Tamil</strong> (previous 2 sessions were strictly in English).
+        </td>
+      </tr>
+      <tr>
+        <td><span class="yr">1888</span><br />Allahabad<br />(4th Session)</td>
+        <td><strong>George Yule</strong><br /><span class="badge b-amber">1st Non-Indian</span><br />Viceroy: <strong>Lord Lansdowne</strong> (arrived 10–15 days prior)</td>
+        <td>George Yule was an influential Scottish political figure sympathetic to India.</td>
+        <td>
+          • Total members grew to <strong>1,281</strong>; Muslim participation rose sharply to <strong>221</strong> (effect of Tyabji's appeal).<br />
+          • Again emphasized reducing <strong>military expenditure</strong>.
+        </td>
+      </tr>
+      <tr>
+        <td><span class="yr">1889</span><br />Bombay<br />(5th Session)</td>
+        <td><strong>William Wedderburn</strong><br />(Non-Indian; INC founder)<br />Viceroy: Lord Lansdowne</td>
+        <td>Wedderburn had served as Bombay High Court Judge &amp; Chief Secretary of Bombay Govt; sympathetic to Indians. Under <strong>Indian Councils Act 1861</strong>, financial discussions were banned.</td>
+        <td>
+          • <strong>1st women participation:</strong> <strong>10 women</strong> attended, including Rabindranath Tagore's sister &amp; <strong>Kadambini Ganguly</strong> (1st female graduate of Calcutta University).<br />
+          • Demanded legislative reforms: <strong>election</strong> (not nomination) of additional members, and permission for <strong>financial discussions</strong> in Central Legislature.
+        </td>
+      </tr>
+      <tr>
+        <td><span class="yr">1892</span><br />Allahabad</td>
+        <td><strong>W.C. Bonnerjee</strong><br />(2nd time)</td>
+        <td><strong>Indian Councils Act, 1892</strong> passed: increased additional members; began representative govt (4 nominated by provincial assemblies, 1 by Chamber of Commerce).</td>
+        <td>• INC <strong>criticized the 1892 Act</strong> as insufficient because members were still nominated, not directly elected as INC demanded.</td>
+      </tr>
+      <tr>
+        <td><span class="yr">1893</span><br />Lahore</td>
+        <td><strong>Dadabhai Naoroji</strong><br />(2nd time)</td>
+        <td>Continued demand for administrative &amp; financial fairness.</td>
+        <td>• Reiterated demand for <strong>simultaneous ICS exams</strong> in England and India, plus reduction in military expenditure.</td>
+      </tr>
+      <tr>
+        <td><span class="yr">1896</span><br />Calcutta</td>
+        <td><strong>Rahimtulla M. Sayani</strong><br />Viceroy: <strong>Lord Elgin</strong> (1894–99)</td>
+        <td>Severe <strong>Indian Famine of 1896</strong> hit UP, Central Provinces, Berar, Bihar, Bombay &amp; Madras Presidencies.</td>
+        <td>
+          • Held British responsible for the famine.<br />
+          • <strong><em>Vande Mataram</em> sung for the first time</strong> at an INC session by <strong>Rabindranath Tagore</strong>.
+        </td>
+      </tr>
+      <tr>
+        <td><span class="yr">1899</span><br />Lucknow</td>
+        <td><strong>R.C. Dutt</strong><br />Viceroy: <strong>Lord Curzon</strong> (arrived 1899)</td>
+        <td>1890–1900 decade saw multiple famines. Summer monsoon failure caused severe drought in central &amp; western India.</td>
+        <td>• Demanded <strong>permanent fixation of land revenue</strong> and an end to the <strong>Drain of Wealth</strong> from India.</td>
+      </tr>
+      <tr>
+        <td><span class="yr">1901</span><br />Calcutta</td>
+        <td><strong>Dinshaw Wacha</strong></td>
+        <td><strong>Dadabhai Naoroji</strong> published <em>Poverty and Un-British Rule in India</em> (1901).</td>
+        <td>• <strong>Mahatma Gandhi's 1st appearance</strong> on the INC platform; moved a resolution seeking support against <strong>racial discrimination in South Africa</strong>.</td>
+      </tr>
+      <tr>
+        <td><span class="yr">1904</span><br />Bombay</td>
+        <td><strong>Henry Cotton</strong></td>
+        <td>By Feb 1904, Lord Curzon began sharing the <strong>Partition of Bengal</strong> plan (executed in 1905).</td>
+        <td>
+          • <strong>Muhammad Ali Jinnah's 1st INC session.</strong><br />
+          • INC condemned the proposed Partition of Bengal.
+        </td>
+      </tr>
+      <tr>
+        <td><span class="yr">1905</span><br />Banaras</td>
+        <td><strong>Gopal Krishna Gokhale</strong><br />Viceroy: Curzon left Nov 1905; <strong>Lord Minto</strong> arrived Nov 1905</td>
+        <td>Partition of Bengal executed. <strong>Prince George V (Prince of Wales)</strong> visited India with his wife.</td>
+        <td>
+          • Expressed resentment against Bengal Partition; launched <strong>Swadeshi Movement</strong>.<br />
+          • Extremists wanted to boycott Prince of Wales' visit; Moderates disagreed.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 3. PHASE II: 1906-1918 -->
+  <h2>3. Phase II: Extremist Rise, Surat Split &amp; Lucknow Pact (1906–1918)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:13%;">Year &amp; Venue</th>
+        <th style="width:16%;">President &amp; Viceroy</th>
+        <th style="width:30%;">National Context / Background</th>
+        <th style="width:41%;">Key Decisions, Resolutions &amp; Highlights</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="yr">1906</span><br />Calcutta</td>
+        <td><strong>Dadabhai Naoroji</strong><br /><span class="badge b-blue">3rd time</span> (record later tied by J.L. Nehru)</td>
+        <td>Post-Bengal Partition anger. <strong>Muslim League formed (1906)</strong>. Sharp Moderate vs. Extremist differences (avoided clash only due to Naoroji's presidency).</td>
+        <td>
+          • Formally adopted <strong>Swadeshi &amp; Boycott Movement</strong>.<br />
+          • Passed <strong><em>Swaraj</em> (Self-Government) resolution</strong> for the first time (under Extremist pressure).<br />
+          • Passed resolution on <strong>National Education Policy</strong>.
+        </td>
+      </tr>
+      <tr>
+        <td><span class="yr">1907</span><br />Surat</td>
+        <td><strong>Rash Behari Ghosh</strong><br />(Moderate)</td>
+        <td>Originally slated for Nagpur; shifted to <strong>Surat</strong> because Moderates feared Bal Gangadhar Tilak would overpower them in Nagpur.</td>
+        <td>• <span class="badge b-rose">Surat Split</span> Lala Lajpat Rai was not allowed to speak; a shoe was thrown at Surendranath Banerjee &amp; Pherozeshah Mehta; chairs/tables thrown. <strong>INC split into Moderates &amp; Extremists</strong>; session halted.</td>
+      </tr>
+      <tr>
+        <td><span class="yr">1908</span><br />Madras</td>
+        <td><strong>Rash Behari Ghosh</strong><br />(Continuation of 1907)</td>
+        <td>April 1908 convention drafted a <strong>new INC Constitution</strong> barring Extremists. Khudiram Bose &amp; Prafulla Chaki bombed Magistrate Kingsford; Tilak defended it in <em>Kesari</em> → jailed in <strong>Mandalay (Burma)</strong> for sedition.</td>
+        <td>• Extremists formally excluded from Congress. Session continued the suspended 1907 session.</td>
+      </tr>
+      <tr>
+        <td><span class="yr">1910</span><br />Allahabad</td>
+        <td><strong>William Wedderburn</strong><br />Viceroy: <strong>Lord Hardinge</strong> (arrived Nov 1910)</td>
+        <td><strong>GoI Act 1909 (Morley-Minto):</strong> 1 Indian allowed in Viceroy's Executive Council; additional members raised 16 → 60, with <strong>5 Muslim seats via separate electorates</strong> (worried Jinnah). <strong>Aurobindo Ghosh</strong> retired from politics to Pondicherry after Alipore Bomb Case acquittal.</td>
+        <td>• Assessed the 1909 reforms &amp; separate electorates.</td>
+      </tr>
+      <tr>
+        <td><span class="yr">1911</span><br />Calcutta</td>
+        <td><strong>B.N. Dhar</strong></td>
+        <td><strong>Delhi Durbar (1911):</strong> Coronation of King George V as Emperor of India (crown had 6,000+ diamonds, emeralds &amp; rubies).</td>
+        <td>
+          • Condemned extravagant spending at Delhi Durbar ("our money").<br />
+          • <strong><em>Jana Gana Mana</em> sung for the first time.</strong>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="yr">1912</span><br />Bankipur (Patna)</td>
+        <td><strong>Raghunath Narasimha Mudholkar</strong></td>
+        <td><strong>Rash Behari Bose</strong> bombed Lord Hardinge's convoy (Hardinge injured, survived).</td>
+        <td>• <strong>1st INC session attended by Jawaharlal Nehru.</strong></td>
+      </tr>
+      <tr>
+        <td><span class="yr">1913</span><br />Karachi</td>
+        <td><strong>Nawab Syed Muhammad Bahadur</strong></td>
+        <td><strong>Kanpur Mosque Incident:</strong> Riots &amp; demolition; British officer Tyler fired 600+ rounds in 15 mins on unarmed crowd (Hardinge called it a <em>"stupid blunder"</em>). <strong>Jinnah joined Muslim League</strong> (while staying in INC).</td>
+        <td>• Passed resolution on <strong>communal harmony</strong>.</td>
+      </tr>
+      <tr>
+        <td><span class="yr">1914</span><br />Madras</td>
+        <td><strong>Bhupendra Nath Bose</strong><br />(Madras Governor attended)</td>
+        <td><strong>World War I</strong> began (June 1914). <strong>Tilak released</strong> from Mandalay jail (June 1914).</td>
+        <td>• INC decided to <strong>support British govt in WWI</strong>, hoping for self-government after the war.</td>
+      </tr>
+      <tr>
+        <td><span class="yr">1915</span><br />Bombay</td>
+        <td><strong>Satyendra Prasanna Sinha</strong><br />(1st Indian Law Member in Viceroy's Council under 1909 Act)</td>
+        <td><strong>Mahatma Gandhi returned from South Africa (1915).</strong></td>
+        <td>• Due to Tilak's efforts, <strong>INC amended its constitution</strong> to re-admit Extremists.</td>
+      </tr>
+      <tr>
+        <td><span class="yr">1916</span><br />Lucknow</td>
+        <td><strong>Ambica Charan Mazumdar</strong><br />(Historic Joint Session)<br />Viceroy: <strong>Lord Chelmsford</strong> (arrived Apr 1916)</td>
+        <td>Tilak launched <strong>Home Rule Movement</strong> (April 1916).</td>
+        <td>
+          • <span class="badge b-teal">Reunion</span> Moderates and Extremists reunited.<br />
+          • <strong>Lucknow Pact:</strong> Joint session &amp; historic agreement between INC and Muslim League.
+        </td>
+      </tr>
+      <tr>
+        <td><span class="yr">1917</span><br />Calcutta</td>
+        <td><strong>Annie Besant</strong><br /><span class="badge b-amber">1st Woman Pres.</span></td>
+        <td>Annie Besant jailed for sedition (June 1917) → <strong>Montagu Declaration (Aug 1917)</strong> promised "responsible government" → Besant released (Sept 1917). Gandhi led <strong>Champaran Satyagraha (1917)</strong>.</td>
+        <td>• Annie Besant hoisted the <strong>Home Rule League flag</strong> at the session.</td>
+      </tr>
+      <tr>
+        <td><span class="yr">1918</span><br />Bombay</td>
+        <td><strong>Syed Hasan Imam</strong><br />Viceroy: Lord Chelmsford</td>
+        <td><strong>WWI ended (Nov 1918)</strong>. <strong>Montagu-Chelmsford Report</strong> presented. Gandhi won <strong>Kheda Satyagraha</strong>.</td>
+        <td>• Termed Montagu-Chelmsford Report <strong>"disappointing"</strong>; demanded <strong>fiscal autonomy</strong> in Indian legislature on par with self-governing dominions like Australia.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 4. PHASE III: GANDHIAN ERA 1919-1934 -->
+  <h2>4. Phase III: Gandhian Era, NCM, Purna Swaraj &amp; CDM (1919–1934)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:13%;">Year &amp; Venue</th>
+        <th style="width:16%;">President &amp; Viceroy</th>
+        <th style="width:30%;">National Context / Background</th>
+        <th style="width:41%;">Key Decisions, Resolutions &amp; Highlights</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="yr">1919</span><br />Amritsar</td>
+        <td><strong>Motilal Nehru</strong></td>
+        <td><strong>Rowlatt Act &amp; Satyagraha</strong>; arrests of Dr. Saifuddin Kitchlew &amp; Dr. Satyapal → martial law → <strong>Jallianwala Bagh Massacre</strong> (General Dyer). <strong>GoI Act 1919</strong> passed. <strong>Khilafat Movement</strong> began.</td>
+        <td>
+          • Strongly <strong>condemned Jallianwala Bagh</strong> (waited for <strong>Hunter Commission</strong> report before further action).<br />
+          • Extended support to the <strong>Khilafat Movement</strong>.
+        </td>
+      </tr>
+      <tr>
+        <td><span class="yr">1920 (Sept)</span><br />Calcutta<br /><em>Special Session</em></td>
+        <td><strong>Lala Lajpat Rai</strong></td>
+        <td>Hunter Commission report (May 1920) shattered hopes in British justice. Widespread anger over Rowlatt Act &amp; Jallianwala Bagh. <strong>Sadler Committee</strong> report recommended university/school reforms.</td>
+        <td>• <strong>Gandhi moved the Non-Cooperation Movement (NCM) resolution</strong> in this special session.</td>
+      </tr>
+      <tr>
+        <td><span class="yr">1920 (Dec)</span><br />Nagpur<br /><em>Annual Session</em></td>
+        <td><strong>C. Vijayaraghavachariar</strong></td>
+        <td><strong>Bal Gangadhar Tilak died (1 Aug 1920)</strong>. <strong>M.A. Jinnah left INC (1920)</strong>.</td>
+        <td>
+          • <strong>Ratified Non-Cooperation Movement.</strong><br />
+          • Set up <strong>Tilak Swaraj Fund</strong> (target ₹1 crore in 6–7 months; exceeded quickly).<br />
+          • Reconstituted Congress Working Committees on a <strong>linguistic basis</strong>.
+        </td>
+      </tr>
+      <tr>
+        <td><span class="yr">1921</span><br />Ahmedabad</td>
+        <td><strong>Hakim Ajmal Khan</strong><br />(Acting for arrested <strong>C.R. Das</strong>)<br />Viceroy: <strong>Lord Reading</strong></td>
+        <td>C.R. Das arrested during Non-Cooperation Movement.</td>
+        <td>
+          • <strong>Gandhi made sole executive authority</strong> of INC with full powers of AICC.<br />
+          • Replaced chairs/tables with floor rugs (<em>daris</em>) &amp; introduced <strong>Khadi tents</strong>.<br />
+          • <strong>1st hoisting of National Flag</strong> (designed by <strong>Pingali Venkayya</strong> with inputs from Lala Hansraj &amp; Gandhi).
+        </td>
+      </tr>
+      <tr>
+        <td><span class="yr">1922</span><br />Gaya</td>
+        <td><strong>C.R. Das</strong><br />(Released from jail)</td>
+        <td><strong>Chauri Chaura incident</strong> → Gandhi halted NCM; Gandhi jailed for <em>Young India</em> articles. Rowlatt Act repealed. <strong>1st ICS exam held in India</strong>.</td>
+        <td>
+          • Debate on <strong>Council Entry</strong>: C.R. Das &amp; others formed <strong>Swaraj Party</strong>.<br />
+          • Disillusioned revolutionaries led by <strong>Ram Prasad Bismil</strong> left INC.
+        </td>
+      </tr>
+      <tr>
+        <td><span class="yr">1923</span><br />Delhi</td>
+        <td><strong>Abul Kalam Azad</strong><br /><span class="badge b-blue">Youngest Pres. (35 yrs)</span></td>
+        <td>Gandhi remained in jail.</td>
+        <td>• Historic youngest presidency of INC.</td>
+      </tr>
+      <tr>
+        <td><span class="yr">1924</span><br />Belgaum</td>
+        <td><strong>Mahatma Gandhi</strong><br /><span class="badge b-amber">Only session</span></td>
+        <td>Gandhi released; observed 21-day fast (Sept 1924) for Hindu-Muslim unity. <strong>HRA</strong> (Hindustan Republican Association) formed in Kanpur by Ram Prasad Bismil &amp; others (later joined by Bhagat Singh).</td>
+        <td>• <strong>Reconciled Swarajists with INC</strong> — agreed Swarajists in legislative councils worked on behalf of Congress.</td>
+      </tr>
+      <tr>
+        <td><span class="yr">1925</span><br />Kanpur</td>
+        <td><strong>Sarojini Naidu</strong><br /><span class="badge b-amber">1st Indian Woman Pres.</span></td>
+        <td><strong>Kakori Train Dacoity</strong> by HRA (conspiracy case: Ram Prasad Bismil, Roshan Lal &amp; Ashfaqulla Khan hanged). <strong>RSS founded (1925)</strong>.</td>
+        <td>• First Indian female President of INC.</td>
+      </tr>
+      <tr>
+        <td><span class="yr">1926</span><br />Guwahati</td>
+        <td><em>(1st NE session)</em><br />Viceroy: <strong>Lord Irwin</strong> (arrived Apr 1926)</td>
+        <td><strong>Public Service Commission (1926)</strong> established for civil servant recruitment.</td>
+        <td>
+          • <strong>1st INC session in North-East India.</strong><br />
+          • Entire pandal &amp; living arrangements built with <strong>Khadi</strong>; delegates mandated to wear Khadi.
+        </td>
+      </tr>
+      <tr>
+        <td><span class="yr">1927</span><br />Madras</td>
+        <td>—</td>
+        <td>All-white <strong>Simon Commission</strong> appointed (no Indian member).</td>
+        <td>
+          • Resolved to <strong>boycott Simon Commission</strong> "at every stage and in every form".<br />
+          • Opposed use of Indian troops in foreign countries.<br />
+          • Proposed <strong>separation of Sind from Bombay</strong>.
+        </td>
+      </tr>
+      <tr>
+        <td><span class="yr">1928</span><br />Calcutta</td>
+        <td><strong>Motilal Nehru</strong></td>
+        <td>Simon Commission arrived → protests → <strong>Lala Lajpat Rai died</strong> of lathi injuries. <strong>Bardoli Satyagraha</strong> victory (Sardar Patel). British challenged Indians to draft a constitution → <strong>Nehru Report</strong>.</td>
+        <td>
+          • Accepted <strong>Nehru Report</strong> demanding <strong>Dominion Status within 2 years</strong>.<br />
+          • Formed <strong>All India Youth Congress</strong>.
+        </td>
+      </tr>
+      <tr>
+        <td><span class="yr">1929</span><br />Lahore</td>
+        <td><strong>Jawaharlal Nehru</strong><br />(1st chosen <em>without election</em>, via Motilal's influence)</td>
+        <td><strong>Hartog Committee</strong> (education) submitted report. <strong>Jinnah's 14 Points</strong> sent to British govt. <strong>Mother Teresa arrived in India</strong>.</td>
+        <td>
+          • Passed <span class="badge b-teal">Purna Swaraj</span> (Complete Independence) resolution — jump from Dominion Status.<br />
+          • Decided to celebrate <strong>26 January as Independence Day</strong> every year.<br />
+          • Authorized launch of <strong>Civil Disobedience Movement (CDM)</strong> if demand rejected.
+        </td>
+      </tr>
+      <tr>
+        <td><span class="yr">1930</span></td>
+        <td><strong>No Session Held</strong></td>
+        <td>CDM launched (Dandi March &amp; Dharasana March); leaders jailed. <strong>1st Round Table Conference</strong> boycotted by INC. <em>Allahabad Address</em> &amp; <em>Chittagong Armoury Raid</em> occurred.</td>
+        <td>• Session could not be held due to mass arrests.</td>
+      </tr>
+      <tr>
+        <td><span class="yr">1931 (Mar)</span><br />Karachi</td>
+        <td><strong>Sardar Vallabhbhai Patel</strong><br />Viceroy: <strong>Lord Willingdon</strong> (arrived Apr 1931)</td>
+        <td><strong>Gandhi-Irwin Pact</strong> ended CDM Phase I. Execution of <strong>Bhagat Singh, Rajguru &amp; Sukhdev</strong>.</td>
+        <td>
+          • Endorsed <strong>Gandhi-Irwin Pact</strong>; nominated Gandhi to represent INC at <strong>2nd RTC</strong>.<br />
+          • Praised bravery/sacrifice of Bhagat Singh, Sukhdev &amp; Rajguru (while opposing political violence).<br />
+          • Passed <strong>Karachi Resolution</strong>: Fundamental Rights, National Economic Progress &amp; Universal Adult Franchise.
+        </td>
+      </tr>
+      <tr>
+        <td><span class="yr">1932</span><br />Delhi</td>
+        <td><strong>Madan Mohan Malaviya</strong><br />(Arrested en route)</td>
+        <td>Gandhi returned disappointed from 2nd RTC → restarted CDM Phase II → INC declared <strong>illegal</strong> &amp; Gandhi jailed. <strong>Communal Award</strong> → Gandhi's fast → <strong>Poona Pact</strong> with Dr. B.R. Ambedkar (Yerawada Jail).</td>
+        <td>• Police attacked delegates; ~500 reached, but <strong>session was cancelled</strong>. INC not invited to 3rd RTC.</td>
+      </tr>
+      <tr>
+        <td><span class="yr">1933</span><br />Calcutta</td>
+        <td><strong>Nellie Sengupta</strong><br />(Malaviya still in jail)</td>
+        <td>Nellie Sengupta (British wife of Jatindra Mohan Sengupta, Gandhi's right-hand man). <strong>Choudhry Rahmat Ali</strong> coined the word <strong>"Pakistan"</strong> in his pamphlet <em>Pakistan Declaration</em> (circulated at 3rd RTC).</td>
+        <td>• Session held under repression; honored Nellie Sengupta's NCM contribution.</td>
+      </tr>
+      <tr>
+        <td><span class="yr">1934</span><br />Bombay</td>
+        <td><strong>Rajendra Prasad</strong></td>
+        <td>Gandhi suspended CDM (April 1934).</td>
+        <td>
+          • Amended INC Constitution: <strong>wearing Khadi made mandatory</strong> for membership.<br />
+          • Representation fixed at <strong>1 delegate per 500 members</strong>.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 5. PHASE IV: 1935-1946 -->
+  <h2>5. Phase IV: Provincial Autonomy, Tripuri Crisis &amp; Path to Independence (1935–1946)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:13%;">Year &amp; Venue</th>
+        <th style="width:16%;">President</th>
+        <th style="width:30%;">National Context / Background</th>
+        <th style="width:41%;">Key Decisions, Resolutions &amp; Highlights</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="yr">1935</span></td>
+        <td><strong>No Session Held</strong></td>
+        <td><strong>GoI Act 1935</strong> introduced Provincial Autonomy; INC busy preparing for upcoming elections.</td>
+        <td>• No annual session held.</td>
+      </tr>
+      <tr>
+        <td><span class="yr">1936</span><br />Lucknow</td>
+        <td><strong>Jawaharlal Nehru</strong></td>
+        <td><strong>Sind separated from Bombay</strong> (1936) under GoI Act 1935 (demanded in 1927 Madras session &amp; Jinnah's 14 Points).</td>
+        <td>• Promoted <strong>socialist ideas</strong> within Congress.</td>
+      </tr>
+      <tr>
+        <td><span class="yr">1937</span><br />Faizpur (Maharashtra)<br /><em>50th Session</em></td>
+        <td><strong>Jawaharlal Nehru</strong></td>
+        <td>INC won provincial elections: formed govt in <strong>8 of 11 provinces</strong> (Muslim League performed poorly even in Muslim-majority areas). <strong>Burma &amp; Aden separated from India</strong>. <strong>Wardha Basic Education Conference</strong> (Oct 1937, chaired by Gandhi).</td>
+        <td>• <span class="badge b-teal">1st Rural Session</span> First INC session held in a <strong>village</strong>.</td>
+      </tr>
+      <tr>
+        <td><span class="yr">1938 (Feb)</span><br />Haripura (Gujarat)</td>
+        <td><strong>Subhas Chandra Bose</strong></td>
+        <td>Heightened pre-WWII planning &amp; Princely State integration debates.</td>
+        <td>
+          • Set up <strong>National Planning Committee</strong> (Chairman: <strong>Jawaharlal Nehru</strong>).<br />
+          • <strong>Haripura Resolution:</strong> Demanded <em>Purna Swaraj</em> <strong>including Princely States</strong>.<br />
+          • Bose proposed adopting the <strong>Roman script</strong> for India.
+        </td>
+      </tr>
+      <tr>
+        <td><span class="yr">1939 (Mar)</span><br />Tripuri (MP)</td>
+        <td><strong>Subhas Chandra Bose</strong> → resigned; replaced by <strong>Dr. Rajendra Prasad</strong></td>
+        <td>Jan 1939 election: Bose defeated <strong>Pattabhi Sitaramayya</strong> (Gandhi's nominee). Gandhi called it his <em>"personal defeat"</em>. Ideological clash (Gandhi: non-violence/satyagraha vs. Bose: mass armed struggle). Feb 1939: Bose tried postponing CWC meeting due to ill health → <strong>11 top CWC members (incl. Sardar Patel) resigned</strong>.</td>
+        <td>• <span class="badge b-rose">Tripuri Crisis</span> Realizing INC would run only as Gandhi wished, <strong>Bose resigned</strong>; <strong>Rajendra Prasad</strong> took over as President.</td>
+      </tr>
+      <tr>
+        <td><span class="yr">1940</span><br />Ramgarh (Jharkhand)</td>
+        <td><strong>Abul Kalam Azad</strong></td>
+        <td><strong>Oct 1939:</strong> Congress ministries resigned after British dragged India into WWII without consulting Indian leaders.</td>
+        <td>• Resolution: INC would support WWII only if British allowed a <strong>Provisional National Government at the Centre</strong> (British responded with <strong>August Offer</strong>).</td>
+      </tr>
+      <tr>
+        <td><span class="yr">1941–1945</span></td>
+        <td><strong>No Sessions Held</strong></td>
+        <td><strong>"Turbulent Forties":</strong> WWII, Individual Satyagraha, Quit India Movement, Cripps Mission, Wavell Plan, Cabinet Mission Plan.</td>
+        <td>• Mass movements &amp; negotiations halted annual sessions.</td>
+      </tr>
+      <tr>
+        <td><span class="yr">1946 (Nov)</span><br />Meerut</td>
+        <td><strong>J.B. Kripalani</strong></td>
+        <td>Last session before Independence.</td>
+        <td>• <strong>J.B. Kripalani</strong> remained INC President at the time of <strong>India's Independence (1947)</strong>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 6. QUICK REVISION: FIRSTS & RECORDS -->
+  <h2>6. Quick Revision: "Firsts", Splits &amp; Records</h2>
+  <div class="grid-3">
+    <div class="card">
+      <h4>Key "Firsts"</h4>
+      <ul>
+        <li><strong>1st President:</strong> W.C. Bonnerjee (1885)</li>
+        <li><strong>1st Muslim Pres.:</strong> Badruddin Tyabji (1887)</li>
+        <li><strong>1st Non-Indian Pres.:</strong> George Yule (1888)</li>
+        <li><strong>1st Woman Pres.:</strong> Annie Besant (1917)</li>
+        <li><strong>1st Indian Woman Pres.:</strong> Sarojini Naidu (1925)</li>
+        <li><strong>1st Village Session:</strong> Faizpur (1937)</li>
+        <li><strong>1st NE Session:</strong> Guwahati (1926)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Cultural &amp; Symbolic Firsts</h4>
+      <ul>
+        <li><strong>Vernacular Language (Tamil):</strong> Madras (1887)</li>
+        <li><strong>Women Delegates (10):</strong> Bombay (1889)</li>
+        <li><strong><em>Vande Mataram</em> sung:</strong> Calcutta (1896)</li>
+        <li><strong><em>Jana Gana Mana</em> sung:</strong> Calcutta (1911)</li>
+        <li><strong>Gandhi's 1st appearance:</strong> Calcutta (1901)</li>
+        <li><strong>Jinnah's 1st session:</strong> Bombay (1904)</li>
+        <li><strong>Nehru's 1st session:</strong> Bankipur (1912)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Records &amp; Constitutional Shifts</h4>
+      <ul>
+        <li><strong>Youngest Pres.:</strong> Abul Kalam Azad (35, 1923)</li>
+        <li><strong>Only Gandhi Presidency:</strong> Belgaum (1924)</li>
+        <li><strong>3-time Presidents:</strong> Dadabhai Naoroji &amp; J.L. Nehru</li>
+        <li><strong><em>Swaraj</em> (1st time):</strong> Calcutta (1906)</li>
+        <li><strong><em>Purna Swaraj</em>:</strong> Lahore (1929)</li>
+        <li><strong>Khadi mandatory:</strong> Bombay (1934)</li>
+        <li><strong>Pres. at Independence:</strong> J.B. Kripalani (1946)</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    Compiled from Bookstawa's <em>All INC Congress Sessions - in ONE SHOT (Modern History for UPSC)</em> · <a href="http://www.youtube.com/watch?v=qmQBF-eEKoQ">http://www.youtube.com/watch?v=qmQBF-eEKoQ</a>
+  </footer>
+</div>
+
+</body>
+</html>

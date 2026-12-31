@@ -1,0 +1,2336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>General Quiz -  - Fixed Navigation</title>
+<style>
+:root {
+  --primary-color: #007bff;
+  --primary-hover: #0069d9;
+  --success-color: #28a745;
+  --success-hover: #218838;
+  --danger-color: #dc3545;
+  --warning-color: #ffc107;
+  --secondary-color: #6c757d;
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --bg-tertiary: #e9ecef;
+  --text-primary: #212529;
+  --text-secondary: #6c757d;
+  --border-color: #dee2e6;
+  --shadow: 0 4px 6px rgba(0,0,0,0.1);
+  --shadow-lg: 0 10px 30px rgba(0,0,0,0.15);
+  --overlay: rgba(0,0,0,0.5);
+  --nav-height: 80px;
+}
+
+[data-theme="dark"] {
+  --primary-color: #4dabf7;
+  --primary-hover: #339af0;
+  --success-color: #51cf66;
+  --success-hover: #40c057;
+  --danger-color: #ff6b6b;
+  --warning-color: #ffd43b;
+  --secondary-color: #868e96;
+  --bg-primary: #1a1a1a;
+  --bg-secondary: #2d2d2d;
+  --bg-tertiary: #404040;
+  --text-primary: #f8f9fa;
+  --text-secondary: #adb5bd;
+  --border-color: #495057;
+  --shadow: 0 4px 6px rgba(0,0,0,0.3);
+  --shadow-lg: 0 10px 30px rgba(0,0,0,0.4);
+  --overlay: rgba(0,0,0,0.7);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  transition: background 0.3s, color 0.3s;
+  overflow-x: hidden;
+  position: relative;
+  padding-bottom: var(--nav-height);
+}
+
+body.palette-open {
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-primary);
+  padding: 20px 30px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+
+.header h1 {
+  font-size: 28px;
+  color: var(--primary-color);
+  font-weight: 700;
+  user-select: none;
+}
+
+.header-controls {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.theme-toggle, .fullscreen-btn {
+  background: var(--bg-tertiary);
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 20px;
+  transition: all 0.3s;
+  min-width: 44px;
+  min-height: 44px;
+  user-select: none;
+}
+
+.theme-toggle:active, .fullscreen-btn:active {
+  transform: scale(0.95);
+}
+
+.theme-toggle:hover, .fullscreen-btn:hover {
+  background: var(--primary-color);
+  color: white;
+}
+
+.timer {
+  background: var(--warning-color);
+  color: #000;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 18px;
+  min-width: 100px;
+  text-align: center;
+  user-select: none;
+}
+
+.timer.warning {
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.palette-fab {
+  position: fixed;
+  bottom: calc(var(--nav-height) + 20px);
+  right: 20px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 24px;
+  box-shadow: 0 6px 20px rgba(0,123,255,0.4);
+  transition: all 0.3s ease;
+  z-index: 998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.palette-fab:active {
+  transform: scale(0.9);
+}
+
+.palette-fab:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px rgba(0,123,255,0.6);
+}
+
+.palette-fab.active {
+  background: var(--danger-color);
+}
+
+.palette-fab .badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: var(--success-color);
+  color: white;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--bg-secondary);
+  pointer-events: none;
+}
+.solution-section {
+  margin-top: 20px;
+  padding: 15px;
+  background: #e7f3ff;
+  border-left: 4px solid var(--primary-color);
+  border-radius: 8px;
+}
+
+.solution-label {
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+
+.solution-content {
+  line-height: 1.6;
+  color: #333;
+}
+
+.solution-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 5px;
+  margin-top: 10px;
+}
+.palette-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--overlay);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 999;
+  touch-action: none;
+}
+
+.palette-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.question-palette {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 100%;
+  max-width: 450px;
+  height: 100vh;
+  height: 100dvh;
+  background: var(--bg-primary);
+  box-shadow: -5px 0 20px rgba(0,0,0,0.2);
+  transition: right 0.3s ease;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.question-palette.active {
+  right: 0;
+}
+
+.palette-header {
+  padding: 20px;
+  background: var(--primary-color);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.palette-header h3 {
+  font-size: 20px;
+  margin: 0;
+}
+
+.palette-close {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 32px;
+  cursor: pointer;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  transition: background 0.2s;
+  line-height: 1;
+  touch-action: manipulation;
+}
+
+.palette-close:active {
+  transform: scale(0.9);
+}
+
+.palette-close:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+.palette-stats {
+  padding: 15px 20px;
+  background: var(--bg-tertiary);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  font-size: 13px;
+  text-align: center;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--border-color);
+  user-select: none;
+}
+
+.palette-stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.palette-stat .number {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 5px;
+}
+
+.palette-stat.answered .number { color: var(--success-color); }
+.palette-stat.unanswered .number { color: var(--secondary-color); }
+.palette-stat.bookmarked .number { color: var(--warning-color); }
+
+.palette-search {
+  padding: 15px 20px;
+  background: var(--bg-secondary);
+  flex-shrink: 0;
+}
+
+.palette-search input {
+  width: 100%;
+  padding: 10px 15px;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 14px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.palette-search input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+.palette-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 20px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 10px;
+}
+
+.palette-btn {
+  aspect-ratio: 1;
+  border: 2px solid var(--border-color);
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s;
+  min-width: 40px;
+  min-height: 40px;
+  color: var(--text-primary);
+  position: relative;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.palette-btn:active {
+  transform: scale(0.9);
+}
+
+.palette-btn:hover {
+  transform: scale(1.1);
+  z-index: 10;
+  box-shadow: var(--shadow);
+}
+
+.palette-btn.current {
+  background: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+  animation: currentPulse 2s infinite;
+}
+
+@keyframes currentPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0,123,255,0.7); }
+  50% { box-shadow: 0 0 0 8px rgba(0,123,255,0); }
+}
+
+.palette-btn.answered {
+  background: var(--success-color);
+  color: white;
+  border-color: var(--success-color);
+}
+
+.palette-btn.bookmarked::after {
+  content: '🔖';
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  font-size: 16px;
+  pointer-events: none;
+}
+
+.palette-btn.bookmarked.answered {
+  background: var(--success-color);
+}
+
+.palette-legend {
+  padding: 20px;
+  border-top: 1px solid var(--border-color);
+  font-size: 13px;
+  background: var(--bg-secondary);
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.legend-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.legend-color {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.quiz-container {
+  background: var(--bg-primary);
+  border-radius: 15px;
+  box-shadow: var(--shadow-lg);
+  padding: 30px;
+  max-width: 900px;
+  margin: 0 auto;
+  scroll-margin-top: 20px;
+}
+
+.quiz-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.marking-info {
+  display: inline-block;
+  background: var(--bg-tertiary);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  user-select: none;
+}
+
+.progress-section {
+  margin-bottom: 25px;
+}
+
+.progress-stats {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  user-select: none;
+}
+
+.progress-bar-container {
+  background: var(--bg-tertiary);
+  border-radius: 12px;
+  overflow: hidden;
+  height: 10px;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-color), var(--success-color));
+  transition: width 0.4s ease;
+  border-radius: 12px;
+}
+
+.question-section {
+  min-height: 300px;
+  scroll-margin-top: 80px;
+  margin-bottom: 20px;
+}
+
+.question-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.question-number {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary-color);
+  user-select: none;
+}
+
+.bookmark-btn {
+  background: transparent;
+  border: 2px solid var(--border-color);
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.bookmark-btn:active {
+  transform: scale(0.95);
+}
+
+.bookmark-btn.active {
+  background: var(--warning-color);
+  border-color: var(--warning-color);
+  color: #000;
+}
+
+.question {
+  font-size: 18px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+  color: var(--text-primary);
+  user-select: text;
+}
+
+.question-image {
+  max-width: 100%;
+  max-height: 400px;
+  border-radius: 10px;
+  object-fit: contain;
+  background: var(--bg-primary);
+  padding: 10px;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.option-label {
+  display: flex;
+  align-items: center;
+  border: 2px solid var(--border-color);
+  padding: 16px 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--bg-secondary);
+  min-height: 60px;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.option-label:active {
+  transform: scale(0.98);
+}
+
+.option-label:hover {
+  background: var(--bg-tertiary);
+  border-color: var(--primary-color);
+}
+
+.option-label.selected {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: white;
+}
+
+.option-label input[type="radio"] {
+  margin-right: 15px;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: var(--primary-color);
+  flex-shrink: 0;
+}
+
+.option-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.option-image {
+  max-width: 100%;
+  max-height: 200px;
+  border-radius: 8px;
+  object-fit: contain;
+  background: var(--bg-primary);
+  padding: 10px;
+}
+
+.option-label.selected .option-image {
+  background: rgba(255,255,255,0.1);
+}
+
+/* FIXED NAVIGATION - KEY UPDATE */
+.navigation {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--bg-primary);
+  border-top: 2px solid var(--border-color);
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+  z-index: 997;
+  padding: 15px 20px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 10px;
+  max-width: 100%;
+}
+
+.nav-btn {
+  padding: 14px 20px;
+  border-radius: 10px;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  user-select: none;
+  touch-action: manipulation;
+  white-space: nowrap;
+}
+
+.nav-btn:active {
+  transform: scale(0.97);
+}
+
+.nav-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.nav-btn.prev {
+  background: var(--secondary-color);
+  color: white;
+}
+
+.nav-btn.prev:hover:not(:disabled) {
+  background: #5a6268;
+}
+
+.nav-btn.next {
+  background: var(--primary-color);
+  color: white;
+}
+
+.nav-btn.next:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.nav-btn.clear {
+  background: var(--danger-color);
+  color: white;
+}
+
+.nav-btn.clear:hover {
+  background: #c82333;
+}
+
+.nav-btn.submit {
+  background: var(--success-color);
+  color: white;
+  grid-column: 1 / -1;
+}
+
+.nav-btn.submit:hover {
+  background: var(--success-hover);
+}
+
+.result-section {
+  animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.score-card {
+  background: linear-gradient(135deg, var(--primary-color), var(--success-color));
+  color: white;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  margin-bottom: 30px;
+  user-select: none;
+}
+
+.score-card h2 {
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+
+.score-card p {
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  background: var(--bg-secondary);
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  border: 2px solid var(--border-color);
+  user-select: none;
+}
+
+.stat-card h3 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.stat-card.correct h3 { color: var(--success-color); }
+.stat-card.wrong h3 { color: var(--danger-color); }
+.stat-card.unattempted h3 { color: var(--secondary-color); }
+
+.question-review {
+  border: 2px solid var(--border-color);
+  border-radius: 15px;
+  padding: 25px;
+  margin-bottom: 20px;
+  background: var(--bg-secondary);
+}
+
+.question-review h4 {
+  margin-bottom: 15px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.review-option {
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  border: 2px solid var(--border-color);
+  background: var(--bg-primary);
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.review-option .option-image {
+  max-width: 150px;
+  max-height: 100px;
+}
+
+.review-option.correct {
+  background: #d4edda;
+  border-color: var(--success-color);
+  color: #155724;
+}
+
+.review-option.wrong {
+  background: #f8d7da;
+  border-color: var(--danger-color);
+  color: #721c24;
+}
+
+.review-option.user-selected {
+  border-width: 3px;
+  font-weight: 600;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.action-btn {
+  padding: 14px 30px;
+  border-radius: 10px;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s;
+  min-width: 150px;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.action-btn:active {
+  transform: scale(0.95);
+}
+
+.action-btn.restart {
+  background: var(--danger-color);
+  color: white;
+}
+
+.action-btn.restart:hover {
+  background: #c82333;
+}
+
+.action-btn.download {
+  background: var(--primary-color);
+  color: white;
+}
+
+.action-btn.download:hover {
+  background: var(--primary-hover);
+}
+
+.action-btn.print {
+  background: var(--secondary-color);
+  color: white;
+}
+
+.action-btn.print:hover {
+  background: #5a6268;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.palette-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.palette-content::-webkit-scrollbar-track {
+  background: var(--bg-tertiary);
+}
+
+.palette-content::-webkit-scrollbar-thumb {
+  background: var(--primary-color);
+  border-radius: 4px;
+}
+
+.palette-content::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-hover);
+}
+
+@media (max-width: 768px) {
+  :root {
+    --nav-height: 140px;
+  }
+
+  .container {
+    padding: 10px;
+  }
+
+  .header {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px;
+  }
+
+  .header h1 {
+    font-size: 22px;
+  }
+
+  .quiz-container {
+    padding: 20px 15px;
+  }
+
+  .question-palette {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .palette-grid {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+  }
+
+  .palette-btn {
+    font-size: 13px;
+    min-width: 36px;
+    min-height: 36px;
+  }
+
+  .palette-fab {
+    bottom: calc(var(--nav-height) + 10px);
+    right: 15px;
+    width: 56px;
+    height: 56px;
+    font-size: 22px;
+  }
+
+  .navigation {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 12px 15px;
+  }
+
+  .nav-btn {
+    min-height: 44px;
+    font-size: 15px;
+  }
+
+  .nav-btn.clear {
+    order: 3;
+  }
+
+  .nav-btn.submit {
+    grid-column: auto;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .legend-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .question {
+    font-size: 16px;
+  }
+
+  .option-label {
+    padding: 14px 16px;
+    font-size: 15px;
+  }
+
+  .option-image {
+    max-height: 150px;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+
+  .action-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .palette-grid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+
+  .palette-btn {
+    font-size: 12px;
+    min-width: 32px;
+    min-height: 32px;
+  }
+
+  .header h1 {
+    font-size: 20px;
+  }
+
+  .timer {
+    font-size: 16px;
+    padding: 8px 16px;
+  }
+
+  .option-image {
+    max-height: 120px;
+  }
+}
+
+@media (max-width: 360px) {
+  .palette-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media print {
+  .header-controls, .navigation, .palette-fab, .palette-overlay, .question-palette, .action-buttons, .bookmark-btn {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+    padding-bottom: 0;
+  }
+
+  .container {
+    padding-bottom: 20px;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .palette-fab {
+    bottom: calc(var(--nav-height) + 5px);
+    right: 10px;
+    width: 48px;
+    height: 48px;
+    font-size: 20px;
+  }
+
+  .palette-fab .badge {
+    width: 20px;
+    height: 20px;
+    font-size: 11px;
+  }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>General Quiz - </h1>
+    <div class="header-controls">
+      <div class="timer" id="timer">00:00</div>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle Theme">🌙</button>
+      <button class="fullscreen-btn" id="fullscreenBtn" aria-label="Toggle fullscreen" title="Fullscreen">⛶</button>
+    </div>
+  </div>
+
+  <div class="quiz-container" id="quizContainer">
+    <div class="quiz-header">
+      <div class="marking-info" id="markingInfo">Marking: +1, -0</div>
+    </div>
+
+    <div class="progress-section">
+      <div class="progress-stats">
+        <span>Progress: <strong id="progressText">1/2</strong></span>
+        <span>Attempted: <strong id="attemptedText">0</strong></span>
+      </div>
+      <div class="progress-bar-container">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+    </div>
+
+    <div class="question-section" id="questionSection">
+      <div class="question-header">
+        <div class="question-number" id="questionNumber">Question 1 of 2</div>
+        <button class="bookmark-btn" id="bookmarkBtn" aria-label="Bookmark question">
+          <span>🔖</span> <span>Bookmark</span>
+        </button>
+      </div>
+      
+      <div class="question" id="questionText"></div>
+      
+      <div class="options" id="optionsContainer"></div>
+    </div>
+
+    <div class="result-section hidden" id="resultSection"></div>
+  </div>
+</div>
+
+<!-- FIXED NAVIGATION BAR -->
+<div class="navigation" id="navigation">
+  <button class="nav-btn prev" id="prevBtn" aria-label="Previous question">
+    <span>←</span> Previous
+  </button>
+  <button class="nav-btn clear" id="clearBtn" aria-label="Clear answer">
+    Clear
+  </button>
+  <button class="nav-btn next" id="nextBtn" aria-label="Next question">
+    Next <span>→</span>
+  </button>
+  <button class="nav-btn submit hidden" id="submitBtn" aria-label="Submit quiz">
+    Submit Quiz
+  </button>
+</div>
+
+<button class="palette-fab" id="paletteFab" aria-label="Toggle question palette" title="Question Palette (P)">
+  📋
+  <span class="badge" id="answeredBadge">0</span>
+</button>
+
+<div class="palette-overlay" id="paletteOverlay"></div>
+
+<div class="question-palette" id="questionPalette">
+  <div class="palette-header">
+    <h3>Question Palette</h3>
+    <button class="palette-close" id="paletteClose" aria-label="Close palette">×</button>
+  </div>
+
+  <div class="palette-stats">
+    <div class="palette-stat answered">
+      <div class="number" id="paletteAnswered">0</div>
+      <div>Answered</div>
+    </div>
+    <div class="palette-stat unanswered">
+      <div class="number" id="paletteUnanswered">2</div>
+      <div>Not Answered</div>
+    </div>
+    <div class="palette-stat bookmarked">
+      <div class="number" id="paletteBookmarked">0</div>
+      <div>Bookmarked</div>
+    </div>
+  </div>
+
+  <div class="palette-search">
+    <input type="number" id="paletteSearch" placeholder="Jump to question number..." aria-label="Search questions" inputmode="numeric" pattern="[0-9]*">
+  </div>
+
+  <div class="palette-content">
+    <div class="palette-grid" id="paletteGrid"></div>
+  </div>
+
+  <div class="palette-legend">
+    <div class="legend-grid">
+      <div class="legend-item">
+        <div class="legend-color" style="background: var(--success-color);"></div>
+        <span>Answered</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color" style="background: var(--bg-secondary); border: 2px solid var(--border-color);"></div>
+        <span>Not Answered</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color" style="background: var(--primary-color);"></div>
+        <span>Current Question</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color" style="background: var(--warning-color);"></div>
+        <span>🔖 Bookmarked</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const questions = [
+  {
+    "sr_no": 1,
+    "question": "<p> <b>Which of the following is the largest river of South India, also called 'Dakshin Ganga'?<br/> </b>निम्नलिखित में से कौन सी दक्षिण भारत की सबसे बड़ी नदी है<b>, </b>जिसे <b>'</b>दक्षिण गंगा<b>' </b>भी कहा जाता है<b>?</b></p>",
+    "option1": "<p> Krishna / कृष्णा</p>",
+    "option2": "<p> Mahanadi / महानदी</p>",
+    "option3": "<p> Godavari / गोदावरी</p>",
+    "option4": "<p> Kaveri / कावेरी</p>",
+    "answer": "3",
+    "negative_marking": "0",
+    "positive_marking": "1",
+    "solution_text": "<p> The Godavari River, with a length of 1465 km, is the longest river of South India. Its large size and significance have earned it the title of 'Dakshin Ganga' (Ganga of the South). It originates from the Trimbakeshwar Plateau in Nashik, Maharashtra.<br/> गोदावरी नदी, जिसकी लंबाई 1465 किलोमीटर है, दक्षिण भारत की सबसे लंबी नदी है। अपने विशाल आकार और महत्व के कारण इसे 'दक्षिण गंगा' (दक्षिण की गंगा) की उपाधि दी गई है। यह महाराष्ट्र के नासिक में त्र्यंबकेश्वर पठार से निकलती है।</p>"
+  },
+  {
+    "sr_no": 2,
+    "question": "<p> <b>The Narmada and Tapti rivers flow into which water body?<br/> </b>नर्मदा और ताप्ती नदियाँ किस जल निकाय में गिरती हैं<b>?</b></p>",
+    "option1": "<p> Bay of Bengal / बंगाल की खाड़ी</p>",
+    "option2": "<p> Arabian Sea / अरब सागर</p>",
+    "option3": "<p> Indian Ocean / हिंद महासागर</p>",
+    "option4": "<p> Gulf of Mannar / मन्नार की खाड़ी</p>",
+    "answer": "2",
+    "negative_marking": "0",
+    "positive_marking": "1",
+    "solution_text": "<p> Narmada and Tapti are West flowing rivers of the Peninsula. They drain into the Arabian Sea, specifically into the Gulf of Khambhat. West flowing rivers generally form Estuaries.<br/> नर्मदा और ताप्ती प्रायद्वीप की पश्चिम की ओर बहने वाली नदियाँ हैं। ये अरब सागर में, विशेष रूप से खंभात की खाड़ी में प्रवाहित होती हैं। पश्चिम की ओर बहने वाली नदियाँ सामान्यतः मुहाने बनाती हैं।</p>"
+  },
+  {
+    "sr_no": 3,
+    "question": "<p> <b>Which peninsular river crosses the Tropic of Cancer two times?<br/> </b>कौन सी प्रायद्वीपीय नदी कर्क रेखा को दो बार काटती है<b>?</b></p>",
+    "option1": "<p> Narmada / नर्मदा</p>",
+    "option2": "<p> Mahanadi / महानदी</p>",
+    "option3": "<p> Mahi / माही</p>",
+    "option4": "<p> Tapti / ताप्ती</p>",
+    "answer": "3",
+    "negative_marking": "0",
+    "positive_marking": "1",
+    "solution_text": "<p> The Mahi River, which originates in the Vindhya mountains, is the peninsular river that crosses the Tropic of Cancer two times. It flows through Madhya Pradesh, Rajasthan, and Gujarat before emptying into the Gulf of Khambhat.<br/> विंध्य पर्वत से निकलने वाली माही नदी एक प्रायद्वीपीय नदी है जो कर्क रेखा को दो बार पार करती है। यह मध्य प्रदेश, राजस्थान और गुजरात से होकर बहती हुई खंभात की खाड़ी में गिरती है।</p>"
+  },
+  {
+    "sr_no": 4,
+    "question": "<p> <b>Which river of South India is a perennial river, meaning it flows throughout the year?<br/> </b>दक्षिण भारत की कौन सी नदी बारहमासी नदी है<b>, </b>जिसका अर्थ है कि वह पूरे वर्ष बहती है<b>?</b></p>",
+    "option1": "<p> Kaveri / कावेरी</p>",
+    "option2": "<p> Krishna / कृष्णा</p>",
+    "option3": "<p> Godavari / गोदावरी</p>",
+    "option4": "<p> Mahanadi / महानदी</p>",
+    "answer": "1",
+    "negative_marking": "0",
+    "positive_marking": "1",
+    "solution_text": "<p> The Kaveri River is the only river of South India that flows throughout the year; hence it is known as a perennial river. This is due to its catchment area receiving rainfall during both the Southwest and Northeast monsoon seasons.<br/> कावेरी नदी दक्षिण भारत की एकमात्र ऐसी नदी है जो साल भर बहती है; इसलिए इसे बारहमासी नदी कहा जाता है। ऐसा इसलिए है क्योंकि इसके जलग्रहण क्षेत्र में दक्षिण-पश्चिम और उत्तर-पूर्वी दोनों मानसून ऋतुओं में वर्षा होती है।</p>"
+  },
+  {
+    "sr_no": 5,
+    "question": "<p> <b>The city of Surat is located on the bank of which river?<br/> </b>सूरत शहर किस नदी के तट पर स्थित है<b>?</b></p>",
+    "option1": "<p> Narmada / नर्मदा</p>",
+    "option2": "<p> Tapti / ताप्ती</p>",
+    "option3": "<p> Sabarmati / साबरमती</p>",
+    "option4": "<p> Mandovi / मांडवी</p>",
+    "answer": "2",
+    "negative_marking": "0",
+    "positive_marking": "1",
+    "solution_text": "<p> The city of Surat is located on the bank of the Tapti river. Tapti flows through a rift valley in Central India, originating from the Betul Plateau in Madhya Pradesh.<br/> सूरत शहर ताप्ती नदी के तट पर स्थित है। ताप्ती नदी मध्य प्रदेश के बैतूल पठार से निकलकर मध्य भारत में एक भ्रंश घाटी से होकर बहती है।</p>"
+  },
+  {
+    "sr_no": 6,
+    "question": "<p> <b>Which river is known as the 'Sorrow of Bengal' because of the devastating floods it causes?<br/> </b>कौन सी नदी अपने कारण आने वाली विनाशकारी बाढ़ के कारण <b>'</b>बंगाल का शोक<b>' </b>के रूप में जानी जाती है<b>?</b></p>",
+    "option1": "<p> Mahanadi / महानदी</p>",
+    "option2": "<p> Damodar / दामोदर</p>",
+    "option3": "<p> Subarnarekha / सुवर्णरेखा</p>",
+    "option4": "<p> Brahmani / ब्राह्मणी</p>",
+    "answer": "2",
+    "negative_marking": "0",
+    "positive_marking": "1",
+    "solution_text": "<p> The Damodar River is known as the 'Sorrow of Bengal'. It originates in the Chota Nagpur Plateau and flows in a rift valley, historically causing massive floods in the plains of West Bengal.<br/> दामोदर नदी को 'बंगाल का शोक' कहा जाता है। यह छोटा नागपुर पठार से निकलती है और एक भ्रंश घाटी में बहती है, जिससे ऐतिहासिक रूप से पश्चिम बंगाल के मैदानी इलाकों में भारी बाढ़ आती रही है।</p>"
+  },
+  {
+    "sr_no": 7,
+    "question": "<p> <b>The Hirakud Dam is built on which major East flowing peninsular river?<br/> </b>हीराकुंड बाँध किस प्रमुख पूर्व की ओर बहने वाली प्रायद्वीपीय नदी पर बनाया गया है<b>?</b></p>",
+    "option1": "<p> Mahanadi / महानदी</p>",
+    "option2": "<p> Godavari / गोदावरी</p>",
+    "option3": "<p> Krishna / कृष्णा</p>",
+    "option4": "<p> Kaveri / कावेरी</p>",
+    "answer": "1",
+    "negative_marking": "0",
+    "positive_marking": "1",
+    "solution_text": "<p> The Hirakud Dam is built on the Mahanadi River. Mahanadi is a major East flowing river that originates from the Sihawa Hills in Chhattisgarh and flows mainly through Chhattisgarh and Odisha.<br/> हीराकुंड बाँध महानदी नदी पर बना है। महानदी पूर्व की ओर बहने वाली एक प्रमुख नदी है जो छत्तीसगढ़ के सिहावा पहाड़ियों से निकलती है और मुख्यतः छत्तीसगढ़ और ओडिशा से होकर बहती है।</p>"
+  },
+  {
+    "sr_no": 8,
+    "question": "<p> <b>The river that flows through a rift valley between the Vindhya and Satpura ranges is:<br/> </b>वह नदी जो विंध्य और सतपुड़ा श्रेणियों के बीच एक भ्रंश घाटी से होकर बहती है<b>, </b>वह है<b>:</b></p>",
+    "option1": "<p> Tapti / ताप्ती</p>",
+    "option2": "<p> Krishna / कृष्णा</p>",
+    "option3": "<p> Godavari / गोदावरी</p>",
+    "option4": "<p> Narmada / नर्मदा</p>",
+    "answer": "4",
+    "negative_marking": "0",
+    "positive_marking": "1",
+    "solution_text": "<p> The Narmada River flows in a rift valley between the Vindhya and Satpura ranges. It is the longest Western River flowing into the Arabian Sea.<br/> नर्मदा नदी विंध्य और सतपुड़ा पर्वतमालाओं के बीच एक भ्रंश घाटी में बहती है। यह अरब सागर में गिरने वाली सबसे लंबी पश्चिमी नदी है।</p>"
+  },
+  {
+    "sr_no": 9,
+    "question": "<p> <b>Which of the following is the southernmost river of India ?<br/> </b>निम्नलिखित में से कौन सी भारत की सबसे दक्षिणी नदी है<b>?</b></p>",
+    "option1": "<p> Kaveri / कावेरी</p>",
+    "option2": "<p> Pennar / पेन्नार</p>",
+    "option3": "<p> Vaigai / वैगई</p>",
+    "option4": "<p> Periyar / पेरियार</p>",
+    "answer": "3",
+    "negative_marking": "0",
+    "positive_marking": "1",
+    "solution_text": "<p> The Vaigai is marked as the \"Southern-most River of India\". It flows in the Tamil Nadu region.<br/> वैगई को \"भारत की सबसे दक्षिणी नदी\" के रूप में चिह्नित किया गया है। यह तमिलनाडु क्षेत्र में बहती है।</p>"
+  },
+  {
+    "sr_no": 10,
+    "question": "<p> <b>Gandhinagar and Ahmedabad are located on the bank of which river?<br/> </b>गांधीनगर और अहमदाबाद किस नदी के किनारे स्थित हैं<b>?</b></p>",
+    "option1": "<p> Mahi / माही</p>",
+    "option2": "<p> Sabarmati / साबरमती</p>",
+    "option3": "<p> Luni / लूनी</p>",
+    "option4": "<p> Narmada / नर्मदा</p>",
+    "answer": "2",
+    "negative_marking": "0",
+    "positive_marking": "1",
+    "solution_text": "<p> The cities of Gandhinagar and Ahmedabad are located on the bank of the Sabarmati River. The Sabarmati River originates in the Aravalli mountains of Rajasthan and flows through Rajasthan and Gujarat.<br/> गांधीनगर और अहमदाबाद शहर साबरमती नदी के तट पर स्थित हैं। साबरमती नदी राजस्थान के अरावली पर्वतों से निकलती है और राजस्थान और गुजरात से होकर बहती है।</p>"
+  },
+  {
+    "sr_no": 11,
+    "question": "<p> <b>Consider the following statements about Peninsular Rivers:<br/> </b>प्रायद्वीपीय नदियों के बारे में निम्नलिखित कथनों पर विचार करें<b>:<br/> 1. East flowing rivers generally form deltas at their mouth. / </b>पूर्व की ओर बहने वाली नदियाँ आम तौर पर अपने मुहाने पर डेल्टा बनाती हैं।<b><br/> 2. The West flowing rivers are generally shorter and flow in rift valleys. / </b>पश्चिम की ओर बहने वाली नदियाँ आम तौर पर छोटी होती हैं और भ्रंश घाटियों में बहती हैं।<b><br/> Which of the statements given above is/are correct?<br/> </b>ऊपर दिए गए कथनों में से कौन सा<b>/</b>से सही है<b>/</b>हैं<b>?</b></p>",
+    "option1": "<p> 1 only / केवल 1</p>",
+    "option2": "<p> 2 only / केवल 2</p>",
+    "option3": "<p> Both 1 and 2 / 1 और 2 दोनों</p>",
+    "option4": "<p> Neither 1 nor 2 / न तो 1 और न ही 2</p>",
+    "answer": "3",
+    "negative_marking": "0",
+    "positive_marking": "1",
+    "solution_text": "<p> East flowing rivers (like Mahanadi, Godavari, Krishna, Kaveri) flow into the Bay of Bengal, where they generally form Deltas. West flowing rivers (like Narmada and Tapti) are shorter and flow in rift valleys. They form Estuaries instead of deltas.<br/> पूर्व की ओर बहने वाली नदियाँ (जैसे महानदी, गोदावरी, कृष्णा, कावेरी) बंगाल की खाड़ी में गिरती हैं, जहाँ वे आमतौर पर डेल्टा बनाती हैं। पश्चिम की ओर बहने वाली नदियाँ (जैसे नर्मदा और ताप्ती) छोटी होती हैं और भ्रंश घाटियों में बहती हैं। वे डेल्टा के बजाय मुहाना बनाती हैं।</p>"
+  },
+  {
+    "sr_no": 12,
+    "question": "<p> <b>Which of the following is NOT a tributary of the Godavari River?<br/> </b>निम्नलिखित में से कौन सी गोदावरी नदी की सहायक नदी नहीं है<b>?</b></p>",
+    "option1": "<p> Pranhita / प्राणहिता</p>",
+    "option2": "<p> Indravati / इंद्रावती</p>",
+    "option3": "<p> Tungabhadra / तुंगभद्रा</p>",
+    "option4": "<p> Manjira / मंजीरा</p>",
+    "answer": "3",
+    "negative_marking": "0",
+    "positive_marking": "1",
+    "solution_text": "<p> Tungabhadra is a tributary of the Krishna River. Pranhita, Indravati, and Manjira are all listed as tributaries of the Godavari River. The Godavari River has the largest catchment area in Maharashtra.<br/> तुंगभद्रा कृष्णा नदी की एक सहायक नदी है। प्राणहिता, इंद्रावती और मंजीरा, सभी गोदावरी नदी की सहायक नदियों के रूप में सूचीबद्ध हैं। गोदावरी नदी का जलग्रहण क्षेत्र महाराष्ट्र में सबसे बड़ा है।</p>"
+  },
+  {
+    "sr_no": 13,
+    "question": "<p> <b>Assertion (A): The major number of flowing peninsular rivers flow in the East direction.<br/> Reason (R): The tilt of the Deccan Plateau is towards the East.<br/> </b>अभिकथन <b>(A): </b>प्रायद्वीपीय नदियों की अधिकांश धाराएं पूर्व दिशा में बहती हैं।<b><br/> </b>कारण <b>(R): </b>दक्कन के पठार का झुकाव पूर्व की ओर है।</p>",
+    "option1": "<p> Both A and R are true and R is the correct explanation of A. / A और R दोनों सत्य हैं और R, A का सही स्पष्टीकरण है।</p>",
+    "option2": "<p> Both A and R are true but R is not the correct explanation of A. / A और R दोनों सत्य हैं लेकिन R, A का सही स्पष्टीकरण नहीं है।</p>",
+    "option3": "<p> A is true but R is false. / A सत्य है लेकिन R असत्य है।</p>",
+    "option4": "<p> A is false but R is true. / A असत्य है लेकिन R सत्य है।</p>",
+    "answer": "1",
+    "negative_marking": "0",
+    "positive_marking": "1",
+    "solution_text": "<p> The major peninsular rivers like Godavari, Krishna, and Mahanadi, flow towards the East and drain into the Bay of Bengal. This flow is attributed to the tilt of the Deccan Plateau being towards the East (West to East), which determines the general gradient of the land.<br/> गोदावरी, कृष्णा और महानदी जैसी प्रमुख प्रायद्वीपीय नदियाँ पूर्व की ओर बहती हैं और बंगाल की खाड़ी में गिरती हैं। इस प्रवाह का श्रेय दक्कन पठार के पूर्व (पश्चिम से पूर्व) की ओर झुकाव को दिया जाता है, जो भूमि के सामान्य ढाल को निर्धारित करता है।</p>"
+  },
+  {
+    "sr_no": 14,
+    "question": "<p> <b>Consider the following pairs of rivers and its significance:<br/> </b>नदियों के इन जोड़ों और उनके महत्व पर विचार करें<b>:<br/> 1. Periyar: Lifeline of Kerala / </b>पेरियारः केरल की जीवन रेखा<b><br/> 2. Mandovi: Lifeline of Goa / </b>मांडवीः गोवा की जीवन रेखा<b><br/> 3. Mahanadi: Sorrow of Odisha / </b>महानदीः ओडिशा का शोक<b><br/> Which of the pairs given above is/are correctly matched?<br/> </b>ऊपर दिए गए जोड़ों में से कौन सा<b>/</b>से सही सुमेलित है<b>/</b>हैं<b>?</b></p>",
+    "option1": "<p> 1 only / केवल 1</p>",
+    "option2": "<p> 2 and 3 only / केवल 2 और 3</p>",
+    "option3": "<p> 1, 2 and 3 / 1, 2 और 3</p>",
+    "option4": "<p> None of the above / उपरोक्त में से कोई नहीं</p>",
+    "answer": "3",
+    "negative_marking": "0",
+    "positive_marking": "1",
+    "solution_text": "<p> All three pairs are correctly matched as per the provided information. Periyar is known as the lifeline of Kerala. Mandovi is known as the lifeline of Goa. Mahanadi is known as the Sorrow of Odisha.<br/> दी गई जानकारी के अनुसार तीनों जोड़े सही सुमेलित हैं। पेरियार को केरल की जीवन रेखा कहा जाता है। मांडवी को गोवा की जीवन रेखा कहा जाता है। महानदी को ओडिशा का शोक कहा जाता है।</p>"
+  },
+  {
+    "sr_no": 15,
+    "question": "<p> <b>The Rushikulya river is significant for which reason?<br/> </b>ऋषिकुल्या नदी किस कारण से महत्वपूर्ण है<b>?</b></p>",
+    "option1": "<p> It is the longest river in Odisha. / यह ओडिशा की सबसे लंबी नदी है।</p>",
+    "option2": "<p> Its delta is a nesting site for Olive Ridley Turtles in India. / इसका डेल्टा भारत में ओलिव रिडले कछुओं के लिए एक घोंसला बनाने का स्थल है।</p>",
+    "option3": "<p> It is the northernmost river flowing into the Bay of Bengal. / यह बंगाल की खाड़ी में बहने वाली सबसे उत्तरी नदी है।</p>",
+    "option4": "<p> It originates from the Chota Nagpur Plateau. / यह छोटा नागपुर पठार से निकलती है।</p>",
+    "answer": "2",
+    "negative_marking": "0",
+    "positive_marking": "1",
+    "solution_text": "<p> The Rushikulya river mouth in Odisha has Arribada beaches, which are a nesting site for Olive Ridley Turtles in India. The Gahirmatha Marine Sanctuary, another important nesting site, is near the delta formed by the Brahmani and Baitarani rivers.<br/> ओडिशा में श्रषिकुल्या नदी के मुहाने पर अरिबाड़ा समुद्र तट हैं, जो भारत में ओलिव रिडले कछुओं का घोंसला बनाने का स्थान है। गहिरमाथा समुद्री अभयारण्य, एक अन्य महत्वपूर्ण घोंसला बनाने का स्थान, ब्राह्मणी और बैतरणी नदियों द्वारा निर्मित डेल्टा के पास स्थित है।</p>"
+  },
+  {
+    "sr_no": 16,
+    "question": "<p> <b>Which of the following is the correct decreasing order of the length of the peninsular rivers?<br/> </b>निम्नलिखित में से प्रायद्वीपीय नदियों की लंबाई का सही घटता क्रम कौन सा है<b>?</b></p>",
+    "option1": "<p> Krishna &gt; Godavari &gt; Mahanadi &gt; Kaveri / कृष्णा &gt; गोदावरी &gt; महानदी &gt; कावेरी</p>",
+    "option2": "<p> Godavari &gt; Krishna &gt; Mahanadi &gt; Kaveri / गोदावरी &gt; कृष्णा &gt; महानदी &gt; कावेरी</p>",
+    "option3": "<p> Godavari &gt; Krishna &gt; Kaveri &gt; Mahanadi / गोदावरी &gt; कृष्णा &gt; कावेरी &gt; महानदी</p>",
+    "option4": "<p> Krishna &gt; Mahanadi &gt; Godavari &gt; Kaveri / कृष्णा &gt; महानदी &gt; गोदावरी &gt; कावेरी</p>",
+    "answer": "2",
+    "negative_marking": "0",
+    "positive_marking": "1",
+    "solution_text": "<p> The lengths of the rivers are: Godavari (1465 km), Krishna (1400 km), Mahanadi (900 km), and Kaveri (800 km). Therefore, the correct decreasing order is Godavari &gt; Krishna &gt; Mahanadi &gt; Kaveri.<br/> नदियों की लंबाई इस प्रकार है: गोदावरी (1465 किमी), कृष्णा (1400 किमी), महानदी (900 किमी), और कावेरी (800 किमी)। इसलिए, सही घटता क्रम गोदावरी &gt; कृष्णा &gt; महानदी &gt; कावेरी है।</p>"
+  },
+  {
+    "sr_no": 17,
+    "question": "<p> <b>The tributaries of the Kaveri River include:<br/> </b>कावेरी नदी की सहायक नदियों में शामिल हैं<b>:<br/> 1. Hemvati / </b>हेमवती<b><br/> 2. Kabini / </b>काबिनी<b><br/> 3. Tungabhadra / </b>तुंगभद्रा<b><br/> 4. Bhavani / </b>भवानी<b><br/> Select the correct code: / </b>सही कूट का चयन करें<b>:</b></p>",
+    "option1": "<p> 1, 2, and 3 only / केवल 1, 2, और 3</p>",
+    "option2": "<p> 1, 3, and 4 only / केवल 1, 3, और 4</p>",
+    "option3": "<p> 1, 2, and 4 only / केवल 1, 2, और 4</p>",
+    "option4": "<p> 2, 3, and 4 only / केवल 2, 3, और 4</p>",
+    "answer": "3",
+    "negative_marking": "0",
+    "positive_marking": "1",
+    "solution_text": "<p> The tributaries of the Kaveri River are listed as Hemvati, Kabini, Bhavani, and Shimsha. Tungabhadra is a tributary of the Krishna River.<br/> कावेरी नदी की सहायक नदियाँ हेमवती, काबिनी, भवानी और शिम्शा हैं। तुंगभद्रा कृष्णा नदी की एक सहायक नदी है।</p>"
+  },
+  {
+    "sr_no": 18,
+    "question": "<p> <b>Consider the following river/tributary pairs:<br/> </b>निम्नलिखित नदी<b>/</b>सहायक नदी के जोड़ों पर विचार करें<b>:<br/> 1. Narmada: Banjar / </b>नर्मदाः बंजर<b><br/> 2. Tapti: Purna / </b>ताप्तीः पूर्णा<b><br/> 3. Krishna: Bhima / </b>कृष्णाः भीमा<b><br/> Which of the pairs given above is/are correctly matched?<br/> </b>ऊपर दिए गए जोड़ों में से कौन सा<b>/</b>से सही सुमेलित है<b>/</b>हैं<b>?</b></p>",
+    "option1": "<p> 1 and 2 only / केवल 1 और 2</p>",
+    "option2": "<p> 3 only / केवल 3</p>",
+    "option3": "<p> 1, 2, and 3 / 1, 2, और 3</p>",
+    "option4": "<p> 1 and 3 only / केवल 1 और 3</p>",
+    "answer": "3",
+    "negative_marking": "0",
+    "positive_marking": "1",
+    "solution_text": "<p> All the pairs are correctly matched as per the provided list of tributaries: Narmada's tributaries include Banjar. Tapti's tributaries include Purna. Krishna's tributaries include Bhima.<br/> सहायक नदियों की दी गई सूची के अनुसार सभी जोड़े सही ढंग से सुमेलित हैं: नर्मदा की सहायक नदियों में बंजर शामिल है। ताप्ती की सहायक नदियों में पूर्णा शामिल है। कृष्णा की सहायक नदियों में भीमा शामिल है।</p>"
+  },
+  {
+    "sr_no": 19,
+    "question": "<p> <b>Which city is located on the confluence of the South Koel and Sankha rivers, which together form the Brahmani River?<br/> </b>दक्षिण कोयल और शंख नदियों के संगम पर कौन सा शहर स्थित है<b>, </b>जो मिलकर ब्राह्मणी नदी बनाती हैं<b>?</b></p>",
+    "option1": "<p> Panaji / पणजी</p>",
+    "option2": "<p> Rourkela / राउरकेला</p>",
+    "option3": "<p> Jabalpur / जबलपुर</p>",
+    "option4": "<p> Ranchi / राँची</p>",
+    "answer": "2",
+    "negative_marking": "0",
+    "positive_marking": "1",
+    "solution_text": "<p> 5. The South Koel River and the Shankha River meet near the city of Rourkela in the state of Odisha.<br/> 6. The confluence of these two rivers forms the Brahmani River, which flows eastward to join the Baitarani River and drain into the Bay of Bengal.<br/> Therefore, Rourkela is the city located at the confluence of the South Koel and Shankha rivers.<br/> 7. दक्षिण कोयल नदी और शंख नदी का संगम ओडिशा राज्य के राउरकेला शहर के पास होता है।<br/> 8. इन दोनों नदियों के संगम से ब्राह्मणी नदी का निर्माण होता है, जो पूर्व दिशा में बहते हुए बैतरणी नदी के साथ मिलकर बंगाल की खाड़ी में गिरती है।<br/> इसलिए, राउरकेला वह शहर है जो दक्षिण कोयल और शंख नदियों के संगम पर स्थित है।</p>"
+  },
+  {
+    "sr_no": 20,
+    "question": "<p> <b>Assertion (A): The Krishna River is called the 'Ganga of South'.<br/> Reason (R): The flow of the Kaveri River is like Ganga, and its tributaries resemble Ganga.<br/> </b>अभिकथन <b>(A): </b>कृष्णा नदी को <b>'</b>दक्षिण की गंगा<b>' </b>कहा जाता है।<b><br/> </b>कारण <b>(R): </b>कावेरी नदी का बहाव गंगा के समान है<b>, </b>और इसकी सहायक नदियाँ गंगा से मिलती जुलती हैं।</p>",
+    "option1": "<p> Both A and R are true and R is the correct explanation of A. / A और R दोनों सत्य हैं और R, A का सही स्पष्टीकरण है।</p>",
+    "option2": "<p> Both A and R are true but R is not the correct explanation of A. / A और R दोनों सत्य हैं लेकिन R, A का सही स्पष्टीकरण नहीं है।</p>",
+    "option3": "<p> A is true but R is false. / A सत्य है लेकिन R असत्य है।</p>",
+    "option4": "<p> A is false but R is true. / A असत्य है लेकिन R सत्य है।</p>",
+    "answer": "4",
+    "negative_marking": "0",
+    "positive_marking": "1",
+    "solution_text": "<p> Assertion (A): \"The Krishna River is called the 'Ganga of South'\" — This is false.<br/> Reason (R): \"The flow of the Kaveri River is like Ganga, and its tributaries resemble Ganga\" — This is true and explains why Kaveri is called the \"Ganga of the South.”<br/> अभिकथन (A): \"कृष्णा नदी को 'दक्षिण की गंगा' कहा जाता है\" - यह असत्य है।<br/> कारण (R): \"कावेरी नदी का प्रवाह गंगा के समान है, और इसकी सहायक नदियाँ गंगा से मिलती-जुलती हैं\" - यह सत्य है और यही कारण है कि कावेरी को \"दक्षिण की गंगा\" कहा जाता है।</p>"
+  },
+  {
+    "sr_no": 21,
+    "question": "<p> <b>Which of the following is an Endorheic River that flows into inland basins and ends in the Rann of Katchh without reaching the sea?<br/> </b>निम्नलिखित में से कौन सी एक अंतःस्थलीय नदी है जो अंतर्देशीय घाटियों में बहती है और समुद्र तक पहुँचे बिना कच्छ के रण में समाप्त हो जाती है<b>?</b></p>",
+    "option1": "<p> Sabarmati / साबरमती</p>",
+    "option2": "<p> Mahi / माही</p>",
+    "option3": "<p> Luni / लूनी</p>",
+    "option4": "<p> Tapti / ताप्ती</p>",
+    "answer": "3",
+    "negative_marking": "0",
+    "positive_marking": "1",
+    "solution_text": "<p> The Luni River is an Endorheic River, meaning its water never reaches the sea. It ends in the Rann of Katchh. It is the only large river in the Indian Desert, and it is also known as the Lavanavari or Lavanavati river as it contains saline water.<br/> लूनी नदी एक अंतर्देशीय नदी है, जिसका अर्थ है कि इसका पानी कभी समुद्र तक नहीं पहुँचता। यह कच्छ के रण में समाप्त होती है। यह भारतीय रेगिस्तान की एकमात्र बड़ी नदी है, और खारे पानी के कारण इसे लवणवारी या लवणवती नदी भी कहा जाता है।</p>"
+  },
+  {
+    "sr_no": 22,
+    "question": "<p> <b>Consider the following statements about the West flowing rivers Narmada and Tapti:<br/> </b>पश्चिम की ओर बहने वाली नदियाँ नर्मदा और ताप्ती के बारे में निम्नलिखित कथनों पर विचार करें<b>:<br/> 1. Both Narmada and Tapti flow into the Gulf of Khambhat. / </b>नर्मदा और ताप्ती दोनों खंभात की खाड़ी में गिरती हैं।<b><br/> 2. Jabalpur is located on the bank of the Narmada River. / </b>जबलपुर शहर नर्मदा नदी के किनारे स्थित है।<b><br/> 3. Tapti's origin from Multai in Betul district of Madhya Pradesh. / </b>ताप्ती का उद्गम मध्य प्रदेश के बैतूल जिले के मुलताई से हुआ है।<b><br/> How many of the statements given above are correct?<br/> </b>ऊपर दिए गए कथनों में से कितने सही हैं<b>?</b></p>",
+    "option1": "<p> Only one / केवल एक</p>",
+    "option2": "<p> Only two / केवल दो</p>",
+    "option3": "<p> All three / सभी तीन</p>",
+    "option4": "<p> None / कोई नहीं</p>",
+    "answer": "3",
+    "negative_marking": "0",
+    "positive_marking": "1",
+    "solution_text": "<p> All three statements about the Narmada and Tapti rivers are correct —<br/> Both flow into the Gulf of Khambhat,<br/> Jabalpur lies on the Narmada River, and<br/> Tapti originates from Multai in Betul district (Madhya Pradesh).<br/> नर्मदा और ताप्ती नदियों के बारे में तीनों कथन सही हैं -<br/> दोनों खंभात की खाड़ी में गिरती हैं,<br/> जबलपुर नर्मदा नदी के तट पर स्थित है, और<br/> ताप्ती नदी मध्य प्रदेश के बैतूल जिले के मुलताई से निकलती है।</p>"
+  },
+  {
+    "sr_no": 23,
+    "question": "<p> <b>Which one of the following is a peninsular river that is an independent flowing river of Andhra Pradesh and is also known as Pinakini?<br/> </b>निम्नलिखित में से कौन सी एक प्रायद्वीपीय नदी है जो आंध्र प्रदेश की एक स्वतंत्र बहने वाली नदी है और पिनाकिनी के नाम से भी जानी जाती है<b>?</b></p>",
+    "option1": "<p> Godavari / गोदावरी</p>",
+    "option2": "<p> Krishna / कृष्णा</p>",
+    "option3": "<p> Pennar / पेन्नार</p>",
+    "option4": "<p> Vamsadhara / वंशधारा</p>",
+    "answer": "3",
+    "negative_marking": "0",
+    "positive_marking": "1",
+    "solution_text": "<p> The Pennar river is also known as Pinakini. It is an independent flowing river of Andhra Pradesh. It originates from the Nandi Hills in Chikkaballapura, Karnataka.<br/> पेन्नार नदी, जिसे पिनाकिनी के नाम से भी जाना जाता है, आंध्र प्रदेश की एक स्वतंत्र नदी है। इसका उद्गम कर्नाटक के चिक्कबल्लापुर में नंदी पहाड़ियों से होता है।</p>"
+  },
+  {
+    "sr_no": 24,
+    "question": "<p> <b>The longest river among the West flowing rivers of the Peninsular India is:<br/> </b>प्रायद्वीपीय भारत की पश्चिम की ओर बहने वाली नदियों में सबसे लंबी नदी कौन सी है<b>?</b></p>",
+    "option1": "<p> Mahi / माही</p>",
+    "option2": "<p> Tapti / ताप्ती</p>",
+    "option3": "<p> Sabarmati / साबरमती</p>",
+    "option4": "<p> Narmada / नर्मदा</p>",
+    "answer": "4",
+    "negative_marking": "0",
+    "positive_marking": "1",
+    "solution_text": "<p> The Narmada River has a length of 1312 km. It is explicitly stated as the Longest Western River flowing into the Arabian Sea. The Tapti River is 724 km long.<br/> नर्मदा नदी की लंबाई 1312 किलोमीटर है। इसे अरब सागर में गिरने वाली सबसे लंबी पश्चिमी नदी बताया गया है। ताप्ती नदी 724 किलोमीटर लंबी है।</p>"
+  },
+  {
+    "sr_no": 25,
+    "question": "<p> <b>Which East flowing river originates from the Chota Nagpur Plateau and has gold particles seen in its riverbed?<br/> </b>कौन सी पूर्व की ओर बहने वाली नदी छोटा नागपुर पठार से निकलती है और जिसके तल में सोने के कण देखे जाते हैं<b>?</b></p>",
+    "option1": "<p> Damodar / दामोदर</p>",
+    "option2": "<p> Mahanadi / महानदी</p>",
+    "option3": "<p> Subarnarekha / सुवर्णरेखा</p>",
+    "option4": "<p> Brahmani / ब्राह्मणी</p>",
+    "answer": "3",
+    "negative_marking": "0",
+    "positive_marking": "1",
+    "solution_text": "<p> The Subarnarekha River originates from the Chota Nagpur Plateau (Ranchi Plateau). Its name literally translates to 'golden streak' because gold particles are seen in the river.<br/> सुवर्णरेखा नदी छोटा नागपुर पठार (रांची पठार) से निकलती है। इसका नाम शाब्दिक रूप से 'सुनहरी रेखा' है क्योंकि नदी में सोने के कण दिखाई देते हैं।</p>"
+  }
+];
+
+let currentQuestion = 0;
+let answers = {};
+let bookmarks = new Set();
+let timerSeconds = 0;
+let timerInterval = null;
+let isPaletteOpen = false;
+
+// Use a namespaced storage key so different quizzes/pages don't collide
+const STORAGE_KEY = 'quizState_' + (document.title || 'default');
+
+function isImageURL(str) {
+  return str && (str.startsWith('http://') || str.startsWith('https://'));
+}
+
+function createOptionContent(optionText) {
+    const contentDiv = document.createElement('div');
+    contentDiv.className = 'option-content';
+    
+    if (isImageURL(optionText)) {
+        const img = document.createElement('img');
+        img.src = optionText;
+        img.className = 'option-image';
+        img.alt = 'Option image';
+        img.loading = 'lazy';
+        img.onerror = function() {
+            this.style.display = 'none';
+            const errorText = document.createTextNode('Image failed to load');
+            contentDiv.appendChild(errorText);
+        };
+        contentDiv.appendChild(img);
+    } else {
+        contentDiv.innerHTML = optionText;  // FIXED: Use innerHTML
+    }
+    
+    return contentDiv;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initTheme();
+  initQuiz();
+  initEventListeners();
+  loadFromLocalStorage();
+  startTimer();
+  createPalette();
+  preventDoubleTapZoom();
+});
+
+function preventDoubleTapZoom() {
+  let lastTouchEnd = 0;
+  document.addEventListener('touchend', (event) => {
+    const now = Date.now();
+    if (now - lastTouchEnd <= 300) {
+      event.preventDefault();
+    }
+    lastTouchEnd = now;
+  }, { passive: false });
+}
+
+function initTheme() {
+  const savedTheme = localStorage.getItem('quizTheme') || 'light';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  updateThemeIcon();
+}
+
+function updateThemeIcon() {
+  const theme = document.documentElement.getAttribute('data-theme');
+  const themeBtn = document.getElementById('themeToggle');
+  if (themeBtn) {
+    themeBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
+  }
+}
+
+function toggleTheme() {
+  const currentTheme = document.documentElement.getAttribute('data-theme');
+  const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', newTheme);
+  localStorage.setItem('quizTheme', newTheme);
+  updateThemeIcon();
+}
+
+function initQuiz() {
+  loadQuestion(currentQuestion);
+  updateMarkingInfo();
+}
+
+function initEventListeners() {
+  const themeBtn = document.getElementById('themeToggle');
+  const fullscreenBtn = document.getElementById('fullscreenBtn');
+  
+  if (themeBtn) {
+    themeBtn.addEventListener('click', toggleTheme);
+    themeBtn.addEventListener('touchend', (e) => {
+      e.preventDefault();
+      toggleTheme();
+    });
+  }
+  
+  if (fullscreenBtn) {
+    fullscreenBtn.addEventListener('click', toggleFullscreen);
+    fullscreenBtn.addEventListener('touchend', (e) => {
+      e.preventDefault();
+      toggleFullscreen();
+    });
+  }
+  
+  addButtonListener('prevBtn', prevQuestion);
+  addButtonListener('nextBtn', nextQuestion);
+  addButtonListener('clearBtn', clearAnswer);
+  addButtonListener('submitBtn', confirmSubmit);
+  addButtonListener('bookmarkBtn', toggleBookmark);
+  
+  addButtonListener('paletteFab', togglePalette);
+  addButtonListener('paletteClose', closePalette);
+  
+  const overlay = document.getElementById('paletteOverlay');
+  if (overlay) {
+    overlay.addEventListener('click', closePalette);
+    overlay.addEventListener('touchend', (e) => {
+      e.preventDefault();
+      closePalette();
+    });
+  }
+  
+  const searchInput = document.getElementById('paletteSearch');
+  if (searchInput) {
+    searchInput.addEventListener('input', handleSearch);
+    searchInput.addEventListener('change', jumpToQuestion);
+  }
+  
+  document.addEventListener('keydown', handleKeyPress);
+  
+  setInterval(saveToLocalStorage, 5000);
+  
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+      updatePalette();
+    }
+  });
+}
+
+function addButtonListener(id, handler) {
+  const btn = document.getElementById(id);
+  if (btn) {
+    btn.addEventListener('click', handler);
+    btn.addEventListener('touchend', (e) => {
+      e.preventDefault();
+      handler();
+    });
+  }
+}
+
+function jumpToQuestion(e) {
+  const questionNum = parseInt(e.target.value);
+  if (questionNum >= 1 && questionNum <= questions.length) {
+    goToQuestion(questionNum - 1);
+    closePalette();
+    e.target.value = '';
+  }
+}
+
+function togglePalette() {
+  isPaletteOpen = !isPaletteOpen;
+  const palette = document.getElementById('questionPalette');
+  const overlay = document.getElementById('paletteOverlay');
+  const fab = document.getElementById('paletteFab');
+  
+  if (isPaletteOpen) {
+    palette.classList.add('active');
+    overlay.classList.add('active');
+    fab.classList.add('active');
+    fab.innerHTML = '✕<span class="badge" id="answeredBadge">' + Object.keys(answers).length + '</span>';
+    document.body.classList.add('palette-open');
+  } else {
+    closePalette();
+  }
+}
+
+function closePalette() {
+  isPaletteOpen = false;
+  const palette = document.getElementById('questionPalette');
+  const overlay = document.getElementById('paletteOverlay');
+  const fab = document.getElementById('paletteFab');
+  
+  if (palette) palette.classList.remove('active');
+  if (overlay) overlay.classList.remove('active');
+  if (fab) {
+    fab.classList.remove('active');
+    fab.innerHTML = '📋<span class="badge" id="answeredBadge">' + Object.keys(answers).length + '</span>';
+  }
+  document.body.classList.remove('palette-open');
+}
+
+function handleSearch(e) {
+  const searchTerm = e.target.value.toLowerCase();
+  if (!searchTerm) {
+    document.querySelectorAll('.palette-btn').forEach(btn => {
+      btn.style.display = '';
+    });
+    return;
+  }
+  
+  const buttons = document.querySelectorAll('.palette-btn');
+  buttons.forEach((btn, index) => {
+    const questionNum = (index + 1).toString();
+    if (questionNum.includes(searchTerm)) {
+      btn.style.display = '';
+    } else {
+      btn.style.display = 'none';
+    }
+  });
+}
+
+function handleKeyPress(e) {
+  if (document.getElementById('resultSection').classList.contains('hidden')) {
+    if (e.key === 'Escape' && isPaletteOpen) {
+      closePalette();
+    } else if (!isPaletteOpen && e.target.tagName !== 'INPUT') {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevQuestion();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        nextQuestion();
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        nextQuestion();
+      } else if (e.key === 'b' || e.key === 'B') {
+        e.preventDefault();
+        toggleBookmark();
+      } else if (e.key === 'c' || e.key === 'C') {
+        e.preventDefault();
+        clearAnswer();
+      } else if (e.key === 'p' || e.key === 'P') {
+        e.preventDefault();
+        togglePalette();
+      } else if (e.key >= '1' && e.key <= '4') {
+        e.preventDefault();
+        selectOption(parseInt(e.key));
+      }
+    }
+  }
+}
+
+function selectOption(optionNum) {
+  const q = questions[currentQuestion];
+  const radio = document.querySelector(`input[name="q${q.sr_no}"][value="${optionNum}"]`);
+  if (radio) {
+    radio.checked = true;
+    const label = radio.closest('.option-label');
+    if (label) {
+      document.querySelectorAll('.option-label').forEach(l => l.classList.remove('selected'));
+      label.classList.add('selected');
+      saveAnswer();
+    }
+  }
+}
+
+function toggleFullscreen() {
+  try {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(err => {
+        console.log('Fullscreen error:', err);
+      });
+    } else {
+      document.exitFullscreen();
+    }
+  } catch (err) {
+    console.log('Fullscreen not supported');
+  }
+}
+
+function startTimer() {
+  if (timerInterval) {
+    clearInterval(timerInterval);
+  }
+  timerInterval = setInterval(() => {
+    timerSeconds++;
+    updateTimer();
+    if (timerSeconds > 600) {
+      const timer = document.getElementById('timer');
+      if (timer) timer.classList.add('warning');
+    }
+  }, 1000);
+}
+
+function updateTimer() {
+  const minutes = Math.floor(timerSeconds / 60);
+  const seconds = timerSeconds % 60;
+  const timer = document.getElementById('timer');
+  if (timer) {
+    timer.textContent = 
+      `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+  }
+}
+
+function createPalette() {
+  const grid = document.getElementById('paletteGrid');
+  if (!grid) return;
+  
+  grid.innerHTML = '';
+  questions.forEach((q, index) => {
+    const btn = document.createElement('button');
+    btn.textContent = index + 1;
+    btn.className = 'palette-btn';
+    btn.setAttribute('aria-label', `Go to question ${index + 1}`);
+    btn.setAttribute('type', 'button');
+    
+    btn.addEventListener('click', () => {
+      goToQuestion(index);
+      closePalette();
+    });
+    
+    btn.addEventListener('touchend', (e) => {
+      e.preventDefault();
+      goToQuestion(index);
+      closePalette();
+    });
+    
+    grid.appendChild(btn);
+  });
+  updatePalette();
+}
+
+function updatePalette() {
+  const buttons = document.querySelectorAll('.palette-btn');
+  buttons.forEach((btn, index) => {
+    btn.className = 'palette-btn';
+    if (index === currentQuestion) btn.classList.add('current');
+    if (answers[questions[index].sr_no]) btn.classList.add('answered');
+    if (bookmarks.has(questions[index].sr_no)) btn.classList.add('bookmarked');
+  });
+  
+  updatePaletteStats();
+}
+
+function updatePaletteStats() {
+  const answered = Object.keys(answers).length;
+  const unanswered = questions.length - answered;
+  const bookmarkedCount = bookmarks.size;
+  
+  const answeredEl = document.getElementById('paletteAnswered');
+  const unansweredEl = document.getElementById('paletteUnanswered');
+  const bookmarkedEl = document.getElementById('paletteBookmarked');
+  
+  if (answeredEl) answeredEl.textContent = answered;
+  if (unansweredEl) unansweredEl.textContent = unanswered;
+  if (bookmarkedEl) bookmarkedEl.textContent = bookmarkedCount;
+  
+  const badge = document.querySelector('.palette-fab .badge');
+  if (badge) badge.textContent = answered;
+}
+
+function goToQuestion(index) {
+  if (index < 0 || index >= questions.length) return;
+  saveAnswer();
+  currentQuestion = index;
+  loadQuestion(currentQuestion);
+  
+  const questionSection = document.getElementById('questionSection');
+  if (questionSection) {
+    setTimeout(() => {
+      questionSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+  }
+}
+
+function loadQuestion(index) {
+  const q = questions[index];
+  
+  const questionNumber = document.getElementById('questionNumber');
+  const questionText = document.getElementById('questionText');
+  
+  if (questionNumber) {
+    questionNumber.textContent = `Question ${index + 1} of ${questions.length}`;
+  }
+  
+  if (questionText) {
+    // Render question as image if it's a URL, otherwise as text
+    questionText.innerHTML = '';
+    if (isImageURL(q.question)) {
+      const img = document.createElement('img');
+      img.src = q.question;
+      img.className = 'question-image';
+      img.alt = 'Question image';
+      img.loading = 'lazy';
+      img.onerror = function() {
+        this.style.display = 'none';
+        questionText.innerHTML = q.question;
+      };
+      questionText.appendChild(img);
+    } else {
+      questionText.innerHTML = q.question;
+    }
+  }
+  
+  const container = document.getElementById('optionsContainer');
+  if (!container) return;
+  
+  container.innerHTML = '';
+  
+  for (let i = 1; i <= 4; i++) {
+    const label = document.createElement('label');
+    label.className = 'option-label';
+    if (answers[q.sr_no] == i) label.classList.add('selected');
+    
+    const radio = document.createElement('input');
+    radio.type = 'radio';
+    radio.name = `q${q.sr_no}`;
+    radio.value = i;
+    radio.checked = answers[q.sr_no] == i;
+    
+    const changeHandler = () => {
+      document.querySelectorAll('.option-label').forEach(l => l.classList.remove('selected'));
+      label.classList.add('selected');
+      saveAnswer();
+    };
+    
+    radio.addEventListener('change', changeHandler);
+    label.addEventListener('click', (e) => {
+      if (e.target !== radio) {
+        radio.checked = true;
+        changeHandler();
+      }
+    });
+    
+    label.appendChild(radio);
+    
+    const optionContent = createOptionContent(q[`option${i}`]);
+    label.appendChild(optionContent);
+    
+    container.appendChild(label);
+  }
+  
+  const bookmarkBtn = document.getElementById('bookmarkBtn');
+  if (bookmarkBtn) {
+    if (bookmarks.has(q.sr_no)) {
+      bookmarkBtn.classList.add('active');
+    } else {
+      bookmarkBtn.classList.remove('active');
+    }
+  }
+  
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const submitBtn = document.getElementById('submitBtn');
+  
+  if (prevBtn) prevBtn.disabled = index === 0;
+  
+  if (index === questions.length - 1) {
+    if (nextBtn) nextBtn.classList.add('hidden');
+    if (submitBtn) submitBtn.classList.remove('hidden');
+  } else {
+    if (nextBtn) nextBtn.classList.remove('hidden');
+    if (submitBtn) submitBtn.classList.add('hidden');
+  }
+  
+  updateProgress();
+  updatePalette();
+}
+
+function updateMarkingInfo() {
+  const q = questions[0];
+  const markingInfo = document.getElementById('markingInfo');
+  if (markingInfo) {
+    markingInfo.textContent = `Marking: +${q.positive_marking}, -${q.negative_marking}`;
+  }
+}
+
+// UPDATED: Progress bar now shows current question number
+function updateProgress() {
+  const attempted = Object.keys(answers).length;
+  const currentProgress = ((currentQuestion + 1) / questions.length) * 100;
+  
+  const progressBar = document.getElementById('progressBar');
+  const progressText = document.getElementById('progressText');
+  const attemptedText = document.getElementById('attemptedText');
+  
+  if (progressBar) progressBar.style.width = `${currentProgress}%`;
+  if (progressText) progressText.textContent = `${currentQuestion + 1}/${questions.length}`;
+  if (attemptedText) attemptedText.textContent = attempted;
+}
+
+function saveAnswer() {
+  const q = questions[currentQuestion];
+  const selected = document.querySelector(`input[name="q${q.sr_no}"]:checked`);
+  
+  if (selected) {
+    answers[q.sr_no] = selected.value;
+  }
+  
+  updateProgress();
+  updatePalette();
+  saveToLocalStorage();
+}
+
+function clearAnswer() {
+  const q = questions[currentQuestion];
+  delete answers[q.sr_no];
+  
+  const selected = document.querySelector(`input[name="q${q.sr_no}"]:checked`);
+  if (selected) selected.checked = false;
+  
+  document.querySelectorAll('.option-label').forEach(l => l.classList.remove('selected'));
+  
+  updateProgress();
+  updatePalette();
+  saveToLocalStorage();
+}
+
+function toggleBookmark() {
+  const q = questions[currentQuestion];
+  const btn = document.getElementById('bookmarkBtn');
+  
+  if (bookmarks.has(q.sr_no)) {
+    bookmarks.delete(q.sr_no);
+    if (btn) btn.classList.remove('active');
+  } else {
+    bookmarks.add(q.sr_no);
+    if (btn) btn.classList.add('active');
+  }
+  
+  updatePalette();
+  saveToLocalStorage();
+}
+
+function nextQuestion() {
+  saveAnswer();
+  if (currentQuestion < questions.length - 1) {
+    currentQuestion++;
+    loadQuestion(currentQuestion);
+  }
+}
+
+function prevQuestion() {
+  saveAnswer();
+  if (currentQuestion > 0) {
+    currentQuestion--;
+    loadQuestion(currentQuestion);
+  }
+}
+
+function confirmSubmit() {
+  const unattempted = questions.length - Object.keys(answers).length;
+  let message = 'Are you sure you want to submit the quiz?';
+  
+  if (unattempted > 0) {
+    message += `\n\nYou have ${unattempted} unanswered question(s).`;
+  }
+  
+  if (confirm(message)) {
+    submitQuiz();
+  }
+}
+
+function submitQuiz() {
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+  saveAnswer();
+  closePalette();
+  
+  let correct = 0, wrong = 0, unattempted = 0, score = 0;
+  
+  questions.forEach(q => {
+    const userAns = answers[q.sr_no];
+    const posMark = parseFloat(q.positive_marking) || 0;
+    const negMark = parseFloat(q.negative_marking) || 0;
+    
+    if (!userAns) {
+      unattempted++;
+    } else if (userAns == q.answer) {
+      correct++;
+      score += posMark;
+    } else {
+      wrong++;
+      score -= negMark;
+    }
+  });
+  
+  displayResults(correct, wrong, unattempted, score);
+  
+  const fab = document.getElementById('paletteFab');
+  const nav = document.getElementById('navigation');
+  if (fab) fab.style.display = 'none';
+  if (nav) nav.style.display = 'none';
+  
+  document.body.style.paddingBottom = '20px';
+  
+  clearLocalStorage();
+}
+
+function displayResults(correct, wrong, unattempted, score) {
+  const totalQuestions = questions.length;
+  const percentage = ((correct / totalQuestions) * 100).toFixed(1);
+  const timerEl = document.getElementById('timer');
+  const timeText = timerEl ? timerEl.textContent : '00:00';
+  
+  let html = `
+    <div class="score-card">
+      <h2>${score}/${totalQuestions}</h2>
+      <p>Your Score: ${percentage}%</p>
+      <p>Time Taken: ${timeText}</p>
+    </div>
+    
+    <div class="stats-grid">
+      <div class="stat-card correct">
+        <h3>${correct}</h3>
+        <p>Correct</p>
+      </div>
+      <div class="stat-card wrong">
+        <h3>${wrong}</h3>
+        <p>Wrong</p>
+      </div>
+      <div class="stat-card unattempted">
+        <h3>${unattempted}</h3>
+        <p>Unattempted</p>
+      </div>
+      <div class="stat-card">
+        <h3>${totalQuestions}</h3>
+        <p>Total</p>
+      </div>
+    </div>
+  `;
+  
+  questions.forEach(q => {
+    const userAns = answers[q.sr_no];
+    const questionHeader = isImageURL(q.question)
+      ? `<h4>Q${q.sr_no}:</h4><img src="${q.question}" class="question-image" alt="Question ${q.sr_no}">`
+      : `<h4>Q${q.sr_no}: ${q.question}</h4>`;
+    html += `<div class="question-review">${questionHeader}`;
+    
+    for (let i = 1; i <= 4; i++) {
+      const isCorrect = i.toString() === q.answer;
+      const isUserAnswer = userAns == i.toString();
+      
+      let className = 'review-option';
+      if (isCorrect) className += ' correct';
+      if (isUserAnswer && !isCorrect) className += ' wrong';
+      if (isUserAnswer) className += ' user-selected';
+      
+      const optionValue = q[`option${i}`];
+      
+      if (isImageURL(optionValue)) {
+        html += `<div class="${className}">
+          ${isCorrect ? '✓ ' : ''}${isUserAnswer ? '➤ ' : ''} 
+          <img src="${optionValue}" class="option-image" alt="Option ${i}">
+        </div>`;
+      } else {
+        html += `<div class="${className}">
+          ${isCorrect ? '✓ ' : ''}${isUserAnswer ? '➤ ' : ''}${optionValue}
+        </div>`;
+      }
+    }
+    
+    if (q.solution_text && q.solution_text.trim() !== '') {
+      const solutionContent = isImageURL(q.solution_text)
+        ? `<img src="${q.solution_text}" class="solution-image" alt="Solution">`
+        : q.solution_text;
+      html += `<div class="solution-section">
+        <div class="solution-label">📝 Solution:</div>
+        <div class="solution-content">${solutionContent}</div>
+      </div>`;
+    }
+    
+    html += `</div>`; // Close question-review div
+});
+  
+  html += `
+    <div class="action-buttons">
+      <button class="action-btn restart" onclick="restartQuiz()">Restart Quiz</button>
+      <button class="action-btn download" onclick="downloadResults()">Download Results</button>
+      <button class="action-btn print" onclick="window.print()">Print Results</button>
+    </div>
+  `;
+  
+  const resultSection = document.getElementById('resultSection');
+  const questionSection = document.getElementById('questionSection');
+  const progressSection = document.querySelector('.progress-section');
+  
+  if (resultSection) {
+    resultSection.innerHTML = html;
+    resultSection.classList.remove('hidden');
+  }
+  if (questionSection) questionSection.classList.add('hidden');
+  if (progressSection) progressSection.classList.add('hidden');
+  
+  const quizContainer = document.getElementById('quizContainer');
+  if (quizContainer) {
+    setTimeout(() => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 100);
+  }
+}
+
+function restartQuiz() {
+  if (confirm('Are you sure you want to restart? All progress will be lost.')) {
+    currentQuestion = 0;
+    answers = {};
+    bookmarks.clear();
+    timerSeconds = 0;
+    
+    const resultSection = document.getElementById('resultSection');
+    const questionSection = document.getElementById('questionSection');
+    const progressSection = document.querySelector('.progress-section');
+    const fab = document.getElementById('paletteFab');
+    const nav = document.getElementById('navigation');
+    
+    if (resultSection) {
+      resultSection.classList.add('hidden');
+      resultSection.innerHTML = '';
+    }
+    if (questionSection) questionSection.classList.remove('hidden');
+    if (progressSection) progressSection.classList.remove('hidden');
+    if (fab) fab.style.display = 'flex';
+    if (nav) nav.style.display = 'grid';
+    
+    document.body.style.paddingBottom = 'var(--nav-height)';
+    
+    if (timerInterval) {
+      clearInterval(timerInterval);
+    }
+    startTimer();
+    
+    loadQuestion(currentQuestion);
+    createPalette();
+  }
+}
+
+function downloadResults() {
+  const resultSection = document.getElementById('resultSection');
+  if (!resultSection) return;
+  
+  const resultHTML = resultSection.innerHTML;
+  const fullHTML = `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Results - General Quiz</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; max-width: 900px; margin: 0 auto; }
+    .score-card { background: linear-gradient(135deg, #007bff, #28a745); color: white; padding: 30px; border-radius: 15px; text-align: center; margin-bottom: 20px; }
+    .score-card h2 { font-size: 48px; margin-bottom: 10px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 30px; }
+    .stat-card { background: white; padding: 20px; border-radius: 10px; text-align: center; border: 2px solid #ddd; }
+    .stat-card h3 { font-size: 32px; margin-bottom: 8px; }
+    .stat-card.correct h3 { color: #28a745; }
+    .stat-card.wrong h3 { color: #dc3545; }
+    .stat-card.unattempted h3 { color: #6c757d; }
+    .question-review { background: white; border: 2px solid #ddd; border-radius: 10px; padding: 20px; margin-bottom: 15px; }
+    .question-review h4 { margin-bottom: 15px; font-size: 16px; line-height: 1.6; }
+    .review-option { padding: 10px 15px; margin: 8px 0; border-radius: 8px; border: 2px solid #ddd; display: flex; align-items: center; gap: 10px; }
+    .option-image { max-width: 150px; max-height: 100px; border-radius: 8px; }
+    .review-option.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+    .review-option.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+    .review-option.user-selected { border-width: 3px; font-weight: bold; }
+    @media print { body { background: white; } }
+    @media (max-width: 600px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+  <h1 style="text-align: center; color: #007bff;">General Quiz - Quiz Results</h1>
+  <p style="text-align: center; color: #666; margin-bottom: 30px;">Generated on: ${new Date().toLocaleString()}</p>
+  ${resultHTML.replace(/<div class="action-buttons">[\s\S]*?<\/div>/, '')}
+</body>
+</html>
+  `;
+  
+  try {
+    const blob = new Blob([fullHTML], { type: 'text/html' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `Quiz_Results_${new Date().getTime()}.html`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  } catch (err) {
+    alert('Download failed. Please try using the Print option instead.');
+    console.error('Download error:', err);
+  }
+}
+
+function saveToLocalStorage() {
+  try {
+    const state = {
+      currentQuestion,
+      answers,
+      bookmarks: Array.from(bookmarks),
+      timerSeconds,
+      timestamp: Date.now()
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (err) {
+    console.error('Save error:', err);
+  }
+}
+
+function loadFromLocalStorage() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const state = JSON.parse(saved);
+      const hasProgress = (state && (
+        (state.currentQuestion && state.currentQuestion > 0) ||
+        (state.answers && Object.keys(state.answers).length > 0) ||
+        (state.timerSeconds && state.timerSeconds > 0)
+      ));
+      if (hasProgress && (Date.now() - state.timestamp < 24 * 60 * 60 * 1000)) {
+        if (confirm('Resume previous quiz session?')) {
+          currentQuestion = state.currentQuestion || 0;
+          answers = state.answers || {};
+          bookmarks = new Set(state.bookmarks || []);
+          timerSeconds = state.timerSeconds || 0;
+          updateTimer();
+          loadQuestion(currentQuestion);
+        }
+      } else {
+        clearLocalStorage();
+      }
+    }
+  } catch (err) {
+    console.error('Load error:', err);
+    clearLocalStorage();
+  }
+}
+
+function clearLocalStorage() {
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch (err) {
+    console.error('Clear storage error:', err);
+  }
+}
+
+window.addEventListener('beforeunload', (e) => {
+  const resultSection = document.getElementById('resultSection');
+  if (resultSection && !resultSection.classList.contains('hidden')) {
+    return;
+  }
+  e.preventDefault();
+  e.returnValue = '';
+});
+
+window.addEventListener('unload', () => {
+  if (timerInterval) {
+    clearInterval(timerInterval);
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UP SI & Constable Hindi Notes - वर्णमाला (Class #04)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --accent: #d97706;
+      --accent-bg: #fffbeb;
+      --success: #047857;
+      --success-bg: #ecfdf5;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --purple: #6d28d9;
+      --purple-bg: #f5f3ff;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
+      color: #fff;
+      padding: 36px 32px;
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(30, 58, 138, 0.25);
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .hero p {
+      color: #dbeafe;
+      font-size: 1rem;
+      margin-bottom: 16px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .print-btn {
+      margin-left: auto;
+      background: #f59e0b;
+      color: #0f172a;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .print-btn:hover {
+      background: #fbbf24;
+      transform: translateY(-1px);
+    }
+
+    /* Section Cards */
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 26px 28px;
+      margin-bottom: 22px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h2 {
+      color: var(--primary);
+      font-size: 1.38rem;
+      border-bottom: 3px solid var(--primary-light);
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .card h3 {
+      color: #0f172a;
+      font-size: 1.12rem;
+      margin: 18px 0 8px;
+      padding-left: 10px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .time-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #e2e8f0;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    ul, ol {
+      padding-left: 22px;
+      margin: 10px 0;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    /* Callout Boxes */
+    .callout {
+      border-radius: 12px;
+      padding: 15px 18px;
+      margin: 14px 0;
+      border-left: 5px solid;
+    }
+
+    .callout-amber { background: var(--accent-bg); border-color: var(--accent); }
+    .callout-green { background: var(--success-bg); border-color: var(--success); }
+    .callout-red { background: var(--danger-bg); border-color: var(--danger); }
+    .callout-purple { background: var(--purple-bg); border-color: var(--purple); }
+
+    .callout strong {
+      color: #0f172a;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.96rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Grid Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin: 14px 0;
+    }
+
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .mini-card h4 {
+      color: var(--primary);
+      margin-bottom: 6px;
+      font-size: 1.05rem;
+    }
+
+    /* Pills & Formula */
+    .pill {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 6px;
+      margin: 2px 3px 2px 0;
+      font-size: 0.95rem;
+    }
+
+    .pill-amber { background: #fef3c7; color: #92400e; }
+    .pill-green { background: #d1fae5; color: #065f46; }
+    .pill-purple { background: #ede9fe; color: #5b21b6; }
+    .pill-red { background: #fee2e2; color: #991b1b; }
+
+    .formula {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      display: inline-block;
+      margin: 2px 0;
+    }
+
+    /* Barakhadi Box */
+    .barakhadi {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .bk-item {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 1.05rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin: 28px 0 12px;
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .print-btn { display: none; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <h1>UP SI एवं UP Police Constable Hindi — वर्णमाला (Class #04)</h1>
+      <p>शिक्षक: ममतेश कुमार सर (Rojgar with Ankit) | संयुक्त, उत्क्षिप्त, द्वित्व, अयोगवाह, आगत व्यंजन, बलाघात, बारहखड़ी, अनुतान, बिना खड़ी पाई वाले व्यंजन एवं घोषत्व (सघोष/अघोष)</p>
+      <div class="badge-row">
+        <span class="badge">UP SI (विनायक 2.0)</span>
+        <span class="badge">UP Police Constable</span>
+        <span class="badge">वर्णमाला भाग-4</span>
+        <button class="print-btn" onclick="window.print()">🖨️ Print / Save PDF</button>
+      </div>
+    </header>
+
+    <!-- 1. संयुक्त व्यंजन -->
+    <section class="card">
+      <h2>1. संयुक्त व्यंजन (संख्या: 4) <span class="time-tag">[00:01:10]</span></h2>
+      <p><strong>परिभाषा:</strong> जो वर्ण <b>दो विभिन्न वर्णों के योग से</b> मिलकर बनते हैं, उन्हें <b>संयुक्त व्यंजन</b> कहते हैं।</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>संयुक्त व्यंजन</th>
+              <th>वर्ण-योग (निर्माण)</th>
+              <th>परीक्षा नोट</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="pill">क्ष</span> (क्षत्रिय)</td>
+              <td><span class="formula">क् + ष</span></td>
+              <td>स्वर-रहित व्यंजन + स्वर-सहित व्यंजन = संयुक्ताक्षर</td>
+            </tr>
+            <tr>
+              <td><span class="pill">त्र</span> (त्रिशूल)</td>
+              <td><span class="formula">त् + र</span></td>
+              <td>त् (आधा) + र</td>
+            </tr>
+            <tr>
+              <td><span class="pill">ज्ञ</span> (ज्ञानी)</td>
+              <td><span class="formula">ज् + ञ</span></td>
+              <td>ज् (आधा) + ञ</td>
+            </tr>
+            <tr>
+              <td><span class="pill">श्र</span> (श्रमिक)</td>
+              <td><span class="formula">श् + र</span></td>
+              <td>श् (आधा) + र</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. उत्क्षिप्त / द्विगुण / ताड़नजात व्यंजन -->
+    <section class="card">
+      <h2>2. उत्क्षिप्त व्यंजन (संख्या: 2) <span class="time-tag">[00:05:04]</span></h2>
+      <ul>
+        <li><strong>परिभाषा:</strong> जिन वर्णों का उच्चारण करते समय जीभ ऊपर उठकर <b>तुरंत नीचे गिरती है</b>, उन्हें उत्क्षिप्त व्यंजन कहते हैं।</li>
+        <li><strong>अन्य नाम:</strong> <b>द्विगुण व्यंजन</b> • <b>ताड़नजात व्यंजन</b> • <b>फेंका हुआ व्यंजन</b>।</li>
+        <li><strong>वर्ण:</strong> <span class="pill pill-amber">ड़</span><span class="pill pill-amber">ढ़</span> (संख्या = <b>2</b>)।</li>
+      </ul>
+
+      <div class="callout callout-red">
+        <strong>📌 उत्क्षिप्त व्यंजन प्रयोग के 4 महत्वपूर्ण नियम / अपवाद <span class="time-tag">[00:08:20]</span>:</strong>
+        <ol>
+          <li>किसी भी शब्द की <b>शुरुआत</b> में उत्क्षिप्त व्यंजन प्रयोग नहीं होता (जैसे: <b>ढोलक, डमरू</b> — ये मूर्धन्य व्यंजन हैं, उत्क्षिप्त नहीं)।</li>
+          <li><b>द्वित्व व्यंजन</b> में उत्क्षिप्त व्यंजन का प्रयोग नहीं होता।</li>
+          <li><b>अंग्रेजी के शब्दों</b> में उत्क्षिप्त व्यंजन का प्रयोग नहीं होता (जैसे: <b>बोर्ड, रिकॉर्ड</b>)।</li>
+          <li><b>ड/ढ</b> के तुरंत पहले या तुरंत बाद <b>अनुस्वार (ं)</b> हो तो उत्क्षिप्त व्यंजन का प्रयोग नहीं होता (जैसे: <b>ग्राउंड</b>)।</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 3. द्वित्व व्यंजन -->
+    <section class="card">
+      <h2>3. द्वित्व व्यंजन <span class="time-tag">[00:11:50]</span></h2>
+      <p><strong>परिभाषा:</strong> जब <b>दो समान व्यंजनों</b> के बीच <b>कोई स्वर न हो</b>, तो उसे <b>द्वित्व व्यंजन</b> कहते हैं।</p>
+      <div class="callout callout-green">
+        <strong>उदाहरण:</strong> सत्ता (त् + त), धत्ता, पक्का, कट्टा, बच्चा, मिट्टी, उज्ज्वल (※ शुद्ध वर्तनी में उज्ज्वल में दोनों <b>ज</b> आधे बनते हैं)।
+      </div>
+    </section>
+
+    <!-- 4. अयोगवाह एवं आगत व्यंजन -->
+    <section class="card">
+      <h2>4. अयोगवाह (असंगत) एवं आगत व्यंजन <span class="time-tag">[00:15:13]</span></h2>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>अयोगवाह / असंगत व्यंजन (संख्या: 2)</h4>
+          <p>जो वर्ण <b>'अ'</b> के योग से बने हैं, किंतु <b>व्यंजन के लिए अर्थ</b> प्रकट करते हैं।</p>
+          <ul>
+            <li><span class="pill">अं</span> → यह <b>अनुस्वार</b> का कार्य करता है।</li>
+            <li><span class="pill">अः</span> → यह <b>विसर्ग</b> का कार्य करता है।</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>आगत व्यंजन (अरबी-फ़ारसी) <span class="time-tag">[00:18:30]</span></h4>
+          <p>जिनका प्रयोग <b>अरबी-फ़ारसी शब्दों</b> में होता है (इन्हें कुल संख्या में नहीं जोड़ा जाता)।</p>
+          <ul>
+            <li><span class="pill pill-purple">ज़</span> (ज के नीचे नुक्ता)</li>
+            <li><span class="pill pill-purple">फ़</span> (फ के नीचे नुक्ता)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. बलाघात (स्वराघात) एवं अनुतान -->
+    <section class="card">
+      <h2>5. बलाघात (स्वराघात) एवं अनुतान <span class="time-tag">[00:20:20]</span></h2>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>बलाघात / स्वराघात</h4>
+          <p>शब्द बोलते समय <b>अक्षर विशेष</b> पर तथा वाक्य बोलते समय <b>शब्द विशेष</b> पर जो <b>बल (जोर)</b> दिया जाता है, उसे बलाघात/स्वराघात कहते हैं।</p>
+          <p><strong>प्रयोग:</strong> कविता, भाषण, गीत या मंत्रों में <b>प्रभाव पैदा करने</b> के लिए (जैसे: भाषण में 'नेताजी सुभाष चंद्र बोस' या मंत्रोच्चारण)।</p>
+        </div>
+        <div class="mini-card">
+          <h4>अनुतान (आरोह-अवरोह) <span class="time-tag">[00:31:44]</span></h4>
+          <p>भाषा बोलते समय ध्वनि में जो <b>उतार-चढ़ाव (आरोह-अवरोह)</b> का क्रम होता है, उसे अनुतान कहते हैं।</p>
+          <p><strong>प्रयोग:</strong> हर्ष, खुशी, शोक, आश्चर्य, घृणा या तिरस्कार जैसे भाव व्यक्त करने के लिए (जैसे: <i>"क्या आप आ रहे हैं?" / "हाँ, मैं आ रहा हूँ।" / "हट!"</i>)।</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. बारहखड़ी -->
+    <section class="card">
+      <h2>6. बारहखड़ी (संख्या: 12) <span class="time-tag">[00:25:41]</span></h2>
+      <p><strong>परिभाषा:</strong> किसी भी व्यंजन के साथ <b>स्वरों की मात्राएँ ('ऋ' को छोड़कर)</b> तथा <b>अनुस्वार और विसर्ग</b> के साथ लिखने को <b>बारहखड़ी</b> कहते हैं।</p>
+      <div class="barakhadi">
+        <span class="bk-item">क</span><span class="bk-item">का</span><span class="bk-item">कि</span><span class="bk-item">की</span>
+        <span class="bk-item">कु</span><span class="bk-item">कू</span><span class="bk-item">के</span><span class="bk-item">कै</span>
+        <span class="bk-item">को</span><span class="bk-item">कौ</span><span class="bk-item">कं</span><span class="bk-item">कः</span>
+      </div>
+    </section>
+
+    <!-- 7. बिना खड़ी पाई वाले व्यंजन -->
+    <section class="card">
+      <h2>7. बिना खड़ी पाई वाले व्यंजन एवं खड़ी पाई हटाना <span class="time-tag">[00:37:28]</span></h2>
+      <ul>
+        <li><strong>खड़ी पाई क्या है?</strong> व्यंजन के अंत में लगा सीधा खड़ा डंडा (ा)।</li>
+        <li><strong>बिना खड़ी पाई वाले व्यंजन:</strong> <span class="pill">ङ</span><span class="pill">छ</span><span class="pill">ट</span><span class="pill">ठ</span><span class="pill">ड</span><span class="pill">ढ</span><span class="pill">ड़</span><span class="pill">ढ़</span><span class="pill">द</span><span class="pill">र</span><span class="pill">ह</span> (प्रमुख बिना डंडे वाले वर्ण)।</li>
+        <li><strong>खड़ी पाई हटाकर संयुक्त रूप (UP SI 2017 प्रश्न शैली):</strong>
+          श्लोक (श् + लोक), ख्याति (ख् + याति), लग्न (ग् + न), कच्चा (च् + चा), ध्वनि (ध् + वनि), प्यास (प् + यास)।
+        </li>
+      </ul>
+    </section>
+
+    <!-- 8. घोषत्व (नाद / स्वरतंत्रिका) के आधार पर व्यंजन -->
+    <section class="card">
+      <h2>8. घोषत्व (नाद / स्वरतंत्रिका) के आधार पर वर्गीकरण (2 प्रकार) <span class="time-tag">[00:43:03]</span></h2>
+      <p><strong>अर्थ:</strong> घोष = आवाज़ • नाद = आवाज़।</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>प्रकार</th>
+              <th>परिभाषा</th>
+              <th>कौन-से वर्ण आते हैं?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. सघोष / घोष</strong></td>
+              <td>उच्चारण में स्वरतंत्रिका में <b>कंपन होता है</b> (केवल नाद का उपयोग)।</td>
+              <td>
+                • प्रत्येक वर्ग का <b>3, 4, 5</b> अक्षर (3 × 5 = 15)<br />
+                • सभी <b>11 स्वर</b><br />
+                • अंतस्थ व्यंजन: <b>य, र, ल, व</b> (4)<br />
+                • द्विगुण व्यंजन: <b>ड़, ढ़</b> (2)<br />
+                • ऊष्म व्यंजन का <b>ह</b> (1)
+              </td>
+            </tr>
+            <tr>
+              <td><strong>2. अघोष</strong></td>
+              <td>उच्चारण में स्वरतंत्रिका में <b>कंपन नहीं होता</b> (UPSSSC परिभाषा: केवल श्वास की आवश्यकता)।</td>
+              <td>
+                • प्रत्येक वर्ग का <b>1, 2</b> अक्षर (2 × 5 = 10):<br />
+                <span class="pill">क, ख</span><span class="pill">च, छ</span><span class="pill">ट, ठ</span><span class="pill">त, थ</span><span class="pill">प, फ</span><br />
+                • तीनों श: <span class="pill pill-red">श, ष, स</span> (3) → कुल <b>10 + 3 = 13</b>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 9. महत्वपूर्ण परीक्षा निष्कर्ष (कुल वर्ण व स्वर विवाद) -->
+    <section class="card">
+      <h2>9. कुल वर्ण (53) एवं कुल स्वर (11 बनाम 13) पर अंतिम स्पष्टीकरण <span class="time-tag">[00:54:57]</span></h2>
+      <div class="callout callout-amber">
+        <ul>
+          <li><strong>हिंदी वर्णमाला में कुल वर्ण:</strong> वर्तमान में केंद्रीय हिंदी निदेशालय के अनुसार <b>53</b> (52 + 1 विशिष्ट व्यंजन)।</li>
+          <li><strong>कुल स्वर (विवादित प्रश्न):</strong>
+            <ul>
+              <li>UP Police 2024 (31 अगस्त) परीक्षा की आधिकारिक उत्तर कुंजी में: <b>13</b> (अयोगवाह जोड़कर)।</li>
+              <li>UP SI 2017 की परीक्षा में: <b>11</b>।</li>
+            </ul>
+          </li>
+          <li><strong>कामता प्रसाद गुरु के अनुसार:</strong> मुख्य रूप से <b>43 वर्ण</b> (कुल 46)।</li>
+          <li><em>नोट: अगली कक्षा में 'प्राणत्व (अल्पप्राण / महाप्राण)' पूरा करके <b>संधि</b> टॉपिक शुरू किया जाएगा।</em></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      स्रोत वीडियो: <a href="http://www.youtube.com/watch?v=0djws0XMpbE" target="_blank">UP SI Hindi Classes 2025 | UP Police Constable Hindi class 04 | वर्णमाला | By Mamtesh Sir</a>
+    </footer>
+  </div>
+</body>
+</html>

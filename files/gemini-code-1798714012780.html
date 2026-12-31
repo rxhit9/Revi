@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UP SI & Constable Hindi Notes - वर्णमाला (Demo #03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --accent: #d97706;
+      --accent-bg: #fffbeb;
+      --success: #047857;
+      --success-bg: #ecfdf5;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --purple: #6d28d9;
+      --purple-bg: #f5f3ff;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
+      color: #fff;
+      padding: 36px 32px;
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(30, 58, 138, 0.25);
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .hero p {
+      color: #dbeafe;
+      font-size: 1rem;
+      margin-bottom: 16px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .print-btn {
+      margin-left: auto;
+      background: #f59e0b;
+      color: #0f172a;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .print-btn:hover {
+      background: #fbbf24;
+      transform: translateY(-1px);
+    }
+
+    /* Section Cards */
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 26px 28px;
+      margin-bottom: 22px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h2 {
+      color: var(--primary);
+      font-size: 1.38rem;
+      border-bottom: 3px solid var(--primary-light);
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .card h3 {
+      color: #0f172a;
+      font-size: 1.12rem;
+      margin: 18px 0 8px;
+      padding-left: 10px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .time-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #e2e8f0;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    ul, ol {
+      padding-left: 22px;
+      margin: 10px 0;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    /* Callout Boxes */
+    .callout {
+      border-radius: 12px;
+      padding: 15px 18px;
+      margin: 14px 0;
+      border-left: 5px solid;
+    }
+
+    .callout-amber {
+      background: var(--accent-bg);
+      border-color: var(--accent);
+    }
+
+    .callout-green {
+      background: var(--success-bg);
+      border-color: var(--success);
+    }
+
+    .callout-red {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+    }
+
+    .callout-purple {
+      background: var(--purple-bg);
+      border-color: var(--purple);
+    }
+
+    .callout strong {
+      color: #0f172a;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.96rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Grid Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin: 14px 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .mini-card h4 {
+      color: var(--primary);
+      margin-bottom: 6px;
+      font-size: 1.05rem;
+    }
+
+    /* Pills */
+    .pill {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 6px;
+      margin: 2px 3px 2px 0;
+      font-size: 0.95rem;
+    }
+
+    .pill-amber {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .pill-green {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .pill-purple {
+      background: #ede9fe;
+      color: #5b21b6;
+    }
+
+    .pill-red {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin: 28px 0 12px;
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .print-btn {
+        display: none;
+      }
+      .card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <h1>UP SI एवं UP Police Constable Hindi — वर्णमाला (Demo #03)</h1>
+      <p>शिक्षक: ममतेश कुमार सर (Rojgar with Ankit) | व्यंजन का संपूर्ण वर्गीकरण, स्पर्शी बनाम स्पर्श, अंतस्थ, ऊष्म, लुंठित ('र' के 3 रूप), पार्श्विक ('ल'), काकल्य ('ह') व वन-लाइनर</p>
+      <div class="badge-row">
+        <span class="badge">विनायक 2.0 बैच (UP SI) — लक्ष्य 40/40</span>
+        <span class="badge">दीवानजी बैच (UP Police) — लक्ष्य 37/37</span>
+        <span class="badge">अंतिम YouTube डेमो क्लास</span>
+        <button class="print-btn" onclick="window.print()">🖨️ Print / Save PDF</button>
+      </div>
+    </header>
+
+    <!-- 1. स्पर्श व्यंजन (उदित व्यंजन) -->
+    <section class="card">
+      <h2>1. स्पर्श व्यंजन (उदित व्यंजन) — संख्या: 25 <span class="time-tag">[00:01:39]</span></h2>
+      <ul>
+        <li><strong>अर्थ:</strong> स्पर्श = छूना।</li>
+        <li><strong>परिभाषा:</strong> जिन व्यंजनों के उच्चारण के समय जीभ मुँह के किसी-न-किसी हिस्से को छूती है, उन्हें <b>स्पर्श व्यंजन</b> कहते हैं।</li>
+        <li><strong>अन्य नाम:</strong> इन्हें <b>उदित व्यंजन</b> भी कहा जाता है।</li>
+        <li><strong>वर्ग ट्रिक:</strong> <b>कचटतप</b> (क-वर्ग, च-वर्ग, ट-वर्ग, त-वर्ग, प-वर्ग)। प्रत्येक वर्ग में 5 वर्ण → कुल <b>5 × 5 = 25</b>।</li>
+      </ul>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>वर्ग / नाम</th>
+              <th>परिभाषा (उच्चारण स्थान)</th>
+              <th>वर्ण (5 वर्ण)</th>
+              <th>विशेष नोट</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. कंठ्य</strong> (क-वर्ग)</td>
+              <td>जीभ का पिछला हिस्सा <b>कंठ</b> को छूता है।</td>
+              <td><span class="pill">क</span><span class="pill">ख</span><span class="pill">ग</span><span class="pill">घ</span><span class="pill pill-amber">ङ</span></td>
+              <td>संधि के नियमों का आधार</td>
+            </tr>
+            <tr>
+              <td><strong>2. तालव्य</strong> (च-वर्ग)</td>
+              <td>जीभ का मध्य भाग <b>तालु</b> को स्पर्श करता है।</td>
+              <td><span class="pill">च</span><span class="pill">छ</span><span class="pill">ज</span><span class="pill">झ</span><span class="pill pill-amber">ञ</span></td>
+              <td><b>च, छ, ज, झ</b> = <b>स्पर्श संघर्षी व्यंजन</b></td>
+            </tr>
+            <tr>
+              <td><strong>3. मूर्धन्य</strong> (ट-वर्ग)</td>
+              <td>उच्चारण <b>मूर्धा (मुख के ऊपरी हिस्से)</b> से होता है।</td>
+              <td><span class="pill">ट</span><span class="pill">ठ</span><span class="pill">ड</span><span class="pill">ढ</span><span class="pill pill-amber">ण</span></td>
+              <td>द्विगुण (ड़, ढ़) भी मूर्धा में आते हैं</td>
+            </tr>
+            <tr>
+              <td><strong>4. दंत्य</strong> (त-वर्ग)</td>
+              <td>जीभ का अग्र भाग <b>ऊपर के दाँतों</b> को स्पर्श करता है।</td>
+              <td><span class="pill">त</span><span class="pill">थ</span><span class="pill">द</span><span class="pill">ध</span><span class="pill pill-amber">न</span></td>
+              <td>परिभाषा परीक्षा में कई बार पूछी गई</td>
+            </tr>
+            <tr>
+              <td><strong>5. ओष्ठ्य</strong> (प-वर्ग)</td>
+              <td>उच्चारण <b>होंठों</b> से होता है (बिना होंठ जोड़े नहीं बोला जा सकता)।</td>
+              <td><span class="pill">प</span><span class="pill">फ</span><span class="pill">ब</span><span class="pill">भ</span><span class="pill pill-amber">म</span></td>
+              <td>प, फ, ब, भ, म</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-amber">
+        <strong>📌 नासिक्य वर्ण (पंचमाक्षर) <span class="time-tag">[00:16:31]</span>:</strong>
+        प्रत्येक वर्ग का पाँचवाँ अक्षर — <span class="pill pill-amber">ङ</span><span class="pill pill-amber">ञ</span><span class="pill pill-amber">ण</span><span class="pill pill-amber">न</span><span class="pill pill-amber">म</span> <b>नासिक्य व्यंजन</b> कहलाता है (इसके साथ अनुस्वार <b>अं</b> को भी अपवाद/सहायक रूप में नोट किया जाता है)।
+      </div>
+    </section>
+
+    <!-- 2. स्पर्श व्यंजन vs स्पर्शी वर्ण -->
+    <section class="card">
+      <h2>2. महत्वपूर्ण अंतर: स्पर्श व्यंजन बनाम स्पर्शी वर्ण <span class="time-tag">[00:26:32]</span></h2>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>स्पर्श व्यंजन (कुल: 25)</h4>
+          <p>क, च, ट, त, प — पाँचों वर्गों के सभी 5-5 अक्षर (5 × 5 = <b>25</b>)।</p>
+        </div>
+        <div class="mini-card">
+          <h4>स्पर्शी वर्ण (कुल: 16)</h4>
+          <p><b>च-वर्ग</b> (स्पर्श संघर्षी) व पंचमाक्षर को छोड़कर <b>क, ट, त, प</b> वर्ग के पहले 4-4 अक्षर:</p>
+          <ul>
+            <li>क, ख, ग, घ (4)</li>
+            <li>ट, ठ, ड, ढ (4)</li>
+            <li>त, थ, द, ध (4)</li>
+            <li>प, फ, ब, भ (4) → <b>कुल 4 × 4 = 16</b></li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout callout-green">
+        <strong>📌 स्पर्श संघर्षी व्यंजन (कुल: 4):</strong> केवल <span class="pill pill-green">च</span><span class="pill pill-green">छ</span><span class="pill pill-green">ज</span><span class="pill pill-green">झ</span> को ही स्पर्श संघर्षी कहा जाता है (इन्हें स्पर्शी वर्ण में नहीं जोड़ा जाता)।
+      </div>
+    </section>
+
+    <!-- 3. वन-लाइनर एवं दंतमूल / वत्सर्य -->
+    <section class="card">
+      <h2>3. व्यंजन — महत्वपूर्ण वन-लाइनर व वत्सर्य व्यंजन <span class="time-tag">[00:21:25]</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>श्रेणी / नाम</th>
+              <th>वर्ण</th>
+              <th>विशेष परीक्षा तथ्य</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>कंठ्य व्यंजन (अन्य)</strong></td>
+              <td><span class="pill">ह</span><span class="pill">अः (विसर्ग)</span></td>
+              <td>क-वर्ग के अतिरिक्त ये भी कंठ से उच्चारित हैं।</td>
+            </tr>
+            <tr>
+              <td><strong>तालव्य व्यंजन (अन्य)</strong></td>
+              <td><span class="pill">श</span></td>
+              <td>UP SI 2021 में पूछा गया सीधा प्रश्न।</td>
+            </tr>
+            <tr>
+              <td><strong>मूर्धन्य व्यंजन (अन्य)</strong></td>
+              <td><span class="pill">ड़</span><span class="pill">ढ़</span><span class="pill">र</span><span class="pill">ष</span></td>
+              <td>द्विगुण व्यंजन + र + ष।</td>
+            </tr>
+            <tr>
+              <td><strong>दंत्य व्यंजन (अन्य)</strong></td>
+              <td><span class="pill">ल</span><span class="pill">स</span><span class="pill">ज़ (नुक्ता)</span></td>
+              <td>ज़ = अरबी-फ़ारसी आगत ध्वनि।</td>
+            </tr>
+            <tr>
+              <td><strong>दंतोष्ठ्य व्यंजन</strong></td>
+              <td><span class="pill pill-amber">व</span></td>
+              <td>केवल <b>व</b> दंतोष्ठ्य है।</td>
+            </tr>
+            <tr>
+              <td><strong>स्वरतंत्री / काकल्य व्यंजन</strong></td>
+              <td><span class="pill pill-red">ह</span></td>
+              <td>केवल <b>ह</b> स्वरतंत्री/काकल्य ध्वनि है।</td>
+            </tr>
+            <tr>
+              <td><strong>संघर्षहीन / अर्ध स्वर</strong></td>
+              <td><span class="pill pill-purple">य</span><span class="pill pill-purple">व</span></td>
+              <td>इन्हें अर्ध स्वर भी कहते हैं।</td>
+            </tr>
+            <tr>
+              <td><strong>विशिष्ट व्यंजन (53वाँ वर्ण)</strong></td>
+              <td><span class="pill">ळ</span></td>
+              <td>राजस्थानी में प्रयोग; वर्तमान में जुड़ने से कुल वर्ण 53।</td>
+            </tr>
+            <tr>
+              <td><strong>असंगत / अयोगवाह व्यंजन</strong></td>
+              <td><span class="pill">अं (अनुस्वार)</span><span class="pill">अः (विसर्ग)</span></td>
+              <td>अयोगवाह की संख्या 2।</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>दंतमूल / वत्सर्य व्यंजन <span class="time-tag">[00:24:31]</span></h3>
+      <div class="callout callout-purple">
+        <strong>परिभाषा:</strong> इन व्यंजनों के उच्चारण के समय जीभ ऊपरी मसूड़े (वत्सर्य) के समीप पहुँचकर एक झटके के साथ मुड़कर पीछे हट जाती है।<br />
+        <strong>वर्ण:</strong> <span class="pill pill-purple">न</span><span class="pill pill-purple">स</span><span class="pill pill-purple">र</span><span class="pill pill-purple">ल</span><span class="pill pill-purple">ज़</span> तथा दोनों द्विगुण व्यंजन <span class="pill pill-amber">ड़, ढ़</span> (इन्हें <b>ताड़नजात / उत्क्षिप्त व्यंजन</b> भी कहते हैं)।
+      </div>
+    </section>
+
+    <!-- 4. अंतस्थ व्यंजन -->
+    <section class="card">
+      <h2>4. अंतस्थ व्यंजन (अर्थ: भीतरी) — संख्या: 4 <span class="time-tag">[00:29:52]</span></h2>
+      <ul>
+        <li><strong>परिभाषा:</strong> जिन वर्णों का उच्चारण करते समय मुख और नाक से <b>कम वायु (नाममात्र वायु)</b> बाहर निकले, उन्हें <b>अंतस्थ व्यंजन</b> कहते हैं।</li>
+        <li><strong>अन्य परिभाषा:</strong> जिनका उच्चारण जीभ, तालु, दाँत व ओष्ठ के परस्पर अपूर्ण मिलन से होता है।</li>
+        <li><strong>वर्ण:</strong> <span class="pill">य</span><span class="pill">र</span><span class="pill">ल</span><span class="pill">व</span> (संख्या = <b>4</b>)।</li>
+      </ul>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>वर्ण</th>
+              <th>उच्चारण स्थान</th>
+              <th>अन्य नाम</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>य</strong></td><td>तालव्य</td><td>अर्ध स्वर</td></tr>
+            <tr><td><strong>र</strong></td><td>मूर्धन्य</td><td>लुंठित / प्रकंपित</td></tr>
+            <tr><td><strong>ल</strong></td><td>दंत्य</td><td>पार्श्विक</td></tr>
+            <tr><td><strong>व</strong></td><td>दंतोष्ठ्य</td><td>अर्ध स्वर</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. ऊष्म / संघर्षी व्यंजन -->
+    <section class="card">
+      <h2>5. ऊष्म या संघर्षी व्यंजन — संख्या: 4 <span class="time-tag">[00:34:03]</span></h2>
+      <ul>
+        <li><strong>अर्थ:</strong> ऊष्म = गर्म वायु।</li>
+        <li><strong>परिभाषा:</strong> जिन वर्णों का उच्चारण करते समय रगड़/घर्षण के कारण मुख और नाक से <b>गर्म वायु</b> निकलती है, उन्हें <b>ऊष्म / संघर्षी व्यंजन</b> कहते हैं।</li>
+        <li><strong>वर्ण:</strong> <span class="pill pill-red">श</span><span class="pill pill-red">ष</span><span class="pill pill-red">स</span><span class="pill pill-red">ह</span> (संख्या = <b>4</b>)।</li>
+      </ul>
+      <div class="grid-2">
+        <div class="mini-card"><h4>श (बड़ा श)</h4><p>उच्चारण स्थान: <b>तालव्य</b></p></div>
+        <div class="mini-card"><h4>ष (मूर्धन्य ष)</h4><p>उच्चारण स्थान: <b>मूर्धन्य</b></p></div>
+        <div class="mini-card"><h4>स (छोटा स)</h4><p>उच्चारण स्थान: <b>दंत्य</b></p></div>
+        <div class="mini-card"><h4>ह</h4><p>उच्चारण स्थान: <b>कंठ्य (काकल्य / स्वरतंत्री)</b></p></div>
+      </div>
+    </section>
+
+    <!-- 6. लुंठित ('र'), पार्श्विक ('ल'), काकल्य ('ह') -->
+    <section class="card">
+      <h2>6. विशेष व्यंजन: लुंठित ('र'), पार्श्विक ('ल') एवं काकल्य ('ह') <span class="time-tag">[00:37:40]</span></h2>
+
+      <h3>(क) लुंठित / प्रकंपित व्यंजन — 'र'</h3>
+      <p><strong>परिभाषा:</strong> जिस व्यंजन के उच्चारण के समय जीभ की नोक वायु से रगड़ खाकर काँपती है, उसे <b>लुंठित व्यंजन</b> कहते हैं। उदाहरण: <span class="pill pill-amber">र</span></p>
+      <div class="grid-3">
+        <div class="mini-card">
+          <h4>1. सामान्य रूप (र)</h4>
+          <p>उदाहरण: <b>राजेश, राजेंद्र, रवि</b></p>
+        </div>
+        <div class="mini-card">
+          <h4>2. रेफ रूप ( र् / उड़ने वाला)</h4>
+          <p>आधा 'र्' — उदाहरण: <b>शर्म, दुर्जन, निर्धन, देवर्षि, महर्षि</b></p>
+        </div>
+        <div class="mini-card">
+          <h4>3. पदेन रूप ( ्र )</h4>
+          <p>नीचे लगने वाला रूप — उदाहरण: <b>प्रकार, प्रवेश</b></p>
+        </div>
+      </div>
+      <div class="callout callout-green">
+        <strong>📌 'र' वर्ण के सभी नाम / विशेषताएँ:</strong>
+        अल्पप्राण • सघोष (घोष) • लुंठित / प्रकंपित • अंतस्थ व्यंजन • वत्सर्य ध्वनि • अर्ध स्वर • लोणित / अशक्त व्यंजन।
+      </div>
+
+      <h3>(ख) पार्श्विक व्यंजन — 'ल' <span class="time-tag">[00:43:19]</span></h3>
+      <p><strong>परिभाषा:</strong> जिस व्यंजन के उच्चारण में जीभ श्वास-वायु के मार्ग में खड़ी हो जाती है और श्वास-वायु उसके <b>बगल से</b> निकल जाती है, उसे <b>पार्श्विक व्यंजन</b> कहते हैं। उदाहरण: <span class="pill">ल</span></p>
+
+      <h3>(ग) काकल्य वर्ण — 'ह' <span class="time-tag">[00:47:16]</span></h3>
+      <p><strong>परिभाषा:</strong> जिन व्यंजन ध्वनि के उच्चारण में मुख-गुहा खुली रहती है और वायु बंद कंठ को खोलकर <b>झटके से बाहर</b> निकलती है, उसे <b>काकल्य वर्ण</b> कहते हैं। उदाहरण: <span class="pill pill-red">ह</span></p>
+    </section>
+
+    <!-- 7. Additional Quick Revision Notes -->
+    <section class="card">
+      <h2>7. क्लास में दोहराए गए त्वरित रिवीजन तथ्य <span class="time-tag">[00:36:45]</span></h2>
+      <ul>
+        <li><strong>संधि स्वर (2 प्रकार):</strong> (1) सजातीय (3) — इन्हें <b>मूल दीर्घ स्वर</b> भी कहते हैं; (2) विजातीय (4)। कुल = 7।</li>
+        <li><strong>संवृत स्वर:</strong> दोनों इ (इ, ई) और दोनों उ (उ, ऊ)।</li>
+        <li><strong>कुल स्वर (भर्ती बोर्ड 31 अगस्त 2024):</strong> 13 (अयोगवाह जोड़कर)।</li>
+        <li><strong>आगामी योजना:</strong> वर्णमाला पूर्ण होने पर <b>100 महत्वपूर्ण PYQ प्रश्न</b> एक साथ कराए जाएँगे।</li>
+      </ul>
+    </section>
+
+    <footer>
+      स्रोत वीडियो: <a href="http://www.youtube.com/watch?v=2Skr7-Li5OE" target="_blank">UP SI Hindi Classes 2025 | UP Police Constable Hindi Demo #03 | वर्णमाला | By Mamtesh Sir</a>
+    </footer>
+  </div>
+</body>
+</html>

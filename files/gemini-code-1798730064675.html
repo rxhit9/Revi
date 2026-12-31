@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UP SI & Constable Hindi Notes - समास (Complete 5 Lectures)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --accent: #d97706;
+      --accent-bg: #fffbeb;
+      --success: #047857;
+      --success-bg: #ecfdf5;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --purple: #6d28d9;
+      --purple-bg: #f5f3ff;
+      --teal: #0f766e;
+      --teal-bg: #f0fdfa;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      padding: 20px;
+    }
+
+    .container { max-width: 1060px; margin: 0 auto; }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #2563eb 100%);
+      color: #fff;
+      padding: 36px 32px;
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(30, 58, 138, 0.25);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 { font-size: 1.9rem; font-weight: 800; margin-bottom: 10px; line-height: 1.3; }
+    .hero p { color: #dbeafe; font-size: 1rem; margin-bottom: 16px; }
+
+    .badge-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .print-btn {
+      margin-left: auto;
+      background: #f59e0b;
+      color: #0f172a;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .print-btn:hover { background: #fbbf24; }
+
+    .toc {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .toc a {
+      text-decoration: none;
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .toc a:hover { background: var(--primary); color: #fff; }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 26px 28px;
+      margin-bottom: 22px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h2 {
+      color: var(--primary);
+      font-size: 1.38rem;
+      border-bottom: 3px solid var(--primary-light);
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .card h3 {
+      color: #0f172a;
+      font-size: 1.12rem;
+      margin: 18px 0 8px;
+      padding-left: 10px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .card h4 {
+      color: var(--primary);
+      font-size: 1rem;
+      margin: 12px 0 6px;
+    }
+
+    .time-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #e2e8f0;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    ul, ol { padding-left: 22px; margin: 8px 0; }
+    li { margin-bottom: 6px; }
+
+    .callout {
+      border-radius: 12px;
+      padding: 15px 18px;
+      margin: 14px 0;
+      border-left: 5px solid;
+    }
+    .callout-amber { background: var(--accent-bg); border-color: var(--accent); }
+    .callout-green { background: var(--success-bg); border-color: var(--success); }
+    .callout-red { background: var(--danger-bg); border-color: var(--danger); }
+    .callout-purple { background: var(--purple-bg); border-color: var(--purple); }
+    .callout-teal { background: var(--teal-bg); border-color: var(--teal); }
+
+    .table-wrap { overflow-x: auto; margin: 14px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+    th, td { border: 1px solid var(--border); padding: 9px 13px; text-align: left; vertical-align: top; }
+    th { background: var(--primary); color: #ffffff; font-weight: 700; }
+    tr:nth-child(even) td { background: #f8fafc; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin: 14px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 14px 0; }
+
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+    }
+
+    .formula {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+      display: inline-block;
+      margin: 2px 2px;
+      font-size: 0.92rem;
+    }
+
+    .pill {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 6px;
+      margin: 2px 2px;
+      font-size: 0.88rem;
+    }
+    .pill-amber { background: #fef3c7; color: #92400e; }
+    .pill-green { background: #d1fae5; color: #065f46; }
+    .pill-red { background: #fee2e2; color: #991b1b; }
+    .pill-purple { background: #ede9fe; color: #5b21b6; }
+
+    .ex-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .ex-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary-light);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.92rem;
+    }
+    .ex-item b { color: var(--primary); }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin: 28px 0 12px;
+      line-height: 1.9;
+    }
+    footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .print-btn, .toc { display: none; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero -->
+    <header class="hero">
+      <h1>UP SI एवं UP Police Constable Hindi — समास (Complete 5 Lectures)</h1>
+      <p>शिक्षक: ममतेश कुमार सर (Rojgar with Ankit) | संपूर्ण सिद्धांत, पद-प्रधानता, अपवाद, परीक्षा के सभी प्रश्न पैटर्न एवं कक्षा में कराए गए सभी उदाहरण</p>
+      <div class="badge-row">
+        <span class="badge">UP SI (विनायक 2.0)</span>
+        <span class="badge">UP Police Constable</span>
+        <span class="badge">समास: Class 01–05 संपूर्ण</span>
+        <button class="print-btn" onclick="window.print()">🖨️ Print / Save PDF</button>
+      </div>
+    </header>
+
+    <!-- Quick Navigation -->
+    <nav class="toc">
+      <strong>विषय-सूची:</strong>
+      <a href="#intro">1. समास परिचय व भेद</a>
+      <a href="#avyay">2. अव्ययीभाव समास</a>
+      <a href="#tatpurush">3. तत्पुरुष समास (सभी उपभेद)</a>
+      <a href="#karmdharay">4. कर्मधारय समास</a>
+      <a href="#dwigu">5. द्विगु समास</a>
+      <a href="#dwand">6. द्वंद्व समास</a>
+      <a href="#bahuvrihi">7. बहुव्रीहि समास</a>
+    </nav>
+
+    <!-- 1. समास का मूल परिचय (Class 01) -->
+    <section class="card" id="intro">
+      <h2>1. समास का मूल परिचय, परिभाषा एवं भेद <span class="time-tag">Class 01</span></h2>
+      <ul>
+        <li><strong>समास शब्द का विच्छेद:</strong> <span class="formula">सम् (उपसर्ग) + आस</span></li>
+        <li><strong>उपसर्ग का अर्थ:</strong> <b>उप (समीप/पास) + सर्ग (सृष्टि करना)</b> — किसी शब्द के समीप आकर नए शब्द की सृष्टि करना।</li>
+        <li><strong>शाब्दिक अर्थ:</strong> <b>सम्</b> = पास, <b>आस</b> = बैठना → पूरे शब्द का अर्थ: <b>संक्षेप / संक्षेपीकरण / छोटा</b> (UP Police परीक्षा में पूछा गया)।</li>
+        <li><strong>समास का विलोम शब्द:</strong> <b>व्यास</b> (अर्थ: कथावाचक / बड़ा या विस्तार रूप)।</li>
+        <li><strong>परिभाषा:</strong> दो या दो से अधिक शब्दों (पदों) से मिलकर बने हुए एक <b>नवीन एवं सार्थक शब्द</b> को <b>समास</b> कहते हैं। (※ <b>वर्णों</b> के मेल को संधि तथा <b>शब्दों/पदों</b> के मेल को समास कहते हैं)।</li>
+        <li><strong>समास के दो पद:</strong>
+          <ul>
+            <li><b>पूर्व पद:</b> पहला पद</li>
+            <li><b>उत्तर पद:</b> दूसरा पद</li>
+            <li><em>उदाहरण 1:</em> <b>गगनचुंबी</b> = पूर्व पद (<b>गगन</b>) + उत्तर पद (<b>चुंबी</b>) → समास विग्रह: <b>गगन को चूमने वाला</b> (कर्म तत्पुरुष)।</li>
+            <li><em>उदाहरण 2:</em> <b>रामोपासक</b> → समास विग्रह: <b>राम का उपासक</b> (संबंध तत्पुरुष)।</li>
+          </ul>
+        </li>
+        <li><strong>समास विग्रह:</strong> सामासिक शब्दों के <b>बीच के संबंध को स्पष्ट करना</b> समास विग्रह कहलाता है।</li>
+        <li><strong>'प्रधान' का अर्थ:</strong> मुख्य (जिसका अपना स्वतंत्र वजूद या मुख्य अर्थ हो)।</li>
+      </ul>
+
+      <div class="callout callout-amber">
+        <strong>📌 समास के कितने भेद होते हैं? (6 बनाम 4 का नियम):</strong>
+        <ul>
+          <li>हिंदी में समास <b>6 प्रकार</b> के होते हैं।</li>
+          <li>यदि विकल्प में <b>6 और 4 दोनों</b> हों, तो <b>6 का चयन</b> करें।</li>
+          <li>यदि विकल्प में <b>6 न हो</b>, तब <b>4 का चयन</b> करें — क्योंकि <b>प्रधानता के आधार पर</b> <b>कर्मधारय समास</b> और <b>द्विगु समास</b> दोनों (उत्तर पद प्रधान होने के कारण) <b>तत्पुरुष समास के भेद/अंतर्गत</b> माने जाते हैं।</li>
+        </ul>
+      </div>
+
+      <h3>सभी 6 समासों की पद-प्रधानता तालिका</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>क्र.</th>
+              <th>समास का नाम</th>
+              <th>कौन-सा पद प्रधान होता है?</th>
+              <th>विशेष पहचान / लक्षण</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td><strong>अव्ययीभाव समास</strong></td><td><b>पूर्व पद प्रधान</b></td><td>पूर्व पद अव्यय / उपसर्ग; पूरा शब्द क्रियाविशेषण का कार्य करता है।</td></tr>
+            <tr><td>2</td><td><strong>तत्पुरुष समास</strong></td><td><b>उत्तर पद प्रधान</b></td><td>पूर्व पद गौण; कारक चिह्नों (परसर्गों) का लोप होता है।</td></tr>
+            <tr><td>3</td><td><strong>कर्मधारय समास</strong></td><td><b>उत्तर पद प्रधान</b></td><td>पूर्व पद विशेषण, उत्तर पद विशेष्य (या उपमेय-उपमान)।</td></tr>
+            <tr><td>4</td><td><strong>द्विगु समास</strong></td><td><b>उत्तर पद प्रधान</b></td><td>पूर्व पद संख्यावाची; विग्रह में समूह / समाहार आता है।</td></tr>
+            <tr><td>5</td><td><strong>द्वंद्व समास</strong></td><td><b>दोनों पद प्रधान</b></td><td>पूर्व व उत्तर दोनों का स्वतंत्र अस्तित्व (और / या / अथवा)।</td></tr>
+            <tr><td>6</td><td><strong>बहुव्रीहि समास</strong></td><td><b>दोनों पद अप्रधान</b></td><td>दो पदों के माध्यम से किसी तीसरे (अन्य) अर्थ का बोध होता है।</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. अव्ययीभाव समास (Class 01 & 02) -->
+    <section class="card" id="avyay">
+      <h2>2. अव्ययीभाव समास <span class="time-tag">Class 01 & 02</span></h2>
+      <ul>
+        <li><strong>अव्यय का अर्थ:</strong> अ + व्यय = जिसका कुछ भी व्यय/खर्च न हो (अर्थात् लिंग, काल, वचन के आधार पर जिसमें कोई परिवर्तन न हो)।</li>
+        <li><strong>परिभाषा:</strong> जिस समास का <b>पूर्व पद (पहला पद) अव्यय या प्रधान</b> हो और <b>पूरे समास का अर्थ क्रियाविशेषण</b> के रूप में कार्य करता है, उसे अव्ययीभाव समास कहते हैं।</li>
+        <li><strong>प्रमुख उपसर्ग / अव्यय पहचान:</strong>
+          <span class="pill">यथा</span><span class="pill">हर</span><span class="pill">बा</span><span class="pill">बे</span><span class="pill">भर</span><span class="pill">दर</span><span class="pill">आ</span><span class="pill">अनु</span><span class="pill">नि / निर्</span><span class="pill">पर</span><span class="pill">प्रति</span><span class="pill">उप</span><span class="pill">ब</span>
+        </li>
+      </ul>
+
+      <h3>(क) उपसर्ग-आधारित सभी उदाहरण (Class 01)</h3>
+      <div class="ex-grid">
+        <div class="ex-item"><b>यथास्थान</b> — स्थान के अनुसार</div>
+        <div class="ex-item"><b>यथासमय</b> — समय के अनुसार</div>
+        <div class="ex-item"><b>यथाशक्ति</b> — शक्ति के अनुसार</div>
+        <div class="ex-item"><b>अनुरूप</b> — रूप के अनुसार</div>
+        <div class="ex-item"><b>बाकायदा</b> — कायदे के अनुसार</div>
+        <div class="ex-item"><b>बेकाम</b> — काम के बिना / बिना काम के</div>
+        <div class="ex-item"><b>उपकूल</b> — कूल (किनारे) के समीप</div>
+        <div class="ex-item"><b>भरपेट</b> — पेट भरकर</div>
+        <div class="ex-item"><b>दरअसल</b> — वास्तव में / असल में</div>
+        <div class="ex-item"><b>बखूबी</b> — खूबी के साथ / अनुसार</div>
+        <div class="ex-item"><b>प्रत्येक</b> — एक-एक</div>
+        <div class="ex-item"><b>परोक्ष</b> — अक्षि (आँख) के परे</div>
+        <div class="ex-item"><b>प्रत्यक्ष</b> — अक्षि (आँख) के सामने</div>
+        <div class="ex-item"><b>प्रत्युपकार</b> — उपकार के प्रति</div>
+        <div class="ex-item"><b>आजन्म</b> — जन्म भर</div>
+        <div class="ex-item"><b>आजीवन</b> — जीवन भर (Most Imp.)</div>
+        <div class="ex-item"><b>आपाद-मस्तक</b> — पैरों से मस्तक तक</div>
+        <div class="ex-item"><b>निर्विवाद</b> — बिना विवाद के (V. Imp.)</div>
+        <div class="ex-item"><b>प्रतिध्वनि</b> — ध्वनि के अनुसार</div>
+        <div class="ex-item"><b>प्रतिक्षण</b> — क्षण के अनुसार</div>
+        <div class="ex-item"><b>दरहकीकत</b> — हकीकत में</div>
+        <div class="ex-item"><b>अनुसार</b> — सार के अनुसार</div>
+      </div>
+
+      <h3>(ख) एक ही पद की पुनरावृत्ति / आवृत्ति वाले उदाहरण (Class 02)</h3>
+      <div class="callout callout-green">
+        <strong>नियम:</strong> यदि <b>एक ही पद की बार-बार आवृत्ति (पुनरावृत्ति)</b> होती है (चाहे बीच में योजक चिह्न भी हो), तो वहाँ द्वंद्व नहीं बल्कि <b>अव्ययीभाव समास</b> होता है। (संज्ञा, विशेषण, सर्वनाम की भी पुनरावृत्ति होती है)।
+      </div>
+      <div class="ex-grid">
+        <div class="ex-item"><b>हाथोंहाथ</b> — हाथ ही हाथ में</div>
+        <div class="ex-item"><b>बार-बार</b> — बार ही बार</div>
+        <div class="ex-item"><b>पल-पल</b> — पल ही पल</div>
+        <div class="ex-item"><b>घड़ी-घड़ी</b> — घड़ी ही घड़ी</div>
+        <div class="ex-item"><b>धीरे-धीरे</b> — धीरे ही धीरे</div>
+        <div class="ex-item"><b>बीचोंबीच</b> — बीच ही बीच में</div>
+        <div class="ex-item"><b>रातोंरात</b> — रात ही रात में</div>
+        <div class="ex-item"><b>रोज-रोज</b> — रोज ही रोज</div>
+        <div class="ex-item"><b>दिनानुदिन</b> — दिन ही दिन</div>
+        <div class="ex-item"><b>घर-घर</b> — घर ही घर</div>
+        <div class="ex-item"><b>साथ-साथ</b> — साथ ही साथ</div>
+        <div class="ex-item"><b>मन ही मन</b> — मन में</div>
+        <div class="ex-item"><b>आप ही आप</b> — स्वतः</div>
+        <div class="ex-item"><b>कुछ ही कुछ</b> — कुछ</div>
+        <div class="ex-item"><b>मुँहामुँह</b> — मुँह आ मुँह</div>
+        <div class="ex-item"><b>सरासर</b> — सर-सर की आवाज़ / एकदम से (V. Imp.)</div>
+        <div class="ex-item"><b>एकाएक</b> — एक आ एक / अचानक</div>
+        <div class="ex-item"><b>कुछ-न-कुछ / कहीं-न-कहीं / कोई-न-कोई</b> — संयुक्त सर्वनाम पुनरावृत्ति</div>
+      </div>
+
+      <div class="callout callout-red">
+        <strong>🔥 अव्ययीभाव का विशेष अपवाद (नदी सूत्र):</strong>
+        यदि किसी <b>नदी के नाम के आगे संख्या</b> आए, तो वहाँ द्विगु नहीं बल्कि <b>अव्ययीभाव समास</b> होता है।
+        <br />उदाहरण: <b>द्विब्रह्मपुत्र</b> (दो ब्रह्मपुत्र नदियाँ), <b>द्विगंगा</b>।
+        <br /><small>※ अपवाद नोट: <b>त्रिवेणी</b> (तीन वेणियों/गंगाओं का समूह — द्विगु/बहुव्रीहि) और <b>दोआब</b> (द्विगु) को छोड़कर यह नियम लागू होता है।</small>
+      </div>
+    </section>
+
+    <!-- 3. तत्पुरुष समास (Class 02 & 03) -->
+    <section class="card" id="tatpurush">
+      <h2>3. तत्पुरुष समास (6 कारकीय भेद + नञ्, अलुक्, लुप्तपद) <span class="time-tag">Class 02 & 03</span></h2>
+      <ul>
+        <li><strong>परिभाषा:</strong> जिस समास में <b>उत्तर पद (दूसरा पद) प्रधान</b> होता है और <b>पूर्व पद (पहला पद) गौण (अप्रधान)</b> होता है, उसे तत्पुरुष समास कहते हैं। (उदाहरण: <b>राजकुमार</b> = राजा (गौण) का कुमार/पुत्र (प्रधान))।</li>
+        <li><strong>परसर्गों (कारक चिह्नों) के आधार पर भेद:</strong> <b>6 प्रकार</b> (<b>कर्ता</b> [प्रथमा] और <b>संबोधन</b> [अष्टमी] को छोड़कर द्वितीया से सप्तमी तक)।</li>
+        <li><strong>परीक्षा में प्रश्न पूछने के 3 पैटर्न (उदाहरण: <i>मतदाता</i> = मत को देने वाला):</strong>
+          <ol>
+            <li>उपभेद नाम से: <b>कर्म तत्पुरुष</b></li>
+            <li>मुख्य समास नाम से: <b>तत्पुरुष समास</b></li>
+            <li>विभक्ति नाम से: <b>द्वितीया तत्पुरुष</b></li>
+          </ol>
+        </li>
+      </ul>
+
+      <h3>(क) कर्म तत्पुरुष (द्वितीया तत्पुरुष) — 'को' विभक्ति का लोप</h3>
+      <div class="ex-grid">
+        <div class="ex-item"><b>गगनचुंबी</b> — गगन को चूमने वाला</div>
+        <div class="ex-item"><b>यशप्राप्त</b> — यश (कीर्ति) को प्राप्त करने वाला</div>
+        <div class="ex-item"><b>स्वर्गप्राप्त</b> — स्वर्ग को प्राप्त करने वाला</div>
+        <div class="ex-item"><b>स्वर्गगत</b> — स्वर्ग को गया हुआ</div>
+        <div class="ex-item"><b>चिड़ीमार</b> — चिड़िया को मारने वाला</div>
+        <div class="ex-item"><b>कठफोड़वा</b> — काठ (लकड़ी) को फोड़ने वाला</div>
+        <div class="ex-item"><b>तिलकुटा</b> — तिल को कूटकर बनाया हुआ</div>
+        <div class="ex-item"><b>पॉकेटमार</b> — पॉकेट को मारने वाला</div>
+        <div class="ex-item"><b>मतदाता</b> — मत (वोट) को देने वाला</div>
+        <div class="ex-item"><b>शरणागत</b> — शरण को आया हुआ</div>
+        <div class="ex-item"><b>वयप्राप्त</b> — वय (उम्र) को प्राप्त करने वाला</div>
+      </div>
+
+      <h3>(ख) करण तत्पुरुष (तृतीया तत्पुरुष) — 'से / के द्वारा' (साधन) का लोप</h3>
+      <div class="ex-grid">
+        <div class="ex-item"><b>तुलसीकृत</b> — तुलसी के द्वारा कृत (रचित)</div>
+        <div class="ex-item"><b>क्षुधातुर</b> — क्षुधा (भूख) से आतुर (व्याकुल)</div>
+        <div class="ex-item"><b>रोगपीड़ित</b> — रोग से पीड़ित</div>
+        <div class="ex-item"><b>जन्मजात</b> — जन्म से उत्पन्न</div>
+        <div class="ex-item"><b>गोबरगणेश</b> — गोबर के द्वारा निर्मित गणेश</div>
+        <div class="ex-item"><b>मुँहमाँगा</b> — मुँह से माँगा</div>
+        <div class="ex-item"><b>बैलगाड़ी</b> — बैलों से चलने वाली गाड़ी (नया संशोधित नियम)</div>
+        <div class="ex-item"><b>अश्रुपूर्ण</b> — अश्रु (आँसुओं) से पूर्ण</div>
+        <div class="ex-item"><b>अकालपीड़ित</b> — अकाल से पीड़ित</div>
+        <div class="ex-item"><b>मेघाच्छन्न</b> — मेघ (बादलों) से आच्छन्न (ढका हुआ)</div>
+        <div class="ex-item"><b>हस्तलिखित</b> — हाथ से लिखित</div>
+        <div class="ex-item"><b>कष्टसाध्य</b> — कष्ट से साध्य</div>
+        <div class="ex-item"><b>ईश्वरदत्त</b> — ईश्वर द्वारा दत्त (दिया हुआ)</div>
+        <div class="ex-item"><b>शोकाकुल</b> — शोक से आकुल (व्याकुल/परेशान)</div>
+        <div class="ex-item"><b>रेल-यात्रा</b> — रेल द्वारा यात्रा</div>
+        <div class="ex-item"><b>आँखोंदेखी</b> — आँखों से देखी</div>
+        <div class="ex-item"><b>रसभरा</b> — रस से भरा हुआ</div>
+        <div class="ex-item"><b>रोगग्रस्त</b> — रोग से ग्रस्त</div>
+        <div class="ex-item"><b>जलावृत</b> — जल से आवृत (ढका हुआ)</div>
+      </div>
+
+      <h3>(ग) संप्रदान तत्पुरुष (चतुर्थी तत्पुरुष) — 'के लिए' विभक्ति का लोप</h3>
+      <div class="ex-grid">
+        <div class="ex-item"><b>प्रौढ़शिक्षा</b> — प्रौढ़ों के लिए शिक्षा (प्रौढ़ = मध्यावस्था)</div>
+        <div class="ex-item"><b>रंगमंच</b> — रंग के लिए मंच (पर्दे के पीछे का स्थान = नेपथ्य)</div>
+        <div class="ex-item"><b>छात्रावास</b> — छात्रों के लिए आवास</div>
+        <div class="ex-item"><b>युद्धभूमि</b> — युद्ध के लिए भूमि</div>
+        <div class="ex-item"><b>यज्ञशाला</b> — यज्ञ के लिए शाला</div>
+        <div class="ex-item"><b>गुरुदक्षिणा</b> — गुरु के लिए दक्षिणा</div>
+        <div class="ex-item"><b>रसोईघर</b> — रसोई के लिए घर (Most Imp.)</div>
+        <div class="ex-item"><b>सत्याग्रह</b> — सत्य के लिए आग्रह</div>
+        <div class="ex-item"><b>यज्ञवेदी</b> — यज्ञ के लिए वेदी</div>
+        <div class="ex-item"><b>परीक्षाभवन</b> — परीक्षा के लिए भवन</div>
+        <div class="ex-item"><b>न्यायालय</b> — न्याय के लिए आलय (स्थान)</div>
+        <div class="ex-item"><b>पुत्रशोक</b> — पुत्र के लिए शोक</div>
+        <div class="ex-item"><b>वृद्धाश्रम</b> — वृद्धों (बूढ़ों) के लिए आश्रम</div>
+        <div class="ex-item"><b>मालगोदाम</b> — माल के लिए गोदाम</div>
+        <div class="ex-item"><b>मार्गव्यय</b> — मार्ग के लिए व्यय (खर्च)</div>
+        <div class="ex-item"><b>कर्णफूल</b> — कर्ण (कान) के लिए फूल</div>
+        <div class="ex-item"><b>हथकड़ी</b> — हाथ के लिए कड़ी (PYQ)</div>
+        <div class="ex-item"><b>हवनकुंड</b> — हवन के लिए कुंड</div>
+      </div>
+
+      <h3>(घ) अपादान तत्पुरुष (पंचमी तत्पुरुष) — 'से' (अलगाव की स्थिति) का लोप</h3>
+      <div class="ex-grid">
+        <div class="ex-item"><b>लक्ष्यभ्रष्ट</b> — लक्ष्य से भ्रष्ट (अलग)</div>
+        <div class="ex-item"><b>विद्यारहित</b> — विद्या से रहित</div>
+        <div class="ex-item"><b>विवाहेतर</b> — विवाह से इतर (भिन्न/अलग)</div>
+        <div class="ex-item"><b>रणविमुख</b> — रण से विमुख (अलग)</div>
+        <div class="ex-item"><b>बुद्धिहीन</b> — बुद्धि से हीन</div>
+        <div class="ex-item"><b>पथभ्रष्ट</b> — पथ से भ्रष्ट</div>
+        <div class="ex-item"><b>धनहीन</b> — धन से हीन</div>
+        <div class="ex-item"><b>ऋणमुक्त</b> — ऋण से मुक्त</div>
+        <div class="ex-item"><b>पापमुक्त</b> — पाप से मुक्त</div>
+        <div class="ex-item"><b>देशनिकाला</b> — देश से निकाला</div>
+        <div class="ex-item"><b>रोगमुक्त</b> — रोग से मुक्त</div>
+        <div class="ex-item"><b>बलहीन</b> — बल से हीन</div>
+        <div class="ex-item"><b>जलरिक्त</b> — जल से रिक्त</div>
+        <div class="ex-item"><b>ईश्वरविमुख</b> — ईश्वर से विमुख</div>
+        <div class="ex-item"><b>शक्तिहीन</b> — शक्ति से हीन</div>
+        <div class="ex-item"><b>लोकोत्तर</b> — लोक से उत्तर (परे/अलग)</div>
+        <div class="ex-item"><b>जातिभ्रष्ट</b> — जाति से भ्रष्ट</div>
+        <div class="ex-item"><b>धर्मविमुख</b> — धर्म से विमुख</div>
+        <div class="ex-item"><b>नेत्रहीन</b> — नेत्र से हीन</div>
+        <div class="ex-item"><b>दोषमुक्त</b> — दोष से मुक्त</div>
+      </div>
+
+      <h3>(ङ) संबंध तत्पुरुष (षष्ठी तत्पुरुष) — 'का / की / के' विभक्ति का लोप</h3>
+      <div class="ex-grid">
+        <div class="ex-item"><b>गोदान</b> — गो (गाय) का दान</div>
+        <div class="ex-item"><b>प्रजापति</b> — प्रजा का पति</div>
+        <div class="ex-item"><b>प्राणाहुति</b> — प्राणों की आहुति</div>
+        <div class="ex-item"><b>घुड़दौड़</b> — घोड़ों की दौड़</div>
+        <div class="ex-item"><b>पुष्पवर्षा</b> — पुष्प की वर्षा</div>
+        <div class="ex-item"><b>दीपावली</b> — दीपों की अवली (पंक्ति/कतार)</div>
+        <div class="ex-item"><b>कठपुतली</b> — काठ (लकड़ी) की पुतली</div>
+        <div class="ex-item"><b>गंगाजल</b> — गंगा का जल</div>
+        <div class="ex-item"><b>प्रेमोपासक</b> — प्रेम का उपासक</div>
+        <div class="ex-item"><b>कृष्णोपासक</b> — कृष्ण का उपासक</div>
+        <div class="ex-item"><b>रामोपासक</b> — राम का उपासक</div>
+        <div class="ex-item"><b>पद्यांश</b> — पद्य का अंश</div>
+        <div class="ex-item"><b>दिनचर्या</b> — दिन की चर्या</div>
+        <div class="ex-item"><b>कन्यादान</b> — कन्या का दान (संबंध तत्पुरुष!)</div>
+        <div class="ex-item"><b>सिंहद्वार</b> — सिंह (शेर) का द्वार</div>
+        <div class="ex-item"><b>सेनाध्यक्ष</b> — सेना का अध्यक्ष</div>
+        <div class="ex-item"><b>पीरकन्या</b> — पीर की कन्या</div>
+        <div class="ex-item"><b>चंद्रोदय</b> — चंद्र का उदय</div>
+        <div class="ex-item"><b>भूकंप</b> — भू (पृथ्वी) का कंपन</div>
+        <div class="ex-item"><b>राजाज्ञा</b> — राजा की आज्ञा</div>
+        <div class="ex-item"><b>विषवमन</b> — विष का वमन (जहर की उल्टी)</div>
+      </div>
+
+      <h3>(च) अधिकरण तत्पुरुष (सप्तमी तत्पुरुष) — 'में / पर' (आधार) का लोप</h3>
+      <div class="ex-grid">
+        <div class="ex-item"><b>ध्यानमग्न</b> — ध्यान में मग्न</div>
+        <div class="ex-item"><b>वाहनारूढ़</b> — वाहन पर आरूढ़ (सवार)</div>
+        <div class="ex-item"><b>दानवीर</b> — दान में वीर</div>
+        <div class="ex-item"><b>आपबीती</b> — आप पर बीती</div>
+        <div class="ex-item"><b>वनवास</b> — वन में वास</div>
+        <div class="ex-item"><b>रेलगाड़ी</b> — रेल (पटरी) पर चलने वाली गाड़ी (उपपद/लुप्तपद भी)</div>
+        <div class="ex-item"><b>आत्मविश्वास</b> — आत्मा पर विश्वास</div>
+        <div class="ex-item"><b>नीतिनिपुण</b> — नीति में निपुण</div>
+        <div class="ex-item"><b>घुड़सवार</b> — घोड़े पर सवार</div>
+        <div class="ex-item"><b>आनंदमग्न</b> — आनंद में मग्न</div>
+        <div class="ex-item"><b>शास्त्रप्रवीण</b> — शास्त्र में प्रवीण</div>
+        <div class="ex-item"><b>घृतान्न</b> — घी में पका अन्न</div>
+        <div class="ex-item"><b>हरफनमौला</b> — हर फन (मज़े) में मस्त</div>
+        <div class="ex-item"><b>मुनिश्रेष्ठ</b> — मुनियों में श्रेष्ठ</div>
+        <div class="ex-item"><b>वाग्वीर</b> — वाक् (बोलने) में वीर</div>
+        <div class="ex-item"><b>कार्यकुशल</b> — कार्य में कुशल</div>
+        <div class="ex-item"><b>कविपुंगव</b> — कवियों में पुंगव (श्रेष्ठ)</div>
+        <div class="ex-item"><b>सर्वोत्तम</b> — सर्व में उत्तम</div>
+        <div class="ex-item"><b>सिंहासनारूढ़</b> — सिंहासन पर आरूढ़ (सवार)</div>
+        <div class="ex-item"><b>पुरुषोत्तम</b> — पुरुषों में उत्तम</div>
+      </div>
+
+      <h3>(छ) तत्पुरुष के अन्य 3 महत्वपूर्ण उपभेद (Class 03)</h3>
+      <div class="grid-3">
+        <div class="mini-card">
+          <h4>1. नञ् तत्पुरुष (नकारात्मक बोध)</h4>
+          <p>जिस शब्द में 'न' के अर्थ में <b>अ, अन् या ना</b> उपसर्ग आए (नञ् विकल्प में न हो तो <b>तत्पुरुष</b> लगाएँ)।</p>
+          <ul>
+            <li><b>असभ्य</b> — न सभ्य</li>
+            <li><b>अनंत</b> — न अंत</li>
+            <li><b>अभाव</b> — न भाव</li>
+            <li><b>अनपढ़</b> — न पढ़</li>
+            <li><b>असंभव</b> — न संभव</li>
+            <li><b>अन्याय</b> — न न्याय</li>
+            <li><b>अचल</b> — न चल</li>
+            <li><b>अधर्म</b> — न धर्म</li>
+            <li><b>अकृतम</b> — न कृतम</li>
+            <li><b>नापसंद</b> — न पसंद</li>
+            <li><b>नाबालिग</b> — न बालिग</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>2. अलुक् तत्पुरुष (विभक्ति का लोप नहीं)</h4>
+          <p>जहाँ पहले पद की विभक्ति का लोप न होकर उसी में <b>समाहित रहती है</b>। (प्राथमिकता: अलुक् → तत्पुरुष)।</p>
+          <ul>
+            <li><b>युधिष्ठिर</b> — युद्ध में स्थिर रहने वाला</li>
+            <li><b>निशिचर</b> — निशि (रात) में विचरण करने वाला</li>
+            <li><b>मनसिज / मनमथ</b> — मन में उत्पन्न (कामदेव)</li>
+            <li><b>वाचस्पति</b> — वाक् में पति (बृहस्पति)</li>
+            <li><b>खेचर</b> — खे (आकाश) में विचरण करने वाला (पक्षी)</li>
+            <li><b>आत्मनेपद</b> — जो स्वयं में उत्पन्न हो</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>3. लुप्तपद / मध्यमपदलोपी तत्पुरुष</h4>
+          <p>बीच के कई पदों का लोप हो जाता है (विकल्प में प्रायः <b>तत्पुरुष समास</b> ही मिलता है)।</p>
+          <ul>
+            <li><b>पकीपड़ी</b> — पकी हुई बड़ी</li>
+            <li><b>जलकुंभी</b> — जल में उत्पन्न होने वाली कुंभी</li>
+            <li><b>दहीबड़ा</b> — दही में डुबोया हुआ बड़ा</li>
+            <li><b>तुलादान</b> — तुला के द्वारा बराबर करके दिया जाने वाला दान</li>
+            <li><b>पवनचक्की</b> — पवन से चलने वाली चक्की</li>
+            <li><b>अश्रुगैस</b> — अश्रु (आँसू) लाने वाली गैस</li>
+            <li><b>पनचक्की</b> — पानी से चलने वाली चक्की</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. कर्मधारय समास (Class 04) -->
+    <section class="card" id="karmdharay">
+      <h2>4. कर्मधारय समास <span class="time-tag">Class 04</span></h2>
+      <ul>
+        <li><strong>परिभाषा:</strong> जिस समास में <b>पूर्व पद विशेषण</b> तथा <b>उत्तर पद विशेष्य</b> होता है, और <b>उत्तर पद प्रधान</b> होता है, उसे कर्मधारय समास कहते हैं।</li>
+        <li><strong>विशेषण व विशेष्य पहचान (उदाहरण: <i>लालमणि</i>):</strong>
+          <ul>
+            <li><b>विशेषण:</b> संज्ञा या सर्वनाम की विशेषता बताने वाला शब्द (यहाँ <b>लाल</b>)।</li>
+            <li><b>विशेष्य:</b> जिस व्यक्ति या वस्तु (संज्ञा/सर्वनाम) की विशेषता बताई जाए (यहाँ <b>मणि</b>)।</li>
+          </ul>
+        </li>
+        <li><strong>विग्रह पहचान चिह्न:</strong> <span class="pill">है जो</span> <span class="pill pill-amber">के समान / सदृश</span> <span class="pill pill-purple">रूपी</span></li>
+      </ul>
+
+      <h3>कर्मधारय समास के 4 भेद</h3>
+      <div class="grid-2">
+        <div class="mini-card"><h4>1. विशेषण-पूर्वपद कर्मधारय</h4><p>पहला पद विशेषण हो — उदा.: <b>लालमणि, लालवस्त्र</b>।</p></div>
+        <div class="mini-card"><h4>2. विशेष्य-पूर्वपद कर्मधारय</h4><p>पहला पद विशेष्य हो — उदा.: <b>चरणकमल</b>।</p></div>
+        <div class="mini-card"><h4>3. विशेषणोभयपद कर्मधारय</h4><p>दोनों पद विशेषण हों — उदा.: <b>कृताकृत</b> (किया-बेकिया / किसी कार्य को करके छोड़ा हुआ)।</p></div>
+        <div class="mini-card"><h4>4. विशेष्योभयपद कर्मधारय</h4><p>दोनों पद विशेष्य (संज्ञा) हों — उदा.: <b>आम्रफल</b> (आम भी संज्ञा, फल भी संज्ञा)।</p></div>
+      </div>
+
+      <h3>कर्मधारय समास के सभी उदाहरण</h3>
+      <div class="ex-grid">
+        <div class="ex-item"><b>लालछड़ी</b> — लाल है जो छड़ी</div>
+        <div class="ex-item"><b>महाकवि</b> — महान है जो कवि</div>
+        <div class="ex-item"><b>परमेश्वर</b> — परम (श्रेष्ठ) है जो ईश्वर</div>
+        <div class="ex-item"><b>कमलनयन</b> — कमल के समान नयन</div>
+        <div class="ex-item"><b>चरणकमल</b> — कमल के समान चरण</div>
+        <div class="ex-item"><b>अधमरा</b> — आधा है जो मरा</div>
+        <div class="ex-item"><b>प्रियसखा</b> — प्रिय है जो सखा</div>
+        <div class="ex-item"><b>लालमणि</b> — लाल है जो मणि</div>
+        <div class="ex-item"><b>अधपका</b> — आधा है जो पका हुआ</div>
+        <div class="ex-item"><b>सद्धर्म</b> — सत् है जो धर्म</div>
+        <div class="ex-item"><b>चंद्रमुखी</b> — चंद्र के समान मुख वाली</div>
+        <div class="ex-item"><b>नीलोत्पल</b> — नीला है जो उत्पल (कमल)</div>
+        <div class="ex-item"><b>भुजदंड</b> — दंड के समान भुजा</div>
+        <div class="ex-item"><b>सुपुरुष</b> — सुंदर (अच्छा) है जो पुरुष</div>
+        <div class="ex-item"><b>मृगनयन</b> — मृग के समान (सदृश) नयन</div>
+        <div class="ex-item"><b>वचनामृत</b> — वचन रूपी अमृत</div>
+        <div class="ex-item"><b>संसारसागर</b> — संसार रूपी सागर</div>
+        <div class="ex-item"><b>घनश्याम</b> — घन (काले बादल) के समान श्याम</div>
+        <div class="ex-item"><b>सद्भावना</b> — सत् है जो भावना</div>
+        <div class="ex-item"><b>कीर्तिलता</b> — कीर्ति रूपी लता</div>
+        <div class="ex-item"><b>कापुरुष</b> — कायर है जो पुरुष</div>
+        <div class="ex-item"><b>सज्जन</b> — सत् है जो जन</div>
+        <div class="ex-item"><b>प्राणधन</b> — प्राण रूपी धन</div>
+        <div class="ex-item"><b>कालीमिर्च</b> — काली है जो मिर्च</div>
+        <div class="ex-item"><b>देहलता</b> — देह रूपी लता</div>
+        <div class="ex-item"><b>क्रोधाग्नि</b> — क्रोध रूपी अग्नि</div>
+        <div class="ex-item"><b>चंद्रवदन</b> — चंद्र के समान वदन (शरीर/मुख)</div>
+        <div class="ex-item"><b>गुरुदेव</b> — गुरु रूपी देव</div>
+        <div class="ex-item"><b>कृताकृत</b> — किया-बेकिया (करके छोड़ा हुआ)</div>
+      </div>
+
+      <div class="callout callout-red">
+        <strong>🔥 कर्मधारय बनाम बहुव्रीहि समास (अपवाद व निर्णय नियम):</strong>
+        जब शब्द में विशेषण-विशेष्य हो परंतु वह <b>तीसरे अर्थ का बोध</b> भी कराए:
+        <ul>
+          <li>यदि <b>सीधा शब्द</b> देकर दोनों विकल्प हों (कर्मधारय और बहुव्रीहि) → <b>बहुव्रीहि</b> चुनें।</li>
+          <li>यदि <b>'है जो'</b> विग्रह आए → <b>कर्मधारय</b>; यदि <b>'जिसका/जिसकी/जिसके'</b> विग्रह आए → <b>बहुव्रीहि</b>।</li>
+        </ul>
+        <strong>प्रमुख उदाहरण:</strong> <b>नीलकंठ</b> (नीला है जो कंठ = कर्मधारय | नीला है कंठ जिसका = शिव) • <b>महात्मा</b> (महान है जो आत्मा | महान है जिसकी आत्मा = संत) • <b>महावीर</b> (हनुमान) • <b>श्वेतांबर</b> (श्वेत हैं जिसके वस्त्र = सरस्वती) • <b>पीतांबर</b> (पीले हैं जिसके वस्त्र = श्रीकृष्ण) • <b>लंबोदर</b> (गणेश)।
+      </div>
+    </section>
+
+    <!-- 5. द्विगु समास (Class 04) -->
+    <section class="card" id="dwigu">
+      <h2>5. द्विगु समास <span class="time-tag">Class 04</span></h2>
+      <p><strong>परिभाषा:</strong> जिस समास में <b>पूर्व पद संख्यावाची</b> तथा <b>उत्तर पद प्रधान</b> होता है, उसे द्विगु समास कहते हैं। विग्रह में <b>समूह / समुदाय / समाहार</b> शब्दों का प्रयोग होता है।</p>
+      <div class="ex-grid">
+        <div class="ex-item"><b>चौराहा</b> — चार राहों का समूह</div>
+        <div class="ex-item"><b>त्रिभुज</b> — तीन भुजाओं का समाहार/समूह</div>
+        <div class="ex-item"><b>सप्तशती</b> — सात सैकड़ों (शती) का समूह</div>
+        <div class="ex-item"><b>सप्ताह</b> — सात दिनों का समूह</div>
+        <div class="ex-item"><b>नवरत्न</b> — नौ रत्नों का समूह</div>
+        <div class="ex-item"><b>सप्तद्वीप</b> — सात द्वीपों का समूह</div>
+        <div class="ex-item"><b>सप्तमंजिल</b> — सात मंजिलों का समूह</div>
+        <div class="ex-item"><b>दोपहर</b> — दो पहरों का समूह</div>
+        <div class="ex-item"><b>नवरात्र</b> — नौ रात्रियों का समूह</div>
+        <div class="ex-item"><b>त्रिभुवन</b> — तीन भुवनों का समूह</div>
+        <div class="ex-item"><b>पंचवटी</b> — पाँच वटों का समूह</div>
+        <div class="ex-item"><b>त्रिगुण</b> — तीन गुणों का समाहार</div>
+        <div class="ex-item"><b>त्रिकोण</b> — तीन कोणों का समूह</div>
+        <div class="ex-item"><b>चौमासा</b> — चार मासों (महीनों) का समूह</div>
+        <div class="ex-item"><b>चवन्नी</b> — चार आनों का समूह</div>
+        <div class="ex-item"><b>अष्टाध्यायी</b> — आठ अध्यायों का समूह</div>
+        <div class="ex-item"><b>सतसई</b> — सात सौ दोहों का समूह (बिहारी सतसई: 719 दोहे)</div>
+        <div class="ex-item"><b>पंजाब</b> — पाँच आबों (भूमि) का समाहार</div>
+        <div class="ex-item"><b>पनसेरी</b> — पाँच सेरों का समाहार</div>
+        <div class="ex-item"><b>चतुर्दिक</b> — चार दिशाओं का समाहार</div>
+        <div class="ex-item"><b>सप्तर्षि</b> — सात ऋषियों का समूह</div>
+        <div class="ex-item"><b>शताब्दी</b> — सौ वर्षों का समूह</div>
+      </div>
+
+      <div class="callout callout-amber">
+        <strong>📌 द्विगु समास के संख्या अपवाद (द्विगु बनाम द्वंद्व):</strong>
+        <ul>
+          <li><b>1 से 10 तथा पूर्ण दहाईयाँ (10, 20, 30, 40, 50, 60, 70, 80, 90, 100)</b> → <b>द्विगु समास</b>।</li>
+          <li><b>दो अलग-अलग संख्याओं के योग से बनी संख्याएँ</b> → <b>द्वंद्व समास</b> (जैसे: <b>68</b> = आठ और साठ; <b>91</b> = एक और नब्बे; <b>41</b> = एक और चालीस; <b>11, 12, 13, 14, 29, 75</b> आदि)।</li>
+        </ul>
+      </div>
+      <div class="callout callout-red">
+        <strong>📌 द्विगु बनाम बहुव्रीहि अपवाद:</strong>
+        <b>त्रिनेत्र, त्रिदेव, दशानन, पंचानन, षडानन, चतुरानन</b> — यदि विग्रह <b>'समूह / समाहार'</b> हो तो <b>द्विगु</b>; यदि सीधा शब्द या <b>तीसरा अर्थ</b> हो और बहुव्रीहि विकल्प में हो तो <b>बहुव्रीहि</b> चुनें।
+      </div>
+    </section>
+
+    <!-- 6. द्वंद्व समास (Class 05) -->
+    <section class="card" id="dwand">
+      <h2>6. द्वंद्व समास (3 भेद) <span class="time-tag">Class 05</span></h2>
+      <p><strong>परिभाषा:</strong> जिस समास में <b>पूर्व पद और उत्तर पद दोनों की प्रधानता</b> होती है और अर्थ की दृष्टि से दोनों का स्वतंत्र अस्तित्व होता है (मध्य में <b>और / अथवा / या</b> का लोप)।</p>
+
+      <div class="grid-3">
+        <div class="mini-card">
+          <h4>1. इतरेतर द्वंद्व ('और' का लोप)</h4>
+          <ul>
+            <li><b>माँ-बाप</b> — माँ और बाप</li>
+            <li><b>माता-पिता</b> — माता और पिता</li>
+            <li><b>अमीर-गरीब</b> — अमीर और गरीब</li>
+            <li><b>भाई-बहन</b> — भाई और बहन</li>
+            <li><b>राधा-कृष्ण</b> — राधा और कृष्ण</li>
+            <li><b>68</b> — आठ और साठ</li>
+            <li><b>91</b> — एक और नब्बे</li>
+            <li><b>41</b> — एक और चालीस</li>
+            <li><b>29</b> — नौ और बीस</li>
+            <li><b>कृष्णार्जुन</b> — कृष्ण और अर्जुन</li>
+            <li><b>देवासुर</b> — देव और असुर</li>
+            <li><b>गौरीशंकर</b> — गौरी और शंकर</li>
+            <li><b>चाचा-चाची</b> — चाचा और चाची</li>
+            <li><b>लाभ-हानि</b> — लाभ और हानि</li>
+            <li><b>राजा-रानी</b> — राजा और रानी</li>
+            <li><b>ऊपर-नीचे</b> — ऊपर और नीचे</li>
+            <li><b>दाएँ-बाएँ</b> — दाएँ और बाएँ</li>
+            <li><b>तन-मन-धन</b> — तन और मन और धन</li>
+            <li><b>प्राण-प्रतिष्ठा</b> — प्राण और प्रतिष्ठा</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>2. समाहार द्वंद्व (समूह / बहुवचन बोध)</h4>
+          <p>दोनों पद मिलकर अपने जैसे समूह/समुदाय का बोध कराते हैं:</p>
+          <ul>
+            <li><b>अन्न-जल</b> — अन्न और/या जल</li>
+            <li><b>चाय-पानी</b> — चाय या/और पानी</li>
+            <li><b>कपड़ा-लत्ता</b> — कपड़ा या लत्ता</li>
+            <li><b>धन-दौलत</b> — धन या दौलत</li>
+            <li><b>रुपया-पैसा</b> — रुपया और पैसा</li>
+            <li><b>हाथ-पैर</b> — हाथ या पैर</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>3. वैकल्पिक द्वंद्व ('या / अथवा' — विरोधी शब्द)</h4>
+          <p>दो विरोधी / विपरीतार्थी शब्दों के बीच विकल्प का बोध:</p>
+          <ul>
+            <li><b>थोड़ा-बहुत</b> — थोड़ा या बहुत</li>
+            <li><b>ठंडा-गरम</b> — ठंडा या गरम</li>
+            <li><b>भला-बुरा</b> — भला या बुरा</li>
+            <li><b>लाभालाभ</b> — लाभ या अलाभ</li>
+            <li><b>ऊँच-नीच</b> — ऊँच या नीच</li>
+            <li><b>आज-कल</b> — आज या कल</li>
+            <li><b>पाप-पुण्य</b> — पाप या पुण्य</li>
+            <li><b>धर्माधर्म</b> — धर्म या अधर्म</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. बहुव्रीहि समास (Class 05) -->
+    <section class="card" id="bahuvrihi">
+      <h2>7. बहुव्रीहि समास <span class="time-tag">Class 05</span></h2>
+      <p><strong>परिभाषा:</strong> जिस समास में समस्त पदों में <b>कोई भी पद प्रधान न हो (दोनों पद अप्रधान)</b> और दो पदों के माध्यम से किसी <b>तीसरे (विशेष) अर्थ</b> का बोध हो, उसे बहुव्रीहि समास कहते हैं।</p>
+
+      <div class="ex-grid">
+        <div class="ex-item"><b>महावीर</b> — महान वीर है जो → <b>हनुमान</b></div>
+        <div class="ex-item"><b>निशाचर</b> — निशा (रात) में विचरण करने वाला → <b>राक्षस / दानव</b></div>
+        <div class="ex-item"><b>चक्रपाणि</b> — चक्र है जिसके पाणि (हाथ) में → <b>श्रीकृष्ण / विष्णु</b></div>
+        <div class="ex-item"><b>पंकज</b> — पंक (कीचड़) में उत्पन्न होने वाला → <b>कमल</b></div>
+        <div class="ex-item"><b>षडानन</b> — छह आनन (मुख) हैं जिसके → <b>कार्तिकेय</b></div>
+        <div class="ex-item"><b>प्रधानमंत्री</b> — प्रधान है जो मंत्री → <b>विशेष पद/व्यक्ति</b></div>
+        <div class="ex-item"><b>गिरिधर</b> — गिरि (पर्वत) को धारण करने वाले → <b>श्रीकृष्ण</b></div>
+        <div class="ex-item"><b>पीतांबर</b> — पीत (पीले) हैं जिसके अंबर (वस्त्र) → <b>श्रीकृष्ण</b></div>
+        <div class="ex-item"><b>लंबोदर</b> — लंबा है उदर (पेट) जिसका → <b>श्री गणेश</b></div>
+        <div class="ex-item"><b>मृत्युंजय</b> — मृत्यु को जीतने वाला → <b>शिवजी</b></div>
+        <div class="ex-item"><b>सपरिवार</b> — परिवार के साथ</div>
+        <div class="ex-item"><b>दशानन</b> — दस आनन (मुख) हैं जिसके → <b>रावण</b></div>
+        <div class="ex-item"><b>शाखामृग</b> — शाखाओं पर विचरण करने वाला → <b>वानर / बंदर</b></div>
+        <div class="ex-item"><b>अंशुमाली</b> — अंशु (किरणें) हैं माला जिसकी → <b>सूर्य</b></div>
+        <div class="ex-item"><b>चतुर्भुज</b> — चार भुजा हैं जिसकी → <b>विष्णु</b></div>
+        <div class="ex-item"><b>हृषिकेश</b> — इंद्रियों के ईश हैं जो → <b>विष्णु</b></div>
+        <div class="ex-item"><b>पंचानन</b> — पाँच आनन हैं जिसके → <b>हनुमान</b></div>
+        <div class="ex-item"><b>पद्मनाभ</b> — पद्म (कमल) है नाभि में जिसके → <b>विष्णु</b></div>
+        <div class="ex-item"><b>विषधर</b> — विष को धारण करने वाला → <b>शिव</b></div>
+        <div class="ex-item"><b>नीलकंठ</b> — नीला है कंठ जिसका → <b>शिव</b></div>
+        <div class="ex-item"><b>चंद्रशेखर / चंद्रचूड़</b> — चंद्र है चूड़ (जूड़े) पर जिसके → <b>शिव</b></div>
+        <div class="ex-item"><b>पतझड़</b> — जिस पेड़ के पत्ते झड़ गए हों → <b>विशेष ऋतु</b></div>
+        <div class="ex-item"><b>एकदंत</b> — एक दंत है जिसका → <b>गणेशजी</b></div>
+        <div class="ex-item"><b>मुरारी</b> — वह जो मुर राक्षस का शत्रु है → <b>श्रीकृष्ण</b></div>
+        <div class="ex-item"><b>बारहसिंघा</b> — बारह हैं सींग जिसके → <b>विशेष हिरन</b></div>
+      </div>
+
+      <div class="callout callout-red">
+        <strong>🔥 बहुव्रीहि समास के विशेष अपवाद (द्वंद्व न लगाएँ!):</strong>
+        लड़ाई/प्रहार सूचक पुनरावृत्ति शब्द बहुव्रीहि (व्यतिहार बहुव्रीहि) के अंतर्गत आते हैं:
+        <ul>
+          <li><b>मुक्कामुक्की</b> — मुक्के-मुक्के की लड़ाई</li>
+          <li><b>बाताबाती</b> — बातों-बातों की लड़ाई</li>
+          <li><b>गाली-गलौज</b> — गाली-गलौज की लड़ाई</li>
+          <li><b>लाठालाठी</b> — लाठी-लाठी की लड़ाई</li>
+          <li><b>डंडाडंडी</b> — डंडा-डंडी की लड़ाई</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      स्रोत वीडियो (UP SI & UP Police Constable Hindi — By Mamtesh Sir):<br />
+      <a href="http://www.youtube.com/watch?v=mIuVKjMjgZM" target="_blank">समास Class 01</a> |
+      <a href="http://www.youtube.com/watch?v=mEu12ouTDZ4" target="_blank">समास Class 02</a> |
+      <a href="http://www.youtube.com/watch?v=UTfchGkrt0M" target="_blank">समास Class 03</a> |
+      <a href="http://www.youtube.com/watch?v=AlmZw_jvDmI" target="_blank">समास Class 04</a> |
+      <a href="http://www.youtube.com/watch?v=jTQQbStf8TU" target="_blank">समास Class 05</a>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UP SI & Constable Hindi Notes - वर्णमाला (Demo #02)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --accent: #d97706;
+      --accent-bg: #fffbeb;
+      --success: #047857;
+      --success-bg: #ecfdf5;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --purple: #6d28d9;
+      --purple-bg: #f5f3ff;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
+      color: #fff;
+      padding: 36px 32px;
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(30, 58, 138, 0.25);
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .hero p {
+      color: #dbeafe;
+      font-size: 1rem;
+      margin-bottom: 16px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .print-btn {
+      margin-left: auto;
+      background: #f59e0b;
+      color: #0f172a;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .print-btn:hover {
+      background: #fbbf24;
+      transform: translateY(-1px);
+    }
+
+    /* Section Cards */
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 26px 28px;
+      margin-bottom: 22px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h2 {
+      color: var(--primary);
+      font-size: 1.38rem;
+      border-bottom: 3px solid var(--primary-light);
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .card h3 {
+      color: #0f172a;
+      font-size: 1.12rem;
+      margin: 18px 0 8px;
+      padding-left: 10px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .time-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #e2e8f0;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    ul, ol {
+      padding-left: 22px;
+      margin: 10px 0;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    /* Callout Boxes */
+    .callout {
+      border-radius: 12px;
+      padding: 15px 18px;
+      margin: 14px 0;
+      border-left: 5px solid;
+    }
+
+    .callout-amber {
+      background: var(--accent-bg);
+      border-color: var(--accent);
+    }
+
+    .callout-green {
+      background: var(--success-bg);
+      border-color: var(--success);
+    }
+
+    .callout-red {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+    }
+
+    .callout-purple {
+      background: var(--purple-bg);
+      border-color: var(--purple);
+    }
+
+    .callout strong {
+      color: #0f172a;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.96rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Grid Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin: 14px 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .mini-card h4 {
+      color: var(--primary);
+      margin-bottom: 6px;
+      font-size: 1.05rem;
+    }
+
+    /* Pills & Formula */
+    .pill {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 6px;
+      margin: 2px 3px 2px 0;
+      font-size: 0.95rem;
+    }
+
+    .pill-amber {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .pill-green {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .pill-purple {
+      background: #ede9fe;
+      color: #5b21b6;
+    }
+
+    .formula {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      margin: 6px 0;
+      display: inline-block;
+    }
+
+    /* Tongue Visual Bar */
+    .tongue-diagram {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin: 16px 0;
+      text-align: center;
+    }
+
+    .tongue-part {
+      padding: 14px 10px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+
+    .t-front { background: #dbeafe; border: 2px solid #3b82f6; color: #1e3a8a; }
+    .t-mid   { background: #fef3c7; border: 2px solid #d97706; color: #92400e; }
+    .t-back  { background: #dcfce7; border: 2px solid #10b981; color: #065f46; }
+
+    /* PYQ Box */
+    .pyq-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+    }
+
+    .pyq-ans {
+      color: var(--success);
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin: 28px 0 12px;
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .print-btn {
+        display: none;
+      }
+      .card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <h1>UP SI एवं UP Police Constable Hindi — वर्णमाला (Demo #02)</h1>
+      <p>शिक्षक: ममतेश कुमार सर (Rojgar with Ankit) | संपूर्ण परीक्षा-उपयोगी डिजिटल नोट्स (ऋ, स्वरों का वर्गीकरण, वन-लाइनर, PYQ व व्यंजन परिचय)</p>
+      <div class="badge-row">
+        <span class="badge">विनायक 2.0 बैच (UP SI)</span>
+        <span class="badge">दीवानजी बैच (UP Police)</span>
+        <span class="badge">रजिस्ट्रेशन: 1 अप्रैल | क्लास शुरू: 7 अप्रैल</span>
+        <button class="print-btn" onclick="window.print()">🖨️ Print / Save PDF</button>
+      </div>
+    </header>
+
+    <!-- 1. 'ऋ' वर्ण के महत्वपूर्ण तथ्य -->
+    <section class="card">
+      <h2>1. 'ऋ' वर्ण से संबंधित महत्वपूर्ण परीक्षा तथ्य <span class="time-tag">[00:01:02]</span></h2>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>निर्माण (संयोग) व मात्रा</h4>
+          <p><span class="formula">ऋ = र् (स्वर-रहित शुद्ध व्यंजन) + इ</span></p>
+          <ul>
+            <li>मात्रात्मक चिह्न: <b>ृ</b> (जैसे: <b>कृपा, पृष्ठ, मृत</b>)।</li>
+            <li>प्रयोग: प्रायः <b>तत्सम शब्दों</b> में होता है।</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>वर्णमाला व शब्दकोश में क्रम</h4>
+          <ul>
+            <li>वर्णमाला में किन दो स्वरों के मध्य आता है? → <b>'ऊ' और 'ए'</b> के मध्य (UP SI प्रश्न)।</li>
+            <li>हिंदी शब्दकोश में किसके पश्चात आता है? → <b>'ऊ' (बड़ा ऊ)</b> के बाद।</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. जिह्वा / प्रयत्न के आधार पर स्वर -->
+    <section class="card">
+      <h2>2. जिह्वा (जीभ) या प्रयत्न के आधार पर स्वर (3 प्रकार) <span class="time-tag">[00:04:48]</span></h2>
+      <div class="tongue-diagram">
+        <div class="tongue-part t-front">
+          <strong>अग्र स्वर (आगे का भाग)</strong><br />
+          इ, ई, ए, ऐ (4)
+        </div>
+        <div class="tongue-part t-mid">
+          <strong>मध्य स्वर (बीच का भाग)</strong><br />
+          अ (1) — उदासीन / केंद्रीय स्वर
+        </div>
+        <div class="tongue-part t-back">
+          <strong>पश्च स्वर (पिछला भाग)</strong><br />
+          आ, उ, ऊ, ओ, औ (5) + ऑ (अपवाद)
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>प्रकार</th>
+              <th>परिभाषा</th>
+              <th>संख्या</th>
+              <th>स्वर</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. अग्र स्वर</strong></td>
+              <td>उच्चारण में जीभ का <b>आगे का भाग</b> कार्यरत होता है।</td>
+              <td><strong>4</strong></td>
+              <td><span class="pill">इ</span><span class="pill">ई</span><span class="pill">ए</span><span class="pill">ऐ</span></td>
+            </tr>
+            <tr>
+              <td><strong>2. मध्य स्वर</strong></td>
+              <td>उच्चारण में जीभ का <b>मध्य भाग</b> कार्यरत होता है। इसे <b>उदासीन / केंद्रीय स्वर</b> भी कहते हैं।</td>
+              <td><strong>1</strong></td>
+              <td><span class="pill pill-amber">अ</span></td>
+            </tr>
+            <tr>
+              <td><strong>3. पश्च स्वर</strong></td>
+              <td>उच्चारण में जीभ का <b>पिछला भाग</b> कार्यरत होता है।</td>
+              <td><strong>5</strong></td>
+              <td><span class="pill pill-green">आ</span><span class="pill pill-green">उ</span><span class="pill pill-green">ऊ</span><span class="pill pill-green">ओ</span><span class="pill pill-green">औ</span> <small>+ आगत स्वर (ऑ) अपवाद, गिना नहीं जाता</small></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. उच्चारण / ओष्ठ के आधार पर स्वर -->
+    <section class="card">
+      <h2>3. उच्चारण या ओष्ठ (होंठ) के आधार पर स्वर (2 प्रकार) <span class="time-tag">[00:12:35]</span></h2>
+      <p>दोनों को मिलाकर कुल संख्या <b>6 + 4 = 10</b> होती है (उच्चारण के आधार पर कुल स्वर = 10)।</p>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>1. अवृत्तमुखी स्वर (संख्या: 6)</h4>
+          <p>जिन स्वरों के उच्चारण में होंठ <b>गोलाकार (वृत्तमुखी) नहीं</b> होते हैं।</p>
+          <p>
+            <span class="pill">अ</span><span class="pill">आ</span><span class="pill">इ</span><span class="pill">ई</span><span class="pill">ए</span><span class="pill">ऐ</span>
+          </p>
+        </div>
+        <div class="mini-card">
+          <h4>2. वृत्तमुखी स्वर (संख्या: 4)</h4>
+          <p>जिन स्वरों के उच्चारण में होंठ <b>गोलाकार (वृत्तमुखी) होते</b> हैं।</p>
+          <p>
+            <span class="pill pill-amber">उ</span><span class="pill pill-amber">ऊ</span><span class="pill pill-amber">ओ</span><span class="pill pill-amber">औ</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. मुख खुलने / मुख विवर / जिह्वा की ऊँचाई के आधार पर स्वर -->
+    <section class="card">
+      <h2>4. मुख खुलने / मुख विवर के आधार पर स्वर (4 प्रकार) <span class="time-tag">[00:18:02]</span></h2>
+      <p>इसे <b>जिह्वा की ऊँचाई के आधार पर</b> भी पूछा जा सकता है।</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>प्रकार</th>
+              <th>परिभाषा</th>
+              <th>स्वर</th>
+              <th>शॉर्ट ट्रिक / नोट</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. संवृत स्वर</strong></td>
+              <td>जिन स्वरों के उच्चारण में मुख <b>बंद</b> रहता है।</td>
+              <td><span class="pill">इ</span><span class="pill">ई</span><span class="pill">उ</span><span class="pill">ऊ</span> (4)</td>
+              <td>ट्रिक: <b>"सुई"</b> (उ/ऊ + इ/ई)</td>
+            </tr>
+            <tr>
+              <td><strong>2. अर्ध संवृत स्वर</strong></td>
+              <td>मुख संवृत की अपेक्षा <b>थोड़ा खुलता</b> है।</td>
+              <td><span class="pill pill-purple">ए</span><span class="pill pill-purple">ओ</span> (2)</td>
+              <td>ट्रिक: <b>"ओए"</b></td>
+            </tr>
+            <tr>
+              <td><strong>3. विवृत स्वर</strong></td>
+              <td>जिन स्वरों के उच्चारण में मुख <b>सबसे अधिक खुलता</b> है।</td>
+              <td><span class="pill pill-amber">आ</span> (1)</td>
+              <td>सर्वाधिक मुख खुला</td>
+            </tr>
+            <tr>
+              <td><strong>4. अर्ध विवृत स्वर</strong></td>
+              <td>मुख विवृत की तुलना में <b>थोड़ा कम खुलता</b> है।</td>
+              <td><span class="pill pill-green">अ</span><span class="pill pill-green">ऐ</span><span class="pill pill-green">औ</span> (3)</td>
+              <td>आगत स्वर <b>(ऑ)</b> अपवाद में आता है, गिना नहीं जाता</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. One-liner Important Points -->
+    <section class="card">
+      <h2>5. स्वर — महत्वपूर्ण वन-लाइनर एवं उच्चारण स्थान <span class="time-tag">[00:31:10]</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>नाम / वर्ग</th>
+              <th>वर्ण</th>
+              <th>विशेष तथ्य / परीक्षा नोट</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>अर्ध स्वर</strong></td>
+              <td><span class="pill">य</span><span class="pill">व</span></td>
+              <td>भोलानाथ तिवारी के अनुसार (उदाहरण: कौवा / कौआ)।</td>
+            </tr>
+            <tr>
+              <td><strong>प्राकृतिक स्वर</strong></td>
+              <td><span class="pill">अ</span><span class="pill">इ</span><span class="pill">उ</span></td>
+              <td>तीनों मूल प्राकृतिक स्वर हैं।</td>
+            </tr>
+            <tr>
+              <td><strong>उदासीन / केंद्रीय स्वर</strong></td>
+              <td><span class="pill pill-amber">अ</span></td>
+              <td>इसी को मध्य स्वर भी कहते हैं।</td>
+            </tr>
+            <tr>
+              <td><strong>स्त्रीलिंग स्वर</strong></td>
+              <td><span class="pill pill-purple">इ</span><span class="pill pill-purple">ई</span><span class="pill pill-purple">ऋ</span></td>
+              <td>लिंग की दृष्टि से स्त्रीलिंग माने जाते हैं।</td>
+            </tr>
+            <tr>
+              <td><strong>अपभ्रंश में स्वर</strong></td>
+              <td>अ, आ, इ, ई, उ, ऊ, ए, ओ</td>
+              <td>कुल <b>8 स्वर</b> मौजूद थे (प्रीवियस ईयर प्रश्न)।</td>
+            </tr>
+            <tr>
+              <td><strong>कंठ्य स्वर</strong></td>
+              <td><span class="pill">अ</span><span class="pill">आ</span></td>
+              <td>कंठ से उच्चारित (जीभ का पिछला हिस्सा कंठ को छूता है)।</td>
+            </tr>
+            <tr>
+              <td><strong>तालव्य स्वर</strong></td>
+              <td><span class="pill">इ</span><span class="pill">ई</span></td>
+              <td>तालु से उच्चारित।</td>
+            </tr>
+            <tr>
+              <td><strong>मूर्धन्य स्वर</strong></td>
+              <td><span class="pill">ऋ</span></td>
+              <td>मूर्धा (मुख) से उच्चारित।</td>
+            </tr>
+            <tr>
+              <td><strong>ओष्ठ्य स्वर</strong></td>
+              <td><span class="pill">उ</span><span class="pill">ऊ</span></td>
+              <td>होंठों से उच्चारित (व्यंजनों में <b>प-वर्ग</b> पूरा ओष्ठ्य होता है)।</td>
+            </tr>
+            <tr>
+              <td><strong>कंठतालव्य स्वर</strong></td>
+              <td><span class="pill pill-green">ए</span><span class="pill pill-green">ऐ</span></td>
+              <td>निर्माण: अ (कंठ) + इ (तालु)।</td>
+            </tr>
+            <tr>
+              <td><strong>कंठोष्ठ्य स्वर</strong></td>
+              <td><span class="pill pill-green">ओ</span><span class="pill pill-green">औ</span></td>
+              <td>निर्माण: अ (कंठ) + उ (ओष्ठ)।</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. PYQ Practice -->
+    <section class="card">
+      <h2>6. विगत परीक्षा प्रश्न (PYQ Practice) <span class="time-tag">[00:40:39]</span></h2>
+
+      <div class="pyq-box">
+        <strong>Q1 (UP Police 2019):</strong> स्वर रहित व्यंजन जब स्वर सहित व्यंजन से मिलता है, तब वह क्या कहलाता है?
+        <div class="pyq-ans">✅ उत्तर: संयुक्ताक्षर / संयुक्त व्यंजन (※ द्वित्व व्यंजन वह होता है जब दो समान व्यंजनों के बीच कोई स्वर न हो, जैसे: बिल्ली, सत्ता; और स्वर-तंत्री व्यंजन केवल 'ह' है)।</div>
+      </div>
+
+      <div class="pyq-box">
+        <strong>Q2 (UP SI 2021):</strong> इनमें से किससे शब्द का आरंभ नहीं होता है?
+        <div class="pyq-ans">✅ उत्तर: द्विगुण / उत्क्षिप्त व्यंजन (ड़, ढ़) — इनसे कभी भी शब्द का आरंभ नहीं होता है।</div>
+      </div>
+
+      <div class="pyq-box">
+        <strong>Q3 (UP SI 2021):</strong> मूर्धन्य भी हो और ह्रस्व स्वर भी हो — इसका उदाहरण कौन-सा है?
+        <div class="pyq-ans">✅ उत्तर: 'ऋ' (ह्रस्व स्वर: अ, इ, उ, ऋ में से केवल 'ऋ' मूर्धन्य है; निर्माण: र् + इ)।</div>
+      </div>
+
+      <div class="pyq-box">
+        <strong>Q4 (UP SI 2021):</strong> कंठतालव्य भी हो और दीर्घ स्वर वर्ण का उदाहरण भी हो?
+        <div class="pyq-ans">✅ उत्तर: 'ए' एवं 'ऐ' (ये दोनों कंठतालव्य + दीर्घ स्वर हैं)।</div>
+      </div>
+    </section>
+
+    <!-- 7. Introduction to Vyanjan -->
+    <section class="card">
+      <h2>7. व्यंजन (हल्) — प्रारंभिक परिचय <span class="time-tag">[00:46:43]</span></h2>
+      <div class="callout callout-purple">
+        <ul>
+          <li><strong>परिभाषा:</strong> जिन वर्णों का उच्चारण <b>स्वरों की सहायता लेकर</b> किया जाता है, उन्हें <b>व्यंजन</b> कहते हैं।</li>
+          <li><strong>मूल व्यंजनों की संख्या:</strong> <b>33</b></li>
+          <li><strong>स्पर्श व्यंजनों की संख्या:</strong> <b>25</b></li>
+          <li><em>(व्यंजनों का विस्तृत वर्गीकरण अगली क्लास में कराया जाएगा।)</em></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      स्रोत वीडियो: <a href="http://www.youtube.com/watch?v=XikANlTjjoY" target="_blank">UP SI Hindi Classes 2025 | UP Police Constable Hindi Demo #02 | वर्णमाला | By Mamtesh Sir</a>
+    </footer>
+  </div>
+</body>
+</html>

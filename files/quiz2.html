@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ancient Indian History Quiz - Part 2 (Questions 101 to 200)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .correct-opt {
+      background-color: #dcfce7 !important;
+      border-color: #22c55e !important;
+      color: #15803d !important;
+    }
+    .wrong-opt {
+      background-color: #fee2e2 !important;
+      border-color: #ef4444 !important;
+      color: #b91c1c !important;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-slate-900 text-white shadow-md sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-3">
+      <div>
+        <h1 class="text-lg md:text-xl font-bold tracking-tight">Ancient Indian History Quiz — Part 2</h1>
+        <p class="text-xs text-slate-400">Questions 101 to 200 (Continuous & Complete from Solved Papers)</p>
+      </div>
+
+      <!-- Controls: Score & Timer -->
+      <div class="flex items-center gap-3">
+        <!-- Timer Widget -->
+        <div class="flex items-center gap-2 bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-lg text-sm">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-amber-400 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="timer-display" class="font-mono font-bold text-amber-300">00:00:00</span>
+          <button id="timer-toggle-btn" class="ml-1 text-xs text-slate-400 hover:text-white px-1.5 py-0.5 rounded bg-slate-700">Pause</button>
+        </div>
+
+        <!-- Score & Index -->
+        <div class="flex items-center gap-2 bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-lg text-sm">
+          <span>Score: <b id="score-display" class="text-emerald-400">0</b> / <span id="attempted-display">0</span></span>
+          <span class="text-slate-600">|</span>
+          <span>Q: <b id="current-qnum-display" class="text-sky-300">101</b> / 200</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-6xl mx-auto px-4 py-6 flex-1 w-full grid grid-cols-1 md:grid-cols-4 gap-6">
+
+    <!-- Navigator Sidebar -->
+    <aside class="md:col-span-1 bg-white p-4 rounded-xl shadow-sm border border-slate-200 order-2 md:order-1 h-fit">
+      <div class="flex justify-between items-center mb-3">
+        <h2 class="font-semibold text-xs text-slate-500 uppercase tracking-wider">Palette (101 - 200)</h2>
+        <span class="text-xs text-slate-400" id="progress-percent">0%</span>
+      </div>
+      <div id="palette-grid" class="grid grid-cols-5 gap-1.5 max-h-96 overflow-y-auto pr-1">
+        <!-- Buttons rendered dynamically -->
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 space-y-1">
+        <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Correct</div>
+        <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Incorrect</div>
+        <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-sky-600 inline-block"></span> Current</div>
+        <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Unattempted</div>
+      </div>
+    </aside>
+
+    <!-- Quiz Question Container -->
+    <section class="md:col-span-3 bg-white p-6 rounded-xl shadow-sm border border-slate-200 order-1 md:order-2 flex flex-col justify-between min-h-[520px]">
+      <div>
+        <div class="flex flex-wrap justify-between items-start gap-2 mb-4">
+          <span id="q-category" class="bg-sky-50 text-sky-700 text-xs font-semibold px-2.5 py-1 rounded-md border border-sky-100">
+            Category
+          </span>
+          <span id="q-source" class="text-xs text-slate-500 bg-slate-50 px-2.5 py-1 rounded-md border border-slate-200">
+            Source Exam
+          </span>
+        </div>
+
+        <h3 id="q-text" class="text-base md:text-lg font-medium text-slate-900 leading-relaxed mb-6">
+          Loading Question...
+        </h3>
+
+        <!-- Options Container -->
+        <div id="options-container" class="space-y-3 mb-6">
+          <!-- Dynamic options -->
+        </div>
+
+        <!-- Explanation Container -->
+        <div id="explanation-box" class="hidden mt-4 p-4 rounded-xl border bg-slate-50 border-slate-200 text-sm">
+          <div class="flex items-center gap-2 font-semibold mb-2">
+            <span id="verdict-tag" class="px-2 py-0.5 rounded text-xs"></span>
+            <span class="text-slate-700">Detailed Official Explanation:</span>
+          </div>
+          <div id="explanation-text" class="text-slate-600 leading-relaxed whitespace-pre-line"></div>
+        </div>
+      </div>
+
+      <!-- Action Navigation Buttons -->
+      <div class="mt-8 pt-4 border-t border-slate-100 flex justify-between items-center gap-4">
+        <button id="prev-btn" class="px-4 py-2 text-sm font-medium rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">
+          &larr; Previous
+        </button>
+        <button id="next-btn" class="px-5 py-2 text-sm font-medium rounded-lg bg-sky-600 text-white hover:bg-sky-700 transition-colors shadow-sm">
+          Next &rarr;
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Exact Questions 101 to 200 from the Solved Papers book
+    const quizData = [
+      // RIGVEDIC & POST VEDIC (Continuation from Question 21 in Chapter 3 onwards)
+      {
+        id: 101,
+        bookNum: "21",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Mains) G.S. 2008",
+        question: "Which of the following rivers is called as Matetama, Devitama, and Naditama in Rig-Veda?",
+        options: [
+          { key: "a", text: "Indus" },
+          { key: "b", text: "Saraswati" },
+          { key: "c", text: "Vitasta" },
+          { key: "d", text: "Yamuna" }
+        ],
+        answer: "b",
+        explanation: "The name of 25 rivers has been mentioned in the Nadi Sukta of Rig-Veda. Saraswati river is considered the most sacred river. The words Matetama, Devitama, and Naditama have been used for river Saraswati."
+      },
+      {
+        id: 102,
+        bookNum: "22",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Mains) 2008, BPSC 1997-98, PCS (J) 2022",
+        question: "The famous battle of 'Ten Kings' as described in the Rigveda was fought on the bank of:",
+        options: [
+          { key: "a", text: "Parushni" },
+          { key: "b", text: "Saraswati" },
+          { key: "c", text: "Vipasha" },
+          { key: "d", text: "Asikni" }
+        ],
+        answer: "a",
+        explanation: "The Dasharajna (10 Kings' Battle) mentioned in Rig-Veda was fought on the bank of the river Parushni (modern Ravi). King Sudas of the Tritsu family emerged victorious under the spiritual mentorship of sage Vashistha."
+      },
+      {
+        id: 103,
+        bookNum: "23",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Pre) G.S. 2005",
+        question: "Nishka during ancient India stands for:",
+        options: [
+          { key: "a", text: "Gold jewelry" },
+          { key: "b", text: "Cows" },
+          { key: "c", text: "Copper coins" },
+          { key: "d", text: "Silver coins" }
+        ],
+        answer: "a",
+        explanation: "During the early Vedic period, Nishka was a gold ornament worn around the neck. In later periods, it came to be used as a medium of exchange or currency."
+      },
+      {
+        id: 104,
+        bookNum: "24",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Mains) G.S. 2007",
+        question: "The term Nishka, which meant an ornament in the Vedic period, was used in later times to denote a/an:",
+        options: [
+          { key: "a", text: "Weapon" },
+          { key: "b", text: "Agricultural implement" },
+          { key: "c", text: "Script" },
+          { key: "d", text: "Coin" }
+        ],
+        answer: "d",
+        explanation: "The term Nishka, which originally designated a gold neck ornament during early Vedic times, came to signify a unit of currency or gold coin in later eras."
+      },
+      {
+        id: 105,
+        bookNum: "25",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Pre) 1999, (Mains) 2006",
+        question: "In which Upanishad Yama-Nachiketa conversation on spiritual knowledge is found?",
+        options: [
+          { key: "a", text: "Brihadaranyak Upanishad" },
+          { key: "b", text: "Chandogya Upanishad" },
+          { key: "c", text: "Kathopanishad" },
+          { key: "d", text: "Ken Upanishad" }
+        ],
+        answer: "c",
+        explanation: "The profound dialogue between Yama (God of Death) and the young seeker Nachiketa regarding the nature of the self, death, and immortality is contained in the Kathopanishad."
+      },
+      {
+        id: 106,
+        bookNum: "26",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Pre) G.S. 1999",
+        question: "The most mentioned river in early Vedic literature is:",
+        options: [
+          { key: "a", text: "Indus" },
+          { key: "b", text: "Sutudri" },
+          { key: "c", text: "Saraswati" },
+          { key: "d", text: "Ganga" }
+        ],
+        answer: "a",
+        explanation: "The river Sindhu (Indus) is the most frequently referred to river in the Rigveda on account of its major economic and geographical significance to the early Aryans."
+      },
+      {
+        id: 107,
+        bookNum: "27",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Mains) G.S. 2016",
+        question: "An inscription of 14th century B.C. which describes the Vedic Gods, has been found in:",
+        options: [
+          { key: "a", text: "Ecbatana" },
+          { key: "b", text: "Boghaz-Koi" },
+          { key: "c", text: "Babylon" },
+          { key: "d", text: "Bisotun" }
+        ],
+        answer: "b",
+        explanation: "The Boghaz-Koi inscription of Asia Minor (modern Turkey), dated to ~1380 BCE, records a treaty invoking four Vedic deities: Indra, Mitra, Varuna, and Nasatya."
+      },
+      {
+        id: 108,
+        bookNum: "28",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Pre) G.S. 2007",
+        question: "Manu Smriti is basically related to:",
+        options: [
+          { key: "a", text: "Social system" },
+          { key: "b", text: "Law" },
+          { key: "c", text: "Economics" },
+          { key: "d", text: "Administration of the state" }
+        ],
+        answer: "b",
+        explanation: "Manusmriti (Manava Dharmashastra) is the foundational ancient Hindu legal and normative code laying down jurisprudence, civil codes, and rules for conduct."
+      },
+      {
+        id: 109,
+        bookNum: "29",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Pre) Re-exam 2015",
+        question: "Which of the following was considered as valuable asset during Rigvedic period?",
+        options: [
+          { key: "a", text: "Land" },
+          { key: "b", text: "Cow" },
+          { key: "c", text: "Women" },
+          { key: "d", text: "Water" }
+        ],
+        answer: "b",
+        explanation: "The cow (Go) was the most prized wealth and standard medium of exchange during the pastoral Rigvedic economy. Cattle raids were termed 'Gavishti'."
+      },
+      {
+        id: 110,
+        bookNum: "30",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS 2008, 2017, UDA/LDA 2010",
+        question: "Which animal was called 'Aghanya' (not to be killed) during Vedic period?",
+        options: [
+          { key: "a", text: "Ox" },
+          { key: "b", text: "Sheep" },
+          { key: "c", text: "Cow" },
+          { key: "d", text: "Elephant" }
+        ],
+        answer: "c",
+        explanation: "In Vedic literature, the cow is repeatedly designated as 'Aghanya', meaning one that must not be injured or slaughtered."
+      },
+      {
+        id: 111,
+        bookNum: "31",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS 1991, 2004, Kanoongo 2014",
+        question: "The national motto of India, 'Satyameva Jayate' inscribed below the Emblem of India is taken from:",
+        options: [
+          { key: "a", text: "Katha Upanishad" },
+          { key: "b", text: "Chandogya Upanishad" },
+          { key: "c", text: "Aitareya Upanishad" },
+          { key: "d", text: "Mundakopanishad" }
+        ],
+        answer: "d",
+        explanation: "The national motto 'Satyameva Jayate' (Truth alone triumphs) is taken from the Mundaka Upanishad (3.1.6)."
+      },
+      {
+        id: 112,
+        bookNum: "32",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Mains) G.S. 2003",
+        question: "Which of the following Vedic texts talks about Salvation (Moksha)?",
+        options: [
+          { key: "a", text: "Rig-Veda" },
+          { key: "b", text: "Later Samhitas" },
+          { key: "c", text: "Brahmana" },
+          { key: "d", text: "Upanishad" }
+        ],
+        answer: "d",
+        explanation: "The concept and philosophy of spiritual liberation (Moksha/Mukti) through Brahma-vidya is comprehensively formulated in the Upanishads (Vedanta)."
+      },
+      {
+        id: 113,
+        bookNum: "33",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Pre) 2002, UP Lower 1998",
+        question: "Upanishads are texts on:",
+        options: [
+          { key: "a", text: "Religion" },
+          { key: "b", text: "Yoga" },
+          { key: "c", text: "Law" },
+          { key: "d", text: "Philosophy" }
+        ],
+        answer: "d",
+        explanation: "The Upanishads are philosophical treatises exploring metaphysics, the nature of the Ultimate Reality (Brahman), and the individual soul (Atman)."
+      },
+      {
+        id: 114,
+        bookNum: "34",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UP UDA/LDA Spl. 2006",
+        question: "In which of the following Upanishads there is earliest mention about pessimism?",
+        options: [
+          { key: "a", text: "Maitrayani" },
+          { key: "b", text: "Kaushitaki" },
+          { key: "c", text: "Brihadaranyak" },
+          { key: "d", text: "Ken" }
+        ],
+        answer: "a",
+        explanation: "Maitrayani Upanishad presents an early philosophical exposition of worldly sorrow, impermanence, and existential pessimism, alongside the doctrine of the Trimurti."
+      },
+      {
+        id: 115,
+        bookNum: "35",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Pre) GS 2012",
+        question: "Match List-I with List-II:\nList-I (Vedic Rivers): A. Kubha, B. Parushni, C. Sadanira, D. Sutudri\nList-II (Modern Name): 1. Gandak, 2. Kabul, 3. Ravi, 4. Sutlej",
+        options: [
+          { key: "a", text: "A-1, B-2, C-4, D-3" },
+          { key: "b", text: "A-2, B-3, C-1, D-4" },
+          { key: "c", text: "A-3, B-4, C-2, D-1" },
+          { key: "d", text: "A-4, B-1, C-3, D-2" }
+        ],
+        answer: "b",
+        explanation: "Correct match:\n• Kubha - Kabul River\n• Parushni - Ravi River\n• Sadanira - Gandak River\n• Sutudri - Sutlej River"
+      },
+      {
+        id: 116,
+        bookNum: "36",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Pre) G.S. 2010",
+        question: "Reference of which of the following rivers in Rig-Veda establishes the Aryans' relation with Afghanistan?",
+        options: [
+          { key: "a", text: "Asikni" },
+          { key: "b", text: "Parushni" },
+          { key: "c", text: "Kubha, Krumu" },
+          { key: "d", text: "Vipasha, Sutudri" }
+        ],
+        answer: "c",
+        explanation: "Rivers Kubha (Kabul), Krumu (Kurram), Gomati (Gomal), and Suvastu (Swat) flowing in Afghanistan demonstrate the geographic proximity and relations of the Vedic Aryans."
+      },
+      {
+        id: 117,
+        bookNum: "37",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Pre) G.S. 1999",
+        question: "Where should be the location of Vedic river Kubha?",
+        options: [
+          { key: "a", text: "Afghanistan" },
+          { key: "b", text: "Chinese Turkistan" },
+          { key: "c", text: "Kashmir" },
+          { key: "d", text: "Punjab" }
+        ],
+        answer: "a",
+        explanation: "The Vedic river Kubha is identified with the modern Kabul river in Afghanistan."
+      },
+      {
+        id: 118,
+        bookNum: "38",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UP UDA/LDA Spl. 2006",
+        question: "Reference of which of the following rivers in Rig-Veda indicates that Afghanistan was a part of early Vedic territory?",
+        options: [
+          { key: "a", text: "Asikni & Parushni" },
+          { key: "b", text: "Vipasha & Sutudri" },
+          { key: "c", text: "Sindhu & Vitasta" },
+          { key: "d", text: "Kubha & Suvastu" }
+        ],
+        answer: "d",
+        explanation: "Kubha (Kabul river) and Suvastu (Swat river) flow through the regions of modern Afghanistan and the northwestern frontier."
+      },
+      {
+        id: 119,
+        bookNum: "39",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Mains) G.S. 2013",
+        question: "Who among the following Vedic deities was believed to be their priest (Purohita)?",
+        options: [
+          { key: "a", text: "Agni" },
+          { key: "b", text: "Brihaspati" },
+          { key: "c", text: "Dyaus" },
+          { key: "d", text: "Indra" }
+        ],
+        answer: "b",
+        explanation: "Brihaspati (or Brahmanaspati) is regarded as the royal chaplain, preceptor, and Purohita of the gods in Vedic traditions."
+      },
+      {
+        id: 120,
+        bookNum: "40",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Main) G.S. 2011",
+        question: "Which of the following is described as God of war (Purandara) in Rig Veda?",
+        options: [
+          { key: "a", text: "Agni" },
+          { key: "b", text: "Indra" },
+          { key: "c", text: "Rudra" },
+          { key: "d", text: "Vishnu" }
+        ],
+        answer: "b",
+        explanation: "Indra was hailed as the war leader and destroyer of fortified settlements (Purandara), to whom 250 hymns are devoted."
+      },
+      {
+        id: 121,
+        bookNum: "41",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Mains) G.S. 2002",
+        question: "The most of Rigvedic Suktas are devoted to:",
+        options: [
+          { key: "a", text: "Agni" },
+          { key: "b", text: "Indra" },
+          { key: "c", text: "Rudra" },
+          { key: "d", text: "Vishnu" }
+        ],
+        answer: "b",
+        explanation: "Indra has the greatest number of individual hymns dedicated to him in the Rigveda (250 hymns, roughly one-fourth of the entire collection)."
+      },
+      {
+        id: 122,
+        bookNum: "42",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Mains) G.S. 2008",
+        question: "Who among the following was the most popular God of the early Vedic Aryans?",
+        options: [
+          { key: "a", text: "Varuna" },
+          { key: "b", text: "Vishnu" },
+          { key: "c", text: "Rudra" },
+          { key: "d", text: "Indra" }
+        ],
+        answer: "d",
+        explanation: "Indra was the pre-eminent, most celebrated and popular warrior-god among the early Vedic tribes."
+      },
+      {
+        id: 123,
+        bookNum: "43",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UP UDA/LDA Spl. 2006, UPPCS (J) 2015",
+        question: "The name of which of the following Vedic deities is NOT mentioned in Boghazkoi inscription?",
+        options: [
+          { key: "a", text: "Indra" },
+          { key: "b", text: "Agni" },
+          { key: "c", text: "Mitra" },
+          { key: "d", text: "Varuna" }
+        ],
+        answer: "b",
+        explanation: "The Boghazkoi inscription mentions four gods: Indra, Mitra, Varuna, and Nasatya. Agni is not mentioned in this treaty."
+      },
+      {
+        id: 124,
+        bookNum: "44",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Pre) G.S. 1996",
+        question: "Boghazkoi is important because:",
+        options: [
+          { key: "a", text: "It was a major trade centre between Central Asia and Tibet." },
+          { key: "b", text: "Names of Vedic deities are mentioned on the inscriptions found there." },
+          { key: "c", text: "The basic script of Vedas was composed here." },
+          { key: "d", text: "None of the above" }
+        ],
+        answer: "b",
+        explanation: "Boghazkoi (in Asia Minor) is historically critical because 14th-century BCE cuneiform tablets discovered there explicitly invoke Vedic gods."
+      },
+      {
+        id: 125,
+        bookNum: "45",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Mains) G.S. 2009",
+        question: "Which of the following inscriptions tells about the Aryan's movement from Iran to India?",
+        options: [
+          { key: "a", text: "Man Sehra" },
+          { key: "b", text: "Shahbazgarhi" },
+          { key: "c", text: "Boghazkoi" },
+          { key: "d", text: "Junagarh" }
+        ],
+        answer: "c",
+        explanation: "The Boghazkoi inscription provides epigraphic testimony establishing the linguistic and mythological continuity along the Indo-Iranian migration corridor."
+      },
+      {
+        id: 126,
+        bookNum: "46",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Mains) G.S. 2007",
+        question: "Which of the following were regarded as the hub of Aryan culture during the later Vedic Period?",
+        options: [
+          { key: "a", text: "Anga, Magadh" },
+          { key: "b", text: "Koshal, Videha" },
+          { key: "c", text: "Kuru, Panchal" },
+          { key: "d", text: "Matsya, Surasena" }
+        ],
+        answer: "c",
+        explanation: "During the Later Vedic period, the focus shifted eastwards from Brahmavarta into the Ganga-Yamuna doab, where Kuru and Panchala formed the prime cultural and political core."
+      },
+      {
+        id: 127,
+        bookNum: "47",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UP UDA/LDA Spl. 2006",
+        question: "Which of the following officials during post Vedic era was NOT included in the Ratnin list?",
+        options: [
+          { key: "a", text: "Gramani" },
+          { key: "b", text: "Mahishi" },
+          { key: "c", text: "Sthapati" },
+          { key: "d", text: "Suta" }
+        ],
+        answer: "c",
+        explanation: "The Ratnins (high functionaries visited by the king during the Rajasuya sacrifice) numbered 12 to 14, including Purohita, Senani, Gramani, Mahishi, and Suta. Sthapati (governor/chief judge of border areas) was not included among the Ratnins."
+      },
+      {
+        id: 128,
+        bookNum: "48",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UP RO/ARO (Mains) 2013",
+        question: "In Vedic rituals 'Hota' (Hotri) is associated with:",
+        options: [
+          { key: "a", text: "Rig-Veda" },
+          { key: "b", text: "Yajurveda" },
+          { key: "c", text: "Sam Veda" },
+          { key: "d", text: "Atharva Veda" }
+        ],
+        answer: "a",
+        explanation: "The Hotri priest recited invocatory hymns from the Rig-Veda. The Adhvaryu performed rituals using Yajurveda, Udgatri chanted Samaveda hymns, and Brahma supervised all rituals using Atharvaveda."
+      },
+      {
+        id: 129,
+        bookNum: "49",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Pre) GS 2007",
+        question: "The term 'Aryan' denotes:",
+        options: [
+          { key: "a", text: "An ethnic group" },
+          { key: "b", text: "A nomadic people" },
+          { key: "c", text: "A speech group" },
+          { key: "d", text: "A superior race" }
+        ],
+        answer: "d",
+        explanation: "In Sanskrit classical usage and the context of standard exam keys, 'Arya' denoted a noble, respectable, or high-born person ('a superior race/noble class'). Linguistically, it represents an Indo-European speech group."
+      },
+      {
+        id: 130,
+        bookNum: "50",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UP Lower (Pre) 1998",
+        question: "Meaning of the word 'Arya' in classical Sanskrit?",
+        options: [
+          { key: "a", text: "Believer in God" },
+          { key: "b", text: "A hereditary caste" },
+          { key: "c", text: "Person having faith in others' religion" },
+          { key: "d", text: "A great/noble person" }
+        ],
+        answer: "d",
+        explanation: "In classical Sanskrit, 'Arya' denotes 'Mahashaya' or 'a noble person' (Sreshtha) distinguished by moral character and righteous conduct."
+      },
+      {
+        id: 131,
+        bookNum: "51",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Pre) G.S. 1999",
+        question: "Which of the following is the ancient most musical instrument of India?",
+        options: [
+          { key: "a", text: "Sitar" },
+          { key: "b", text: "Tabla" },
+          { key: "c", text: "Sarod" },
+          { key: "d", text: "Veena (Lute)" }
+        ],
+        answer: "d",
+        explanation: "The Veena is mentioned as far back as the Vedic Samhitas (Bana, Karkari) and shown on Samudragupta's coins, making it the most ancient among the choices."
+      },
+      {
+        id: 132,
+        bookNum: "52",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Pre) G.S. 1999",
+        question: "King Ashwapati during Upanishad period was the ruler of:",
+        options: [
+          { key: "a", text: "Kashi" },
+          { key: "b", text: "Kekaya" },
+          { key: "c", text: "Panchal" },
+          { key: "d", text: "Videha" }
+        ],
+        answer: "b",
+        explanation: "King Ashwapati was the philosopher-king of Kekaya. Janaka ruled Videha, Ajatashatru ruled Kashi, and Pravahana Jaivali ruled Panchala."
+      },
+      {
+        id: 133,
+        bookNum: "53",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Mains) G.S. 2009",
+        question: "Name the tribe which does not belong to the 'Panchajana' of Rigvedic Aryans?",
+        options: [
+          { key: "a", text: "Yadu" },
+          { key: "b", text: "Puru" },
+          { key: "c", text: "Turvasa" },
+          { key: "d", text: "Kikata" }
+        ],
+        answer: "d",
+        explanation: "The five major Aryan confederate tribes (Panchajana) were Yadu, Turvasha, Puru, Anu, and Druhyu. The Kikatas were non-Aryan outsiders living in Magadha."
+      },
+      {
+        id: 134,
+        bookNum: "54",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Pre) Re-Exam 2015",
+        question: "Sarga, Pratisarga, Vamsa, Manvantara, and Vamsanucharita are the five indicators (Pancha-lakshana) of:",
+        options: [
+          { key: "a", text: "Vedas" },
+          { key: "b", text: "Puranas" },
+          { key: "c", text: "Upanishads" },
+          { key: "d", text: "Sutras" }
+        ],
+        answer: "b",
+        explanation: "According to the classical definition preserved in the Amarakosha, a Mahapurana must encompass five characteristics (Pancha-lakshana): Sarga, Pratisarga, Vamsa, Manvantara, and Vamsanucharita."
+      },
+      {
+        id: 135,
+        bookNum: "55",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Pre) G.S. 2009",
+        question: "The number of classical Puranas is:",
+        options: [
+          { key: "a", text: "12" },
+          { key: "b", text: "16" },
+          { key: "c", text: "18" },
+          { key: "d", text: "20" }
+        ],
+        answer: "c",
+        explanation: "There are traditionally 18 major Mahapuranas (including Vishnu, Matsya, Vayu, Bhagavata, Shiva, Markandeya, etc.)."
+      },
+      {
+        id: 136,
+        bookNum: "56",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Mains) G.S. 2008",
+        question: "Who among the following is considered to be the first law-giver of India?",
+        options: [
+          { key: "a", text: "Panini" },
+          { key: "b", text: "Manu" },
+          { key: "c", text: "Kautilya" },
+          { key: "d", text: "Kapila" }
+        ],
+        answer: "b",
+        explanation: "Manu is considered the legendary primordial law-giver of ancient India, to whom the Manusmriti (Manava Dharma Shastra) is attributed."
+      },
+      {
+        id: 137,
+        bookNum: "57",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UP UDA/LDA Spl. 2006",
+        question: "Who among the following had NOT participated in Dasharagya battle against King Sudas?",
+        options: [
+          { key: "a", text: "Tritsu" },
+          { key: "b", text: "Paktha" },
+          { key: "c", text: "Vishanin" },
+          { key: "d", text: "Gandhari" }
+        ],
+        answer: "d",
+        explanation: "The coalition against Sudas included Puru, Yadu, Turvasa, Anu, Druhyu, Alinas, Paktha, Bhalanas, Shiva, and Vishanin. The Gandharis did not participate."
+      },
+      {
+        id: 138,
+        bookNum: "58",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Mains) Spl. 2008",
+        question: "The word 'Kausheya' in ancient literature stands for:",
+        options: [
+          { key: "a", text: "Cotton" },
+          { key: "b", text: "Jute" },
+          { key: "c", text: "Silk" },
+          { key: "d", text: "Wool" }
+        ],
+        answer: "c",
+        explanation: "The term 'Kausheya' was technical Sanskrit terminology applied to silk textiles."
+      },
+      {
+        id: 139,
+        bookNum: "59",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPSC Asst. Forest Conservator 2013",
+        question: "In which of the following epics/texts the measurement of sacrificial altars is given?",
+        options: [
+          { key: "a", text: "Shulva Sutra" },
+          { key: "b", text: "Grihya Sutra" },
+          { key: "c", text: "Dharma Sutra" },
+          { key: "d", text: "Kalpa Sutra" }
+        ],
+        answer: "a",
+        explanation: "The Shulba Sutras part of the Kalpa Vedanga contain ancient geometric rules and exact mathematical measurements for designing fire altars (Vedi)."
+      },
+      {
+        id: 140,
+        bookNum: "60",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPSC Asst. Forest Conservator 2013",
+        question: "The basis of varna/social division during early Vedic age was:",
+        options: [
+          { key: "a", text: "Desecration" },
+          { key: "b", text: "Occupation" },
+          { key: "c", text: "Poverty" },
+          { key: "d", text: "None of the above" }
+        ],
+        answer: "b",
+        explanation: "In the early Rigvedic period, the division of society was flexible and occupational rather than rigid hereditary caste (evidenced by the famous hymn: 'I am a poet, my father is a physician, my mother grinds corn')."
+      },
+      {
+        id: 141,
+        bookNum: "61",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UP RO/ARO (Pre) 2016",
+        question: "Rig-Veda is a:",
+        options: [
+          { key: "a", text: "Collection of Verses / Hymns" },
+          { key: "b", text: "Collection of stories" },
+          { key: "c", text: "Collection of words" },
+          { key: "d", text: "A book of war" }
+        ],
+        answer: "a",
+        explanation: "Rig-Veda is a collection of metrical hymns (Suktas) chanted in adoration of deities."
+      },
+      {
+        id: 142,
+        bookNum: "62",
+        category: "03. Rigvedic and Post Vedic Period",
+        source: "UPPCS (Main) G.S. 2017",
+        question: "Consider the following statements in reference to Vedic Deity Indra:\n1. Was the God of thunderstorms\n2. Punished sinners\n3. Was the guardian of the moral system\n4. The God of rain\nSelect the correct answer:",
+        options: [
+          { key: "a", text: "1 & 2 is true" },
+          { key: "b", text: "1 & 3 is true" },
+          { key: "c", text: "2 & 4 is true" },
+          { key: "d", text: "1 & 4 is true" }
+        ],
+        answer: "d",
+        explanation: "Indra is the deity of rain, storms, and thunderstorms. Punishing sinners and upholding the cosmic/moral order (Rita) was the domain of Varuna. Hence 1 and 4 are correct."
+      },
+
+      // 04. POLITICAL CONDITION DURING 6th CENTURY BC (Questions 1 to 20)
+      {
+        id: 143,
+        bookNum: "1",
+        category: "04. Emergence of Mahajanapadas & Magadh",
+        source: "UPPCS RO-ARO (Mains) 2016",
+        question: "Which of the following is not correctly matched?\nMahajanapada - Capital",
+        options: [
+          { key: "a", text: "Kamboja - Rajapur" },
+          { key: "b", text: "Asmaka - Potali" },
+          { key: "c", text: "Surasena - Kaushambi" },
+          { key: "d", text: "Kosala - Shravasti" }
+        ],
+        answer: "c",
+        explanation: "Surasena had its capital at Mathura. Kaushambi was the capital of the Vatsa Mahajanapada."
+      },
+      {
+        id: 144,
+        bookNum: "2",
+        category: "04. Emergence of Mahajanapadas & Magadh",
+        source: "UP RO/ARO (Mains) 2014",
+        question: "Champa was the capital of which Mahajanapada?",
+        options: [
+          { key: "a", text: "Magadha" },
+          { key: "b", text: "Vajji" },
+          { key: "c", text: "Koshala" },
+          { key: "d", text: "Anga" }
+        ],
+        answer: "d",
+        explanation: "Champa (ancient Malini, covering modern Bhagalpur and Munger in Bihar) was the capital of Anga Mahajanapada."
+      },
+      {
+        id: 145,
+        bookNum: "3",
+        category: "04. Emergence of Mahajanapadas & Magadh",
+        source: "UPPSC RO/ARO Main 2017",
+        question: "Which of the following is not correctly matched?\nMahajanapada - Capital",
+        options: [
+          { key: "a", text: "Anga - Champa" },
+          { key: "b", text: "Kosal - Ahichchatra" },
+          { key: "c", text: "Vatsa - Kaushambi" },
+          { key: "d", text: "Matsya - Viratnagar" }
+        ],
+        answer: "b",
+        explanation: "The capital of Kosala was Shravasti/Ayodhya. Ahichchhatra was the northern capital of Panchala."
+      },
+      {
+        id: 146,
+        bookNum: "4",
+        category: "04. Emergence of Mahajanapadas & Magadh",
+        source: "UPPCS 2008",
+        question: "The names of 16 Mahajanapadas are mentioned around 600 BCE in which text?",
+        options: [
+          { key: "a", text: "Mahabharat" },
+          { key: "b", text: "Ramayan" },
+          { key: "c", text: "Anguttara Nikaya" },
+          { key: "d", text: "Lalita Vistara" }
+        ],
+        answer: "c",
+        explanation: "The Buddhist text Anguttara Nikaya (of the Sutta Pitaka) and the Jaina text Bhagavati Sutra provide canonical lists of the 16 Great States (Solasa Mahajanapadas)."
+      },
+      {
+        id: 147,
+        bookNum: "5",
+        category: "04. Emergence of Mahajanapadas & Magadh",
+        source: "UPPCS (Pre) Spl. 2004",
+        question: "Which Buddhist epic provides information about 16 Mahajanapadas during 6th century BC?",
+        options: [
+          { key: "a", text: "Digha Nikaya" },
+          { key: "b", text: "Tripitaka" },
+          { key: "c", text: "Deepavansha" },
+          { key: "d", text: "Anguttara Nikaya" }
+        ],
+        answer: "d",
+        explanation: "Anguttara Nikaya is the principal Buddhist canonical source listing the 16 Mahajanapadas of the 6th century BCE."
+      },
+      {
+        id: 148,
+        bookNum: "6",
+        category: "04. Emergence of Mahajanapadas & Magadh",
+        source: "UPPCS (Pre) G.S. 1992",
+        question: "Which was NOT among the early republics of Buddha's time?",
+        options: [
+          { key: "a", text: "Shakya" },
+          { key: "b", text: "Lichchhavi" },
+          { key: "c", text: "Yaudheya" },
+          { key: "d", text: "All the above" }
+        ],
+        answer: "c",
+        explanation: "Shakya and Lichchhavi were republics during Buddha's time (6th c. BCE). The Yaudheyas were a martial warrior gana-sangha that rose much later in the post-Mauryan and Kushan eras."
+      },
+      {
+        id: 149,
+        bookNum: "7",
+        category: "04. Emergence of Mahajanapadas & Magadh",
+        source: "UPPCS (Pre) 2000, UP Lower 2004",
+        question: "Match the kings of Buddha's period with their states:\nKing: A. Pradyota, B. Udayan, C. Prasenjit, D. Ajatashatru\nKingdom: 1. Magadha, 2. Vatsa, 3. Avanti, 4. Koshala",
+        options: [
+          { key: "a", text: "A-1, B-4, C-2, D-3" },
+          { key: "b", text: "A-2, B-3, C-4, D-1" },
+          { key: "c", text: "A-3, B-2, C-4, D-1" },
+          { key: "d", text: "A-4, B-1, C-3, D-2" }
+        ],
+        answer: "c",
+        explanation: "Correct match:\n• Pradyota (Chanda Pradyota) - Avanti\n• Udayan - Vatsa\n• Prasenjit - Koshala\n• Ajatashatru - Magadha"
+      },
+      {
+        id: 150,
+        bookNum: "8",
+        category: "04. Emergence of Mahajanapadas & Magadh",
+        source: "UPPCS (Mains) G.S. 2011",
+        question: "The remains of which ancient city have been found at the Kumrahar site?",
+        options: [
+          { key: "a", text: "Vaishali" },
+          { key: "b", text: "Pataliputra" },
+          { key: "c", text: "Kapilavastu" },
+          { key: "d", text: "Shravasti" }
+        ],
+        answer: "b",
+        explanation: "Kumrahar (Patna) revealed the monumental 80-pillared hypostyle hall and wooden palace remnants of ancient Pataliputra."
+      },
+      {
+        id: 151,
+        bookNum: "9",
+        category: "04. Emergence of Mahajanapadas & Magadh",
+        source: "UPPCS (Pre) G.S. 2007, 2011",
+        question: "Which early ruler of Magadha had murdered his father for his coronation and later was assassinated by his son for the same?",
+        options: [
+          { key: "a", text: "Bimbisara" },
+          { key: "b", text: "Ajatashatru" },
+          { key: "c", text: "Udayin" },
+          { key: "d", text: "Nagadashaka" }
+        ],
+        answer: "b",
+        explanation: "Ajatashatru killed his father Bimbisara to claim the throne of Magadha, and was himself later slain by his son Udayin."
+      },
+      {
+        id: 152,
+        bookNum: "10",
+        category: "04. Emergence of Mahajanapadas & Magadh",
+        source: "UP Lower (Pre) Spl. 2008",
+        question: "During whose ruling period was the authority of Magadha expanded into the Malwa region?",
+        options: [
+          { key: "a", text: "Bimbisara" },
+          { key: "b", text: "Ajatashatru" },
+          { key: "c", text: "Udayabhadra" },
+          { key: "d", text: "Shishunaga" }
+        ],
+        answer: "d",
+        explanation: "Shishunaga defeated Avanti (Malwa) and brought an end to the century-old rivalry between Magadha and Avanti, incorporating Malwa into Magadha."
+      },
+      {
+        id: 153,
+        bookNum: "11",
+        category: "04. Emergence of Mahajanapadas & Magadh",
+        source: "UP UDA/LDA Spl. 2010",
+        question: "Which Magadha ruler was known as 'Aparoparashuram' (second Parashurama)?",
+        options: [
+          { key: "a", text: "Bindusara" },
+          { key: "b", text: "Ajatashatru" },
+          { key: "c", text: "Kalashoka" },
+          { key: "d", text: "Mahapadmananda" }
+        ],
+        answer: "d",
+        explanation: "Mahapadma Nanda, the founder of the Nanda dynasty, assumed titles like 'Sarvakshatrantaka' (destroyer of all Kshatriyas), 'Aparoparashurama', and 'Ekarat'."
+      },
+      {
+        id: 154,
+        bookNum: "12",
+        category: "04. Emergence of Mahajanapadas & Magadh",
+        source: "UPPCS (Mains) Spl. 2008",
+        question: "Depiction of which God is found on Yaudheya coins?",
+        options: [
+          { key: "a", text: "Vasudeva" },
+          { key: "b", text: "Shiva" },
+          { key: "c", text: "Indra" },
+          { key: "d", text: "Kartikeya" }
+        ],
+        answer: "d",
+        explanation: "Yaudheya coins, found abundantly in Rohtak (Haryana), depict their tutelary warrior deity Kartikeya (Skanda or Brahmanyadeva) carrying a spear."
+      },
+      {
+        id: 155,
+        bookNum: "13",
+        category: "04. Emergence of Mahajanapadas & Magadh",
+        source: "UPPCS (Pre) G.S. 2010",
+        question: "The city plan of ancient Shravasti is in what shape?",
+        options: [
+          { key: "a", text: "Circular" },
+          { key: "b", text: "Crescentic" },
+          { key: "c", text: "Triangular" },
+          { key: "d", text: "Rectangular" }
+        ],
+        answer: "b",
+        explanation: "Archaeological excavations at Saheth-Maheth (ancient Shravasti) revealed that the city wall was laid out in a crescentic (semi-circular) plan."
+      },
+      {
+        id: 156,
+        bookNum: "14",
+        category: "04. Emergence of Mahajanapadas & Magadh",
+        source: "UPPCS (Mains) G.S. 2011",
+        question: "In sixth century B.C. Suktimati was the capital of:",
+        options: [
+          { key: "a", text: "Panchal" },
+          { key: "b", text: "Kuru" },
+          { key: "c", text: "Chedi" },
+          { key: "d", text: "Avanti" }
+        ],
+        answer: "c",
+        explanation: "Suktimati (Sotthivatinagara) located in the Bundelkhand region was the capital of the Chedi Mahajanapada."
+      },
+      {
+        id: 157,
+        bookNum: "15",
+        category: "04. Emergence of Mahajanapadas & Magadh",
+        source: "UPPCS (Mains) G.S. 2006",
+        question: "The capital of North Panchal, according to Mahabharata, was located at:",
+        options: [
+          { key: "a", text: "Hastinapur" },
+          { key: "b", text: "Indraprastha" },
+          { key: "c", text: "Ahichatra" },
+          { key: "d", text: "Mathura" }
+        ],
+        answer: "c",
+        explanation: "Panchala was divided into North Panchala with its capital at Ahichchhatra (Bareilly, UP) and South Panchala with its capital at Kampilya (Farrukhabad, UP)."
+      },
+      {
+        id: 158,
+        bookNum: "16",
+        category: "04. Emergence of Mahajanapadas & Magadh",
+        source: "UPPCS (Pre) G.S. 2009",
+        question: "What was the name of Ujjain during ancient period?",
+        options: [
+          { key: "a", text: "Taxila" },
+          { key: "b", text: "Avantika" },
+          { key: "c", text: "Indraprastha" },
+          { key: "d", text: "None of the above" }
+        ],
+        answer: "b",
+        explanation: "Ujjain was anciently known as Avantika or Ujjayini, the southern capital of the Avanti kingdom on the river Shipra."
+      },
+      {
+        id: 159,
+        bookNum: "17",
+        category: "04. Emergence of Mahajanapadas & Magadh",
+        source: "UPPCS (Pre) G.S. 1999",
+        question: "Inscriptional evidences reveal that a canal was excavated on the order of a Nanda King in:",
+        options: [
+          { key: "a", text: "Anga" },
+          { key: "b", text: "Vanga" },
+          { key: "c", text: "Kalinga" },
+          { key: "d", text: "Magadha" }
+        ],
+        answer: "c",
+        explanation: "The Hathigumpha inscription of King Kharavela mentions that a Nanda king (Nandaraja) had dug an irrigation canal in Kalinga three hundred years prior."
+      },
+      {
+        id: 160,
+        bookNum: "18",
+        category: "04. Emergence of Mahajanapadas & Magadh",
+        source: "UPPCS (Mains) G.S. 2015",
+        question: "Kalinga ruler Kharavela was associated with which dynasty?",
+        options: [
+          { key: "a", text: "Chedi" },
+          { key: "b", text: "Kadamba" },
+          { key: "c", text: "Haryanka" },
+          { key: "d", text: "Kalinga" }
+        ],
+        answer: "a",
+        explanation: "King Kharavela belonged to the Mahameghavahana branch of the Chedi dynasty that ruled Kalinga in the 1st century BCE."
+      },
+      {
+        id: 161,
+        bookNum: "19",
+        category: "04. Emergence of Mahajanapadas & Magadh",
+        source: "UP Lower (Pre) Spl. 2008",
+        question: "The fable of Udayan-Vasavadatta is associated with:",
+        options: [
+          { key: "a", text: "Ujjain" },
+          { key: "b", text: "Mathura" },
+          { key: "c", text: "Mahishmati" },
+          { key: "d", text: "Kaushambi" }
+        ],
+        answer: "d",
+        explanation: "The romance dramatized by Bhasa in 'Svapnavasavadattam' centers on King Udayana of Vatsa (capital Kaushambi) and Princess Vasavadatta of Ujjain."
+      },
+      {
+        id: 162,
+        bookNum: "20",
+        category: "04. Emergence of Mahajanapadas & Magadh",
+        source: "UPPCS (Pre) G.S. 2017",
+        question: "Matsya Mahajanapada of 6th century B.C. was located in:",
+        options: [
+          { key: "a", text: "Western Uttar Pradesh" },
+          { key: "b", text: "Rajasthan" },
+          { key: "c", text: "Bundelkhand" },
+          { key: "d", text: "Rohilkhand" }
+        ],
+        answer: "b",
+        explanation: "Matsya Mahajanapada was located in Rajasthan (covering Jaipur, Alwar, and Bharatpur districts) with its capital at Viratnagar (Bairat)."
+      },
+
+      // 05. RELIGIOUS MOVEMENTS - JAINISM (Questions 1 to 27)
+      {
+        id: 163,
+        bookNum: "1",
+        category: "05. Religious Movement - Jainism",
+        source: "UPPCS (Pre) 2023",
+        question: "Which of the following pairs (School of Thought - Proponent) is correctly matched?",
+        options: [
+          { key: "a", text: "Vaisheshika - Patanjali" },
+          { key: "b", text: "Uttara Mimansa - Kapila" },
+          { key: "c", text: "Mimansa - Kanada" },
+          { key: "d", text: "Nyaya - Gautama" }
+        ],
+        answer: "d",
+        explanation: "The correct proponents are: Nyaya - Akshapada Gautama; Vaisheshika - Kanada; Sankhya - Kapila; Yoga - Patanjali; Purva Mimansa - Jaimini; Uttara Mimansa - Badarayana."
+      },
+      {
+        id: 164,
+        bookNum: "2",
+        category: "05. Religious Movement - Jainism",
+        source: "UPPCS Pre 2022",
+        question: "Match List-I with List-II:\nList-I (Philosopher): A. Ramanuja, B. Madhavacharya, C. Nimbarka, D. Vallabhacharya\nList-II (Philosophy): 1. Suddhadvaita, 2. Dvaitadvaita, 3. Dvaita, 4. Vishishtadvaita",
+        options: [
+          { key: "a", text: "A-2, B-4, C-1, D-3" },
+          { key: "b", text: "A-3, B-1, C-4, D-2" },
+          { key: "c", text: "A-1, B-2, C-3, D-4" },
+          { key: "d", text: "A-4, B-3, C-2, D-1" }
+        ],
+        answer: "d",
+        explanation: "Correct match:\n• Ramanuja - Vishishtadvaita\n• Madhavacharya - Dvaita\n• Nimbarka - Dvaitadvaita\n• Vallabhacharya - Shuddhadvaita"
+      },
+      {
+        id: 165,
+        bookNum: "3",
+        category: "05. Religious Movement - Jainism",
+        source: "UPPSC RO-ARO Mains 2021",
+        question: "Match List-I with List-II:\nList-I (Place): A. Shravasti, B. Kakandi, C. Ayodhya, D. Pabhosa\nList-II (Tirthankar): 1. Rishabhanatha, 2. Padmaprabhu, 3. Suvidhinatha, 4. Sambhavanatha",
+        options: [
+          { key: "a", text: "A-3, B-1, C-2, D-4" },
+          { key: "b", text: "A-2, B-4, C-1, D-3" },
+          { key: "c", text: "A-4, B-3, C-1, D-2" },
+          { key: "d", text: "A-3, B-2, C-4, D-1" }
+        ],
+        answer: "c",
+        explanation: "Correct match:\n• Shravasti - Sambhavanatha (3rd)\n• Kakandi - Suvidhinatha/Pushpadanta (9th)\n• Ayodhya - Rishabhanatha (1st)\n• Pabhosa (near Kaushambi) - Padmaprabhu (6th)"
+      },
+      {
+        id: 166,
+        bookNum: "4",
+        category: "05. Religious Movement - Jainism",
+        source: "UPPCS (Pre) 2021",
+        question: "Which one of the following pairs is NOT correctly matched?\nTirthankar - Nirvana Place",
+        options: [
+          { key: "a", text: "Rishabhanatha - Ashtapad" },
+          { key: "b", text: "Vasupujya - Sammedashikhar" },
+          { key: "c", text: "Neminath - Urjayanta" },
+          { key: "d", text: "Mahavira - Pavapuri" }
+        ],
+        answer: "b",
+        explanation: "Vasupujya, the 12th Tirthankara, attained Nirvana at Champapuri (near Bhagalpur, Bihar), not at Sammed Shikhar."
+      },
+      {
+        id: 167,
+        bookNum: "5",
+        category: "05. Religious Movement - Jainism",
+        source: "UPPSC RO/ARO (Mains) 2017",
+        question: "On the banks of which river did Mahavira Swami attain enlightenment (Kaivalya)?",
+        options: [
+          { key: "a", text: "Swarnasikta" },
+          { key: "b", text: "Palashini" },
+          { key: "c", text: "Ganga" },
+          { key: "d", text: "Rijupalika" }
+        ],
+        answer: "d",
+        explanation: "Mahavira attained supreme knowledge (Kaivalya) after 12 years of asceticism under a Sal tree on the bank of the river Rijupalika near Jrimbhikagrama."
+      },
+      {
+        id: 168,
+        bookNum: "6",
+        category: "05. Religious Movement - Jainism",
+        source: "UPPCS RO-ARO (Mains) 2016",
+        question: "Consider the following Tirthankaras and arrange them in chronological order:\n1. Abhinandana, 2. Vimalanatha, 3. Munisuvrata, 4. Padmaprabhu",
+        options: [
+          { key: "a", text: "1, 4, 2 and 3" },
+          { key: "b", text: "3, 1, 2 and 4" },
+          { key: "c", text: "4, 3, 1 and 2" },
+          { key: "d", text: "4, 1, 3 and 2" }
+        ],
+        answer: "a",
+        explanation: "Chronological position in the 24 Tirthankaras:\n• Abhinandananatha (4th)\n• Padmaprabhu (6th)\n• Vimalanatha (13th)\n• Munisuvrata (20th)\nHence: 1, 4, 2, 3."
+      },
+      {
+        id: 169,
+        bookNum: "7",
+        category: "05. Religious Movement - Jainism",
+        source: "UPPCS (Pre) G.S. 1996",
+        question: "The founder of the Ajivika sect was:",
+        options: [
+          { key: "a", text: "Ananda" },
+          { key: "b", text: "Rahulobhadra" },
+          { key: "c", text: "Makkhali Goshala" },
+          { key: "d", text: "Upali" }
+        ],
+        answer: "c",
+        explanation: "Makkhali Goshala (Maskariputra) was the founder of the Ajivika school of fatalism (Niyativada), which believed in cosmic predestination."
+      },
+      {
+        id: 170,
+        bookNum: "8",
+        category: "05. Religious Movement - Jainism",
+        source: "UPPCS (Pre) G.S. 2006",
+        question: "Who among the following propounded that, 'it is the fate which decides everything, nothing is in the hands of human being'?",
+        options: [
+          { key: "a", text: "Jains" },
+          { key: "b", text: "Buddhists" },
+          { key: "c", text: "Ajivikas" },
+          { key: "d", text: "Mimansakas" }
+        ],
+        answer: "c",
+        explanation: "The Ajivika philosophy upheld absolute fatalism (Niyativada), asserting that human will or karma has no power to alter the course of destiny."
+      },
+      {
+        id: 171,
+        bookNum: "9",
+        category: "05. Religious Movement - Jainism",
+        source: "UPPCS (Mains) 2010, 2006",
+        question: "The early Jain scriptures were written in which of the following languages?",
+        options: [
+          { key: "a", text: "Ardha-Magadhi" },
+          { key: "b", text: "Pali" },
+          { key: "c", text: "Prakrit" },
+          { key: "d", text: "Sanskrit" }
+        ],
+        answer: "a",
+        explanation: "The early Jaina canonical Agamas were composed in Ardhamagadhi, an eastern dialect of Prakrit spoken by common people."
+      },
+      {
+        id: 172,
+        bookNum: "10",
+        category: "05. Religious Movement - Jainism",
+        source: "UPPCS (Pre) G.S. 1993",
+        question: "Jain spiritual leaders/teachers were known as:",
+        options: [
+          { key: "a", text: "Sufi" },
+          { key: "b", text: "Guru" },
+          { key: "c", text: "Tirthankara" },
+          { key: "d", text: "Maharshi" }
+        ],
+        answer: "c",
+        explanation: "The 24 enlightened supreme teachers of Jainism who ford the ocean of rebirth are termed 'Tirthankaras' (ford-makers)."
+      },
+      {
+        id: 173,
+        bookNum: "11",
+        category: "05. Religious Movement - Jainism",
+        source: "UPPCS (Pre) Spl. 2004",
+        question: "Kundagram (Kundalpur) was the birth place of:",
+        options: [
+          { key: "a", text: "Emperor Ashoka" },
+          { key: "b", text: "Gautam Buddha" },
+          { key: "c", text: "Swami Mahavira" },
+          { key: "d", text: "Chaitanya Mahaprabhu" }
+        ],
+        answer: "c",
+        explanation: "Vardhamana Mahavira was born at Kundagrama (near Vaishali in modern Bihar) into the royal Jnatrika Kshatriya clan."
+      },
+      {
+        id: 174,
+        bookNum: "12",
+        category: "05. Religious Movement - Jainism",
+        source: "UP Lower 2002, UPPCS 2002",
+        question: "Which of the following places is regarded as 'Siddha Kshetra' due to its connection with Parshvanatha?",
+        options: [
+          { key: "a", text: "Champa" },
+          { key: "b", text: "Pava" },
+          { key: "c", text: "Sammeda Shikhar" },
+          { key: "d", text: "Urjayanta" }
+        ],
+        answer: "c",
+        explanation: "Sammed Shikhar (Parasnath Hill in Giridih, Jharkhand) is considered the most sacred Siddha Kshetra, where 20 of the 24 Tirthankaras, including Parshvanatha, attained Moksha."
+      },
+      {
+        id: 175,
+        bookNum: "13",
+        category: "05. Religious Movement - Jainism",
+        source: "UPPCS (Mains) G.S. 2016",
+        question: "Jain Tirthankar Parshvanath was associated with which one of the following places?",
+        options: [
+          { key: "a", text: "Varanasi" },
+          { key: "b", text: "Kaushambi" },
+          { key: "c", text: "Girivraja" },
+          { key: "d", text: "Champa" }
+        ],
+        answer: "a",
+        explanation: "Parshvanatha was born in Varanasi as the son of King Ashvasena of the Ikshvaku dynasty and Queen Vama."
+      },
+      {
+        id: 176,
+        bookNum: "14",
+        category: "05. Religious Movement - Jainism",
+        source: "UPPCS (Mains) G.S. 2010",
+        question: "The first Tirthankara and originator of the Jain religion was:",
+        options: [
+          { key: "a", text: "Arya Sudharma" },
+          { key: "b", text: "Mahavir Swami" },
+          { key: "c", text: "Parshwanath" },
+          { key: "d", text: "Rishabh Dev" }
+        ],
+        answer: "d",
+        explanation: "Rishabhadev (Adinath) was the first Tirthankara and founder of the Jaina tradition. His emblem is the bull."
+      },
+      {
+        id: 177,
+        bookNum: "15",
+        category: "05. Religious Movement - Jainism",
+        source: "UPPCS (Mains) Spl. 2004",
+        question: "Which one of the following was NOT a Jain Tirthankar?",
+        options: [
+          { key: "a", text: "Chandraprabha" },
+          { key: "b", text: "Nathamuni" },
+          { key: "c", text: "Nemi" },
+          { key: "d", text: "Sambhava" }
+        ],
+        answer: "b",
+        explanation: "Nathamuni was a famous South Indian Vaishnavite Acharya (author of Nyayatattva), not a Jain Tirthankara."
+      },
+      {
+        id: 178,
+        bookNum: "16",
+        category: "05. Religious Movement - Jainism",
+        source: "UPPCS (Pre) G.S. 2010",
+        question: "Yapaniya was a sub-sect of:",
+        options: [
+          { key: "a", text: "Buddhism" },
+          { key: "b", text: "Jainism" },
+          { key: "c", text: "Shaivism" },
+          { key: "d", text: "Vaishnavism" }
+        ],
+        answer: "b",
+        explanation: "Yapaniya was an intermediate Jain sect prevalent in Karnataka between the 5th and 14th centuries CE that practiced nudity like Digambaras but accepted Shwetambara scriptures."
+      },
+      {
+        id: 179,
+        bookNum: "17",
+        category: "05. Religious Movement - Jainism",
+        source: "UPPCS (Mains) 2008",
+        question: "Shwetambar Agam was finally compiled and edited at the Jain Council of:",
+        options: [
+          { key: "a", text: "Vaishali" },
+          { key: "b", text: "Vallabhi" },
+          { key: "c", text: "Pawa" },
+          { key: "d", text: "Pataliputra" }
+        ],
+        answer: "b",
+        explanation: "The Shwetambara canonical scriptures (Agamas) were finally reduced to writing and edited at the Second Jain Council held at Vallabhi (Gujarat) in 512 CE under Devardhi Kshamasramana."
+      },
+      {
+        id: 180,
+        bookNum: "18",
+        category: "05. Religious Movement - Jainism",
+        source: "UPPCS (Pre) G.S. 2008",
+        question: "Who became the first follower (disciple) of Swami Mahavir Jain?",
+        options: [
+          { key: "a", text: "Jamali" },
+          { key: "b", text: "Yashoda" },
+          { key: "c", text: "Anojja" },
+          { key: "d", text: "Trishala" }
+        ],
+        answer: "a",
+        explanation: "Jamali, Mahavira's son-in-law (husband of his daughter Priyadarshana/Anokhya), became his first disciple, and later led the first schism in the Sangha."
+      },
+      {
+        id: 181,
+        bookNum: "19",
+        category: "05. Religious Movement - Jainism",
+        source: "UPPCS (Pre) G.S. 2005",
+        question: "The first disciple of Lord Mahavira was:",
+        options: [
+          { key: "a", text: "Jamali" },
+          { key: "b", text: "Yoshud" },
+          { key: "c", text: "Vipin" },
+          { key: "d", text: "Prabhash" }
+        ],
+        answer: "a",
+        explanation: "Jamali was the first disciple to take vows under Lord Mahavira."
+      },
+      {
+        id: 182,
+        bookNum: "20",
+        category: "05. Religious Movement - Jainism",
+        source: "UPPCS (Pre) Spl. 2008",
+        question: "Prabhasgiri is a pilgrimage site for:",
+        options: [
+          { key: "a", text: "Buddhists" },
+          { key: "b", text: "Jains" },
+          { key: "c", text: "Shaivas" },
+          { key: "d", text: "Vaishnavas" }
+        ],
+        answer: "b",
+        explanation: "Prabhasgiri in Kaushambi (UP) is an important Jain holy place associated with the 6th Tirthankara Padmaprabhu."
+      },
+      {
+        id: 183,
+        bookNum: "21",
+        category: "05. Religious Movement - Jainism",
+        source: "UPPCS (Pre) G.S. 2004",
+        question: "The doctrine of Three Jewels (Triratna): Right Knowledge, Right Faith, and Right Conduct belongs to:",
+        options: [
+          { key: "a", text: "Buddhism" },
+          { key: "b", text: "Christianity" },
+          { key: "c", text: "Jainism" },
+          { key: "d", text: "None of the above" }
+        ],
+        answer: "c",
+        explanation: "In Jainism, Samyak Darshana (Right Faith), Samyak Jnana (Right Knowledge), and Samyak Charitra (Right Conduct) form the 'Triratna' leading to liberation."
+      },
+      {
+        id: 184,
+        bookNum: "22",
+        category: "05. Religious Movement - Jainism",
+        source: "UPPCS (Pre) G.S. 1993",
+        question: "Basic core philosophy and fundamental vow of Jainism is:",
+        options: [
+          { key: "a", text: "Karma" },
+          { key: "b", text: "Nishtha (devotion)" },
+          { key: "c", text: "Non-Violence (Ahimsa)" },
+          { key: "d", text: "Dispassion" }
+        ],
+        answer: "c",
+        explanation: "Ahimsa (supreme non-injury to all living beings, gross or subtle) is the cornerstone of Jain philosophical thought and ethical conduct."
+      },
+      {
+        id: 185,
+        bookNum: "23",
+        category: "05. Religious Movement - Jainism",
+        source: "UPPCS (Pre) G.S. 2014",
+        question: "Which of the following religions does NOT believe in universal annihilation / cosmic destruction of the world?",
+        options: [
+          { key: "a", text: "Buddhism" },
+          { key: "b", text: "Jainism" },
+          { key: "c", text: "Hinduism" },
+          { key: "d", text: "Islam" }
+        ],
+        answer: "b",
+        explanation: "Jainism views the universe (Loka) as eternal and uncreated, continually cycling through progressive and regressive epochs (Utsarpini and Avasarpini) without total dissolution (Pralaya)."
+      },
+      {
+        id: 186,
+        bookNum: "24",
+        category: "05. Religious Movement - Jainism",
+        source: "UP UDA/LDA (Pre) 2010",
+        question: "Which religion received prominent royal patronage from Rashtrakuta rulers?",
+        options: [
+          { key: "a", text: "Buddhism" },
+          { key: "b", text: "Jainism" },
+          { key: "c", text: "Shaivism" },
+          { key: "d", text: "Shakta" }
+        ],
+        answer: "b",
+        explanation: "Rashtrakuta monarchs like Amoghavarsha I, Krishna II, and Indra IV were ardent patrons of Jainism; Jinasena, author of Adipurana, flourished in Amoghavarsha's court."
+      },
+      {
+        id: 187,
+        bookNum: "25",
+        category: "05. Religious Movement - Jainism",
+        source: "UPPCS Kanungo Exam 2014",
+        question: "Which of the following kings was a great patron of Jainism?",
+        options: [
+          { key: "a", text: "Ashoka" },
+          { key: "b", text: "Harsha" },
+          { key: "c", text: "Pulakeshin II" },
+          { key: "d", text: "Kharavela" }
+        ],
+        answer: "d",
+        explanation: "King Kharavela of Kalinga was a staunch Jain devotee who constructed rock-cut cave dwellings on the Udayagiri-Khandagiri hills for Jain monks."
+      },
+      {
+        id: 188,
+        bookNum: "26",
+        category: "05. Religious Movement - Jainism",
+        source: "UPPCS Asst. Forest Conservator 2015",
+        question: "Which of the following is NOT included in the 'Ananta Chatushtaya' (Infinite Four) of Jainism?",
+        options: [
+          { key: "a", text: "Infinite peace (Ananta Shanti)" },
+          { key: "b", text: "Infinite knowledge (Ananta Jnana)" },
+          { key: "c", text: "Infinite perception (Ananta Darshana)" },
+          { key: "d", text: "Infinite power (Ananta Virya)" }
+        ],
+        answer: "a",
+        explanation: "The four infinitudes attained by a Kevalin in Jainism are: Ananta Darshana (Infinite Perception), Ananta Jnana (Infinite Knowledge), Ananta Sukha (Infinite Bliss), and Ananta Virya (Infinite Power). 'Infinite peace' is not counted among them."
+      },
+      {
+        id: 189,
+        bookNum: "27",
+        category: "05. Religious Movement - Jainism",
+        source: "UPPCS (Pre) 2017, Opt. History 2009",
+        question: "Match List-I with List-II:\nList-I (Tirthankara): A. Adinatha, B. Mallinatha, C. Parshvanatha, D. Sambhavanatha\nList-II (Cognizance/Symbol): 1. Bull, 2. Horse, 3. Snake, 4. Water Jar (Kalasha)",
+        options: [
+          { key: "a", text: "A-1, B-4, C-3, D-2" },
+          { key: "b", text: "A-1, B-3, C-2, D-4" },
+          { key: "c", text: "A-2, B-4, C-3, D-1" },
+          { key: "d", text: "A-3, B-1, C-4, D-2" }
+        ],
+        answer: "a",
+        explanation: "Correct match:\n• Adinatha (Rishabhadev) - Bull (Vrishabha)\n• Mallinatha - Water Jar (Kalasha)\n• Parshvanatha - Serpent (Sarpa)\n• Sambhavanatha - Horse (Ashwa)"
+      },
+
+      // 05. RELIGIOUS MOVEMENTS - BUDDHISM (Questions 28 to 38)
+      {
+        id: 190,
+        bookNum: "28",
+        category: "05. Religious Movement - Buddhism",
+        source: "UPPCS (Pre) G.S. 2002",
+        question: "Gautama Buddha was born at:",
+        options: [
+          { key: "a", text: "Vaishali" },
+          { key: "b", text: "Lumbini" },
+          { key: "c", text: "Kapilavastu" },
+          { key: "d", text: "Pataliputra" }
+        ],
+        answer: "b",
+        explanation: "Siddhartha Gautama was born in 563 BCE in the Lumbini grove (in modern Rupandehi district, Nepal) to King Suddhodana and Queen Mahamaya."
+      },
+      {
+        id: 191,
+        bookNum: "29",
+        category: "05. Religious Movement - Buddhism",
+        source: "UPPCS (Pre) G.S. 2008",
+        question: "Gautam Buddha's mother belonged to which dynasty/clan?",
+        options: [
+          { key: "a", text: "Shakya dynasty" },
+          { key: "b", text: "Maya dynasty" },
+          { key: "c", text: "Lichchhavi dynasty" },
+          { key: "d", text: "Koliya dynasty" }
+        ],
+        answer: "d",
+        explanation: "Queen Mahamaya, the mother of Gautama Buddha, belonged to the ruling Koliya republican clan of Devadaha."
+      },
+      {
+        id: 192,
+        bookNum: "30",
+        category: "05. Religious Movement - Buddhism",
+        source: "UPPCS (Mains) G.S. 2007",
+        question: "Lumbini as the birth place of Gautama Buddha is confirmed by an inscription of:",
+        options: [
+          { key: "a", text: "Ashoka" },
+          { key: "b", text: "Kanishka" },
+          { key: "c", text: "Harsha" },
+          { key: "d", text: "Dharmapala" }
+        ],
+        answer: "a",
+        explanation: "The Rummindei (Lumbini) minor pillar inscription erected by Emperor Ashoka states: 'Hida Budhe Jate Sakyamuni' (Here Buddha Shakyamuni was born) and exempted Lumbini from taxes."
+      },
+      {
+        id: 193,
+        bookNum: "31",
+        category: "05. Religious Movement - Buddhism",
+        source: "UPPCS (Mains) 2015, (Pre) 2011",
+        question: "The place where Buddha died (attained Mahaparinirvana) is located presently in:",
+        options: [
+          { key: "a", text: "Madhya Pradesh" },
+          { key: "b", text: "Himachal Pradesh" },
+          { key: "c", text: "Bihar" },
+          { key: "d", text: "Uttar Pradesh" }
+        ],
+        answer: "d",
+        explanation: "Buddha passed away in 483 BCE at Kushinagar, located in Kushinagar district of modern eastern Uttar Pradesh."
+      },
+      {
+        id: 194,
+        bookNum: "32",
+        category: "05. Religious Movement - Buddhism",
+        source: "UPPCS (Pre) G.S. 2013",
+        question: "Who among the following was the last person initiated into his monastic order by Gautam Buddha?",
+        options: [
+          { key: "a", text: "Ananda" },
+          { key: "b", text: "Sariputra" },
+          { key: "c", text: "Maudgalyayana" },
+          { key: "d", text: "Subhadra" }
+        ],
+        answer: "d",
+        explanation: "Just prior to attaining Mahaparinirvana at Kushinagar, Gautama Buddha delivered his final sermon and initiated the wanderer Subhadda (Subhadra) into the Sangha."
+      },
+      {
+        id: 195,
+        bookNum: "33",
+        category: "05. Religious Movement - Buddhism",
+        source: "UPPCS (Mains) G.S. 2005",
+        question: "Buddha attained Mahaparinirvana in the Republic of the:",
+        options: [
+          { key: "a", text: "Mallas" },
+          { key: "b", text: "Lichchhavis" },
+          { key: "c", text: "Shakyas" },
+          { key: "d", text: "Palas" }
+        ],
+        answer: "a",
+        explanation: "Kushinagar was the capital of the southern branch of the Malla gana-sangha."
+      },
+      {
+        id: 196,
+        bookNum: "34",
+        category: "05. Religious Movement - Buddhism",
+        source: "UPPCS (Pre) G.S. 2014",
+        question: "Which of the events of Buddha's life is known as 'Mahabhinishkramana'?",
+        options: [
+          { key: "a", text: "His death" },
+          { key: "b", text: "His birth" },
+          { key: "c", text: "His departure from home" },
+          { key: "d", text: "His enlightenment" }
+        ],
+        answer: "c",
+        explanation: "The Great Renunciation, when Prince Siddhartha renounced palace luxuries and departed from his home on his horse Kanthaka at age 29, is termed Mahabhinishkramana."
+      },
+      {
+        id: 197,
+        bookNum: "35",
+        category: "05. Religious Movement - Buddhism",
+        source: "UPPCS (Pre) G.S. 2011",
+        question: "Buddha delivered the maximum number of sermons at:",
+        options: [
+          { key: "a", text: "Vaishali" },
+          { key: "b", text: "Shravasti" },
+          { key: "c", text: "Kaushambi" },
+          { key: "d", text: "Rajgriha" }
+        ],
+        answer: "b",
+        explanation: "Buddha spent 21-25 rainy seasons (Varshavasa) at Jetavana monastery in Shravasti (capital of Kosala), where he preached the greatest number of discourses."
+      },
+      {
+        id: 198,
+        bookNum: "36",
+        category: "05. Religious Movement - Buddhism",
+        source: "UPPCS (Pre) G.S. 1993",
+        question: "Who delivered his first sermon at Sarnath?",
+        options: [
+          { key: "a", text: "Mahavira" },
+          { key: "b", text: "Shankaracharya" },
+          { key: "c", text: "Mahatma Buddha" },
+          { key: "d", text: "Guru Nanak" }
+        ],
+        answer: "c",
+        explanation: "After enlightenment at Bodh Gaya, Gautama Buddha traveled to the Deer Park in Rishipattana (Sarnath, Varanasi) and preached his first discourse (Dharmachakrapravartana) to five ascetics."
+      },
+      {
+        id: 199,
+        bookNum: "37",
+        category: "05. Religious Movement - Buddhism",
+        source: "UPPCS (Pre) G.S. 1992",
+        question: "The first sermon delivered by Buddha in Sarnath is known by which of the following terms?",
+        options: [
+          { key: "a", text: "Mahabhiniskraman" },
+          { key: "b", text: "Dhamma chakra pravartan" },
+          { key: "c", text: "Dharma Gyan Darshan" },
+          { key: "d", text: "Dhamma Chakra Sutta" }
+        ],
+        answer: "b",
+        explanation: "The delivery of the first sermon is known as Dharmachakra Pravartana ('Turning of the Wheel of the Law')."
+      },
+      {
+        id: 200,
+        bookNum: "38",
+        category: "05. Religious Movement - Buddhism",
+        source: "UPPCS (Pre) G.S. 1991",
+        question: "To which of the following are Buddha's sermons primarily related?",
+        options: [
+          { key: "a", text: "Arguments related to Soul" },
+          { key: "b", text: "Celibacy" },
+          { key: "c", text: "Religious rituals" },
+          { key: "d", text: "Purity and sanctity of demeanour" }
+        ],
+        answer: "d",
+        explanation: "Buddha consistently discouraged speculative metaphysical disputes, focusing directly on ethical conduct, mental purification, and moral rectitude (Sila and Samadhi)."
+      }
+    ];
+
+    // State Variables
+    let currentIndex = 0;
+    const userAnswers = {};
+    let secondsElapsed = 0;
+    let timerInterval = null;
+    let isTimerRunning = true;
+
+    // DOM Elements
+    const qCategory = document.getElementById("q-category");
+    const qSource = document.getElementById("q-source");
+    const qText = document.getElementById("q-text");
+    const optionsContainer = document.getElementById("options-container");
+    const explanationBox = document.getElementById("explanation-box");
+    const verdictTag = document.getElementById("verdict-tag");
+    const explanationText = document.getElementById("explanation-text");
+    const prevBtn = document.getElementById("prev-btn");
+    const nextBtn = document.getElementById("next-btn");
+    const paletteGrid = document.getElementById("palette-grid");
+    const scoreDisplay = document.getElementById("score-display");
+    const attemptedDisplay = document.getElementById("attempted-display");
+    const currentQnumDisplay = document.getElementById("current-qnum-display");
+    const progressPercent = document.getElementById("progress-percent");
+    const timerDisplay = document.getElementById("timer-display");
+    const timerToggleBtn = document.getElementById("timer-toggle-btn");
+
+    // Initialize Timer
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (isTimerRunning) {
+          secondsElapsed++;
+          const hrs = String(Math.floor(secondsElapsed / 3600)).padStart(2, '0');
+          const mins = String(Math.floor((secondsElapsed % 3600) / 60)).padStart(2, '0');
+          const secs = String(secondsElapsed % 60).padStart(2, '0');
+          timerDisplay.textContent = `${hrs}:${mins}:${secs}`;
+        }
+      }, 1000);
+    }
+
+    timerToggleBtn.onclick = () => {
+      isTimerRunning = !isTimerRunning;
+      timerToggleBtn.textContent = isTimerRunning ? "Pause" : "Resume";
+      timerToggleBtn.classList.toggle("bg-amber-600", !isTimerRunning);
+      timerToggleBtn.classList.toggle("bg-slate-700", isTimerRunning);
+    };
+
+    // Initialize Navigation Palette
+    function initPalette() {
+      paletteGrid.innerHTML = "";
+      quizData.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.id = `palette-btn-${idx}`;
+        btn.textContent = q.id;
+        btn.className = "w-full py-1.5 text-xs font-semibold rounded border transition-all text-slate-700 bg-slate-100 border-slate-200 hover:bg-slate-200";
+        btn.onclick = () => renderQuestion(idx);
+        paletteGrid.appendChild(btn);
+      });
+      updatePaletteStatus();
+    }
+
+    function updatePaletteStatus() {
+      quizData.forEach((_, idx) => {
+        const btn = document.getElementById(`palette-btn-${idx}`);
+        if (!btn) return;
+
+        btn.classList.remove("ring-2", "ring-sky-600", "font-bold");
+
+        if (userAnswers[idx] !== undefined) {
+          if (userAnswers[idx] === quizData[idx].answer) {
+            btn.className = "w-full py-1.5 text-xs font-semibold rounded border transition-all bg-emerald-500 text-white border-emerald-600";
+          } else {
+            btn.className = "w-full py-1.5 text-xs font-semibold rounded border transition-all bg-rose-500 text-white border-rose-600";
+          }
+        } else {
+          btn.className = "w-full py-1.5 text-xs font-semibold rounded border transition-all bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200";
+        }
+
+        if (idx === currentIndex) {
+          btn.classList.add("ring-2", "ring-sky-600", "font-bold");
+        }
+      });
+    }
+
+    function updateSummary() {
+      const keys = Object.keys(userAnswers);
+      attemptedDisplay.textContent = keys.length;
+      let correct = 0;
+      keys.forEach(k => {
+        if (userAnswers[k] === quizData[k].answer) correct++;
+      });
+      scoreDisplay.textContent = correct;
+      const pct = Math.round((keys.length / quizData.length) * 100);
+      progressPercent.textContent = `${pct}%`;
+    }
+
+    function renderQuestion(idx) {
+      currentIndex = idx;
+      const q = quizData[idx];
+      currentQnumDisplay.textContent = q.id;
+
+      qCategory.textContent = q.category;
+      qSource.textContent = q.source;
+      qText.innerHTML = `<span class="font-bold text-sky-900 mr-2">Q${q.id}.</span>` + q.question.replace(/\n/g, "<br>");
+
+      optionsContainer.innerHTML = "";
+      const isAnswered = userAnswers[idx] !== undefined;
+
+      q.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-sky-400 bg-white transition-all flex items-start gap-3 text-sm";
+
+        const badge = document.createElement("span");
+        badge.className = "w-6 h-6 rounded-full border border-slate-300 flex items-center justify-center font-bold text-xs uppercase flex-shrink-0 text-slate-600 bg-slate-50";
+        badge.textContent = opt.key;
+
+        const textSpan = document.createElement("span");
+        textSpan.className = "flex-1";
+        textSpan.textContent = opt.text;
+
+        btn.appendChild(badge);
+        btn.appendChild(textSpan);
+
+        if (isAnswered) {
+          btn.disabled = true;
+          if (opt.key === q.answer) {
+            btn.classList.add("correct-opt");
+            badge.classList.add("bg-emerald-200", "border-emerald-500", "text-emerald-800");
+          } else if (opt.key === userAnswers[idx]) {
+            btn.classList.add("wrong-opt");
+            badge.classList.add("bg-rose-200", "border-rose-500", "text-rose-800");
+          }
+        } else {
+          btn.onclick = () => handleAnswerSelect(opt.key);
+        }
+
+        optionsContainer.appendChild(btn);
+      });
+
+      if (isAnswered) {
+        showExplanation(userAnswers[idx] === q.answer);
+      } else {
+        explanationBox.classList.add("hidden");
+      }
+
+      prevBtn.disabled = idx === 0;
+      prevBtn.classList.toggle("opacity-50", idx === 0);
+      nextBtn.textContent = idx === quizData.length - 1 ? "Finish Test" : "Next \u2192";
+
+      updatePaletteStatus();
+    }
+
+    function handleAnswerSelect(chosenKey) {
+      userAnswers[currentIndex] = chosenKey;
+      updateSummary();
+      renderQuestion(currentIndex);
+    }
+
+    function showExplanation(isCorrect) {
+      explanationBox.classList.remove("hidden");
+      const q = quizData[currentIndex];
+      if (isCorrect) {
+        verdictTag.className = "px-2.5 py-0.5 rounded text-xs bg-emerald-100 text-emerald-800 border border-emerald-300";
+        verdictTag.textContent = "Correct Answer ✓";
+      } else {
+        verdictTag.className = "px-2.5 py-0.5 rounded text-xs bg-rose-100 text-rose-800 border border-rose-300";
+        verdictTag.textContent = "Incorrect ✗";
+      }
+      explanationText.textContent = q.explanation;
+    }
+
+    prevBtn.onclick = () => {
+      if (currentIndex > 0) renderQuestion(currentIndex - 1);
+    };
+
+    nextBtn.onclick = () => {
+      if (currentIndex < quizData.length - 1) {
+        renderQuestion(currentIndex + 1);
+      } else {
+        clearInterval(timerInterval);
+        alert(`Quiz Part 2 Completed!\nTime Taken: ${timerDisplay.textContent}\nScore: ${scoreDisplay.textContent} out of ${quizData.length}.`);
+      }
+    };
+
+    // Keyboard support
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" && currentIndex < quizData.length - 1) {
+        renderQuestion(currentIndex + 1);
+      } else if (e.key === "ArrowLeft" && currentIndex > 0) {
+        renderQuestion(currentIndex - 1);
+      }
+    });
+
+    // Start
+    initPalette();
+    renderQuestion(0);
+    startTimer();
+  </script>
+</body>
+</html>

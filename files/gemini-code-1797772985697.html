@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Polity Lecture 03 - Detailed Printable Notes (RRB NTPC PYQ Series)</title>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --accent: #2b6cb0;
+      --bg-light: #f7fafc;
+      --border: #cbd5e0;
+      --text: #1a202c;
+      --muted: #4a5568;
+      --ans-bg: #ebf8ff;
+      --ans-border: #3182ce;
+      --note-bg: #fffaf0;
+      --note-border: #dd6b20;
+      --table-head: #2c5282;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text);
+      line-height: 1.5;
+      margin: 0;
+      padding: 20px;
+      background: #edf2f7;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 28px 34px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 24px;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    header p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .print-btn {
+      display: block;
+      margin: 0 auto 18px;
+      padding: 9px 20px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: var(--primary); }
+
+    h2.topic-title {
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 5px;
+      font-size: 17px;
+      margin: 26px 0 12px;
+      page-break-after: avoid;
+    }
+
+    h3.sub-title {
+      color: var(--accent);
+      border-left: 4px solid var(--accent);
+      padding-left: 8px;
+      font-size: 15px;
+      margin: 16px 0 8px;
+      page-break-after: avoid;
+    }
+
+    .concept-box {
+      background: var(--note-bg);
+      border-left: 4px solid var(--note-border);
+      padding: 10px 14px;
+      margin: 10px 0 16px;
+      font-size: 13px;
+      border-radius: 0 4px 4px 0;
+      page-break-inside: avoid;
+    }
+    .concept-box strong { color: #9c4221; }
+
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 11px 14px;
+      margin-bottom: 12px;
+      background: #fff;
+      page-break-inside: avoid;
+    }
+    .q-head {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: #000;
+      margin-bottom: 6px;
+    }
+    .q-num {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      padding: 1px 7px;
+      border-radius: 3px;
+      font-size: 12px;
+      margin-right: 6px;
+    }
+    .answer {
+      background: var(--ans-bg);
+      border-left: 3px solid var(--ans-border);
+      padding: 5px 10px;
+      font-size: 12.8px;
+      margin-top: 6px;
+      border-radius: 0 3px 3px 0;
+    }
+    .answer strong { color: #1a365d; }
+    .detail {
+      margin-top: 6px;
+      font-size: 12.6px;
+      color: #2d3748;
+    }
+    .detail ul, .detail ol {
+      margin: 4px 0 0 18px;
+      padding: 0;
+    }
+    .detail li { margin-bottom: 2px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px;
+      font-size: 12.2px;
+      page-break-inside: avoid;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--table-head);
+      color: #fff;
+      font-weight: 600;
+    }
+    tr:nth-child(even) td { background: var(--bg-light); }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 24px;
+      padding-top: 10px;
+    }
+
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      body { background: #fff; padding: 0; font-size: 11px; }
+      .container { box-shadow: none; padding: 0; max-width: 100%; }
+      .print-btn { display: none; }
+      h2.topic-title { background: #1a365d !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      th { background: #2c5282 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .concept-box, .answer { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .q-card { border-color: #a0aec0; margin-bottom: 9px; padding: 8px 11px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+
+    <header>
+      <h1>Indian Polity – Lecture 03 (Complete PYQ Notes)</h1>
+      <p><strong>Series:</strong> RRB NTPC 2026–27 (Grad &amp; UG) | <strong>Faculty:</strong> Parmar Sir (Parmar Railway)</p>
+      <p><strong>Topics Covered:</strong> 1. Union &amp; Its Territory (Part I) &nbsp;|&nbsp; 2. Citizenship (Part II) &nbsp;|&nbsp; 3. Local Bodies (Panchayats &amp; Municipalities)</p>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- TOPIC 1: PART I - UNION & ITS TERRITORY                   -->
+    <!-- ========================================================= -->
+    <h2 class="topic-title">PART 1: Union and Its Territory (संघ और उसका राज्य क्षेत्र) — Part I, Arts. 1–4</h2>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q1</span> Which Article empowers Parliament to form new States or alter their boundaries?</div>
+      <div class="answer"><strong>Answer:</strong> Article 3</div>
+      <div class="detail">
+        <ul>
+          <li><strong>Article 2 (Establishment/Admission of new states):</strong> Taking a territory that is <em>not yet part of India</em> and making it part of India.</li>
+          <li><strong>Article 3 (Formation of new states / internal changes):</strong> Altering area (increase/decrease), changing name, merging or bifurcating <em>existing states</em> (e.g., in 2000: UP→Uttarakhand, MP→Chhattisgarh, Bihar→Jharkhand; 2 June 2014: Andhra→Telangana; latest example: Kerala→Keralam).</li>
+          <li><strong>Procedure under Art. 3:</strong> Done by Parliament (not the State). President gives prior recommendation and sends the bill to the concerned State Legislature for its opinion (<em>NOT binding</em>). Under the <strong>5th Amendment</strong>, President can prescribe a time limit for the State to respond.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q2</span> What type of majority is required to pass laws under Articles 2 and 3 as per Article 4(2)?</div>
+      <div class="answer"><strong>Answer:</strong> Simple Majority (not treated as a Constitutional Amendment under Art. 368)</div>
+      <div class="detail">Simple Majority = (Members present &amp; voting / 2) + 1. Under Art. 368, only 2 types of amendments exist: (1) Special Majority, and (2) Special Majority + ratification by at least half the States (Simple Majority).</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q3</span> Which provisions are covered under Article 4 of the Constitution?</div>
+      <div class="answer"><strong>Answer:</strong> Laws for reorganization of States (consequential changes to Schedule 1 &amp; Schedule 4 by Simple Majority)</div>
+      <div class="detail">
+        <ul>
+          <li><strong>1st Schedule:</strong> Names &amp; territorial jurisdiction of States and UTs.</li>
+          <li><strong>4th Schedule:</strong> Allocation of seats in Rajya Sabha (proportionate to population; e.g., UP: 31, Sikkim: 1; indirect election via PR-STV).</li>
+          <li><em>(Part XVIII = Emergency Provisions; Part III = Fundamental Rights.)</em></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q4</span> Which Union Territory was added to India by the 14th Constitutional Amendment Act, 1962?</div>
+      <div class="answer"><strong>Answer:</strong> Puducherry (earlier under French control)</div>
+      <div class="detail">
+        <strong>Trick around 12th Amendment:</strong>
+        <ul>
+          <li><strong>10th Amendment:</strong> Dadra &amp; Nagar Haveli (12 − 2).</li>
+          <li><strong>12th Amendment:</strong> Goa, Daman &amp; Diu (Portuguese territory — liberated via <em>Operation Vijay, 1961</em>; Portuguese were first to come in 1498 &amp; last to leave in 1961).</li>
+          <li><strong>14th Amendment (1962):</strong> Puducherry (12 + 2).</li>
+          <li><strong>56th Amendment (1987):</strong> Full statehood granted to Goa.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q5</span> Article 1 classifies Indian territory into how many distinct categories?</div>
+      <div class="answer"><strong>Answer:</strong> 3 Categories — (1) States, (2) Union Territories, (3) Territories that may be acquired in future</div>
+      <div class="detail"><strong>Article 1:</strong> <em>"India, that is Bharat, shall be a Union of States."</em> Note: Word "Federation" is NOT used in the Constitution. India is an <strong>"Indestructible Union of Destructible States"</strong> (States have no right to secede).</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q6</span> The Land Boundary Agreement with Bangladesh was constitutionalized through which Amendment?</div>
+      <div class="answer"><strong>Answer:</strong> 100th Constitutional Amendment Act</div>
+      <div class="detail">
+        <ul>
+          <li><strong>Berubari Union Case (1960):</strong> SC held that India can <em>acquire</em> territory by simple majority, but to <em>cede/give</em> territory, a Constitutional Amendment is required. Thus, <strong>9th Amendment</strong> was passed for the Nehru–Noon Agreement (Berubari to East Pakistan).</li>
+          <li><strong>100th Amendment:</strong> ~100 enclaves given to Bangladesh, ~55 received.</li>
+          <li><strong>Quick Amendment Revision:</strong> <strong>97th</strong> = Cooperative Societies (Art. 43B, Part IX-B) | <strong>101st</strong> = GST | <strong>102nd</strong> = Constitutional status to NCBC | <strong>103rd</strong> = 10% EWS reservation | <strong>104th</strong> = Ended Anglo-Indian nomination (2 in LS, 1 in LA) &amp; extended SC/ST reservation by 10 yrs | <strong>106th</strong> = Nari Shakti Vandan Adhiniyam (33% women reservation in LS &amp; LA).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="concept-box">
+      <strong>Extra High-Yield Facts for Part I:</strong>
+      <ul>
+        <li><strong>Article 371 Special Provisions — Trick: <em>NAM A S M A G K</em> (Maharashtra &amp; Gujarat in 371):</strong>
+          371 (MH &amp; GJ) | 371A (Nagaland) | 371B (Assam) | 371C (Manipur) | 371D &amp; E (Andhra Pradesh &amp; Univ.) | 371F (Sikkim) | 371G (Mizoram) | 371H (Arunachal Pradesh) | 371I (Goa) | 371J (Karnataka).</li>
+        <li><strong>Sikkim:</strong> <strong>35th Amend (1974)</strong> = Associate Statehood (added Art. 2A) | <strong>36th Amend (1975)</strong> = Full Statehood (ended Chogyal dynasty).</li>
+        <li><strong>Linguistic Reorganization:</strong>
+          <ul>
+            <li><strong>Dhar Commission (1948) &amp; JVP Committee (1948 — Jawaharlal Nehru, Vallabhbhai Patel, Pattabhi Sitaramayya):</strong> Rejected linguistic basis; favoured administrative convenience.</li>
+            <li><strong>First Linguistic State:</strong> <strong>Andhra Pradesh (1953)</strong> after Potti Sriramulu's fast unto death (Foundation Day: 1 Nov 1956).</li>
+            <li><strong>Fazl Ali Commission (States Reorganisation Commission):</strong> Fazl Ali (Chair), H.N. Kunzru, K.M. Panikkar → led to <strong>States Reorganisation Act, 1956</strong> (abolished Part A/B/C/D; created <strong>14 States &amp; 6 UTs</strong>).</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TOPIC 2: PART II - CITIZENSHIP                            -->
+    <!-- ========================================================= -->
+    <h2 class="topic-title">PART 2: Citizenship (नागरिकता) — Part II, Arts. 5–11 &amp; Citizenship Act, 1955</h2>
+
+    <div class="concept-box">
+      <strong>Articles 5–11 (Valid for pre-26 Jan 1950 commencement status):</strong>
+      <ul>
+        <li><strong>Art. 5:</strong> Citizenship at the commencement of the Constitution (birth, domicile, or one parent born in India).</li>
+        <li><strong>Art. 6:</strong> Migrants from Pakistan to India — cut-off date: <strong>19 July 1948</strong> (after this, permit/registration by Indian officer required).</li>
+        <li><strong>Art. 7:</strong> Migrants from India to Pakistan who returned — cut-off date: <strong>1 March 1947</strong>.</li>
+        <li><strong>Art. 8:</strong> Persons of Indian Origin residing outside India (other than Pakistan) — apply at Indian Embassy/Consulate.</li>
+        <li><strong>Art. 9:</strong> Voluntarily acquiring foreign citizenship = automatically lose Indian citizenship.</li>
+        <li><strong>Art. 10:</strong> Continuance of the rights of citizenship.</li>
+        <li><strong>Art. 11:</strong> <strong>Only Parliament</strong> can make laws on citizenship (Union List, 7th Schedule).</li>
+      </ul>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q7–Q12</span> Key Constitutional Articles Questions (Part II)</div>
+      <div class="detail">
+        <ul>
+          <li><strong>Q7:</strong> Citizenship at the time of commencement is dealt with in <strong>Articles 5–11</strong>.</li>
+          <li><strong>Q8:</strong> When an Indian citizen renounces citizenship, they <strong>lose their Indian citizenship</strong> (India follows <strong>Single Citizenship</strong>, borrowed from UK).</li>
+          <li><strong>Q9:</strong> Under <strong>Article 8</strong>, PIOs living abroad can apply for citizenship at the <strong>Indian Embassy</strong> of the country where they reside.</li>
+          <li><strong>Q10:</strong> <strong>Article 11</strong> empowers Parliament to make laws on acquisition and termination of citizenship (Art. 12 &amp; 36 define 'State').</li>
+          <li><strong>Q11:</strong> Under <strong>Article 5</strong>, holding an <strong>Indian Passport is NOT required</strong> to be a citizen at commencement.</li>
+          <li><strong>Q12:</strong> A migrant from Pakistan after <strong>19 July 1948</strong> (Art. 6) could become a citizen only if <strong>registered by an officer of the Dominion of India</strong>.</li>
+          <li><strong>Q13:</strong> <strong>Article 6</strong> deals with migrants from <strong>Pakistan</strong>.</li>
+          <li><strong>Q14:</strong> <strong>Article 9</strong> states that voluntarily acquiring a foreign state's citizenship ends Indian citizenship at commencement.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sub-title">Citizenship Act, 1955 (Sections 3–10) &amp; Major Amendments</h3>
+    <table>
+      <thead>
+        <tr><th>Mode</th><th>Section</th><th>Key Details &amp; Amendments</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>By Birth</strong></td><td>Sec. 3</td><td>Shifted from <em>Jus Soli</em> (soil) to <em>Jus Sanguinis</em> (blood) in <strong>1987</strong>. <strong>2003 Amend:</strong> One parent must be Indian &amp; the other must NOT be an illegal migrant.</td></tr>
+        <tr><td><strong>By Descent</strong></td><td>Sec. 4</td><td>Born outside India (after 3 Dec 2004): register birth at Indian Consulate within 1 yr; renounce any other nationality upon turning 18.</td></tr>
+        <tr><td><strong>By Registration</strong></td><td>Sec. 5</td><td>Indian origin persons residing in India for <strong>7 years</strong>.</td></tr>
+        <tr><td><strong>By Naturalization</strong></td><td>Sec. 6</td><td>Foreigners (no Indian origin) residing in India for <strong>12 years</strong> (11 yrs + last 1 yr continuous in 14 yrs).</td></tr>
+        <tr><td><strong>Incorporation of Territory</strong></td><td>Sec. 7</td><td>If India acquires a new territory, Govt notifies who becomes a citizen.</td></tr>
+        <tr><td><strong>Loss: Renunciation</strong></td><td>Sec. 8</td><td>Voluntarily giving up citizenship.</td></tr>
+        <tr><td><strong>Loss: Termination</strong></td><td>Sec. 9</td><td>Automatically terminated on acquiring foreign citizenship.</td></tr>
+        <tr><td><strong>Loss: Deprivation</strong></td><td>Sec. 10</td><td>Compulsory revocation for fraud, disloyalty, or acting against the interest of the country.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q15–Q21</span> Citizenship Act &amp; Amendments Questions</div>
+      <div class="detail">
+        <ul>
+          <li><strong>2003 Amendment:</strong> Stricter <strong>Jus Sanguinis</strong>; barred illegal migrants from citizenship by naturalization/registration.</li>
+          <li><strong>Naturalization Period:</strong> <strong>12 years</strong> under general conditions.</li>
+          <li><strong>Assam Accord (1985 Amend — Sec. 6A):</strong> Cut-off dates — before <strong>1 Mar 1966</strong> (legal); 1966–1971 (must prove); after <strong>1971</strong> (illegal migrant). Basis for NRC.</li>
+          <li><strong>2015 Amendment:</strong> Merged <strong>PIO card into OCI card</strong> (Overseas Citizen of India — cannot buy agricultural land, vote, or contest elections; visa-free travel).</li>
+          <li><strong>CAA 2019 (Sec. 6B):</strong> Fast-track naturalization (<strong>5–6 yrs</strong> instead of 11–12 yrs) for <strong>6 communities</strong> (Hindu, Sikh, Buddhist, Jain, Parsi, Christian — <em>Muslims NOT included</em>) from <strong>3 countries</strong> (Pakistan, Afghanistan, Bangladesh) who entered on or before <strong>31 December 2014</strong>. Passport/Visa NOT required.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TOPIC 3: LOCAL BODIES                                     -->
+    <!-- ========================================================= -->
+    <h2 class="topic-title">PART 3: Local Bodies — Panchayats (Part IX) &amp; Municipalities (Part IX-A)</h2>
+
+    <div class="concept-box">
+      <strong>Historical Evolution &amp; Overview:</strong>
+      <ul>
+        <li><strong>Before 1992:</strong> Statutory status under State Law (non-binding under Art. 40). First adopted on <strong>2 Oct 1959</strong> in <strong>Nagaur, Rajasthan</strong> (2nd state: Andhra Pradesh).</li>
+        <li><strong>Committees:</strong> <strong>Balwant Rai Mehta Committee (1957)</strong> → 3-tier Panchayati Raj (accepted). <strong>Ashok Mehta (1977)</strong> → 2-tier. Also L.M. Singhvi &amp; Gadgil Committees.</li>
+        <li><strong>Father of Local Self-Government:</strong> <strong>Lord Ripon</strong>.</li>
+        <li><strong>73rd Amendment (1992):</strong> Panchayats | <strong>Part IX</strong> | <strong>11th Schedule (29 items)</strong> | Arts. <strong>243–243O</strong>. Enforced on <strong>24 April 1993</strong> (<em>Panchayati Raj Day</em>).</li>
+        <li><strong>74th Amendment (1992):</strong> Municipalities | <strong>Part IX-A</strong> | <strong>12th Schedule (18 items)</strong> | Arts. <strong>243P–243ZG</strong>.</li>
+        <li><strong>PESA Act (1996):</strong> Panchayat Extension to Scheduled Areas — modified tribal self-rule in 5th Schedule areas.</li>
+      </ul>
+    </div>
+
+    <h3 class="sub-title">Important Articles Comparison: Panchayats (Part IX) vs. Municipalities (Part IX-A)</h3>
+    <table>
+      <thead>
+        <tr><th>Subject</th><th>Panchayats (243–243O)</th><th>Municipalities (243P–243ZG)</th><th>Memory Trick</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Gram Sabha</strong></td><td><strong>243A</strong> (meets ≥ 2 times/yr)</td><td>—</td><td><strong>A</strong> = Assembly / Sabha</td></tr>
+        <tr><td><strong>Constitution / 3-Tier</strong></td><td><strong>243B</strong> (Gram, Block/Panchayat Samiti, Zila Parishad)</td><td><strong>243Q</strong> (Nagar Panchayat, Municipal Council, Municipal Corp.)</td><td><strong>B</strong> = Banana (forming)</td></tr>
+        <tr><td><strong>Ward Committees</strong></td><td>—</td><td><strong>243S</strong></td><td><strong>S</strong> = Samiti</td></tr>
+        <tr><td><strong>Reservation (SC/ST + ⅓ Women)</strong></td><td><strong>243D</strong></td><td><strong>243T</strong></td><td><strong>D – T</strong> sound alike (D = Dalit)</td></tr>
+        <tr><td><strong>Duration (5 yrs; election within 6 mo)</strong></td><td><strong>243E</strong> (new body serves <em>remainder</em> of term)</td><td><strong>243U</strong></td><td><strong>E</strong> = 5th letter; <strong>U</strong> = Due</td></tr>
+        <tr><td><strong>Disqualification (Min. age: 21 yrs)</strong></td><td><strong>243F</strong></td><td><strong>243V</strong></td><td><strong>F</strong> = Fail</td></tr>
+        <tr><td><strong>Powers &amp; Responsibilities</strong></td><td><strong>243G</strong></td><td><strong>243W</strong></td><td><strong>G</strong> = Goli (power); <strong>W</strong> = Dhamaal movie</td></tr>
+        <tr><td><strong>Tax / Financial Powers</strong></td><td><strong>243H</strong></td><td><strong>243X</strong></td><td><strong>H</strong> = House Tax; <strong>X</strong> next to Y</td></tr>
+        <tr><td><strong>State Finance Commission</strong></td><td><strong>243I</strong> (reports to Governor)</td><td><strong>243Y</strong> (reports to Governor)</td><td><strong>I</strong> = Income; <strong>I – Y</strong></td></tr>
+        <tr><td><strong>Audit of Accounts</strong></td><td><strong>243J</strong></td><td><strong>243Z</strong></td><td><strong>J</strong> = Jaanch; <strong>J – Z</strong></td></tr>
+        <tr><td><strong>Elections (State Election Commission)</strong></td><td><strong>243K</strong></td><td><strong>243ZA</strong></td><td>LS/RS/LA/LC = ECI; Local = SEC</td></tr>
+        <tr><td><strong>Application to UTs</strong></td><td><strong>243L</strong></td><td><strong>243ZB</strong></td><td><strong>L</strong> = UT rules (Art. 239)</td></tr>
+        <tr><td><strong>Bar to Court Interference</strong></td><td><strong>243O</strong></td><td><strong>243ZG</strong></td><td>Final article in each part</td></tr>
+      </tbody>
+    </table>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Key Qs</span> Local Bodies, 8 Urban Local Bodies &amp; Cooperative Societies</div>
+      <div class="detail">
+        <ul>
+          <li><strong>First Municipal Corporation in India:</strong> <strong>Madras (1688)</strong>. <strong>Calcutta &amp; Bombay:</strong> <strong>1726</strong> (Charter by King George I of Britain).</li>
+          <li><strong>3 Types of Municipalities (Art. 243Q):</strong> (1) <em>Nagar Panchayat</em> (transitional area), (2) <em>Municipal Council</em> (small urban area), (3) <em>Municipal Corporation</em> (large city).</li>
+          <li><strong>8 Types of Urban Local Bodies:</strong> (1) Municipal Corp, (2) Municipal Council, (3) Nagar Panchayat, (4) <strong>Notified Area Committee</strong> (fast-developing towns), (5) <strong>Town Area Committee</strong> (small towns), (6) <strong>Cantonment Board</strong> (civilian population in military areas), (7) <strong>Township</strong> (large PSU staff e.g. GAIL/SAIL/BHEL), (8) <strong>Port Trust</strong> (port cities).</li>
+          <li><strong>Municipal Officials:</strong> Political Head = <strong>Mayor</strong> (Mahapaur); Executive/Implementation Head = <strong>Municipal Commissioner</strong>.</li>
+          <li><strong>1/3rd Women Reservation:</strong> Applies to <strong>all seats</strong> including SC/ST/OBC reserved seats.</li>
+          <li><strong>Part IX-B — Cooperative Societies (97th Amend, 2011; Arts. 243ZH–243ZT):</strong> <strong>243ZI</strong> = Incorporation; <strong>243ZK</strong> = Regular elections to board. Also added Art. 43B (DPSP) &amp; "cooperative societies" in Art. 19(1)(c).</li>
+        </ul>
+      </div>
+    </div>
+
+    <footer>
+      Printed Notes compiled from Parmar Railway — RRB NTPC PYQ Series (Polity Lecture 03) | Next Lecture: Parliament &amp; State Legislature
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 1: Alphabet Series — 50-Question Timed Quiz</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --border: #e2e8f0;
+      --correct: #16a34a;
+      --correct-bg: #dcfce7;
+      --wrong: #dc2626;
+      --wrong-bg: #fee2e2;
+      --warn: #d97706;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    header h1 {
+      font-size: 1.25rem;
+      color: var(--text);
+    }
+
+    .subtitle {
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .badge {
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .badge.timer-warn {
+      background: #fef3c7;
+      color: var(--warn);
+      border-color: #fde68a;
+    }
+
+    .badge.timer-danger {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+      border-color: #fecaca;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.875rem;
+    }
+
+    select, button {
+      font-family: inherit;
+      font-size: 0.875rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    select {
+      padding: 5px 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 240px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 760px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.875rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .q-text {
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .series-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 18px;
+      color: #0f172a;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.98rem;
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.correct {
+      border-color: var(--correct);
+      background: var(--correct-bg);
+      color: #14532d;
+    }
+
+    .opt-btn.correct .opt-key {
+      background: var(--correct);
+      color: #fff;
+    }
+
+    .opt-btn.wrong {
+      border-color: var(--wrong);
+      background: var(--wrong-bg);
+      color: #7f1d1d;
+    }
+
+    .opt-btn.wrong .opt-key {
+      background: var(--wrong);
+      color: #fff;
+    }
+
+    .solution-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      font-size: 0.92rem;
+    }
+
+    .solution-box.show { display: block; }
+    .solution-box strong { color: #166534; }
+
+    .nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn {
+      padding: 9px 16px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .btn:hover:not(:disabled) { background: #f8fafc; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+
+    .btn-success {
+      background: var(--correct);
+      border-color: var(--correct);
+      color: #fff;
+    }
+
+    .palette-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .pal-btn {
+      padding: 6px 0;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 6px;
+    }
+
+    .pal-btn.active {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    .pal-btn.correct {
+      background: var(--correct);
+      border-color: var(--correct);
+      color: #fff;
+    }
+
+    .pal-btn.wrong {
+      background: var(--wrong);
+      border-color: var(--wrong);
+      color: #fff;
+    }
+
+    .legend {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+    .summary-overlay {
+      display: none;
+      margin-top: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .summary-overlay.show { display: block; }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .stat-tile {
+      padding: 14px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+
+    .stat-tile .val {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .stat-tile .lbl {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    @media print {
+      .controls-row, .nav-row, .palette-card, .stats-bar { display: none !important; }
+      .layout { grid-template-columns: 1fr; }
+      .solution-box { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Chapter 1: Alphabet Series</h1>
+        <div class="subtitle">Sequential Quiz • All 50 Questions (Zero Skip)</div>
+      </div>
+      <div class="stats-bar">
+        <span class="badge" id="qTimerBadge">Q Timer: 45s</span>
+        <span class="badge" id="totalTimerBadge">Total: 00:00</span>
+        <span class="badge" id="scoreBadge">Score: 0 / 0</span>
+      </div>
+    </header>
+
+    <div class="controls-row">
+      <label for="perQSelect"><strong>Per-Question Timer:</strong></label>
+      <select id="perQSelect">
+        <option value="30">30 seconds</option>
+        <option value="45" selected>45 seconds</option>
+        <option value="60">60 seconds</option>
+        <option value="90">90 seconds</option>
+        <option value="0">Off</option>
+      </select>
+      <button class="btn" id="pauseBtn">Pause Timer</button>
+      <button class="btn" id="showSolBtn">Show Solution</button>
+      <button class="btn btn-success" id="finishBtn">Finish & Scorecard</button>
+      <button class="btn" id="resetBtn">Reset Quiz</button>
+    </div>
+
+    <div class="layout" id="quizLayout">
+      <main class="card">
+        <div class="q-header">
+          <span id="qCounter">Question 1 of 50</span>
+          <span id="qStatus">Unanswered</span>
+        </div>
+        <div class="q-text" id="qText"></div>
+        <div class="series-box" id="qSeries"></div>
+        <div class="options" id="optionsWrap"></div>
+        <div class="solution-box" id="solutionBox"></div>
+
+        <div class="nav-row">
+          <button class="btn" id="prevBtn">← Previous</button>
+          <button class="btn btn-primary" id="nextBtn">Next →</button>
+        </div>
+      </main>
+
+      <aside class="card palette-card">
+        <div class="palette-title">Question Palette (1–50)</div>
+        <div class="palette-grid" id="paletteGrid"></div>
+        <div class="legend">
+          <span><i class="dot" style="background: var(--correct);"></i> Correct</span>
+          <span><i class="dot" style="background: var(--wrong);"></i> Wrong</span>
+          <span><i class="dot" style="background: #fff; border:1px solid #cbd5e1;"></i> Unanswered</span>
+          <span><i class="dot" style="border:2px solid var(--primary);"></i> Current</span>
+        </div>
+      </aside>
+    </div>
+
+    <section class="summary-overlay" id="summaryCard">
+      <h2>Quiz Scorecard — Alphabet Series (Q1–Q50)</h2>
+      <div class="summary-grid">
+        <div class="stat-tile"><div class="val" id="sumAttempted">0</div><div class="lbl">Attempted</div></div>
+        <div class="stat-tile"><div class="val" id="sumCorrect" style="color:var(--correct)">0</div><div class="lbl">Correct</div></div>
+        <div class="stat-tile"><div class="val" id="sumWrong" style="color:var(--wrong)">0</div><div class="lbl">Wrong</div></div>
+        <div class="stat-tile"><div class="val" id="sumSkipped">50</div><div class="lbl">Skipped</div></div>
+        <div class="stat-tile"><div class="val" id="sumAcc">0%</div><div class="lbl">Accuracy</div></div>
+        <div class="stat-tile"><div class="val" id="sumTime">00:00</div><div class="lbl">Total Time</div></div>
+      </div>
+      <button class="btn btn-primary" id="backToQuizBtn">Review Questions</button>
+      <button class="btn" id="restartFromSummaryBtn">Restart Quiz</button>
+    </section>
+  </div>
+
+  <script>
+    const questions = [
+      { n: 1, q: "Select the letter-pair that can replace the question mark (?) in the following series.", s: "AR, CU, EX, GA, ?", o: ["JE", "ID", "IF", "KF"], a: 1, sol: "1st letter +2 (A→C→E→G→I), 2nd letter +3 (R→U→X→A→D) → ID." },
+      { n: 2, q: "From the following options, select the letter pair that will replace the following question mark (?).", s: "KP, HM, EJ, BG, ?", o: ["XC", "YD", "ZE", "YC"], a: 1, sol: "Both letters decrease by -3 (K→H→E→B→Y, P→M→J→G→D) → YD." },
+      { n: 3, q: "Select the letter-cluster that can replace the question mark (?) in the following series.", s: "RAP, SCS, TEV, UGY, ?", o: ["VJB", "WJC", "VIB", "WJB"], a: 2, sol: "1st +1 (R→S→T→U→V), 2nd +2 (A→C→E→G→I), 3rd +3 (P→S→V→Y→B) → VIB." },
+      { n: 4, q: "Select the letter-cluster that can replace the question mark (?) in the following series.", s: "MRT, TYA, AFH, HMO, ?", o: ["PUV", "PUU", "OTV", "OTU"], a: 2, sol: "Within each cluster: +5, +2. Next cluster starts +7 from previous (M→T→A→H→O). O+5=T, T+2=V → OTV." },
+      { n: 5, q: "Select the letter-cluster that can replace the question mark (?) in the following series.", s: "RAB, TDG, VGL, ?, ZMV", o: ["XJQ", "YLR", "XKQ", "YKR"], a: 0, sol: "1st +2 (R→T→V→X→Z), 2nd +3 (A→D→G→J→M), 3rd +5 (B→G→L→Q→V) → XJQ." },
+      { n: 6, q: "Select the letter from the given options that will replace the question mark (?) in the following series.", s: "FLO, H?Q, JPS, LRU", o: ["P", "M", "N", "I"], a: 2, sol: "All letters shift +2 across terms: middle letters L(+2)→N(+2)→P(+2)→R → N. (Note: Official PDF answer key prints D.)" },
+      { n: 7, q: "Select the letter-pair that can replace the question mark (?) in the following series.", s: "RJ, XP, DV, JB, ?", o: ["QH", "PI", "QJ", "PH"], a: 3, sol: "Both letters increase by +6 (R→X→D→J→P, J→P→V→B→H) → PH." },
+      { n: 8, q: "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.", s: "AMD, CLF, EKH, ?, IIL", o: ["GJL", "HJJ", "HJK", "GJJ"], a: 3, sol: "1st +2 (A→C→E→G→I), 2nd -1 (M→L→K→J→I), 3rd +2 (D→F→H→J→L) → GJJ." },
+      { n: 9, q: "Select the letter-pair that can replace the question mark (?) in the following series.", s: "RD, XJ, DP, JV, ?", o: ["QC", "PB", "PC", "QB"], a: 1, sol: "Both letters increase by +6 (R→X→D→J→P, D→J→P→V→B) → PB." },
+      { n: 10, q: "Select the letter-pair that can replace the question mark (?) in the following series.", s: "JL, GJ, DH, AF, ?", o: ["YD", "XC", "YC", "XD"], a: 3, sol: "1st letter -3 (J→G→D→A→X), 2nd letter -2 (L→J→H→F→D) → XD." },
+      { n: 11, q: "Select the letter cluster that can replace the question mark (?) in the following series.", s: "ROB, URE, XUH, ?, DAN", o: ["BYL", "AYK", "AXK", "BXL"], a: 2, sol: "All three letters shift +3 (R→U→X→A→D, O→R→U→X→A, B→E→H→K→N) → AXK." },
+      { n: 12, q: "Select the letter-cluster that can replace the question mark (?) in the following series.", s: "MOND, RUUL, WABT, BGIB, ?", o: ["GMPJ", "HNPS", "HNQJ", "GMQJ"], a: 0, sol: "Shifts per position: 1st +5 (G), 2nd +6 (M), 3rd +7 (P), 4th +8 (J) → GMPJ." },
+      { n: 13, q: "Which letter-pair will come in place of the question mark (?) in the following series?", s: "MR, NU, OX, PA, ?", o: ["RE", "QC", "RC", "QD"], a: 3, sol: "1st letter +1 (M→N→O→P→Q), 2nd letter +3 (R→U→X→A→D) → QD. (Note: PDF solution text prints C.)" },
+      { n: 14, q: "Which of the following letter cluster will replace the question mark (?) to complete the given series?", s: "PTX, AEI, LPT, ?", o: ["XAE", "WZE", "XAD", "WAE"], a: 3, sol: "Within each cluster +4, +4; next cluster starts +11 after previous (P→A→L→W). W+4=A, A+4=E → WAE." },
+      { n: 15, q: "Select the letter cluster that can replace the question mark (?) in the following series.", s: "QKR, UOV, YSZ, CWD, ?", o: ["GAH", "FZG", "GAI", "FBH"], a: 0, sol: "Every letter shifts +4 (Q→U→Y→C→G, K→O→S→W→A, R→V→Z→D→H) → GAH." },
+      { n: 16, q: "Select the letter cluster that can replace the question mark (?) in the following series.", s: "MIJ, PLM, SOP, VRS, ?", o: ["HGF", "JHG", "UVU", "YUV"], a: 3, sol: "Every letter shifts +3 (M→P→S→V→Y, I→L→O→R→U, J→M→P→S→V) → YUV." },
+      { n: 17, q: "Select the letter cluster that will come next in the following series.", s: "DOP, FPN, HQL, JRJ, ?", o: ["LSH", "LSI", "KSH", "KTI"], a: 0, sol: "1st +2 (D→F→H→J→L), 2nd +1 (O→P→Q→R→S), 3rd -2 (P→N→L→J→H) → LSH." },
+      { n: 18, q: "Which letter-pair will replace the question mark (?) in the following series?", s: "BE, DG, FK, HQ, ?", o: ["JY", "JX", "JS", "YJ"], a: 0, sol: "1st letter +2 (B→D→F→H→J). 2nd letter adds +2, +4, +6, +8 (E→G→K→Q→Y) → JY." },
+      { n: 19, q: "Which letter-pair will replace the question mark (?) in the following series?", s: "KH, ?, QN, WT, EB", o: ["NJ", "MJ", "LN", "MK"], a: 1, sol: "Both letters add +2, +4, +6, +8 (K→M→Q→W→E, H→J→N→T→B) → MJ." },
+      { n: 20, q: "Which letter-pair will replace the question mark (?) in the following series?", s: "JG, LI, ?, VS, DA", o: ["PM", "QM", "PQ", "OR"], a: 0, sol: "Both letters add +2, +4, +6, +8 (J→L→P→V→D, G→I→M→S→A) → PM." },
+      { n: 21, q: "Which letter-pair will replace the question mark (?) in the following series?", s: "EI, GK, ?, KO, MQ", o: ["IL", "KM", "IM", "JK"], a: 2, sol: "Both letters shift +2 (E→G→I→K→M, I→K→M→O→Q) → IM." },
+      { n: 22, q: "Which letter-pair will replace the question mark (?) in the following series?", s: "FJ, HL, ?, LP, NR", o: ["JM", "JN", "GM", "IN"], a: 1, sol: "Both letters shift +2 (F→H→J→L→N, J→L→N→P→R) → JN." },
+      { n: 23, q: "Which of the following letter cluster will come in place of the question mark (?) to complete the given series?", s: "KUCJ, NRFG, QOID, ?", o: ["ULKA", "TLLA", "TKLB", "ULLA"], a: 1, sol: "1st +3 (T), 2nd -3 (L), 3rd +3 (L), 4th -3 (A) → TLLA." },
+      { n: 24, q: "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.", s: "A, B, D, G, ?", o: ["K", "J", "L", "I"], a: 0, sol: "Differences: +1, +2, +3, +4 (A→B→D→G→K) → K." },
+      { n: 25, q: "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.", s: "VWR, TUP, RSN, ?", o: ["PLQ", "PQL", "LPQ", "PRM"], a: 1, sol: "Every letter decreases by -2 (V→T→R→P, W→U→S→Q, R→P→N→L) → PQL." },
+      { n: 26, q: "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.", s: "B, D, H, N, ?", o: ["T", "U", "V", "W"], a: 2, sol: "Add +2, +4, +6, +8: B+2=D, D+4=H, H+6=N, N+8=V → V." },
+      { n: 27, q: "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.", s: "AAA, BCD, CEG, ?", o: ["DGI", "DFI", "DGJ", "DJG"], a: 2, sol: "1st +1 (A→B→C→D), 2nd +2 (A→C→E→G), 3rd +3 (A→D→G→J) → DGJ." },
+      { n: 28, q: "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.", s: "R, M, I, F, D, ?", o: ["B", "C", "A", "E"], a: 1, sol: "Subtract -5, -4, -3, -2, -1: R→M→I→F→D→C → C." },
+      { n: 29, q: "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.", s: "K, M, O, Q, ?", o: ["T", "R", "S", "U"], a: 2, sol: "Add +2 to each letter: K→M→O→Q→S → S." },
+      { n: 30, q: "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.", s: "BD, CE, DF, EG, ?", o: ["FG", "DH", "FH", "EH"], a: 2, sol: "Both letters increase by +1 (B→C→D→E→F, D→E→F→G→H) → FH." },
+      { n: 31, q: "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.", s: "AVA, BUC, CTE, ?", o: ["DVG", "DSF", "DSG", "GSD"], a: 2, sol: "1st +1 (A→B→C→D), 2nd -1 (V→U→T→S), 3rd +2 (A→C→E→G) → DSG." },
+      { n: 32, q: "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.", s: "GD, DI, AP, XY, ?", o: ["UH", "IU", "ST", "UJ"], a: 3, sol: "1st letter -3 (G→D→A→X→U). 2nd letter adds +5, +7, +9, +11 (D→I→P→Y→J) → UJ." },
+      { n: 33, q: "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.", s: "WVU, TSR, QPO, ?", o: ["NML", "LMN", "LMK", "KLM"], a: 0, sol: "Every letter decreases by -3 (W→T→Q→N, V→S→P→M, U→R→O→L) → NML." },
+      { n: 34, q: "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.", s: "AD, CE, EF, GG, ?", o: ["IP", "IH", "HI", "IJ"], a: 1, sol: "1st letter +2 (A→C→E→G→I), 2nd letter +1 (D→E→F→G→H) → IH." },
+      { n: 35, q: "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.", s: "AZ, DY, IX, PW, ?", o: ["YY", "YV", "WV", "VV"], a: 1, sol: "1st letters are squares: 1²=A, 2²=D, 3²=I, 4²=P, 5²=Y. 2nd letter -1 (Z→Y→X→W→V) → YV." },
+      { n: 36, q: "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.", s: "P, M, J, G, ?", o: ["E", "C", "F", "D"], a: 3, sol: "Subtract -3 from each letter: P→M→J→G→D → D." },
+      { n: 37, q: "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.", s: "AA, DB, IC, PD, ?", o: ["WF", "XE", "YE", "WE"], a: 2, sol: "1st letters are squares: 1²=A, 2²=D, 3²=I, 4²=P, 5²=Y. 2nd letter +1 (A→B→C→D→E) → YE." },
+      { n: 38, q: "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.", s: "T, R, O, M, J, H, ?", o: ["F", "G", "D", "E"], a: 3, sol: "Alternate -2, -3: T-2=R, R-3=O, O-2=M, M-3=J, J-2=H, H-3=E → E." },
+      { n: 39, q: "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.", s: "ABC, BDF, CFI, ?", o: ["DLH", "LDH", "DIL", "DHL"], a: 3, sol: "1st +1 (A→B→C→D), 2nd +2 (B→D→F→H), 3rd +3 (C→F→I→L) → DHL." },
+      { n: 40, q: "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.", s: "MP, OR, QT, SV, ?", o: ["UX", "TW", "TU", "XU"], a: 0, sol: "Both letters increase by +2 (M→O→Q→S→U, P→R→T→V→X) → UX." },
+      { n: 41, q: "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.", s: "AAZ, CDX, EGV, ?", o: ["FGT", "GIT", "GHT", "GJT"], a: 3, sol: "1st +2 (A→C→E→G), 2nd +3 (A→D→G→J), 3rd -2 (Z→X→V→T) → GJT." },
+      { n: 42, q: "A series is given with one term missing. Select the correct alternatives from the given ones that will complete the series.", s: "B, G, N, W, ?", o: ["I", "G", "J", "H"], a: 3, sol: "Add +5, +7, +9, +11: B→G→N→W→H → H." },
+      { n: 43, q: "A series is given with one term missing. Select the correct alternatives from the given ones that will complete the series.", s: "B, E, I, S, K, ?", o: ["W", "X", "U", "V"], a: 0, sol: "Position ×2 alternating +1/-1: B(2)×2+1=E(5), E(5)×2-1=I(9), I(9)×2+1=S(19), S(19)×2-1=37≡K(11), K(11)×2+1=W(23) → W." },
+      { n: 44, q: "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.", s: "AZ, DW, IR, PK, ?", o: ["WD", "UF", "VE", "YB"], a: 3, sol: "1st letters add +3, +5, +7, +9 (A→D→I→P→Y). 2nd letter is the opposite reverse-pair letter of the 1st (Y↔B) → YB." },
+      { n: 45, q: "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.", s: "MSK, GUM, AWJ, UYL, ?", o: ["OAI", "NPZ", "MBJ", "OCN"], a: 0, sol: "1st -6 (M→G→A→U→O), 2nd +2 (S→U→W→Y→A), 3rd +2, -3, +2, -3 (K→M→J→L→I) → OAI." },
+      { n: 46, q: "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.", s: "FGC, HHA, JIY, ?", o: ["KKW", "LJW", "LKX", "KJX"], a: 1, sol: "1st +2 (F→H→J→L), 2nd +1 (G→H→I→J), 3rd -2 (C→A→Y→W) → LJW." },
+      { n: 47, q: "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.", s: "A, C, H, S, ?", o: ["B", "J", "D", "K"], a: 1, sol: "Alternate prime gaps: +2, +5, +11, +17 (A→C→H→S→J) → J." },
+      { n: 48, q: "A series is given with one term missing. Select the correct alternative from the given ones that will complete the series.", s: "NPX, LQW, JRV, ?", o: ["HSU", "ITT", "GTR", "JSR"], a: 0, sol: "1st -2 (N→L→J→H), 2nd +1 (P→Q→R→S), 3rd -1 (X→W→V→U) → HSU." },
+      { n: 49, q: "Which letter-cluster will replace the question mark (?) in the following series?", s: "BZD, DXF, GUI, ?, PLR", o: ["KQM", "MOQ", "KPN", "LRT"], a: 0, sol: "Step size +2, +3, +4, +5 with signs (+, -, +): B→D→G→K→P, Z→X→U→Q→L, D→F→I→M→R → KQM." },
+      { n: 50, q: "Which letter-cluster will replace the question mark (?) in the following series?", s: "BECD, FIGH, KNLM, ?, XAYZ", o: ["QWSU", "QRPQ", "PSQR", "QTRS"], a: 3, sol: "1st letter jumps +4, +5, +6, +7 (B→F→K→Q→X). Each cluster arranges 4 consecutive letters as (1st, 4th, 2nd, 3rd): Q,R,S,T → QTRS." }
+    ];
+
+    const letters = ["A", "B", "C", "D"];
+    let current = 0;
+    let answers = new Array(questions.length).fill(null);
+    let revealed = new Array(questions.length).fill(false);
+
+    let perQLimit = 45;
+    let qTimeLeft = perQLimit;
+    let totalSeconds = 0;
+    let paused = false;
+    let timerId = null;
+
+    const qCounter = document.getElementById("qCounter");
+    const qStatus = document.getElementById("qStatus");
+    const qText = document.getElementById("qText");
+    const qSeries = document.getElementById("qSeries");
+    const optionsWrap = document.getElementById("optionsWrap");
+    const solutionBox = document.getElementById("solutionBox");
+    const paletteGrid = document.getElementById("paletteGrid");
+    const qTimerBadge = document.getElementById("qTimerBadge");
+    const totalTimerBadge = document.getElementById("totalTimerBadge");
+    const scoreBadge = document.getElementById("scoreBadge");
+    const perQSelect = document.getElementById("perQSelect");
+    const pauseBtn = document.getElementById("pauseBtn");
+    const showSolBtn = document.getElementById("showSolBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const finishBtn = document.getElementById("finishBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const summaryCard = document.getElementById("summaryCard");
+    const quizLayout = document.getElementById("quizLayout");
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function updateBadges() {
+      let correct = 0, attempted = 0;
+      answers.forEach((ans, idx) => {
+        if (ans !== null) {
+          attempted++;
+          if (ans === questions[idx].a) correct++;
+        }
+      });
+      scoreBadge.textContent = `Score: ${correct} / ${attempted}`;
+      totalTimerBadge.textContent = `Total: ${formatTime(totalSeconds)}`;
+
+      qTimerBadge.classList.remove("timer-warn", "timer-danger");
+      if (perQLimit === 0) {
+        qTimerBadge.textContent = "Q Timer: Off";
+      } else {
+        qTimerBadge.textContent = `Q Timer: ${qTimeLeft}s`;
+        if (qTimeLeft <= 10) qTimerBadge.classList.add("timer-danger");
+        else if (qTimeLeft <= 20) qTimerBadge.classList.add("timer-warn");
+      }
+    }
+
+    function buildPalette() {
+      paletteGrid.innerHTML = "";
+      questions.forEach((item, idx) => {
+        const b = document.createElement("button");
+        b.className = "pal-btn";
+        b.textContent = item.n;
+        b.addEventListener("click", () => goToQuestion(idx));
+        paletteGrid.appendChild(b);
+      });
+      refreshPalette();
+    }
+
+    function refreshPalette() {
+      const buttons = paletteGrid.querySelectorAll(".pal-btn");
+      buttons.forEach((b, idx) => {
+        b.className = "pal-btn";
+        if (answers[idx] !== null) {
+          b.classList.add(answers[idx] === questions[idx].a ? "correct" : "wrong");
+        }
+        if (idx === current) b.classList.add("active");
+      });
+    }
+
+    function renderQuestion() {
+      const item = questions[current];
+      qCounter.textContent = `Question ${item.n} of ${questions.length}`;
+      qText.textContent = item.q;
+      qSeries.textContent = item.s;
+
+      const userAns = answers[current];
+      if (userAns === null) {
+        qStatus.textContent = "Unanswered";
+        qStatus.style.color = "var(--muted)";
+      } else if (userAns === item.a) {
+        qStatus.textContent = "Correct ✓";
+        qStatus.style.color = "var(--correct)";
+      } else {
+        qStatus.textContent = "Wrong ✗";
+        qStatus.style.color = "var(--wrong)";
+      }
+
+      optionsWrap.innerHTML = "";
+      item.o.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.innerHTML = `<span class="opt-key">${letters[idx]}</span><span>${optText}</span>`;
+
+        if (userAns !== null) {
+          btn.disabled = true;
+          if (idx === item.a) btn.classList.add("correct");
+          else if (idx === userAns && userAns !== item.a) btn.classList.add("wrong");
+        } else {
+          btn.addEventListener("click", () => selectOption(idx));
+        }
+        optionsWrap.appendChild(btn);
+      });
+
+      const showSol = userAns !== null || revealed[current];
+      solutionBox.innerHTML = `<strong>Answer: (${letters[item.a]}) ${item.o[item.a]}</strong><br>${item.sol}`;
+      solutionBox.classList.toggle("show", showSol);
+      showSolBtn.textContent = revealed[current] && userAns === null ? "Hide Solution" : "Show Solution";
+
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === questions.length - 1;
+      refreshPalette();
+      updateBadges();
+    }
+
+    function selectOption(idx) {
+      if (answers[current] !== null) return;
+      answers[current] = idx;
+      revealed[current] = true;
+      renderQuestion();
+    }
+
+    function goToQuestion(idx) {
+      current = idx;
+      if (answers[current] === null && perQLimit > 0) {
+        qTimeLeft = perQLimit;
+      }
+      summaryCard.classList.remove("show");
+      quizLayout.style.display = "grid";
+      renderQuestion();
+    }
+
+    function startTimer() {
+      if (timerId) clearInterval(timerId);
+      timerId = setInterval(() => {
+        if (paused) return;
+        totalSeconds++;
+        if (perQLimit > 0 && answers[current] === null && !summaryCard.classList.contains("show")) {
+          if (qTimeLeft > 0) {
+            qTimeLeft--;
+          } else {
+            revealed[current] = true;
+            solutionBox.classList.add("show");
+          }
+        }
+        updateBadges();
+      }, 1000);
+    }
+
+    function showSummary() {
+      let correct = 0, wrong = 0, attempted = 0;
+      answers.forEach((ans, idx) => {
+        if (ans !== null) {
+          attempted++;
+          if (ans === questions[idx].a) correct++;
+          else wrong++;
+        }
+      });
+      const skipped = questions.length - attempted;
+      const acc = attempted === 0 ? 0 : Math.round((correct / attempted) * 100);
+
+      document.getElementById("sumAttempted").textContent = attempted;
+      document.getElementById("sumCorrect").textContent = correct;
+      document.getElementById("sumWrong").textContent = wrong;
+      document.getElementById("sumSkipped").textContent = skipped;
+      document.getElementById("sumAcc").textContent = `${acc}%`;
+      document.getElementById("sumTime").textContent = formatTime(totalSeconds);
+
+      quizLayout.style.display = "none";
+      summaryCard.classList.add("show");
+    }
+
+    function resetQuiz() {
+      answers = new Array(questions.length).fill(null);
+      revealed = new Array(questions.length).fill(false);
+      current = 0;
+      totalSeconds = 0;
+      perQLimit = parseInt(perQSelect.value, 10);
+      qTimeLeft = perQLimit;
+      paused = false;
+      pauseBtn.textContent = "Pause Timer";
+      summaryCard.classList.remove("show");
+      quizLayout.style.display = "grid";
+      renderQuestion();
+    }
+
+    perQSelect.addEventListener("change", () => {
+      perQLimit = parseInt(perQSelect.value, 10);
+      qTimeLeft = perQLimit;
+      updateBadges();
+    });
+
+    pauseBtn.addEventListener("click", () => {
+      paused = !paused;
+      pauseBtn.textContent = paused ? "Resume Timer" : "Pause Timer";
+    });
+
+    showSolBtn.addEventListener("click", () => {
+      if (answers[current] !== null) return;
+      revealed[current] = !revealed[current];
+      renderQuestion();
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (current > 0) goToQuestion(current - 1);
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (current < questions.length - 1) goToQuestion(current + 1);
+    });
+
+    finishBtn.addEventListener("click", showSummary);
+    resetBtn.addEventListener("click", resetQuiz);
+    document.getElementById("backToQuizBtn").addEventListener("click", () => {
+      summaryCard.classList.remove("show");
+      quizLayout.style.display = "grid";
+    });
+    document.getElementById("restartFromSummaryBtn").addEventListener("click", resetQuiz);
+
+    buildPalette();
+    renderQuestion();
+    startTimer();
+  </script>
+</body>
+</html>

@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Polity Lecture 02 - Sequential Interactive Quiz (Q1–Q39)</title>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --accent: #2b6cb0;
+      --success: #2f855a;
+      --success-bg: #f0fff4;
+      --danger: #c53030;
+      --danger-bg: #fff5f5;
+      --bg: #edf2f7;
+      --card: #ffffff;
+      --border: #cbd5e0;
+      --text: #1a202c;
+      --muted: #4a5568;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 16px;
+    }
+
+    .app {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 16px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 18px;
+    }
+    .subtitle {
+      font-size: 12px;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    .stats-bar {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .badge {
+      background: rgba(255,255,255,0.15);
+      padding: 5px 10px;
+      border-radius: 5px;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 6px;
+      background: #e2e8f0;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .content {
+      padding: 22px 24px;
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .q-text {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.45;
+      margin-bottom: 16px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      text-align: left;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 7px;
+      background: #fff;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      color: var(--text);
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #ebf8ff;
+    }
+    .opt-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #22543d;
+      font-weight: 600;
+    }
+    .opt-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: #742a2a;
+    }
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .explanation {
+      margin-top: 16px;
+      padding: 12px 15px;
+      background: #fffaf0;
+      border-left: 4px solid #dd6b20;
+      border-radius: 0 6px 6px 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      display: none;
+    }
+    .explanation strong { color: #9c4221; }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid #e2e8f0;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 9px 18px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn:hover:not(:disabled) { background: var(--primary); }
+    .btn:disabled { background: #a0aec0; cursor: not-allowed; }
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+    .btn-secondary:hover:not(:disabled) { background: #cbd5e0; }
+
+    .jump-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .jump-wrap input {
+      width: 56px;
+      padding: 5px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      text-align: center;
+    }
+
+    .result-box {
+      display: none;
+      text-align: center;
+      padding: 20px 10px;
+    }
+    .score-big {
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 10px 0;
+    }
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 18px 0;
+    }
+    .score-card {
+      background: #f7fafc;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 12px;
+    }
+    .score-card div:first-child { font-size: 12px; color: var(--muted); }
+    .score-card div:last-child { font-size: 20px; font-weight: 700; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1>Polity Lecture 02 – Sequential Quiz</h1>
+        <div class="subtitle">RRB NTPC PYQ Series | All 39 Questions (DPSP, Fundamental Duties, Official Languages)</div>
+      </div>
+      <div class="stats-bar">
+        <div class="badge" id="timer">00:00</div>
+        <div class="badge" id="score-badge">Score: 0 / 0</div>
+      </div>
+    </header>
+
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <div class="content" id="quiz-view">
+      <div class="q-meta">
+        <span id="q-topic">Part 1: DPSP</span>
+        <span id="q-counter">Question 1 of 39</span>
+      </div>
+      <div class="q-text" id="q-text"></div>
+      <div class="options" id="options"></div>
+      <div class="explanation" id="explanation"></div>
+
+      <div class="controls">
+        <button class="btn btn-secondary" id="prev-btn" onclick="prevQuestion()">Previous</button>
+        <div class="jump-wrap">
+          <span>Go to Q:</span>
+          <input type="number" id="jump-input" min="1" max="39" value="1" />
+          <button class="btn btn-secondary" style="padding:5px 10px;font-size:12px;" onclick="jumpTo()">Go</button>
+        </div>
+        <button class="btn" id="next-btn" onclick="nextQuestion()">Next</button>
+      </div>
+    </div>
+
+    <div class="content result-box" id="result-view">
+      <h2>Quiz Completed!</h2>
+      <div class="score-big" id="final-score">0 / 39</div>
+      <div class="score-grid">
+        <div class="score-card">
+          <div>Correct</div>
+          <div style="color:var(--success);" id="res-correct">0</div>
+        </div>
+        <div class="score-card">
+          <div>Wrong</div>
+          <div style="color:var(--danger);" id="res-wrong">0</div>
+        </div>
+        <div class="score-card">
+          <div>Time Taken</div>
+          <div id="res-time">00:00</div>
+        </div>
+      </div>
+      <button class="btn" onclick="restartQuiz()">Restart Quiz</button>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      // PART 1: DPSP (Q1–Q22)
+      {
+        topic: "Part 1: DPSP (Part IV, Arts. 36–51)",
+        q: "1. DPSP aim to establish which type of State?",
+        opts: [
+          "Police State",
+          "Welfare State (लोक कल्याणकारी राज्य)",
+          "Theocratic State",
+          "Authoritarian State"
+        ],
+        ans: 1,
+        exp: "DPSPs (Part IV, Arts. 36–51, borrowed from Ireland) are directives to the State to establish a Welfare State and achieve Social & Economic Democracy."
+      },
+      {
+        topic: "Part 1: DPSP (Part IV, Arts. 36–51)",
+        q: "2. As per the Constitution, Directive Principles of State Policy are:",
+        opts: [
+          "Justiciable and legally enforceable",
+          "Purely administrative rules",
+          "Non-justiciable but fundamental in governance",
+          "Justiciable only during emergencies"
+        ],
+        ans: 2,
+        exp: "DPSPs are non-justiciable (cannot be enforced in court via writs) but are fundamental in the governance of the country. The 5 writs are borrowed from Britain (UK)."
+      },
+      {
+        topic: "Part 1: DPSP (Part IV, Arts. 36–51)",
+        q: "3. Dr. B.R. Ambedkar described the DPSP as:",
+        opts: [
+          "Fundamental feature",
+          "Essential feature",
+          "Inalienable feature",
+          "Novel feature"
+        ],
+        ans: 3,
+        exp: "Dr. B.R. Ambedkar called DPSPs a 'Novel Feature' and said they resemble the 'Instrument of Instructions' in the Government of India Act, 1935."
+      },
+      {
+        topic: "Part 1: DPSP (Part IV, Arts. 36–51)",
+        q: "4. According to the Gandhian principles incorporated in DPSP, the State shall endeavour to promote:",
+        opts: [
+          "Large-scale corporate farming",
+          "Private industrial monopolies",
+          "Cottage industries on an individual or cooperative basis in rural areas",
+          "Complete nationalization of all private wealth"
+        ],
+        ans: 2,
+        exp: "Article 43 has both Socialistic (living wage & decent working conditions) and Gandhian (cottage industries) elements. Article 43A covers workers' participation in industry management."
+      },
+      {
+        topic: "Part 1: DPSP (Part IV, Arts. 36–51)",
+        q: "5. Which Article of the Constitution deals with the application of DPSP?",
+        opts: [
+          "Article 36",
+          "Article 37",
+          "Article 38",
+          "Article 39"
+        ],
+        ans: 1,
+        exp: "Article 37 deals with application (declares DPSPs non-justiciable but fundamental in governance). Article 36 defines 'State' (same as Article 12)."
+      },
+      {
+        topic: "Part 1: DPSP (Part IV, Arts. 36–51)",
+        q: "6. Which Article places the most emphasis on reducing inequalities in income, status, facilities, and opportunities?",
+        opts: [
+          "Article 36",
+          "Article 37",
+          "Article 38(2)",
+          "Article 39A"
+        ],
+        ans: 2,
+        exp: "Article 38(2), added by the 44th Constitutional Amendment Act (1978), directs the State to minimize inequalities in income, status, facilities, and opportunities."
+      },
+      {
+        topic: "Part 1: DPSP (Part IV, Arts. 36–51)",
+        q: "7. Which of the following objectives is mentioned in Article 39 of the Constitution?",
+        opts: [
+          "Ensure equal justice and free legal aid",
+          "Organize agriculture and animal husbandry",
+          "Organize village panchayats",
+          "Promote equal pay for equal work for both men and women"
+        ],
+        ans: 3,
+        exp: "Equal pay for equal work for men and women is Article 39(d). Trick for Art. 39: LDC goes to PHC — Livelihood (a), Distribution (b), Concentration of wealth (c), Pay (d), Health of workers (e), Children's healthy development (f, added by 42nd Amend)."
+      },
+      {
+        topic: "Part 1: DPSP (Part IV, Arts. 36–51)",
+        q: "8. According to Article 39A, what shall the State ensure?",
+        opts: [
+          "Promote international peace and security",
+          "Provide clean drinking water",
+          "Provide religious freedom",
+          "Provide free legal aid to the poor"
+        ],
+        ans: 3,
+        exp: "Article 39A (added by the 42nd Amendment, 1976) ensures equal justice and free legal aid to the poor. International peace is Article 51."
+      },
+      {
+        topic: "Part 1: DPSP (Part IV, Arts. 36–51)",
+        q: "9. The provision for organizing Village Panchayats is mentioned under which Article?",
+        opts: [
+          "Article 13",
+          "Article 37",
+          "Article 40",
+          "Article 50"
+        ],
+        ans: 2,
+        exp: "Article 40 (Gandhian DPSP) directs the State to organize Village Panchayats. Article 50 separates Judiciary from Executive."
+      },
+      {
+        topic: "Part 1: DPSP (Part IV, Arts. 36–51)",
+        q: "10. Which Article directs the State to make provisions for public assistance in cases of unemployment, old age, sickness, and disablement?",
+        opts: [
+          "Article 39",
+          "Article 40",
+          "Article 41",
+          "Article 42"
+        ],
+        ans: 2,
+        exp: "Article 41 deals with the right to work, education, and public assistance in certain cases (unemployment, old age, sickness, disablement)."
+      },
+      {
+        topic: "Part 1: DPSP (Part IV, Arts. 36–51)",
+        q: "11. Provision for just and humane conditions of work and maternity relief is contained in which Article?",
+        opts: [
+          "Article 41",
+          "Article 42",
+          "Article 43",
+          "Article 47"
+        ],
+        ans: 1,
+        exp: "Article 42 ensures just and humane conditions of work and maternity relief."
+      },
+      {
+        topic: "Part 1: DPSP (Part IV, Arts. 36–51)",
+        q: "12. Provision for a living wage and decent standard of life for workers comes under which DPSP Article?",
+        opts: [
+          "Article 42",
+          "Article 43",
+          "Article 43A",
+          "Article 43B"
+        ],
+        ans: 1,
+        exp: "Article 43 secures a living wage, decent standard of life, and cottage industries. 43A = workers' participation; 43B = cooperative societies (97th Amend 2011)."
+      },
+      {
+        topic: "Part 1: DPSP (Part IV, Arts. 36–51)",
+        q: "13. What does Article 44 mention?",
+        opts: [
+          "Organization of agriculture and animal husbandry",
+          "Uniform Civil Code for the citizens",
+          "Equal justice and free legal aid",
+          "Promotion of cooperative societies"
+        ],
+        ans: 1,
+        exp: "Article 44 directs the State to secure a Uniform Civil Code (UCC). Trick: 4 and 4 look uniform. Uttarakhand is the first state post-Independence to implement UCC."
+      },
+      {
+        topic: "Part 1: DPSP (Part IV, Arts. 36–51)",
+        q: "14. Which Article directs the State to take steps to raise the level of nutrition and standard of living (and prohibit intoxicating drinks/drugs)?",
+        opts: [
+          "Article 46",
+          "Article 47",
+          "Article 48",
+          "Article 49"
+        ],
+        ans: 1,
+        exp: "Article 47 directs the State to raise nutrition/standard of living and prohibit intoxicating drinks & drugs. Art. 46 = SC/ST upliftment; Art. 48 = agriculture & animal husbandry; Art. 49 = monuments."
+      },
+      {
+        topic: "Part 1: DPSP (Part IV, Arts. 36–51)",
+        q: "15. Which of the following is NOT contained in Article 51?",
+        opts: [
+          "Protection of forests and wildlife",
+          "Respect for international law and treaty obligations",
+          "Promote international peace and security",
+          "Maintain just and honourable relations between nations"
+        ],
+        ans: 0,
+        exp: "Protection of forests and wildlife is Article 48A (added by 42nd Amendment, 1976). Trick for Art. 51: Offer ₹51 for peace (international peace & security)."
+      },
+      {
+        topic: "Part 1: DPSP (Part IV, Arts. 36–51)",
+        q: "16. Which judicial doctrine allows laws promoting DPSP to be protected from being struck down for violating certain FRs as long as they are interpreted harmoniously?",
+        opts: [
+          "Doctrine of Basic Structure",
+          "Doctrine of Severability",
+          "Doctrine of Eclipse",
+          "Doctrine of Harmonious Construction"
+        ],
+        ans: 3,
+        exp: "Doctrine of Harmonious Construction maintains harmony between FRs and DPSPs. Severability (only the unconstitutional part is void) and Eclipse (pre-constitutional law revives if restriction is lifted) relate to Article 13."
+      },
+      {
+        topic: "Part 1: DPSP (Part IV, Arts. 36–51)",
+        q: "17. Which 1931 resolution significantly inspired India's Directive Principles promoting social and economic justice?",
+        opts: [
+          "Lahore Resolution",
+          "Karachi Resolution",
+          "Poona Pact",
+          "Wardha Resolution"
+        ],
+        ans: 1,
+        exp: "The Karachi Session of Congress (1931), presided over by Sardar Vallabhbhai Patel, adopted resolutions on Fundamental Rights and National Economic Policy that inspired DPSPs."
+      },
+      {
+        topic: "Part 1: DPSP (Part IV, Arts. 36–51)",
+        q: "18. Which Constitutional Amendment Act did NOT amend anything in the DPSP?",
+        opts: [
+          "42nd Amendment Act",
+          "48th Amendment Act",
+          "86th Amendment Act",
+          "97th Amendment Act"
+        ],
+        ans: 1,
+        exp: "48th Amendment did not touch DPSP. 42nd added 4 (39A, 43A, 39(f), 48A); 44th added 38(2); 86th changed Art. 45's subject matter (0–6 yrs care); 97th added 43B."
+      },
+      {
+        topic: "Part 1: DPSP (Part IV, Arts. 36–51)",
+        q: "19. Which Constitutional Amendment Act provides for minimization of inequalities in income, status, facilities, and opportunities?",
+        opts: [
+          "42nd Amendment Act",
+          "44th Amendment Act",
+          "86th Amendment Act",
+          "97th Amendment Act"
+        ],
+        ans: 1,
+        exp: "44th Constitutional Amendment Act (1978) inserted Article 38(2)."
+      },
+      {
+        topic: "Part 1: DPSP (Part IV, Arts. 36–51)",
+        q: "20. Which of the following statements about DPSP is correct?",
+        opts: [
+          "They can be enforced by any citizen through writ petition",
+          "They are enforceable by the courts as Fundamental Rights",
+          "They are non-justiciable guidelines aimed at establishing a just society",
+          "They are binding only during a National Emergency"
+        ],
+        ans: 2,
+        exp: "DPSPs are non-justiciable guidelines meant to establish a just and welfare-oriented society."
+      },
+      {
+        topic: "Part 1: DPSP (Part IV, Arts. 36–51)",
+        q: "21. Which Amendment restored the primacy of Fundamental Rights over DPSP?",
+        opts: [
+          "44th Amendment Act (1978)",
+          "42nd Amendment Act (1976)",
+          "24th Amendment Act (1971)",
+          "25th Amendment Act (1971)"
+        ],
+        ans: 0,
+        exp: "42nd Amendment (1976) made all DPSPs superior to FRs; 44th Amendment (1978) restored FR primacy. Later, Minerva Mills Case (1980) held that the Constitution stands on a balance between FRs and DPSPs."
+      },
+      {
+        topic: "Part 1: DPSP (Part IV, Arts. 36–51)",
+        q: "22. (Lec 1 HW) In which case did the Court restrict Parliament from curtailing any Fundamental Right?",
+        opts: [
+          "A.K. Gopalan Case (1950–51)",
+          "Golaknath Case (1967)",
+          "Kesavananda Bharati Case (1973)",
+          "Indira Gandhi vs. Raj Narain (1975)"
+        ],
+        ans: 1,
+        exp: "Golaknath Case (1967) ruled that FRs are NOT amendable/cannot be curtailed. Kesavananda Bharati (1973) held FRs can be amended without disturbing the Basic Structure."
+      },
+
+      // PART 2: FUNDAMENTAL DUTIES (Q23–Q30)
+      {
+        topic: "Part 2: Fundamental Duties (Part IVA, Art. 51A)",
+        q: "23. Which Article of the Constitution contains the Fundamental Duties?",
+        opts: [
+          "Article 50",
+          "Article 51",
+          "Article 51A",
+          "Article 52"
+        ],
+        ans: 2,
+        exp: "Article 51A in Part IVA contains the Fundamental Duties, borrowed from the USSR (Russia)."
+      },
+      {
+        topic: "Part 2: Fundamental Duties (Part IVA, Art. 51A)",
+        q: "24. How many Fundamental Duties were finally included in the Constitution in 1976 based on the Swaran Singh Committee recommendations?",
+        opts: [
+          "8",
+          "10",
+          "11",
+          "12"
+        ],
+        ans: 1,
+        exp: "The Sardar Swaran Singh Committee recommended 8 duties. Govt accepted 5, rejected 3 (tax duty, penalty, no court appeal), and added 5 of its own = 10 Duties in 1976. The 11th was added in 2002."
+      },
+      {
+        topic: "Part 2: Fundamental Duties (Part IVA, Art. 51A)",
+        q: "25. The Fundamental Duties suggested by the Swaran Singh Committee were incorporated through which Amendment?",
+        opts: [
+          "42nd Amendment (1976)",
+          "44th Amendment (1978)",
+          "52nd Amendment (1985)",
+          "86th Amendment (2002)"
+        ],
+        ans: 0,
+        exp: "42nd Constitutional Amendment Act (1976) inserted Part IVA and Article 51A with 10 Fundamental Duties."
+      },
+      {
+        topic: "Part 2: Fundamental Duties (Part IVA, Art. 51A)",
+        q: "26. Which Article mentions the Fundamental Duty of defending the country and rendering national service when called upon?",
+        opts: [
+          "Article 51A(a)",
+          "Article 51A(c)",
+          "Article 51A(d)",
+          "Article 51A(e)"
+        ],
+        ans: 2,
+        exp: "Article 51A(d) — D for Defend. (a) = Abide/Anthem; (c) = 3 things: Sovereignty, Unity, Integrity; (e) = Equality/Harmony & Women's dignity."
+      },
+      {
+        topic: "Part 2: Fundamental Duties (Part IVA, Art. 51A)",
+        q: "27. Which Article mentions the Fundamental Duty of safeguarding public property and abjuring violence?",
+        opts: [
+          "Article 51A(h)",
+          "Article 51A(i)",
+          "Article 51A(j)",
+          "Article 51A(k)"
+        ],
+        ans: 1,
+        exp: "Article 51A(i) — I for Eye/Aankh (abjure violence & safeguard public property). (h) = Humanism & scientific temper; (j) = Jadeja (excellence); (k) = Kid (education)."
+      },
+      {
+        topic: "Part 2: Fundamental Duties (Part IVA, Art. 51A)",
+        q: "28. When was the Justice Verma Committee report on Fundamental Duties submitted to the Union Government?",
+        opts: [
+          "1996",
+          "1998",
+          "1999",
+          "2002"
+        ],
+        ans: 2,
+        exp: "Formed in 1998; submitted its report in 1999. It recommended including FDs in school/college curriculum and enforcing them via existing laws (e.g., Prevention of Insults to National Honour Act 1971, UAPA, Wildlife Protection Act)."
+      },
+      {
+        topic: "Part 2: Fundamental Duties (Part IVA, Art. 51A)",
+        q: "29. Which Fundamental Duty was added by the 86th Amendment Act, 2002?",
+        opts: [
+          "Safeguard public property",
+          "Protect natural environment",
+          "Parents/guardians to provide education to children aged 6–14 years (Art. 51A(k))",
+          "Develop scientific temper"
+        ],
+        ans: 2,
+        exp: "Article 51A(k) was added by the 86th Amendment (2002) during Atal Bihari Vajpayee's tenure."
+      },
+      {
+        topic: "Part 2: Fundamental Duties (Part IVA, Art. 51A)",
+        q: "30. Which of the following Fundamental Duties is INCORRECT regarding the protection and promotion of scientific and cultural values?",
+        opts: [
+          "Develop scientific temper and humanism (51A(h))",
+          "Safeguard public property and abjure violence (51A(i))",
+          "Strive towards excellence in all spheres (51A(j))",
+          "Preserve rich heritage of composite culture (51A(f))"
+        ],
+        ans: 1,
+        exp: "Article 51A(i) deals with safeguarding public property and abjuring violence, not scientific or cultural values."
+      },
+
+      // PART 3: OFFICIAL LANGUAGES (Q31–Q39)
+      {
+        topic: "Part 3: Official Languages (Part XVII, Arts. 343–351)",
+        q: "31. Which Part of the Constitution deals with the Official Languages of the Indian Union?",
+        opts: [
+          "Part XV",
+          "Part XVI",
+          "Part XVII",
+          "Part XVIII"
+        ],
+        ans: 2,
+        exp: "Part XVII (Articles 343–351) deals with Official Languages across 4 Chapters: Union (343–344), Regional (345–347), Courts (348–349), Special Directives (350–351)."
+      },
+      {
+        topic: "Part 3: Official Languages (Part XVII, Arts. 343–351)",
+        q: "32. What are the Official Languages of the Indian Union as per Article 343?",
+        opts: [
+          "Hindi only",
+          "Hindi (Devanagari script) and English",
+          "Sanskrit and Hindi",
+          "Hindi and all 22 Eighth Schedule languages"
+        ],
+        ans: 1,
+        exp: "Article 343 declares Hindi in Devanagari script as the official language of the Union, with English continuing initially for 15 years (repeatedly extended by Parliament via the Official Languages Act)."
+      },
+      {
+        topic: "Part 3: Official Languages (Part XVII, Arts. 343–351)",
+        q: "33. Which Amendment added Konkani, Manipuri, and Nepali to the 8th Schedule?",
+        opts: [
+          "21st Amendment (1967)",
+          "71st Amendment (1992)",
+          "92nd Amendment (2003)",
+          "96th Amendment"
+        ],
+        ans: 1,
+        exp: "71st Amendment (1992) added KNM (Konkani, Nepali, Manipuri). 21st (1967) = Sindhi; 92nd (2003) = BDSM (Bodo, Dogri, Santhali, Maithili); 96th = Oriya renamed Odia."
+      },
+      {
+        topic: "Part 3: Official Languages (Part XVII, Arts. 343–351)",
+        q: "34. Which of the following is a Tibeto-Burman language included in the 8th Schedule?",
+        opts: [
+          "Konkani",
+          "Santhali",
+          "Bodo",
+          "Maithili"
+        ],
+        ans: 2,
+        exp: "Bodo is a Tibeto-Burman language spoken in Assam (Bodoland Territorial Council under 6th Schedule). Konkani = Goa; Santhali = Jharkhand; Maithili = Bihar."
+      },
+      {
+        topic: "Part 3: Official Languages (Part XVII, Arts. 343–351)",
+        q: "35. Which Article of the Constitution states about the Official Language Commission in India?",
+        opts: [
+          "Article 342",
+          "Article 343",
+          "Article 344",
+          "Article 345"
+        ],
+        ans: 2,
+        exp: "Article 344 provides for the Official Language Commission constituted by the President."
+      },
+      {
+        topic: "Part 3: Official Languages (Part XVII, Arts. 343–351)",
+        q: "36. Which Article promotes the spread and development of Hindi?",
+        opts: [
+          "Article 348",
+          "Article 349",
+          "Article 350",
+          "Article 351"
+        ],
+        ans: 3,
+        exp: "Article 351 gives a directive to the Union to promote the spread and development of Hindi. Arts. 348–349 = Language of Courts; Art. 350 = Grievances."
+      },
+      {
+        topic: "Part 3: Official Languages (Part XVII, Arts. 343–351)",
+        q: "37. Article 350B of the Constitution provides for the appointment of which of the following?",
+        opts: [
+          "Official Language Commission",
+          "Special Officer for Linguistic Minorities",
+          "Comptroller and Auditor General",
+          "Chief Election Commissioner"
+        ],
+        ans: 1,
+        exp: "Article 350B (added by 7th Amendment, 1956) provides for a Special Officer for Linguistic Minorities, appointed by the President."
+      },
+      {
+        topic: "Part 3: Official Languages (Part XVII, Arts. 343–351)",
+        q: "38. Why is Sanskrit counted among Modern Indian Languages by the Constitution of India?",
+        opts: [
+          "Because it is India's national language",
+          "Because it continues to be actively used",
+          "Due to its status as the most ancient classical language",
+          "Because it is the linguistic root for all contemporary Indian languages"
+        ],
+        ans: 1,
+        exp: "Sanskrit is counted among modern Indian languages because it continues to be actively used. India's language families: Indo-European (~73%, includes Hindi & Sanskrit), Dravidian (~20%), Austric, and Sino-Tibetan."
+      },
+      {
+        topic: "Part 3: Official Languages (Part XVII, Arts. 343–351)",
+        q: "39. Identify the language primarily spoken in the State of Mizoram:",
+        opts: [
+          "Ao",
+          "Mizo",
+          "Bodo",
+          "Khasi"
+        ],
+        ans: 1,
+        exp: "Mizo (Sino-Tibetan / Tibeto-Burman family) is primarily spoken in Mizoram. Ao is spoken in Nagaland."
+      }
+    ];
+
+    let current = 0;
+    let userAnswers = new Array(questions.length).fill(null);
+    let seconds = 0;
+    let timerInterval;
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        seconds++;
+        const m = String(Math.floor(seconds / 60)).padStart(2, '0');
+        const s = String(seconds % 60).padStart(2, '0');
+        document.getElementById('timer').textContent = `${m}:${s}`;
+      }, 1000);
+    }
+
+    function updateScoreBadge() {
+      const answered = userAnswers.filter(a => a !== null).length;
+      let correct = 0;
+      userAnswers.forEach((a, i) => {
+        if (a === questions[i].ans) correct++;
+      });
+      document.getElementById('score-badge').textContent = `Score: ${correct} / ${answered}`;
+    }
+
+    function renderQuestion() {
+      const q = questions[current];
+      document.getElementById('q-topic').textContent = q.topic;
+      document.getElementById('q-counter').textContent = `Question ${current + 1} of ${questions.length}`;
+      document.getElementById('q-text').textContent = q.q;
+      document.getElementById('jump-input').value = current + 1;
+      document.getElementById('progress-bar').style.width = `${((current + 1) / questions.length) * 100}%`;
+
+      const optWrap = document.getElementById('options');
+      optWrap.innerHTML = '';
+      const labels = ['A', 'B', 'C', 'D'];
+      const chosen = userAnswers[current];
+
+      q.opts.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.innerHTML = `<strong>(${labels[idx]})</strong> ${opt}`;
+        if (chosen !== null) {
+          btn.disabled = true;
+          if (idx === q.ans) btn.classList.add('correct');
+          else if (idx === chosen) btn.classList.add('wrong');
+        } else {
+          btn.onclick = () => selectAnswer(idx);
+        }
+        optWrap.appendChild(btn);
+      });
+
+      const expEl = document.getElementById('explanation');
+      if (chosen !== null) {
+        expEl.style.display = 'block';
+        expEl.innerHTML = `<strong>Explanation:</strong> ${q.exp}`;
+      } else {
+        expEl.style.display = 'none';
+      }
+
+      document.getElementById('prev-btn').disabled = current === 0;
+      document.getElementById('next-btn').textContent =
+        current === questions.length - 1 ? 'Finish Quiz' : 'Next';
+      updateScoreBadge();
+    }
+
+    function selectAnswer(idx) {
+      if (userAnswers[current] !== null) return;
+      userAnswers[current] = idx;
+      renderQuestion();
+    }
+
+    function nextQuestion() {
+      if (current < questions.length - 1) {
+        current++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function prevQuestion() {
+      if (current > 0) {
+        current--;
+        renderQuestion();
+      }
+    }
+
+    function jumpTo() {
+      const val = parseInt(document.getElementById('jump-input').value, 10);
+      if (val >= 1 && val <= questions.length) {
+        current = val - 1;
+        renderQuestion();
+      }
+    }
+
+    function showResults() {
+      clearInterval(timerInterval);
+      let correct = 0;
+      let wrong = 0;
+      userAnswers.forEach((a, i) => {
+        if (a === questions[i].ans) correct++;
+        else if (a !== null) wrong++;
+      });
+      document.getElementById('quiz-view').style.display = 'none';
+      document.getElementById('result-view').style.display = 'block';
+      document.getElementById('final-score').textContent = `${correct} / ${questions.length}`;
+      document.getElementById('res-correct').textContent = correct;
+      document.getElementById('res-wrong').textContent = wrong;
+      document.getElementById('res-time').textContent = document.getElementById('timer').textContent;
+    }
+
+    function restartQuiz() {
+      current = 0;
+      userAnswers.fill(null);
+      seconds = 0;
+      document.getElementById('timer').textContent = '00:00';
+      document.getElementById('quiz-view').style.display = 'block';
+      document.getElementById('result-view').style.display = 'none';
+      startTimer();
+      renderQuestion();
+    }
+
+    startTimer();
+    renderQuestion();
+  </script>
+</body>
+</html>

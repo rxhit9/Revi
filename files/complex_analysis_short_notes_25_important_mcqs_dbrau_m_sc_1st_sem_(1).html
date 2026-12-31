@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complex Analysis — Short Notes & Formula Sheet | DBRAU</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- KaTeX for crisp math rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body, {
+            delimiters: [
+                {left: '$$', right: '$$', display: true},
+                {left: '$', right: '$', display: false}
+            ],
+            throwOnError: false
+        });"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        /* A4 Paper Container for screen preview */
+        .a4-page {
+            max-width: 210mm;
+            margin: 16px auto;
+            background: #ffffff;
+            padding: 12mm 13mm;
+            box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.15);
+            border-radius: 10px;
+        }
+
+        .unit-card {
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        .mcq-card {
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        .katex {
+            font-size: 0.96em;
+        }
+
+        .katex-display {
+            margin: 0.3em 0 !important;
+        }
+
+        /* Compact, exact 2-page A4 print layout */
+        @page {
+            size: A4 portrait;
+            margin: 9mm 10mm;
+        }
+
+        @media print {
+            body {
+                background: #ffffff !important;
+                margin: 0;
+                padding: 0;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .a4-page {
+                max-width: 100%;
+                width: 100%;
+                margin: 0;
+                padding: 0;
+                box-shadow: none;
+                border-radius: 0;
+            }
+
+            .print-page-break {
+                page-break-before: always;
+                break-before: page;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Top Action Bar (Hidden on Print) -->
+    <div class="no-print sticky top-0 z-50 bg-slate-900/95 backdrop-blur border-b border-slate-800 px-4 py-3 shadow-md">
+        <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <div class="text-white">
+                <p class="text-sm font-semibold tracking-tight">DBRAU Revision Sheet + 25 MCQs — Ready for A4 Print</p>
+                <p class="text-xs text-slate-400">Tip: Print dialog mein "Background graphics" ON rakhein colors ke liye.</p>
+            </div>
+            <button onclick="window.print()"
+                class="inline-flex items-center gap-2 bg-indigo-500 hover:bg-indigo-400 active:scale-95 text-white text-sm font-semibold px-5 py-2.5 rounded-lg shadow transition cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/>
+                </svg>
+                Print / Save as PDF
+            </button>
+        </div>
+    </div>
+
+    <!-- Main A4 Revision Sheet -->
+    <main class="a4-page text-[11.5px] leading-[1.45]">
+
+        <!-- Academic Header -->
+        <header class="border-b-2 border-slate-800 pb-2.5 mb-3.5 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+                <h1 class="text-xl font-extrabold tracking-tight text-slate-900 leading-tight">
+                    Complex Analysis — Short Notes &amp; Formula Sheet
+                </h1>
+                <p class="text-[11px] font-medium text-slate-600 mt-0.5">
+                    DBRAU Agra <span class="mx-1.5 text-slate-300">|</span> M.Sc. Mathematics (1st Semester) <span class="mx-1.5 text-slate-300">|</span> Core Paper (75 Marks)
+                </p>
+            </div>
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-md self-start sm:self-auto">
+                Units 1–4 • Quick Revision
+            </div>
+        </header>
+
+        <!-- PAGE 1: UNIT 1 & UNIT 2 -->
+        <section class="space-y-3.5">
+
+            <!-- Unit 1 Card -->
+            <article class="unit-card border border-blue-200 rounded-lg overflow-hidden">
+                <div class="bg-blue-700 text-white px-3.5 py-1.5 flex items-center justify-between">
+                    <h2 class="text-xs font-bold tracking-wide uppercase">Unit 1: Conformal Mapping</h2>
+                    <span class="text-[10px] font-medium text-blue-100">Mappings &amp; Conditions</span>
+                </div>
+                <div class="p-3 bg-white space-y-2">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                        <div class="bg-blue-50/50 border border-blue-100 rounded p-2">
+                            <p class="font-semibold text-blue-900 mb-0.5">Conformal Condition</p>
+                            <p>$w = f(z)$ is conformal at $z_0$ if $f(z)$ is analytic and $f'(z_0) \neq 0$.</p>
+                        </div>
+                        <div class="bg-blue-50/50 border border-blue-100 rounded p-2">
+                            <p class="font-semibold text-blue-900 mb-0.5">Critical Points &amp; Isogonal</p>
+                            <p><strong>Critical Points:</strong> Where $f'(z) = 0$ (not conformal).<br>
+                               <strong>Isogonal:</strong> Angle magnitude preserved, direction reversed (e.g., $w = \bar{z}$).</p>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-slate-100 pt-2">
+                        <p class="font-semibold text-slate-900 mb-0.5">Cauchy-Riemann Equations (Necessary Condition)</p>
+                        <p>$u_x = v_y, \quad u_y = -v_x$ &nbsp; (with Jacobian $J = u_x^2 + v_x^2 > 0$).</p>
+                    </div>
+
+                    <div class="border-t border-slate-100 pt-2">
+                        <p class="font-semibold text-slate-900 mb-1">Elementary Transformations</p>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[11px]">
+                            <div class="bg-slate-50 border border-slate-200 rounded px-2 py-1">
+                                <span class="font-semibold text-slate-800 block">Translation</span>
+                                $w = z + c$
+                            </div>
+                            <div class="bg-slate-50 border border-slate-200 rounded px-2 py-1">
+                                <span class="font-semibold text-slate-800 block">Rotation</span>
+                                $w = e^{i\theta_0} z$
+                            </div>
+                            <div class="bg-slate-50 border border-slate-200 rounded px-2 py-1">
+                                <span class="font-semibold text-slate-800 block">Magnification</span>
+                                $w = az \; (a > 0)$
+                            </div>
+                            <div class="bg-slate-50 border border-slate-200 rounded px-2 py-1">
+                                <span class="font-semibold text-slate-800 block">Inversion</span>
+                                $w = \frac{1}{z}$ <span class="text-[10px] text-slate-500">(lines/circles $\to$ lines/circles)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-slate-100 pt-2">
+                        <p class="font-semibold text-slate-900 mb-1">Special Transformations</p>
+                        <ul class="space-y-1 pl-4 list-disc marker:text-blue-600">
+                            <li><strong>$w = z^n$:</strong> $R = r^n, \; \phi = n\theta$ (critical point at $z = 0$).</li>
+                            <li><strong>$w = e^z$:</strong> $R = e^x, \; \phi = y$ (conformal everywhere; horizontal lines $\to$ rays, vertical lines $\to$ circles).</li>
+                            <li><strong>$w = \log z$:</strong> $u = \ln r, \; v = \theta$ (conformal for $z \neq 0$).</li>
+                        </ul>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Unit 2 Card -->
+            <article class="unit-card border border-emerald-200 rounded-lg overflow-hidden">
+                <div class="bg-emerald-700 text-white px-3.5 py-1.5 flex items-center justify-between">
+                    <h2 class="text-xs font-bold tracking-wide uppercase">Unit 2: Calculus of Residues</h2>
+                    <span class="text-[10px] font-medium text-emerald-100">Contour Integration &amp; Series</span>
+                </div>
+                <div class="p-3 bg-white space-y-2.5">
+                    <div class="bg-emerald-50/70 border border-emerald-200 rounded p-2 text-center">
+                        <p class="font-semibold text-emerald-900 text-[11px] mb-0.5">Cauchy's Residue Theorem</p>
+                        <p class="text-[12.5px]">$$\oint_C f(z)\,dz = 2\pi i \sum \operatorname{Res}(f, z_k)$$</p>
+                    </div>
+
+                    <div>
+                        <p class="font-semibold text-slate-900 mb-1">Residue Formulas</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <div class="bg-slate-50 border border-slate-200 rounded p-2">
+                                <span class="font-semibold text-emerald-800 block mb-0.5">Simple Pole ($z = a$)</span>
+                                $\lim_{z \to a} (z - a)f(z)$ &nbsp;or&nbsp; $\dfrac{p(a)}{q'(a)}$
+                            </div>
+                            <div class="bg-slate-50 border border-slate-200 rounded p-2">
+                                <span class="font-semibold text-emerald-800 block mb-0.5">Pole of Order $m$</span>
+                                $\dfrac{1}{(m-1)!} \lim_{z \to a} \dfrac{d^{m-1}}{dz^{m-1}} \left[(z - a)^m f(z)\right]$
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-slate-100 pt-2">
+                        <p class="font-semibold text-slate-900 mb-0.5">Unit Circle Substitution <span class="font-normal text-slate-500">(for $\int_0^{2\pi} F(\cos\theta, \sin\theta)\,d\theta$)</span></p>
+                        <div class="bg-slate-50 border border-slate-200 rounded px-2.5 py-1.5 text-center">
+                            $$z = e^{i\theta}, \quad d\theta = \frac{dz}{iz}, \quad \cos\theta = \frac{1}{2}\left(z + \frac{1}{z}\right), \quad \sin\theta = \frac{1}{2i}\left(z - \frac{1}{z}\right)$$
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 border-t border-slate-100 pt-2">
+                        <div class="bg-emerald-50/40 border border-emerald-100 rounded p-2">
+                            <p class="font-semibold text-emerald-900 mb-0.5">Jordan's Lemma</p>
+                            <p>For $a > 0$, if $|f(z)| \to 0$ on upper semicircle $C_R$ as $R \to \infty$, then $\lim_{R \to \infty} \int_{C_R} e^{iaz} f(z)\,dz = 0$.</p>
+                        </div>
+                        <div class="bg-emerald-50/40 border border-emerald-100 rounded p-2">
+                            <p class="font-semibold text-emerald-900 mb-0.5">Small Arc Lemma (Indentation at simple pole $c$)</p>
+                            <p>$\lim_{r \to 0} \int_\gamma f(z)\,dz = i\alpha \operatorname{Res}(f, c)$<br>
+                               <span class="text-slate-600">(upper semicircle: $-\pi i \operatorname{Res}$)</span></p>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-slate-100 pt-2">
+                        <p class="font-semibold text-slate-900 mb-0.5">Standard Result</p>
+                        <p class="bg-slate-50 border border-slate-200 rounded px-2.5 py-1 inline-block">
+                            $\displaystyle \int_0^\infty \frac{x^{a-1}}{1+x}\,dx = \frac{\pi}{\sin(a\pi)} \quad (0 < a < 1)$
+                        </p>
+                    </div>
+
+                    <div class="border-t border-slate-100 pt-2">
+                        <p class="font-semibold text-slate-900 mb-1">Summation of Infinite Series</p>
+                        <ul class="space-y-1.5 pl-4 list-disc marker:text-emerald-600">
+                            <li>$\displaystyle \sum_{n=-\infty}^{\infty} f(n) = -\sum \operatorname{Res}\big[\pi \cot(\pi z)\,f(z),\text{ at poles of } f(z)\big]$</li>
+                            <li>$\displaystyle \sum_{n=-\infty}^{\infty} (-1)^n f(n) = -\sum \operatorname{Res}\big[\pi \csc(\pi z)\,f(z),\text{ at poles of } f(z)\big]$</li>
+                        </ul>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- PAGE 2: UNIT 3 & UNIT 4 -->
+        <section class="print-page-break space-y-3.5 mt-4 print:mt-0">
+
+            <!-- Mini Running Header for Page 2 on Print -->
+            <div class="hidden print:flex items-center justify-between border-b border-slate-300 pb-1.5 mb-2 text-[10px] text-slate-500 font-medium">
+                <span>Complex Analysis — Short Notes &amp; Formula Sheet (Page 2)</span>
+                <span>DBRAU Agra | M.Sc. Mathematics (1st Sem)</span>
+            </div>
+
+            <!-- Unit 3 Card -->
+            <article class="unit-card border border-purple-200 rounded-lg overflow-hidden">
+                <div class="bg-purple-700 text-white px-3.5 py-1.5 flex items-center justify-between">
+                    <h2 class="text-xs font-bold tracking-wide uppercase">Unit 3: Analytic Continuation</h2>
+                    <span class="text-[10px] font-medium text-purple-100">Extensions &amp; Natural Boundary</span>
+                </div>
+                <div class="p-3 bg-white space-y-2">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                        <div class="bg-purple-50/50 border border-purple-100 rounded p-2">
+                            <p class="font-semibold text-purple-900 mb-0.5">Direct Analytic Continuation</p>
+                            <p>$(f_2, D_2)$ continues $(f_1, D_1)$ if $D_1 \cap D_2 \neq \emptyset$ and $f_1(z) = f_2(z)$ on $D_1 \cap D_2$.</p>
+                        </div>
+                        <div class="bg-purple-50/50 border border-purple-100 rounded p-2">
+                            <p class="font-semibold text-purple-900 mb-0.5">Uniqueness Theorem</p>
+                            <p>Analytic continuation in a given domain, if it exists, is <strong>unique</strong> (by Identity Theorem).</p>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-slate-100 pt-2">
+                        <p class="font-semibold text-slate-900 mb-0.5">Power Series Extension</p>
+                        <p>At $z_1 \in D_1$, the Taylor series
+                            $$f_2(z) = \sum_{n=0}^{\infty} \frac{f_1^{(n)}(z_1)}{n!}(z - z_1)^n$$
+                            extends $f_1$ if $R_2 > R_1 - |z_1 - z_0|$.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 border-t border-slate-100 pt-2">
+                        <div class="bg-slate-50 border border-slate-200 rounded p-2">
+                            <p class="font-semibold text-slate-900 mb-0.5">Monodromy Theorem</p>
+                            <p>Continuation along all curves in a <strong>simply connected domain</strong> yields a <strong>single-valued</strong> analytic function.</p>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded p-2">
+                            <p class="font-semibold text-slate-900 mb-0.5">Natural Boundary</p>
+                            <p>A closed boundary across which analytic continuation is impossible (dense singularities).<br>
+                               <strong>Example:</strong> $|z| = 1$ for $f(z) = \sum_{n=0}^{\infty} z^{2^n}$.</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Unit 4 Card -->
+            <article class="unit-card border border-amber-200 rounded-lg overflow-hidden">
+                <div class="bg-amber-600 text-white px-3.5 py-1.5 flex items-center justify-between">
+                    <h2 class="text-xs font-bold tracking-wide uppercase">Unit 4: Entire Functions</h2>
+                    <span class="text-[10px] font-medium text-amber-100">Factorization, Jensen &amp; Growth</span>
+                </div>
+                <div class="p-3 bg-white space-y-2.5">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                        <div class="bg-amber-50/60 border border-amber-100 rounded p-2">
+                            <p class="font-semibold text-amber-900 mb-0.5">Liouville's Theorem</p>
+                            <p>A bounded entire function is constant.</p>
+                        </div>
+                        <div class="bg-amber-50/60 border border-amber-100 rounded p-2">
+                            <p class="font-semibold text-amber-900 mb-0.5">Little Picard's Theorem</p>
+                            <p>A non-constant entire function assumes every complex value with <strong>at most one exception</strong>.</p>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-slate-100 pt-2">
+                        <p class="font-semibold text-slate-900 mb-1">Weierstrass Factorization</p>
+                        <ul class="space-y-1 pl-4 list-disc marker:text-amber-600">
+                            <li><strong>Primary Factors:</strong> $E_0(u) = 1 - u$, &nbsp; $E_p(u) = (1 - u)\exp\!\left(u + \dfrac{u^2}{2} + \dots + \dfrac{u^p}{p}\right)$</li>
+                            <li><strong>Factorization Theorem:</strong> $f(z) = z^m e^{g(z)} \displaystyle\prod_{n=1}^{\infty} E_{p_n}\!\left(\frac{z}{z_n}\right)$</li>
+                        </ul>
+                    </div>
+
+                    <div class="border-t border-slate-100 pt-2 space-y-1.5">
+                        <p class="font-semibold text-slate-900">Jensen's Formula, Inequality &amp; Theorem</p>
+                        <div class="bg-slate-50 border border-slate-200 rounded px-3 py-1.5 text-center">
+                            <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 block">Jensen's Formula</span>
+                            $$\frac{1}{2\pi} \int_0^{2\pi} \ln|f(Re^{i\theta})|\,d\theta = \ln|f(0)| + \sum_{k=1}^{n} \ln\!\left(\frac{R}{|z_k|}\right)$$
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                            <div class="bg-amber-50/40 border border-amber-100 rounded p-2">
+                                <p class="font-semibold text-amber-900 mb-0.5">Jensen's Inequality</p>
+                                <p>$\ln|f(0)| \le \dfrac{1}{2\pi} \displaystyle\int_0^{2\pi} \ln|f(Re^{i\theta})|\,d\theta$</p>
+                            </div>
+                            <div class="bg-amber-50/40 border border-amber-100 rounded p-2">
+                                <p class="font-semibold text-amber-900 mb-0.5">Jensen's Theorem</p>
+                                <p>$\displaystyle\int_0^R \frac{n(r)}{r}\,dr = \sum_{k=1}^{n} \ln\!\left(\frac{R}{|z_k|}\right) \le \ln\!\left(\frac{M(R)}{|f(0)|}\right)$</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-slate-100 pt-2">
+                        <p class="font-semibold text-slate-900 mb-1">Order of Entire Function ($\rho$)</p>
+                        <div class="bg-slate-50 border border-slate-200 rounded px-3 py-1.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                $\rho = \limsup\limits_{r \to \infty} \dfrac{\ln \ln M(r)}{\ln r}$
+                            </div>
+                            <div class="flex flex-wrap gap-1.5 text-[10.5px]">
+                                <span class="bg-white border border-slate-200 rounded px-1.5 py-0.5">Polynomials: $\rho = 0$</span>
+                                <span class="bg-white border border-slate-200 rounded px-1.5 py-0.5">$e^z, \sin z, \cos z$: $\rho = 1$</span>
+                                <span class="bg-white border border-slate-200 rounded px-1.5 py-0.5">$e^{z^k}$: $\rho = k$</span>
+                                <span class="bg-white border border-slate-200 rounded px-1.5 py-0.5">$e^{e^z}$: $\rho = \infty$</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-slate-100 pt-2">
+                        <p class="font-semibold text-slate-900 mb-1">Hadamard's Three-Circle Theorem ($r_1 < r_2 < r_3$)</p>
+                        <div class="bg-amber-50/70 border border-amber-200 rounded p-2 text-center">
+                            $$M(r_2)^{\ln(r_3/r_1)} \le M(r_1)^{\ln(r_3/r_2)} \cdot M(r_3)^{\ln(r_2/r_1)}$$
+                            <p class="text-[11px] text-amber-900 mt-1 font-medium">Convexity form: $\ln M(r)$ is a convex function of $\ln r$.</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Footer -->
+            <footer class="text-center text-[10px] text-slate-400 pt-2 border-t border-slate-200">
+                Complex Analysis • DBRAU Agra M.Sc. Mathematics (1st Semester) • Exam Quick Revision Sheet
+            </footer>
+        </section>
+
+        <!-- PAGE 3+: 25 MOST IMPORTANT EXAM MCQs -->
+        <section class="print-page-break space-y-3 mt-5 print:mt-0">
+            <!-- Running Header for MCQ Section -->
+            <div class="border-b-2 border-slate-800 pb-2 mb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-1.5">
+                <div>
+                    <h2 class="text-lg font-extrabold tracking-tight text-slate-900 leading-tight">
+                        25 Highly Asked Exam MCQs (Section 1 Practice)
+                    </h2>
+                    <p class="text-[11px] font-medium text-slate-600">
+                        Complex Analysis <span class="mx-1.5 text-slate-300">|</span> Units 1–4 <span class="mx-1.5 text-slate-300">|</span> With Correct Answers &amp; 1-Line Explanations
+                    </p>
+                </div>
+                <span class="text-[10px] font-semibold uppercase tracking-wider text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-0.5 rounded-md self-start sm:self-auto">
+                    DBRAU Pattern • 25 MCQs
+                </span>
+            </div>
+
+            <!-- Unit 1 MCQs (1–7) -->
+            <div>
+                <div class="bg-blue-700 text-white px-3 py-1 rounded-t-md text-[11px] font-bold uppercase tracking-wide flex justify-between">
+                    <span>Unit 1: Conformal Mapping (Q1–Q7)</span>
+                    <span class="font-normal text-blue-100">7 Questions</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2 p-2 bg-blue-50/30 border border-t-0 border-blue-200 rounded-b-md">
+                    <!-- Q1 -->
+                    <div class="mcq-card bg-white border border-blue-100 rounded p-2">
+                        <p class="font-semibold text-slate-900 mb-1">1. A mapping $w = f(z)$ is conformal at $z_0$ if $f(z)$ is analytic at $z_0$ and:</p>
+                        <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[10.5px] text-slate-700 mb-1.5">
+                            <span>(a) $f(z_0) \neq 0$</span><span>(b) $f'(z_0) \neq 0$</span>
+                            <span>(c) $f'(z_0) = 0$</span><span>(d) $f''(z_0) \neq 0$</span>
+                        </div>
+                        <p class="text-[10.5px] bg-blue-50 text-blue-900 border border-blue-100 rounded px-1.5 py-0.5">
+                            <strong>Ans: (b)</strong> — Sufficient condition requires $f'(z_0) \neq 0$ so angles are preserved.
+                        </p>
+                    </div>
+                    <!-- Q2 -->
+                    <div class="mcq-card bg-white border border-blue-100 rounded p-2">
+                        <p class="font-semibold text-slate-900 mb-1">2. The transformation $w = \bar{z}$ (complex conjugate) is:</p>
+                        <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[10.5px] text-slate-700 mb-1.5">
+                            <span>(a) Conformal everywhere</span><span>(b) Isogonal everywhere</span>
+                            <span>(c) Analytic everywhere</span><span>(d) None of these</span>
+                        </div>
+                        <p class="text-[10.5px] bg-blue-50 text-blue-900 border border-blue-100 rounded px-1.5 py-0.5">
+                            <strong>Ans: (b)</strong> — It preserves the magnitude of angles but reverses their sense (direction).
+                        </p>
+                    </div>
+                    <!-- Q3 -->
+                    <div class="mcq-card bg-white border border-blue-100 rounded p-2">
+                        <p class="font-semibold text-slate-900 mb-1">3. The critical point of the transformation $w = z^2$ is:</p>
+                        <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[10.5px] text-slate-700 mb-1.5">
+                            <span>(a) $z = 1$</span><span>(b) $z = -1$</span>
+                            <span>(c) $z = 0$</span><span>(d) $z = i$</span>
+                        </div>
+                        <p class="text-[10.5px] bg-blue-50 text-blue-900 border border-blue-100 rounded px-1.5 py-0.5">
+                            <strong>Ans: (c)</strong> — Setting $f'(z) = 2z = 0$ gives the critical point $z = 0$.
+                        </p>
+                    </div>
+                    <!-- Q4 -->
+                    <div class="mcq-card bg-white border border-blue-100 rounded p-2">
+                        <p class="font-semibold text-slate-900 mb-1">4. The critical points of $w = z^3 - 3z$ are:</p>
+                        <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[10.5px] text-slate-700 mb-1.5">
+                            <span>(a) $z = 0, 3$</span><span>(b) $z = \pm 1$</span>
+                            <span>(c) $z = \pm i$</span><span>(d) $z = 0, \pm 1$</span>
+                        </div>
+                        <p class="text-[10.5px] bg-blue-50 text-blue-900 border border-blue-100 rounded px-1.5 py-0.5">
+                            <strong>Ans: (b)</strong> — Setting $f'(z) = 3z^2 - 3 = 0 \implies z^2 = 1 \implies z = \pm 1$.
+                        </p>
+                    </div>
+                    <!-- Q5 -->
+                    <div class="mcq-card bg-white border border-blue-100 rounded p-2">
+                        <p class="font-semibold text-slate-900 mb-1">5. Under $w = e^z$, vertical lines $x = c$ in the $z$-plane map to:</p>
+                        <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[10.5px] text-slate-700 mb-1.5">
+                            <span>(a) Rays through origin</span><span>(b) Circles centered at origin</span>
+                            <span>(c) Horizontal lines</span><span>(d) Parabolas</span>
+                        </div>
+                        <p class="text-[10.5px] bg-blue-50 text-blue-900 border border-blue-100 rounded px-1.5 py-0.5">
+                            <strong>Ans: (b)</strong> — Since $R = e^x = e^c$ (constant) and $\phi = y$ varies.
+                        </p>
+                    </div>
+                    <!-- Q6 -->
+                    <div class="mcq-card bg-white border border-blue-100 rounded p-2">
+                        <p class="font-semibold text-slate-900 mb-1">6. Under $w = \frac{1}{z}$, a circle not passing through the origin maps to:</p>
+                        <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[10.5px] text-slate-700 mb-1.5">
+                            <span>(a) Line through origin</span><span>(b) Line not through origin</span>
+                            <span>(c) Circle through origin</span><span>(d) Circle not through origin</span>
+                        </div>
+                        <p class="text-[10.5px] bg-blue-50 text-blue-900 border border-blue-100 rounded px-1.5 py-0.5">
+                            <strong>Ans: (d)</strong> — Inversion maps circles missing $0$ to circles missing $0$.
+                        </p>
+                    </div>
+                    <!-- Q7 -->
+                    <div class="mcq-card bg-white border border-blue-100 rounded p-2 md:col-span-2">
+                        <p class="font-semibold text-slate-900 mb-1">7. For an analytic function $w = u + iv = f(z)$, the Jacobian $J = \frac{\partial(u,v)}{\partial(x,y)}$ equals:</p>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-x-2 gap-y-0.5 text-[10.5px] text-slate-700 mb-1.5">
+                            <span>(a) $|f(z)|^2$</span><span>(b) $|f'(z)|$</span>
+                            <span>(c) $|f'(z)|^2$</span><span>(d) $u_x^2 - v_x^2$</span>
+                        </div>
+                        <p class="text-[10.5px] bg-blue-50 text-blue-900 border border-blue-100 rounded px-1.5 py-0.5">
+                            <strong>Ans: (c)</strong> — By C-R equations, $J = u_x v_y - u_y v_x = u_x^2 + v_x^2 = |f'(z)|^2$.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Unit 2 MCQs (8–14) -->
+            <div>
+                <div class="bg-emerald-700 text-white px-3 py-1 rounded-t-md text-[11px] font-bold uppercase tracking-wide flex justify-between">
+                    <span>Unit 2: Calculus of Residues (Q8–Q14)</span>
+                    <span class="font-normal text-emerald-100">7 Questions</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2 p-2 bg-emerald-50/30 border border-t-0 border-emerald-200 rounded-b-md">
+                    <!-- Q8 -->
+                    <div class="mcq-card bg-white border border-emerald-100 rounded p-2">
+                        <p class="font-semibold text-slate-900 mb-1">8. The residue of $f(z) = \frac{e^z}{z^3}$ at the pole $z = 0$ is:</p>
+                        <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[10.5px] text-slate-700 mb-1.5">
+                            <span>(a) $1$</span><span>(b) $\frac{1}{2}$</span>
+                            <span>(c) $\frac{1}{6}$</span><span>(d) $0$</span>
+                        </div>
+                        <p class="text-[10.5px] bg-emerald-50 text-emerald-900 border border-emerald-100 rounded px-1.5 py-0.5">
+                            <strong>Ans: (b)</strong> — Coefficient of $1/z$ in $\frac{1}{z^3}(1 + z + \frac{z^2}{2!} + \dots)$ is $\frac{1}{2}$.
+                        </p>
+                    </div>
+                    <!-- Q9 -->
+                    <div class="mcq-card bg-white border border-emerald-100 rounded p-2">
+                        <p class="font-semibold text-slate-900 mb-1">9. For $f(z) = \frac{p(z)}{q(z)}$ with $p(a) \neq 0$, $q(a) = 0$, $q'(a) \neq 0$, $\operatorname{Res}(f,a)$ is:</p>
+                        <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[10.5px] text-slate-700 mb-1.5">
+                            <span>(a) $\frac{p'(a)}{q(a)}$</span><span>(b) $\frac{p(a)}{q'(a)}$</span>
+                            <span>(c) $\frac{p'(a)}{q'(a)}$</span><span>(d) $\frac{q'(a)}{p(a)}$</span>
+                        </div>
+                        <p class="text-[10.5px] bg-emerald-50 text-emerald-900 border border-emerald-100 rounded px-1.5 py-0.5">
+                            <strong>Ans: (b)</strong> — Standard formula for residue at a simple pole via L'Hôpital's rule.
+                        </p>
+                    </div>
+                    <!-- Q10 -->
+                    <div class="mcq-card bg-white border border-emerald-100 rounded p-2">
+                        <p class="font-semibold text-slate-900 mb-1">10. The residue of $\pi \cot(\pi z)$ at every integer $z = n$ is:</p>
+                        <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[10.5px] text-slate-700 mb-1.5">
+                            <span>(a) $\pi$</span><span>(b) $(-1)^n$</span>
+                            <span>(c) $1$</span><span>(d) $-1$</span>
+                        </div>
+                        <p class="text-[10.5px] bg-emerald-50 text-emerald-900 border border-emerald-100 rounded px-1.5 py-0.5">
+                            <strong>Ans: (c)</strong> — $\frac{\pi\cos(\pi n)}{\pi\cos(\pi n)} = 1$, used for summing $\sum f(n)$.
+                        </p>
+                    </div>
+                    <!-- Q11 -->
+                    <div class="mcq-card bg-white border border-emerald-100 rounded p-2">
+                        <p class="font-semibold text-slate-900 mb-1">11. The residue of $\pi \csc(\pi z)$ at every integer $z = n$ is:</p>
+                        <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[10.5px] text-slate-700 mb-1.5">
+                            <span>(a) $1$</span><span>(b) $-1$</span>
+                            <span>(c) $(-1)^n$</span><span>(d) $\pi(-1)^n$</span>
+                        </div>
+                        <p class="text-[10.5px] bg-emerald-50 text-emerald-900 border border-emerald-100 rounded px-1.5 py-0.5">
+                            <strong>Ans: (c)</strong> — $\frac{\pi}{\pi\cos(\pi n)} = (-1)^n$, used for alternating series $\sum (-1)^n f(n)$.
+                        </p>
+                    </div>
+                    <!-- Q12 -->
+                    <div class="mcq-card bg-white border border-emerald-100 rounded p-2">
+                        <p class="font-semibold text-slate-900 mb-1">12. In Jordan's Lemma, $\lim_{R\to\infty} \int_{C_R} e^{iaz} f(z)\,dz = 0$ on upper arc requires:</p>
+                        <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[10.5px] text-slate-700 mb-1.5">
+                            <span>(a) $a > 0$</span><span>(b) $a < 0$</span>
+                            <span>(c) $a = 0$</span><span>(d) $a \in i\mathbb{R}$</span>
+                        </div>
+                        <p class="text-[10.5px] bg-emerald-50 text-emerald-900 border border-emerald-100 rounded px-1.5 py-0.5">
+                            <strong>Ans: (a)</strong> — On upper half-plane $y \ge 0$, $|e^{iaz}| = e^{-ay}$ decays when $a > 0$.
+                        </p>
+                    </div>
+                    <!-- Q13 -->
+                    <div class="mcq-card bg-white border border-emerald-100 rounded p-2">
+                        <p class="font-semibold text-slate-900 mb-1">13. By Small Arc Lemma, for a simple pole $c$ on the real axis (angle $\alpha$), $\lim_{r\to 0} \int_\gamma f(z)\,dz$ is:</p>
+                        <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[10.5px] text-slate-700 mb-1.5">
+                            <span>(a) $2\pi i \operatorname{Res}(f,c)$</span><span>(b) $i\alpha \operatorname{Res}(f,c)$</span>
+                            <span>(c) $\alpha \operatorname{Res}(f,c)$</span><span>(d) $0$</span>
+                        </div>
+                        <p class="text-[10.5px] bg-emerald-50 text-emerald-900 border border-emerald-100 rounded px-1.5 py-0.5">
+                            <strong>Ans: (b)</strong> — For an upper semicircle indented clockwise ($\alpha = -\pi$), it gives $-\pi i \operatorname{Res}$.
+                        </p>
+                    </div>
+                    <!-- Q14 -->
+                    <div class="mcq-card bg-white border border-emerald-100 rounded p-2 md:col-span-2">
+                        <p class="font-semibold text-slate-900 mb-1">14. The value of the standard integral $\int_0^\infty \frac{x^{a-1}}{1+x}\,dx$ for $0 < a < 1$ is:</p>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-x-2 gap-y-0.5 text-[10.5px] text-slate-700 mb-1.5">
+                            <span>(a) $\frac{\pi}{\cos(a\pi)}$</span><span>(b) $\frac{\pi}{\sin(a\pi)}$</span>
+                            <span>(c) $2\pi i$</span><span>(d) $\pi\tan(a\pi)$</span>
+                        </div>
+                        <p class="text-[10.5px] bg-emerald-50 text-emerald-900 border border-emerald-100 rounded px-1.5 py-0.5">
+                            <strong>Ans: (b)</strong> — Evaluated via keyhole contour around branch point $z = 0$ and pole $z = -1$.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Unit 3 MCQs (15–19) -->
+            <div>
+                <div class="bg-purple-700 text-white px-3 py-1 rounded-t-md text-[11px] font-bold uppercase tracking-wide flex justify-between">
+                    <span>Unit 3: Analytic Continuation (Q15–Q19)</span>
+                    <span class="font-normal text-purple-100">5 Questions</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2 p-2 bg-purple-50/30 border border-t-0 border-purple-200 rounded-b-md">
+                    <!-- Q15 -->
+                    <div class="mcq-card bg-white border border-purple-100 rounded p-2">
+                        <p class="font-semibold text-slate-900 mb-1">15. The analytic continuation of $(f_1, D_1)$ into an overlapping domain $D_2$, if it exists, is:</p>
+                        <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[10.5px] text-slate-700 mb-1.5">
+                            <span>(a) Infinite</span><span>(b) Multi-valued</span>
+                            <span>(c) Unique</span><span>(d) Zero</span>
+                        </div>
+                        <p class="text-[10.5px] bg-purple-50 text-purple-900 border border-purple-100 rounded px-1.5 py-0.5">
+                            <strong>Ans: (c)</strong> — Guaranteed directly by the Identity Theorem on $D_1 \cap D_2$.
+                        </p>
+                    </div>
+                    <!-- Q16 -->
+                    <div class="mcq-card bg-white border border-purple-100 rounded p-2">
+                        <p class="font-semibold text-slate-900 mb-1">16. Which theorem ensures analytic continuation in a simply connected domain is single-valued?</p>
+                        <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[10.5px] text-slate-700 mb-1.5">
+                            <span>(a) Liouville's Theorem</span><span>(b) Monodromy Theorem</span>
+                            <span>(c) Rouché's Theorem</span><span>(d) Picard's Theorem</span>
+                        </div>
+                        <p class="text-[10.5px] bg-purple-50 text-purple-900 border border-purple-100 rounded px-1.5 py-0.5">
+                            <strong>Ans: (b)</strong> — Monodromy Theorem makes continuation path-independent in simply connected domains.
+                        </p>
+                    </div>
+                    <!-- Q17 -->
+                    <div class="mcq-card bg-white border border-purple-100 rounded p-2">
+                        <p class="font-semibold text-slate-900 mb-1">17. The unit circle $|z| = 1$ is a natural boundary for which power series?</p>
+                        <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[10.5px] text-slate-700 mb-1.5">
+                            <span>(a) $\sum_{n=0}^\infty z^n$</span><span>(b) $\sum_{n=0}^\infty \frac{z^n}{n!}$</span>
+                            <span>(c) $\sum_{n=0}^\infty z^{2^n}$</span><span>(d) $\sum_{n=1}^\infty \frac{z^n}{n}$</span>
+                        </div>
+                        <p class="text-[10.5px] bg-purple-50 text-purple-900 border border-purple-100 rounded px-1.5 py-0.5">
+                            <strong>Ans: (c)</strong> — Its singularities $z^{2^k} = 1$ are dense everywhere on $|z| = 1$.
+                        </p>
+                    </div>
+                    <!-- Q18 -->
+                    <div class="mcq-card bg-white border border-purple-100 rounded p-2">
+                        <p class="font-semibold text-slate-900 mb-1">18. In power series continuation from $D_1(|z-z_0|<R_1)$ at $z_1 \in D_1$, $f_2$ extends $f_1$ outside $D_1$ iff:</p>
+                        <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[10.5px] text-slate-700 mb-1.5">
+                            <span>(a) $R_2 = R_1 - |z_1-z_0|$</span><span>(b) $R_2 > R_1 - |z_1-z_0|$</span>
+                            <span>(c) $R_2 < R_1 - |z_1-z_0|$</span><span>(d) $R_2 = 0$</span>
+                        </div>
+                        <p class="text-[10.5px] bg-purple-50 text-purple-900 border border-purple-100 rounded px-1.5 py-0.5">
+                            <strong>Ans: (b)</strong> — Only then does the new disk $D_2$ protrude beyond the boundary of $D_1$.
+                        </p>
+                    </div>
+                    <!-- Q19 -->
+                    <div class="mcq-card bg-white border border-purple-100 rounded p-2 md:col-span-2">
+                        <p class="font-semibold text-slate-900 mb-1">19. The complete analytic function obtained by continuing $w = \log z$ around the origin $z = 0$ is:</p>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-x-2 gap-y-0.5 text-[10.5px] text-slate-700 mb-1.5">
+                            <span>(a) Single-valued</span><span>(b) Entire</span>
+                            <span>(c) Multi-valued</span><span>(d) Constant</span>
+                        </div>
+                        <p class="text-[10.5px] bg-purple-50 text-purple-900 border border-purple-100 rounded px-1.5 py-0.5">
+                            <strong>Ans: (c)</strong> — Winding around branch point $z = 0$ adds $2\pi i$ to $\log z$ each turn.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Unit 4 MCQs (20–25) -->
+            <div>
+                <div class="bg-amber-600 text-white px-3 py-1 rounded-t-md text-[11px] font-bold uppercase tracking-wide flex justify-between">
+                    <span>Unit 4: Entire Functions (Q20–Q25)</span>
+                    <span class="font-normal text-amber-100">6 Questions</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2 p-2 bg-amber-50/30 border border-t-0 border-amber-200 rounded-b-md">
+                    <!-- Q20 -->
+                    <div class="mcq-card bg-white border border-amber-100 rounded p-2">
+                        <p class="font-semibold text-slate-900 mb-1">20. By Liouville's Theorem, an entire function that is bounded everywhere in $\mathbb{C}$ is:</p>
+                        <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[10.5px] text-slate-700 mb-1.5">
+                            <span>(a) Linear</span><span>(b) Zero</span>
+                            <span>(c) Constant</span><span>(d) Periodic</span>
+                        </div>
+                        <p class="text-[10.5px] bg-amber-50 text-amber-900 border border-amber-100 rounded px-1.5 py-0.5">
+                            <strong>Ans: (c)</strong> — Every bounded entire function must be a constant function.
+                        </p>
+                    </div>
+                    <!-- Q21 -->
+                    <div class="mcq-card bg-white border border-amber-100 rounded p-2">
+                        <p class="font-semibold text-slate-900 mb-1">21. By Little Picard's Theorem, a non-constant entire function omits at most how many complex values?</p>
+                        <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[10.5px] text-slate-700 mb-1.5">
+                            <span>(a) $0$</span><span>(b) $1$</span>
+                            <span>(c) $2$</span><span>(d) Infinitely many</span>
+                        </div>
+                        <p class="text-[10.5px] bg-amber-50 text-amber-900 border border-amber-100 rounded px-1.5 py-0.5">
+                            <strong>Ans: (b)</strong> — Example: $e^z$ omits only the single value $0$.
+                        </p>
+                    </div>
+                    <!-- Q22 -->
+                    <div class="mcq-card bg-white border border-amber-100 rounded p-2">
+                        <p class="font-semibold text-slate-900 mb-1">22. The order ($\rho$) of any polynomial $P(z)$ of degree $n \ge 1$ is:</p>
+                        <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[10.5px] text-slate-700 mb-1.5">
+                            <span>(a) $n$</span><span>(b) $1$</span>
+                            <span>(c) $0$</span><span>(d) $\infty$</span>
+                        </div>
+                        <p class="text-[10.5px] bg-amber-50 text-amber-900 border border-amber-100 rounded px-1.5 py-0.5">
+                            <strong>Ans: (c)</strong> — Since $\frac{\ln\ln(r^n)}{\ln r} \to 0$ as $r \to \infty$.
+                        </p>
+                    </div>
+                    <!-- Q23 -->
+                    <div class="mcq-card bg-white border border-amber-100 rounded p-2">
+                        <p class="font-semibold text-slate-900 mb-1">23. The orders of $e^{z^3}$ and $e^{e^z}$ are respectively:</p>
+                        <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[10.5px] text-slate-700 mb-1.5">
+                            <span>(a) $1, \infty$</span><span>(b) $3, \infty$</span>
+                            <span>(c) $3, 1$</span><span>(d) $\infty, \infty$</span>
+                        </div>
+                        <p class="text-[10.5px] bg-amber-50 text-amber-900 border border-amber-100 rounded px-1.5 py-0.5">
+                            <strong>Ans: (b)</strong> — Order of $e^{z^k}$ is $k$ ($=3$), while $e^{e^z}$ has infinite order.
+                        </p>
+                    </div>
+                    <!-- Q24 -->
+                    <div class="mcq-card bg-white border border-amber-100 rounded p-2">
+                        <p class="font-semibold text-slate-900 mb-1">24. By Hadamard's Three-Circle Theorem, $\ln M(r)$ is a:</p>
+                        <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[10.5px] text-slate-700 mb-1.5">
+                            <span>(a) Concave fn of $\ln r$</span><span>(b) Convex fn of $\ln r$</span>
+                            <span>(c) Linear fn of $r$</span><span>(d) Constant fn of $r$</span>
+                        </div>
+                        <p class="text-[10.5px] bg-amber-50 text-amber-900 border border-amber-100 rounded px-1.5 py-0.5">
+                            <strong>Ans: (b)</strong> — Taking $\ln$ directly expresses the three-circle inequality as convexity.
+                        </p>
+                    </div>
+                    <!-- Q25 -->
+                    <div class="mcq-card bg-white border border-amber-100 rounded p-2">
+                        <p class="font-semibold text-slate-900 mb-1">25. The Weierstrass primary factor $E_0(u)$ is equal to:</p>
+                        <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[10.5px] text-slate-700 mb-1.5">
+                            <span>(a) $1 + u$</span><span>(b) $1 - u$</span>
+                            <span>(c) $(1 - u)e^u$</span><span>(d) $e^u$</span>
+                        </div>
+                        <p class="text-[10.5px] bg-amber-50 text-amber-900 border border-amber-100 rounded px-1.5 py-0.5">
+                            <strong>Ans: (b)</strong> — For $p = 0$ there is no exponential convergence factor; $E_0(u) = 1 - u$.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Final Footer -->
+            <footer class="text-center text-[10px] text-slate-400 pt-2 border-t border-slate-200">
+                Complex Analysis • DBRAU Agra M.Sc. Mathematics (1st Semester) • Complete Short Notes + 25 MCQs
+            </footer>
+        </section>
+
+    </main>
+
+</body>
+</html>

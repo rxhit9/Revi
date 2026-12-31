@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Polity Lecture 02 - Detailed Printable Notes (RRB NTPC PYQ Series)</title>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --accent: #2b6cb0;
+      --bg-light: #f7fafc;
+      --border: #cbd5e0;
+      --text: #1a202c;
+      --muted: #4a5568;
+      --ans-bg: #ebf8ff;
+      --ans-border: #3182ce;
+      --note-bg: #fffaf0;
+      --note-border: #dd6b20;
+      --table-head: #2c5282;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text);
+      line-height: 1.5;
+      margin: 0;
+      padding: 20px;
+      background: #edf2f7;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 28px 34px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 24px;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    header p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .print-btn {
+      display: block;
+      margin: 0 auto 18px;
+      padding: 9px 20px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: var(--primary); }
+
+    h2.topic-title {
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 5px;
+      font-size: 17px;
+      margin: 26px 0 12px;
+      page-break-after: avoid;
+    }
+
+    h3.sub-title {
+      color: var(--accent);
+      border-left: 4px solid var(--accent);
+      padding-left: 8px;
+      font-size: 15px;
+      margin: 16px 0 8px;
+      page-break-after: avoid;
+    }
+
+    .concept-box {
+      background: var(--note-bg);
+      border-left: 4px solid var(--note-border);
+      padding: 10px 14px;
+      margin: 10px 0 16px;
+      font-size: 13px;
+      border-radius: 0 4px 4px 0;
+      page-break-inside: avoid;
+    }
+    .concept-box strong { color: #9c4221; }
+
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 11px 14px;
+      margin-bottom: 12px;
+      background: #fff;
+      page-break-inside: avoid;
+    }
+    .q-head {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: #000;
+      margin-bottom: 6px;
+    }
+    .q-num {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      padding: 1px 7px;
+      border-radius: 3px;
+      font-size: 12px;
+      margin-right: 6px;
+    }
+    .options {
+      margin: 4px 0 6px 18px;
+      padding: 0;
+      font-size: 13px;
+    }
+    .options li { margin-bottom: 2px; }
+    .answer {
+      background: var(--ans-bg);
+      border-left: 3px solid var(--ans-border);
+      padding: 5px 10px;
+      font-size: 12.8px;
+      margin-top: 6px;
+      border-radius: 0 3px 3px 0;
+    }
+    .answer strong { color: #1a365d; }
+    .detail {
+      margin-top: 6px;
+      font-size: 12.6px;
+      color: #2d3748;
+    }
+    .detail ul, .detail ol {
+      margin: 4px 0 0 18px;
+      padding: 0;
+    }
+    .detail li { margin-bottom: 2px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px;
+      font-size: 12.2px;
+      page-break-inside: avoid;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--table-head);
+      color: #fff;
+      font-weight: 600;
+    }
+    tr:nth-child(even) td { background: var(--bg-light); }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 24px;
+      padding-top: 10px;
+    }
+
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      body { background: #fff; padding: 0; font-size: 11px; }
+      .container { box-shadow: none; padding: 0; max-width: 100%; }
+      .print-btn { display: none; }
+      h2.topic-title { background: #1a365d !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      th { background: #2c5282 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .concept-box, .answer { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .q-card { border-color: #a0aec0; margin-bottom: 9px; padding: 8px 11px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+
+    <header>
+      <h1>Indian Polity – Lecture 02 (Complete PYQ Notes)</h1>
+      <p><strong>Series:</strong> RRB NTPC 2026–27 (Grad &amp; UG) | <strong>Faculty:</strong> Parmar Sir (Parmar Railway)</p>
+      <p><strong>Topics Covered:</strong> 1. DPSP &nbsp;|&nbsp; 2. Fundamental Duties &nbsp;|&nbsp; 3. Official Languages</p>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- TOPIC 1: DPSP                                             -->
+    <!-- ========================================================= -->
+    <h2 class="topic-title">PART 1: Directive Principles of State Policy (DPSP) — Part IV, Arts. 36–51</h2>
+
+    <div class="concept-box">
+      <strong>Core Foundations:</strong>
+      <ul>
+        <li><strong>Location &amp; Source:</strong> <strong>Part IV</strong> (Articles <strong>36 to 51</strong>). Inspired by the <strong>Irish Constitution (Ireland)</strong>.</li>
+        <li><strong>Purpose:</strong> Directives given to the State to establish a <strong>Welfare State (लोक कल्याणकारी राज्य)</strong> and achieve <strong>Social &amp; Economic Democracy</strong> (whereas Fundamental Rights aim for <em>Political Democracy</em>).</li>
+        <li><strong>Nature:</strong> <strong>Non-justiciable / Non-enforceable</strong> in court, but fundamental in the governance of the country. Positive obligations for the State (FRs are negative obligations).</li>
+        <li><strong>Ideological Classification (NOT mentioned in the Constitution):</strong>
+          <ul>
+            <li><strong>Socialistic:</strong> Welfare, workers' rights, equal pay, reducing inequality.</li>
+            <li><strong>Gandhian:</strong> Village panchayats, cottage industries, cooperative societies, uplifting SC/ST, banning intoxicants, agriculture &amp; animal husbandry.</li>
+            <li><strong>Liberal-Intellectual:</strong> Uniform Civil Code, early childhood care, environment, monuments, separating judiciary from executive, international peace.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q1</span> DPSP aim to establish which type of State?</div>
+      <div class="answer"><strong>Answer:</strong> Welfare State (लोक कल्याणकारी राज्य)</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q2</span> As per the Constitution, Directive Principles of State Policy are:</div>
+      <ul class="options">
+        <li>(A) Justiciable and legally enforceable</li>
+        <li>(B) Purely administrative rules</li>
+        <li>(C) Non-justiciable but fundamental in governance</li>
+        <li>(D) Justiciable only during emergencies</li>
+      </ul>
+      <div class="answer"><strong>Answer:</strong> (C) Non-justiciable but fundamental in governance</div>
+      <div class="detail">Unlike FRs (enforceable via Art. 32 in SC &amp; Art. 226 in HC), you cannot move court to enforce DPSPs. <em>Revision Note:</em> 5 Writs (Habeas Corpus, Mandamus, Prohibition, Certiorari, Quo Warranto) are borrowed from <strong>Britain (UK)</strong>.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q3</span> Dr. B.R. Ambedkar described the DPSP as:</div>
+      <div class="answer"><strong>Answer:</strong> A "Novel Feature" of the Constitution</div>
+      <div class="detail">He also stated that DPSPs resemble the <strong>"Instrument of Instructions"</strong> contained in the <strong>Government of India Act, 1935</strong>. (He called <strong>Art. 32</strong> the <em>"Heart and Soul of the Constitution"</em>).</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q4</span> According to the Gandhian principles in DPSP, the State shall endeavour to promote:</div>
+      <div class="answer"><strong>Answer:</strong> Cottage industries on an individual or cooperative basis in rural areas (Article 43)</div>
+      <div class="detail"><strong>Article 43</strong> has both Socialistic (<em>living wage &amp; decent working conditions</em>) and Gandhian (<em>cottage industries</em>) elements. <strong>Article 43A:</strong> Participation of workers in management of industries.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q5</span> Which Article deals with the application of DPSP?</div>
+      <div class="answer"><strong>Answer:</strong> Article 37 (declares DPSPs non-justiciable but fundamental in governance)</div>
+      <div class="detail"><strong>Article 36:</strong> Defines <em>"State"</em> — same definition as <strong>Article 12</strong> (Parliament, State Legislatures, Union/State Govts, Local Bodies).</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q6</span> Which Article places the most emphasis on reducing inequalities in income, status, facilities, and opportunities?</div>
+      <div class="answer"><strong>Answer:</strong> Article 38(2) — Socialistic DPSP</div>
+      <div class="detail">Added by the <strong>44th Constitutional Amendment Act, 1978</strong>. (Art. 38(1) talks about securing a social order for the promotion of people's welfare).</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q7</span> Which objective is explicitly mentioned in Article 39 of the Constitution?</div>
+      <div class="answer"><strong>Answer:</strong> To promote equal pay for equal work for both men and women (Article 39(d))</div>
+      <div class="detail">
+        <strong>6 Clauses of Article 39 — Trick: <em>LDC goes to PHC</em></strong>
+        <ul>
+          <li><strong>39(a) L:</strong> Right to adequate means of <strong>Livelihood</strong> for men &amp; women.</li>
+          <li><strong>39(b) D:</strong> Equitable <strong>Distribution</strong> of material resources for common good.</li>
+          <li><strong>39(c) C:</strong> Avoid <strong>Concentration</strong> of wealth &amp; means of production.</li>
+          <li><strong>39(d) P:</strong> Equal <strong>Pay</strong> for equal work for men &amp; women.</li>
+          <li><strong>39(e) H:</strong> Protect <strong>Health</strong> &amp; strength of workers and children.</li>
+          <li><strong>39(f) C:</strong> Healthy development of <strong>Children</strong> (<em>added by 42nd Amendment, 1976</em>).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q8</span> According to Article 39A, what shall the State ensure?</div>
+      <div class="answer"><strong>Answer:</strong> Equal justice and free legal aid to the poor</div>
+      <div class="detail">Added by the <strong>42nd Constitutional Amendment Act, 1976</strong> (Socialistic DPSP).</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q9</span> The provision for organizing Village Panchayats is mentioned under which Article?</div>
+      <div class="answer"><strong>Answer:</strong> Article 40 (Gandhian DPSP)</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q10</span> Which Article directs the State to make provisions for public assistance in cases of unemployment, old age, sickness, and disablement?</div>
+      <div class="answer"><strong>Answer:</strong> Article 41 (Right to work, education &amp; public assistance in certain cases)</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q11</span> Provision for just and humane conditions of work and maternity relief is contained in which Article?</div>
+      <div class="answer"><strong>Answer:</strong> Article 42</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q12</span> Provision for a living wage and decent standard of life for workers comes under which DPSP Article?</div>
+      <div class="answer"><strong>Answer:</strong> Article 43</div>
+      <div class="detail"><strong>Quick Chain Memory (Arts. 38–43B):</strong> 38 (Welfare/Inequality) → 39 (LDC-PHC) → 39A (Free legal aid) → 40 (Panchayat) → 41 (Right to work) → 42 (Decent work + Maternity relief) → 43 (Living wage + Cottage industry) → 43A (Workers' participation in management) → 43B (Cooperative Societies).</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q13</span> What does Article 44 mention?</div>
+      <div class="answer"><strong>Answer:</strong> Uniform Civil Code (UCC) for the citizens (Trick: 4 &amp; 4 look uniform)</div>
+      <div class="detail"><strong>Uttarakhand</strong> is the first State post-Independence to fully implement UCC. (Goa has continued its pre-Independence Portuguese Civil Code of 1867).</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q14</span> Which Article directs the State to raise the level of nutrition and standard of living (and prohibit intoxicating drinks/drugs)?</div>
+      <div class="answer"><strong>Answer:</strong> Article 47</div>
+      <div class="detail">
+        <ul>
+          <li><strong>Article 45:</strong> Early childhood care &amp; education (ages 0–6). Subject matter changed by <strong>86th Amendment, 2002</strong> (moved 6–14 yrs to Art. 21A).</li>
+          <li><strong>Article 46:</strong> Promote educational &amp; economic interests of SC, ST &amp; weaker sections.</li>
+          <li><strong>Article 47:</strong> Prohibit intoxicating drinks/drugs; raise nutrition &amp; standard of living.</li>
+          <li><strong>Article 48:</strong> Organize agriculture &amp; animal husbandry on modern lines.</li>
+          <li><strong>Article 48A:</strong> Protect &amp; improve environment, forests &amp; wildlife (<em>42nd Amend, 1976</em>).</li>
+          <li><strong>Article 49:</strong> Protect monuments of national importance.</li>
+          <li><strong>Article 50:</strong> Separate Judiciary from Executive.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q15</span> Which of the following is NOT contained in Article 51?</div>
+      <div class="answer"><strong>Answer:</strong> Protection of forests and wildlife (that is Article 48A)</div>
+      <div class="detail"><strong>Article 51 (International Peace &amp; Security):</strong> Promote international peace &amp; security, maintain just &amp; honourable relations between nations, respect international law &amp; treaty obligations.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q16</span> Which judicial doctrine allows laws promoting DPSP to be protected from being struck down for violating certain FRs as long as they are interpreted harmoniously?</div>
+      <div class="answer"><strong>Answer:</strong> Doctrine of Harmonious Construction</div>
+      <div class="detail">
+        <ul>
+          <li><strong>Doctrine of Severability (Art. 13):</strong> Only the unconstitutional portion of a law is declared void, not the entire law.</li>
+          <li><strong>Doctrine of Eclipse (Art. 13):</strong> A pre-constitutional law inconsistent with FRs is not dead, just overshadowed; if the restriction is removed, it revives.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q17</span> Which 1931 resolution significantly inspired India's Directive Principles?</div>
+      <div class="answer"><strong>Answer:</strong> Karachi Resolution (1931) — presided over by Sardar Vallabhbhai Patel</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q18</span> Which Constitutional Amendment Act did NOT amend anything in the DPSP?</div>
+      <div class="answer"><strong>Answer:</strong> 48th Amendment Act (no DPSP change)</div>
+      <div class="detail">
+        <strong>All Amendments to DPSP:</strong>
+        <ul>
+          <li><strong>42nd Amendment (1976) — Added 4 DPSPs:</strong> Art. 39A (Free legal aid), Art. 43A (Workers' participation), Art. 39(f) (Children's healthy development), Art. 48A (Environment protection).</li>
+          <li><strong>44th Amendment (1978):</strong> Added Art. 38(2) (Minimize inequality).</li>
+          <li><strong>86th Amendment (2002):</strong> Changed subject matter of Art. 45 (0–6 yrs care).</li>
+          <li><strong>97th Amendment (2011):</strong> Added Art. 43B (Cooperative Societies).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q19</span> Which Amendment Act provides for minimization of inequalities in income, status, facilities, and opportunities?</div>
+      <div class="answer"><strong>Answer:</strong> 44th Amendment Act, 1978 (Article 38(2))</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q20</span> Which statement about DPSP is correct?</div>
+      <div class="answer"><strong>Answer:</strong> They are non-justiciable guidelines aimed at establishing a just society.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q21</span> Which Amendment restored the primacy of Fundamental Rights over DPSP?</div>
+      <div class="answer"><strong>Answer:</strong> 44th Constitutional Amendment Act, 1978</div>
+      <div class="detail">
+        <strong>Complete FR vs. DPSP Conflict Timeline:</strong>
+        <ol>
+          <li><strong>Champakam Dorairajan Case (1951):</strong> FRs are superior to DPSPs.</li>
+          <li><strong>Shankari Prasad Case (1951):</strong> FRs are amendable.</li>
+          <li><strong>Golaknath Case (1967):</strong> Reversed Shankari Prasad — FRs are <em>NOT</em> amendable.</li>
+          <li><strong>24th Amendment (1971):</strong> Parliament asserted FRs are amendable.</li>
+          <li><strong>25th Amendment (1971):</strong> Inserted <strong>Art. 31C</strong> (Arts. 39(b) &amp; 39(c) override Arts. 14, 19, 31; removed judicial review). <em>(Side note: <strong>26th Amend 1971</strong> abolished Privy Purse.)</em></li>
+          <li><strong>Kesavananda Bharati Case (1973 – 13 judges):</strong> FRs are amendable, <strong>without disturbing the Basic Structure</strong>.</li>
+          <li><strong>42nd Amendment (1976):</strong> Declared <em>all</em> DPSPs superior to FRs.</li>
+          <li><strong>44th Amendment (1978):</strong> Restored primacy of FRs over DPSPs (undid 42nd Amend changes).</li>
+          <li><strong>Minerva Mills Case (1980):</strong> Constitution stands on the bedrock of <strong>balance</strong> between FRs and DPSPs.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q22 (Lec 1 HW)</span> In which case did the Court restrict Parliament from curtailing any Fundamental Right?</div>
+      <div class="answer"><strong>Answer:</strong> Golaknath Case (1967)</div>
+      <div class="detail">
+        <ul>
+          <li><strong>Indira Gandhi vs. Raj Narain (1975):</strong> Allahabad HC disqualified Indira Gandhi; she passed <strong>39th Amendment</strong> making PM/President elections immune from judicial review (later undone by 44th Amend).</li>
+          <li><strong>A.K. Gopalan Case (1950–51):</strong> Narrow view of Art. 21 (<em>Procedure Established by Law</em> from Japan). Later expanded in <strong>Maneka Gandhi Case (1978)</strong> introducing <em>Due Process of Law</em> (USA) + Right to go abroad.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TOPIC 2: FUNDAMENTAL DUTIES                               -->
+    <!-- ========================================================= -->
+    <h2 class="topic-title">PART 2: Fundamental Duties (मौलिक कर्तव्य) — Part IVA, Art. 51A</h2>
+
+    <div class="concept-box">
+      <strong>Core Facts:</strong> Borrowed from <strong>USSR (Russia)</strong>. Added by <strong>42nd Amendment, 1976</strong> on recommendation of the <strong>Sardar Swaran Singh Committee</strong> (Committee recommended 8; Govt took 5, rejected 3 [tax duty, penalty, no court appeal], added 5 of its own = <strong>10 Duties</strong>). The <strong>11th Duty</strong> was added by <strong>86th Amendment, 2002</strong> (Atal Bihari Vajpayee govt).
+      <br><strong>Enforceability:</strong> Non-justiciable. Applicable <strong>ONLY to Indian citizens</strong> (unlike FRs where Arts. 15, 16, 19, 29, 30 are only for citizens, rest for both citizens &amp; foreigners).
+    </div>
+
+    <h3 class="sub-title">Memory Table: All 11 Fundamental Duties (Article 51A)</h3>
+    <table>
+      <thead>
+        <tr><th style="width:10%;">Clause</th><th style="width:18%;">Mnemonic Trick</th><th>Duty Summary</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>51A(a)</strong></td><td><strong>A</strong> – Abide / Anthem</td><td>Abide by Constitution; respect ideals, institutions, National Flag &amp; Anthem.</td></tr>
+        <tr><td><strong>51A(b)</strong></td><td><strong>B</strong> – Bapu / Bhagat Singh</td><td>Cherish &amp; follow noble ideals of the national freedom struggle.</td></tr>
+        <tr><td><strong>51A(c)</strong></td><td><strong>C</strong> – 3 Things</td><td>Uphold &amp; protect <strong>Sovereignty, Unity, and Integrity</strong> of India.</td></tr>
+        <tr><td><strong>51A(d)</strong></td><td><strong>D</strong> – Defend</td><td>Defend the country &amp; render national service when called upon.</td></tr>
+        <tr><td><strong>51A(e)</strong></td><td><strong>E</strong> – Equality</td><td>Promote harmony &amp; common brotherhood; renounce practices derogatory to dignity of <strong>women</strong>.</td></tr>
+        <tr><td><strong>51A(f)</strong></td><td><strong>F</strong> – Fort</td><td>Value &amp; preserve rich heritage of our composite culture.</td></tr>
+        <tr><td><strong>51A(g)</strong></td><td><strong>G</strong> – Greenery</td><td>Protect &amp; improve natural environment (forests, lakes, rivers, wildlife). <em>(Note: Art. 48A directs the State; 51A(g) directs Citizens!)</em></td></tr>
+        <tr><td><strong>51A(h)</strong></td><td><strong>H</strong> – Humanism</td><td>Develop scientific temper, humanism, spirit of inquiry &amp; reform.</td></tr>
+        <tr><td><strong>51A(i)</strong></td><td><strong>I</strong> – Eye (Aankh / Violence)</td><td>Safeguard public property &amp; abjure violence.</td></tr>
+        <tr><td><strong>51A(j)</strong></td><td><strong>J</strong> – Jadeja (All-rounder)</td><td>Strive towards excellence in all spheres of individual &amp; collective activity.</td></tr>
+        <tr><td><strong>51A(k)</strong></td><td><strong>K</strong> – Kid (86th Amend 2002)</td><td>Parents/guardians to provide education opportunities to children aged <strong>6–14 years</strong>.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q23</span> Which Article contains the Fundamental Duties?</div>
+      <div class="answer"><strong>Answer:</strong> Article 51A (Part IVA) — borrowed from USSR</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q24</span> How many Fundamental Duties were finally included in 1976 based on Swaran Singh Committee recommendations?</div>
+      <div class="answer"><strong>Answer:</strong> 10 Duties (Committee recommended 8; 11th added in 2002)</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q25</span> The Fundamental Duties were incorporated through which Constitutional Amendment?</div>
+      <div class="answer"><strong>Answer:</strong> 42nd Constitutional Amendment Act, 1976</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q26</span> Which Article mentions defending the country and rendering national service when called upon?</div>
+      <div class="answer"><strong>Answer:</strong> Article 51A(d)</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q27</span> Which Article mentions safeguarding public property and abjuring violence?</div>
+      <div class="answer"><strong>Answer:</strong> Article 51A(i)</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q28</span> When was the Justice Verma Committee report on Fundamental Duties submitted?</div>
+      <div class="answer"><strong>Answer:</strong> Formed in 1998; Report submitted in 1999</div>
+      <div class="detail">Recommended teaching FDs in school/college curriculum and enforcing them through <strong>existing legal provisions</strong> (e.g., Prevention of Insults to National Honour Act 1971 → 51A(a); Protection of Civil Rights Act → 51A(e); UAPA → 51A(c); Wildlife Protection Act → 51A(g)).</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q29</span> Which Fundamental Duty was added by the 86th Amendment Act, 2002?</div>
+      <div class="answer"><strong>Answer:</strong> Article 51A(k) — Parent/guardian duty to provide education to children aged 6–14 years</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q30</span> Which Fundamental Duty is INCORRECT regarding protection/promotion of scientific and cultural values?</div>
+      <div class="answer"><strong>Answer:</strong> "To safeguard public property and abjure violence" (Art. 51A(i))</div>
+      <div class="detail">51A(h) = scientific temper; 51A(f) = composite culture; 51A(j) = excellence; 51A(i) is about public property &amp; non-violence, not scientific/cultural values.</div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TOPIC 3: OFFICIAL LANGUAGES                               -->
+    <!-- ========================================================= -->
+    <h2 class="topic-title">PART 3: Official Languages (आधिकारिक भाषाएँ) — Part XVII, Arts. 343–351</h2>
+
+    <div class="concept-box">
+      <strong>4 Chapters of Part XVII:</strong>
+      <ul>
+        <li><strong>Ch. I — Language of Union (Arts. 343–344):</strong> 343 (Hindi in Devanagari + English for 15 yrs, extended by Official Languages Act); 344 (Official Language Commission appointed by President).</li>
+        <li><strong>Ch. II — Regional Languages (Arts. 345–347):</strong> 345 (State legislature adopts language); 346 (Language for official communication between States/Union).</li>
+        <li><strong>Ch. III — Language of Courts (Arts. 348–349):</strong> English in SC/HC (Governor may allow Hindi/regional language in HC).</li>
+        <li><strong>Ch. IV — Special Directives (Arts. 350–351):</strong> 350 (Grievance submission); <strong>350A</strong> (Mother tongue in primary education — added by <strong>7th Amend 1956</strong>); <strong>350B</strong> (Special Officer for Linguistic Minorities — appointed by President, <strong>7th Amend 1956</strong>); <strong>351</strong> (Spread &amp; development of Hindi).</li>
+      </ul>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q31</span> Which Part of the Constitution deals with Official Languages of the Indian Union?</div>
+      <div class="answer"><strong>Answer:</strong> Part XVII (Articles 343–351)</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q32</span> What are the Official Languages of the Indian Union under Article 343?</div>
+      <div class="answer"><strong>Answer:</strong> Hindi (in Devanagari script) and English</div>
+      <div class="detail">English was originally meant to continue for 15 years, but Parliament has kept extending it via the Official Languages Act.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q33</span> Which Amendment added Konkani, Manipuri, and Nepali to the 8th Schedule?</div>
+      <div class="answer"><strong>Answer:</strong> 71st Amendment Act (1992) — Trick: KNM</div>
+      <div class="detail">
+        <strong>8th Schedule Amendments (Originally 14 → Currently 22 Languages):</strong>
+        <ul>
+          <li><strong>21st Amend (1967):</strong> Sindhi</li>
+          <li><strong>71st Amend (1992):</strong> Konkani, Nepali, Manipuri (<em>KNM</em>)</li>
+          <li><strong>92nd Amend (2003):</strong> Bodo, Dogri, Santhali, Maithili (<em>BDSM</em>)</li>
+          <li><strong>96th Amend:</strong> Changed spelling of "Oriya" to "Odia" (did not add a new language).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q34</span> Which of the following is a Tibeto-Burman language included in the 8th Schedule?</div>
+      <div class="answer"><strong>Answer:</strong> Bodo (spoken in Assam; Bodoland Territorial Council under 6th Schedule)</div>
+      <div class="detail">Konkani = Goa/southern Maharashtra | Santhali = Jharkhand (Chota Nagpur) | Maithili = Bihar.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q35</span> Which Article states about the Official Language Commission in India?</div>
+      <div class="answer"><strong>Answer:</strong> Article 344</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q36</span> Which Article promotes the spread and development of Hindi?</div>
+      <div class="answer"><strong>Answer:</strong> Article 351</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q37</span> Article 350B provides for the appointment of which of the following?</div>
+      <div class="answer"><strong>Answer:</strong> Special Officer for Linguistic Minorities (appointed by President; added by 7th Amendment, 1956)</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q38</span> Why is Sanskrit counted among Modern Indian Languages by the Constitution of India?</div>
+      <div class="answer"><strong>Answer:</strong> Because it continues to be actively used</div>
+      <div class="detail"><strong>Language Families in India:</strong> Indo-European (~73%, includes Hindi &amp; Sanskrit) &nbsp;|&nbsp; Dravidian (~20%, South India) &nbsp;|&nbsp; Austric &amp; Sino-Tibetan (North-East &amp; Himalayan regions).</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><span class="q-num">Q39</span> Identify the language primarily spoken in the State of Mizoram:</div>
+      <div class="answer"><strong>Answer:</strong> Mizo (Sino-Tibetan / Tibeto-Burman family)</div>
+      <div class="detail"><em>Ao</em> is spoken in Nagaland. (Also covered as the final Q in the lecture: <strong>71st Amend 1992</strong> added Konkani, Nepali, Manipuri.)</div>
+    </div>
+
+    <footer>
+      Printed Notes compiled from Parmar Railway — RRB NTPC PYQ Series (Polity Lecture 02) | Next Lecture: Part I &amp; II, Local Bodies, Judiciary
+    </footer>
+  </div>
+</body>
+</html>

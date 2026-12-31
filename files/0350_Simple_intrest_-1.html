@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple intrest  -1</title>
+<style>
+  @font-face {
+    font-family: 'Nirmala UI';
+    src: url('https://static-appxdb-v2.akamai.net.in/fonts/Nirmala.ttf') format('truetype');
+  }
+  * { box-sizing: border-box; overflow-wrap: break-word; }
+  body {
+    margin: 0; padding: 24px 16px 80px;
+    font-family: 'Nirmala UI', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: #f4f5f7; color: #1c1e21;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  .meta { color: #666; font-size: 0.9rem; margin-bottom: 18px; }
+  #scorebar {
+    position: sticky; top: 0; z-index: 10;
+    background: #202124; color: #fff; border-radius: 10px;
+    padding: 10px 16px; margin-bottom: 20px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.95rem; box-shadow: 0 2px 8px rgba(0,0,0,.15);
+  }
+  #scorebar button {
+    background: #3a3d42; color: #fff; border: none; border-radius: 6px;
+    padding: 6px 12px; font-size: 0.85rem; cursor: pointer;
+  }
+  #scorebar button:hover { background: #4b4f56; }
+  .q {
+    background: #fff; border-radius: 10px; padding: 16px 18px;
+    margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.08);
+  }
+  .q-head { font-size: 1.02rem; margin-bottom: 12px; line-height: 1.5; }
+  .q-num { font-weight: 700; color: #444; }
+  .q-img, .opt-img, .sol-img { display: block; max-width: 100%; margin-top: 8px; border-radius: 6px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt {
+    display: flex; align-items: flex-start; gap: 10px;
+    border: 1px solid #dcdfe3; border-radius: 8px; padding: 10px 12px;
+    cursor: pointer; transition: background .15s, border-color .15s;
+  }
+  .opt:hover { background: #f7f8fa; }
+  .opt input { margin-top: 4px; flex-shrink: 0; }
+  .opt-body p { margin: 0; }
+  .q.answered .opt { cursor: default; }
+  .q.answered .opt:hover { background: none; }
+  .opt.correct { background: #e6f6ea; border-color: #34a853; }
+  .opt.wrong { background: #fce8e6; border-color: #ea4335; }
+  .sol { margin-top: 14px; padding-top: 12px; border-top: 1px dashed #dcdfe3; }
+  .sol-tag { font-weight: 700; color: #1a73e8; margin-bottom: 6px; }
+  .sol-body p { margin: 0 0 8px; }
+  .sol-body ul, .sol-body ol { margin: 6px 0; padding-left: 22px; }
+  #result {
+    display: none; background: #fff; border-radius: 10px; padding: 20px;
+    text-align: center; font-size: 1.1rem; margin-top: 4px;
+  }
+  .credit { color: #666; font-size: 0.9rem; margin: -12px 0 18px; }
+  .credit-foot {
+    margin-top: 24px; text-align: center;
+    color: #888; font-size: 0.85rem;
+  }
+  .credit a, .credit-foot a { color: #1a73e8; text-decoration: none; }
+  .credit a:hover, .credit-foot a:hover { text-decoration: underline; }
+  .q-link {
+    font-size: 0.78rem; text-align: center; margin: 0 0 10px;
+    letter-spacing: .2px;
+  }
+  .q-link:last-child { margin: 12px 0 0; }
+  .q-link a { color: #1a73e8; text-decoration: none; opacity: .85; }
+  .q-link a:hover { text-decoration: underline; opacity: 1; }
+  .watermark {
+    position: fixed; inset: 0; z-index: 50;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22250%22%3E%3Ctext%20x%3D%22230%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20font-family%3D%22system-ui%2CSegoe%20UI%2CRoboto%2Csans-serif%22%20font-size%3D%2219%22%20font-weight%3D%22600%22%20fill%3D%22%231a73e8%22%20fill-opacity%3D%220.5%22%20transform%3D%22rotate%28-32%20230%20125%29%22%3Ehttps%3A%2F%2Fwww.allcompetitionclasses.com%2Fsocial%3C%2Ftext%3E%3C%2Fsvg%3E");
+    background-repeat: repeat;
+    opacity: .38; pointer-events: none; user-select: none;
+  }
+</style>
+</head>
+<body>
+<div class="watermark" aria-hidden="true"></div>
+<div class="wrap">
+  <h1>Simple intrest  -1</h1>
+  <div class="meta">50 questions &middot; tap an option to check your answer</div>
+  <div class="credit">Extracted by: <a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div id="scorebar">
+    <span id="score-text">Score: 0 / 50</span>
+    <button id="reset-btn" type="button">Reset Quiz</button>
+  </div>
+  
+<section class="q" data-correct="3" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q1.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">If P = 1,500, R = 8.5%, and T = 2.5 years, find the simple interest.</span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">अगर P = 1,500 रुपये, R = 8.5%, और T = 2.5 वर्ष, तो साधारण ब्याज ज्ञात कीजिए।</span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205211" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">Rs. 315</span></p></span></label><label class="opt"><input type="radio" name="q205211" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">Rs.310</span></p></span></label><label class="opt"><input type="radio" name="q205211" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">Rs.318.75</span></p></span></label><label class="opt"><input type="radio" name="q205211" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">Rs.320</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="2" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q2.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">एक व्यक्ति ने ₹54,000 की राशि को 10% वार्षिक साधारण ब्याज की दर से 3 वर्षों के लिए निवेश किया। 3 वर्ष बाद उसे प्राप्त होने वाला ब्याज ज्ञात कीजिए।</span><span style="font-weight:bold;font-family:'Nirmala UI'">  </span><span style="font-weight:bold;font-family:'Nirmala UI'">A person invested ₹54,000 at the rate of 10% per annum simple interest for 3 years. Find the Interest he will receive after 3 years</span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205212" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">₹17,200</span></p></span></label><label class="opt"><input type="radio" name="q205212" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">₹16,200</span></p></span></label><label class="opt"><input type="radio" name="q205212" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">₹19,200</span></p></span></label><label class="opt"><input type="radio" name="q205212" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">₹17,200</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="2" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q3.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">यदि किसी निश्चित धनराशि पर 3 वर्षों के लिए 6% प्रति वर्ष की दर से साधारण ब्याज ₹360 है, तो उसी धनराशि पर 5 वर्षों के लिए 8% प्रति वर्ष की दर से साधारण ब्याज क्या होगा? If the simple interest on a certain sum of money for 3 years at 6% per annum is 360, what would be the simple interest on the same sum for 5 years at 8% per annum? </span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205213" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">720 RS</span></p></span></label><label class="opt"><input type="radio" name="q205213" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">800 RS</span></p></span></label><label class="opt"><input type="radio" name="q205213" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">840 RS</span></p></span></label><label class="opt"><input type="radio" name="q205213" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">960 RS</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="4" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q4.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">Rs. 1500 is lent out at 6% per annum simple interest for 3 years. Find the amount after 3 years. 1500 रुपये 6% वार्षिक साधारण ब्याज दर पर 3 वर्षों के लिए उधार दिए जाते हैं। 3 वर्ष बाद राशि ज्ञात कीजिए।</span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205214" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">1900</span></p></span></label><label class="opt"><input type="radio" name="q205214" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">2000</span></p></span></label><label class="opt"><input type="radio" name="q205214" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">1600</span></p></span></label><label class="opt"><input type="radio" name="q205214" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">1770</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="2" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q5.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">A bank offers a savings scheme where ₹10,000 invested at simple interest grows to ₹12,500 in 5 years. ) एक बैंक एक बचत योजना पेश करता है, जिसमें साधारण ब्याज पर निवेश किए गए ₹10,000, 5 साल में बढ़कर ₹12,500 हो जाते हैं।</span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205215" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">4%</span></p></span></label><label class="opt"><input type="radio" name="q205215" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">5%</span></p></span></label><label class="opt"><input type="radio" name="q205215" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">16%</span></p></span></label><label class="opt"><input type="radio" name="q205215" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">7%</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="2" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q6.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">A shopkeeper took a loan of 7500 from a bank on 1 April 2025 with simple interest at 9% per annum. He decided to clear the loan on 1 September 2025. How much amount did he pay back to the bank? एक दुकानदार ने 1 अप्रैल 2025 को 9% प्रति वर्ष की दर से साधारण ब्याज पर बैंक से ₹7500 का ऋण लिया। उसने 1 सितंबर 2025 को ऋण चुकाने का फैसला किया। उसने बैंक को कितनी राशि वापस चुकाई?</span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205216" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">7775</span></p></span></label><label class="opt"><input type="radio" name="q205216" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">7781.25</span></p></span></label><label class="opt"><input type="radio" name="q205216" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">7784.79</span></p></span></label><label class="opt"><input type="radio" name="q205216" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">7790</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="1" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q7.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">Reena borrowed Rs. 1200 at simple interest for a number of years equal to the rate of interest. At the end of the loan term, she paid Rs. 432 in interest. What was the interest rate?</span><span style="font-weight:bold;font-family:'Nirmala UI'">  </span><span style="font-weight:bold;font-family:'Nirmala UI'">रीना ने 1200 रुपये साधारण ब्याज पर कई वर्षों के लिए उधार लिए, जो ब्याज दर के बराबर था। ऋण अवधि के अंत में, उसने 432 रुपये ब्याज के रूप में चुकाए। ब्याज दर क्या थी?</span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205217" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">6%</span></p></span></label><label class="opt"><input type="radio" name="q205217" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">7%</span></p></span></label><label class="opt"><input type="radio" name="q205217" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">8%</span></p></span></label><label class="opt"><input type="radio" name="q205217" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">9%</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="1" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q8.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">C borrowed ₹6000 from D on 15 March 2023 at a simple interest rate of 10% per annum. C decided to repay the loan on 15 September 2023. How much total amount must C return to D? </span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">C ने 15 मार्च 2023 को D से 10% प्रति वर्ष की साधारण ब्याज दर पर ₹6000 उधार लिए। C ने 15 सितंबर 2023 को ऋण चुकाने का फैसला किया। C को D को कुल कितनी राशि वापस करनी होगी?</span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205218" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">6300</span></p></span></label><label class="opt"><input type="radio" name="q205218" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">6500</span></p></span></label><label class="opt"><input type="radio" name="q205218" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">5400</span></p></span></label><label class="opt"><input type="radio" name="q205218" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">5800</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="1" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q9.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">Find the simple interest (in ₹) on a sum of ₹900 at 6% per month in 12 months . ₹900 की राशि पर 6% मासिक ब्याज की दर से 12 माह में प्राप्त साधारण ब्याज (₹ में) ज्ञात कीजिए।</span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205219" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">648</span></p></span></label><label class="opt"><input type="radio" name="q205219" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">74</span></p></span></label><label class="opt"><input type="radio" name="q205219" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">54</span></p></span></label><label class="opt"><input type="radio" name="q205219" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">108</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="4" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q10.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">Find the simple interest (in ₹, rounded off to the nearest integer) on a sum of ₹3,000 at 8% per annum for the period from 14th February 2024 to 15th April 2024. ₹3,000 की धनराशि पर 8% वार्षिक ब्याज दर से 14 फरवरी 2024 से 15 अप्रैल 2024 तक की अवधि के लिए साधारण ब्याज (₹ में, निकटतम पूर्णांक तक) ज्ञात कीजिए। </span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205220" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">38</span></p></span></label><label class="opt"><input type="radio" name="q205220" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">41</span></p></span></label><label class="opt"><input type="radio" name="q205220" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">39</span></p></span></label><label class="opt"><input type="radio" name="q205220" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">40</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="4" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q11.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">Calculate the simple interest (in ₹) on ₹2000, at 6.5% annual interest rate, for the period from 14</span><span style="font-size:12pt;font-weight:bold;vertical-align:super;font-family:'Nirmala UI'">th</span><span style="font-weight:bold;font-family:'Nirmala UI'"> February 2023 to 28</span><span style="font-size:12pt;font-weight:bold;vertical-align:super;font-family:'Nirmala UI'">th</span><span style="font-weight:bold;font-family:'Nirmala UI'"> April 2023. | ₹2000 पर, 6.5% वार्षिक ब्याज दर पर, 14 फरवरी 2023 से 28 अप्रैल 2023 की अवधि के लिए साधारण ब्याज (₹ में) की गणना करें।</span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205221" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">27</span></p></span></label><label class="opt"><input type="radio" name="q205221" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">25</span></p></span></label><label class="opt"><input type="radio" name="q205221" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">24</span></p></span></label><label class="opt"><input type="radio" name="q205221" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">26</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="1" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q12.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">On a certain principal, the simple interest at the rate of 6.4% per annum for 6 </span><img src="https://static-appxdb-v2.akamai.net.in/website/bulk_uploader_images/1778842838992_image001.png" width="12" height="43" alt style="vertical-align:middle" ><span style="font-weight:bold;font-family:'Nirmala UI'"> years is ₹9,204.Find the compound amount on the same principal at the rate of 7.6% per annum for 6 </span><img src="https://static-appxdb-v2.akamai.net.in/website/bulk_uploader_images/1778842838992_image002.png" width="12" height="43" alt style="vertical-align:middle" ><span style="font-weight:bold;font-family:'Nirmala UI'"> years. किसी निश्चित मूलधन पर 6.4% वार्षिक ब्याज दर पर 6 </span><img src="https://static-appxdb-v2.akamai.net.in/website/bulk_uploader_images/1778842838992_image001.png" width="12" height="43" alt style="vertical-align:middle" ><span style="font-weight:bold;font-family:'Nirmala UI'"> वर्ष का साधारण ब्याज ₹9,204 है। उसी मूलधन पर 7.6% वार्षिक साधारण ब्याज दर पर 6 </span><img src="https://static-appxdb-v2.akamai.net.in/website/bulk_uploader_images/1778842838992_image003.png" width="22" height="43" alt style="vertical-align:middle" ><span style="font-weight:bold;font-family:'Nirmala UI'">वर्ष में देय मिश्रधन ज्ञात कीजिए।</span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205222" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">₹33,335</span></p></span></label><label class="opt"><input type="radio" name="q205222" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">₹33,336</span></p></span></label><label class="opt"><input type="radio" name="q205222" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">₹33,340</span></p></span></label><label class="opt"><input type="radio" name="q205222" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">₹33,348</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="4" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q13.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">On a certain principal, the simple interest at the rate of 2.7% per annum for 3 </span><img src="https://static-appxdb-v2.akamai.net.in/website/bulk_uploader_images/1778842838992_image004.png" width="12" height="43" alt style="vertical-align:middle" ><span style="font-weight:bold;font-family:'Nirmala UI'">  </span><span style="font-weight:bold;font-family:'Nirmala UI'">years is ₹2,808.Find the compound amount on the same principal at the rate of 9.2% per annum for 5 </span><img src="https://static-appxdb-v2.akamai.net.in/website/bulk_uploader_images/1778842838992_image002.png" width="12" height="43" alt style="vertical-align:middle" ><span style="font-weight:bold;font-family:'Nirmala UI'">  </span><span style="font-weight:bold;font-family:'Nirmala UI'">years. किसी निश्चित मूलधन पर 2.7% वार्षिक ब्याज दर पर 3 </span><img src="https://static-appxdb-v2.akamai.net.in/website/bulk_uploader_images/1778842838992_image004.png" width="12" height="43" alt style="vertical-align:middle" ><span style="font-weight:bold;font-family:'Nirmala UI'">  </span><span style="font-weight:bold;font-family:'Nirmala UI'">वर्ष का साधारण ब्याज ₹2,808 है। उसी मूलधन पर 9.2% वार्षिक साधारण ब्याज दर पर 5 </span><img src="https://static-appxdb-v2.akamai.net.in/website/bulk_uploader_images/1778842838992_image002.png" width="12" height="43" alt style="vertical-align:middle" ><span style="font-weight:bold;font-family:'Nirmala UI'"> </span><span style="font-weight:bold;font-family:'Nirmala UI'"> </span><span style="font-weight:bold;font-family:'Nirmala UI'">वर्ष में देय मिश्रधन ज्ञात कीजिए।</span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205223" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">44482</span></p></span></label><label class="opt"><input type="radio" name="q205223" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">44489</span></p></span></label><label class="opt"><input type="radio" name="q205223" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">44514</span></p></span></label><label class="opt"><input type="radio" name="q205223" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">44499</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="1" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q14.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">A sum of 8400 amounts to ₹ 11,046 at 8.75% p.a. simple interest in a certain time. What is the simple interest on the sum of 10800 at the same rate for the same time? | ₹ 8400 की एक राशि किसी निश्चित समय में 8.75% प्रति वर्ष साधारण ब्याज की दर से ₹ 11,046 हो जाती है। ₹ 10800 की राशि पर इसी दर से इसी समय के लिए साधारण ब्याज ज्ञात करें।</span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205224" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">3402</span></p></span></label><label class="opt"><input type="radio" name="q205224" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">3204</span></p></span></label><label class="opt"><input type="radio" name="q205224" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">3420</span></p></span></label><label class="opt"><input type="radio" name="q205224" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">3024</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="3" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q15.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">The Simple interest at the end of 3 years on a sum of Rs 2000 is Rs 300. What will be the simple interest on Rs 6000 for the same period at the same rate ? | 3 वर्ष के अंत में 2000 रुपये की राशि पर साधारण ब्याज 300 रुपये है। समान दर पर समान अवधि के लिए 6000 रुपये पर साधारण ब्याज क्या होगा?</span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205225" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">Rs.600</span></p></span></label><label class="opt"><input type="radio" name="q205225" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">Rs.400</span></p></span></label><label class="opt"><input type="radio" name="q205225" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">Rs.900</span></p></span></label><label class="opt"><input type="radio" name="q205225" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">Rs.800</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="2" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q16.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">The Simple interest at the end of 3 year at r% per annum on a sum of Rs 25000 is Rs 1000. What will be the simple interest on the same sum for 6 year at the same rate ? | 3 वर्ष के अंत में r% प्रति वर्ष की दर से 25000 रुपये की राशि पर साधारण ब्याज 1000 रुपये है। समान राशि पर समान दर से 6 वर्ष के लिए साधारण ब्याज कितना होगा?</span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205226" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">Rs.1000</span></p></span></label><label class="opt"><input type="radio" name="q205226" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">Rs.2000</span></p></span></label><label class="opt"><input type="radio" name="q205226" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">Rs.6000</span></p></span></label><label class="opt"><input type="radio" name="q205226" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">Rs.500</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="1" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q17.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">The Simple interest at the end of t year at r% per annum on a sum of Rs P is Rs 60. What will be the simple interest on the same sum for 5t year at the r/3% rate ? | t वर्ष के अंत में r% प्रति वर्ष की दर से P रुपये की राशि पर साधारण ब्याज 60 रुपये है। उसी राशि पर 5t वर्ष के लिए r/3% की दर से साधारण ब्याज कितना होगा?</span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205227" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">Rs.100</span></p></span></label><label class="opt"><input type="radio" name="q205227" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">Rs.200</span></p></span></label><label class="opt"><input type="radio" name="q205227" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">Rs.600</span></p></span></label><label class="opt"><input type="radio" name="q205227" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">Rs.500</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="3" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q18.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">When two equal amounts are deposited for 5 years and 3 years at the rate of 7% and 9% per annum respectively, the difference of their simple interest is 475. Then find the deposited amount? | जब दो समान राशि क्रमशः 5 और 3 साल के लिए 7% और 9% प्रति वर्ष की दर से जमा की जाती है, तो उनके साधारण ब्याज का अंतर ₹ 475 है। तो जमा की गई राशि का पता लगाएँ।</span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205228" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">5,837.5</span></p></span></label><label class="opt"><input type="radio" name="q205228" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">5,992.5</span></p></span></label><label class="opt"><input type="radio" name="q205228" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">5,937.5</span></p></span></label><label class="opt"><input type="radio" name="q205228" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">6,037.5</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="1" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q19.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">The simple interest on a certain sum at the rate of 14% per annum for 4 years is ₹6, 160 less than the simple interest on the same sum at the same rate for 8 years. Find the amount. | एक निश्चित राशि पर 4 वर्षों के लिए 14% प्रति वर्ष की दर से साधारण ब्याज समान राशि पर 8 वर्षों के लिए समान दर के साधारण ब्याज से ₹6, 160 कम है। राशि ज्ञात कीजिये ।</span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205229" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">₹11,000</span></p></span></label><label class="opt"><input type="radio" name="q205229" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">₹9,000</span></p></span></label><label class="opt"><input type="radio" name="q205229" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">₹10,000</span></p></span></label><label class="opt"><input type="radio" name="q205229" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">₹12,000</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="3" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q20.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">The simple interest received on an amount is 4/9 of the amount. The number of years equals the annual interest rate. What is the annual rate of interest? | किसी राशि पर प्राप्त साधारण ब्याज राशि का 4/9 </span><span style="font-weight:bold;font-family:'Nirmala UI'"> </span><span style="font-weight:bold;font-family:'Nirmala UI'">है। वर्षों की संख्या वार्षिक ब्याज दर बराबर है। वार्षिक ब्याज दर क्या है ? </span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205230" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">7.5 प्रतिशत</span></p></span></label><label class="opt"><input type="radio" name="q205230" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">6 प्रतिशत</span></p></span></label><label class="opt"><input type="radio" name="q205230" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">6.66 प्रतिशत</span></p></span></label><label class="opt"><input type="radio" name="q205230" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">5.25 प्रतिशत</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="2" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q21.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">The simple interest on a sum of money is </span><img src="https://static-appxdb-v2.akamai.net.in/website/bulk_uploader_images/1778842838992_image005.png" width="24" height="43" alt style="vertical-align:middle" ><span style="font-weight:bold;font-family:'Nirmala UI'"> of the sum. If the number of years is numerically</span><span style="font-weight:bold;font-family:'Nirmala UI'">  </span><img src="https://static-appxdb-v2.akamai.net.in/website/bulk_uploader_images/1778842838992_image006.png" width="12" height="43" alt style="vertical-align:middle" ><span style="font-weight:bold;font-family:'Nirmala UI'">  </span><span style="font-weight:bold;font-family:'Nirmala UI'">times of rate percent per annum, then the rate percent per annum is: | किसी राशि का साधारण ब्याज उसके मूलधन</span><span style="font-weight:bold;font-family:'Nirmala UI'">  </span><span style="font-weight:bold;font-family:'Nirmala UI'">का </span><img src="https://static-appxdb-v2.akamai.net.in/website/bulk_uploader_images/1778842838992_image005.png" width="24" height="43" alt style="vertical-align:middle" ><span style="font-weight:bold;font-family:'Nirmala UI'"> है। यदि दिए गए धन पर ब्याज की वार्षिक दर का </span><img src="https://static-appxdb-v2.akamai.net.in/website/bulk_uploader_images/1778842838992_image006.png" width="12" height="43" alt style="vertical-align:middle" ><span style="font-weight:bold;font-family:'Nirmala UI'"> गुना समय का संख्यात्मक मान के बराबर हो, तो ब्याज दर क्या होगी?</span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205231" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">9</span></p></span></label><label class="opt"><input type="radio" name="q205231" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">6</span></p></span></label><label class="opt"><input type="radio" name="q205231" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">7</span></p></span></label><label class="opt"><input type="radio" name="q205231" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">4</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="4" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q22.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">At what rate of interest (in percent) will a sum of money at simple interest double itself in 4 years?</span><span style="font-weight:bold;font-family:'Nirmala UI'">  </span><span style="font-weight:bold;font-family:'Nirmala UI'">साधारण ब्याज पर कोई धनराशि 4 वर्षों में किस ब्याज दर (प्रतिशत में) से स्वयं की दोगुनी हो जाएगी?</span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205232" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">50%</span></p></span></label><label class="opt"><input type="radio" name="q205232" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">27%</span></p></span></label><label class="opt"><input type="radio" name="q205232" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">23%</span></p></span></label><label class="opt"><input type="radio" name="q205232" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">25%</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="2" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q23.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">A sum becomes 2.5 times of itself in 5 years under simple interest. In how many years will it become 5 times itself at the same rate? </span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">एक धनराशि साधारण ब्याज के तहत 5 वर्षों में 2.5 गुना हो जाती है। समान दर पर कितने वर्षों में यह 5 गुना हो जाएगी? </span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205233" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">12 </span><img src="https://static-appxdb-v2.akamai.net.in/website/bulk_uploader_images/1778842838992_image002.png" width="12" height="43" alt style="vertical-align:middle" ><span style="font-weight:bold;font-family:'Nirmala UI'"> years</span><span style="font-weight:bold;font-family:'Nirmala UI'">  </span></p></span></label><label class="opt"><input type="radio" name="q205233" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">13 </span><img src="https://static-appxdb-v2.akamai.net.in/website/bulk_uploader_images/1778842838992_image007.png" width="12" height="43" alt style="vertical-align:middle" ><span style="font-weight:bold;font-family:'Nirmala UI'"> years</span></p></span></label><label class="opt"><input type="radio" name="q205233" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">14 </span><img src="https://static-appxdb-v2.akamai.net.in/website/bulk_uploader_images/1778842838992_image003.png" width="22" height="43" alt style="vertical-align:middle" ><span style="font-weight:bold;font-family:'Nirmala UI'">years</span></p></span></label><label class="opt"><input type="radio" name="q205233" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">11</span><img src="https://static-appxdb-v2.akamai.net.in/website/bulk_uploader_images/1778842838992_image007.png" width="12" height="43" alt style="vertical-align:middle" ><span style="font-weight:bold;font-family:'Nirmala UI'"> years</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="1" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q24.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">A certain sum of money, invested at a certain rate of simple interest, becomes seven times of itself in 14 years. How much time will it take (in years, rounded off to 2 decimal places) to become 18 times of itself at the same rate of interest? | साधारण ब्याज की एक निश्चित दर पर निवेश करने पर एक निश्चित धनराशि 14 वर्षों में स्वयं की सात गुना हो जाती है। इसे उसी ब्याज दर पर स्वयं की 18 गुना होने में कितना समय (वर्षों में, 2 दशमलव स्थानों तक पूर्णांकित) लगेगा?</span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205234" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">39.67</span></p></span></label><label class="opt"><input type="radio" name="q205234" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">35.5</span></p></span></label><label class="opt"><input type="radio" name="q205234" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">42.78</span></p></span></label><label class="opt"><input type="radio" name="q205234" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">27.33</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="4" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q25.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">At what rate per annum will a sum of money triple itself in 16 years? | कितने प्रतिशत वार्षिक साधारण ब्याज की दर से कोई धनराशि 16 वर्षों में स्वयं की तिगुनी हो जाएगी ?</span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205235" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">11.5%</span></p></span></label><label class="opt"><input type="radio" name="q205235" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">11%</span></p></span></label><label class="opt"><input type="radio" name="q205235" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">12%</span></p></span></label><label class="opt"><input type="radio" name="q205235" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">12.5%</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="3" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q26.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">At a certain rate of simple interest, a sum of money becomes 8/7 times of itself in 2 years. Find the annual rate of interest. | साधारण ब्याज की एक निश्चित दर पर कोई राशि 2 वर्ष में स्वयं की 8/7 गुना हो जाती है। वार्षिक ब्याज दर ज्ञात करें।</span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205236" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><img src="https://static-appxdb-v2.akamai.net.in/website/bulk_uploader_images/1778842838992_image008.png" width="31" height="43" alt style="vertical-align:middle" ><span style="font-weight:bold;font-family:'Nirmala UI'">%</span></p></span></label><label class="opt"><input type="radio" name="q205236" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">8 </span><img src="https://static-appxdb-v2.akamai.net.in/website/bulk_uploader_images/1778842838992_image009.png" width="12" height="43" alt style="vertical-align:middle" ><span style="font-weight:bold;font-family:'Nirmala UI'">%</span></p></span></label><label class="opt"><input type="radio" name="q205236" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">7 </span><img src="https://static-appxdb-v2.akamai.net.in/website/bulk_uploader_images/1778842838992_image009.png" width="12" height="43" alt style="vertical-align:middle" ><span style="font-weight:bold;font-family:'Nirmala UI'">%</span></p></span></label><label class="opt"><input type="radio" name="q205236" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">7 </span><img src="https://static-appxdb-v2.akamai.net.in/website/bulk_uploader_images/1778842838992_image010.png" width="12" height="43" alt style="vertical-align:middle" ><span style="font-weight:bold;font-family:'Nirmala UI'">%</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="3" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q27.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">In how many years will the simple interest on a sum of money at the rate of 12</span><img src="https://static-appxdb-v2.akamai.net.in/website/bulk_uploader_images/1778842838992_image011.png" width="12" height="43" alt style="vertical-align:middle" ><span style="font-weight:bold;font-family:'Nirmala UI'">% per annum become equal to the principal? | एक धनराशि पर 12</span><img src="https://static-appxdb-v2.akamai.net.in/website/bulk_uploader_images/1778842838992_image011.png" width="12" height="43" alt style="vertical-align:middle" ><span style="font-weight:bold;font-family:'Nirmala UI'">% प्रतिवर्ष की दर से साधारण ब्याज कितने वर्षों में मूलधन के बराबर हो जाएगा ?</span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205237" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">7 वर्ष</span></p></span></label><label class="opt"><input type="radio" name="q205237" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">5 वर्ष</span></p></span></label><label class="opt"><input type="radio" name="q205237" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">8 वर्ष</span></p></span></label><label class="opt"><input type="radio" name="q205237" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">6 वर्ष</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="4" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q28.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">A certain sum of money is given at a certain simple rate of interest for 4 years. If it had been given at 11% more rate for the same time, it would have fetched Rs. 1320 more. What is the sum? | एक निश्चित राशि 4 वर्षों क लिए एक निश्चित साधारण व्याज दर पर दी जाती है यदि इसे समान समय के लिए 11% अधिक दर पर दिया जाता तो 1320 rs अधिक मिलते, धनराशि ज्ञात कीजिए ?</span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205238" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">4580</span></p></span></label><label class="opt"><input type="radio" name="q205238" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">3240</span></p></span></label><label class="opt"><input type="radio" name="q205238" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">2500</span></p></span></label><label class="opt"><input type="radio" name="q205238" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">3000</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="4" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q29.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">A fixed sum is given at a certain rate for 3 years. Had it been offered at 5% higher rate, it would have earned ₹600 more. Find the amount. | कोई निश्चित राशि, एक निश्चित दर पर 3 वर्षों के लिए दी जाती है। यदि यह 5% अधिक दर पर दी गई होती, यह ₹600 अधिक अर्जित करती। वह राशि ज्ञात कीजिए ।</span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205239" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">₹ 8000</span></p></span></label><label class="opt"><input type="radio" name="q205239" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">₹ 5000</span></p></span></label><label class="opt"><input type="radio" name="q205239" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">₹ 6000</span></p></span></label><label class="opt"><input type="radio" name="q205239" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">₹ 4000</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="4" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q30.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">A sum of ₹ 2400 is invested for 4 years at the rate of simple interest R% per annum. And the simple interest received is ₹ 1152. Find the amount received after 3 years when the same sum is invested at the rate of (R + 8) % simple interest per annum. | ₹ 2400 की राशि को 4 वर्षों के लिए R% प्रति वर्ष साधारण ब्याज की दर से निवेश किया जाता है। और प्राप्त साधारण ब्याज ₹ 1152 है। 3 वर्षों के बाद प्राप्त राशि ज्ञात कीजिए जब वही राशि (R + 8) % साधारण ब्याज की वार्षिक दर पर निवेश की जाती है।</span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205240" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">3260</span></p></span></label><label class="opt"><input type="radio" name="q205240" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">3180</span></p></span></label><label class="opt"><input type="radio" name="q205240" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">2880</span></p></span></label><label class="opt"><input type="radio" name="q205240" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">3840</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="1" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q31.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">A sum was invested at simple interest at the rate of x% per annum for 2</span><img src="https://static-appxdb-v2.akamai.net.in/website/bulk_uploader_images/1778842838992_image001.png" width="12" height="43" alt style="vertical-align:middle" ><span style="font-weight:bold;font-family:'Nirmala UI'"> years. Had it been invested at (x + 3)% for the same period of time, it would have fetched ₹585 more. What is the simple interest on the same sum for 4 </span><img src="https://static-appxdb-v2.akamai.net.in/website/bulk_uploader_images/1778842838992_image002.png" width="12" height="43" alt style="vertical-align:middle" ><span style="font-weight:bold;font-family:'Nirmala UI'">  </span><span style="font-weight:bold;font-family:'Nirmala UI'">years at the rate of 14% per annum? | एक राशि को साधारण ब्याज पर x% प्रति वर्ष की दर से 2</span><img src="https://static-appxdb-v2.akamai.net.in/website/bulk_uploader_images/1778842838992_image001.png" width="12" height="43" alt style="vertical-align:middle" ><span style="font-weight:bold;font-family:'Nirmala UI'"> वर्ष के लिए निवेश किया गया था। यदि इसे उतने ही समय के लिए (x + 3)% पर निवेश किया गया होता, तो यह ₹585 अधिक प्राप्त करती। समान राशि पर 4 </span><img src="https://static-appxdb-v2.akamai.net.in/website/bulk_uploader_images/1778842838992_image002.png" width="12" height="43" alt style="vertical-align:middle" ><span style="font-weight:bold;font-family:'Nirmala UI'"> वर्षों के लिए 14% प्रति वर्ष की दर से साधारण ब्याज कितना है?</span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205241" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">5,096</span></p></span></label><label class="opt"><input type="radio" name="q205241" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">₹5,460</span></p></span></label><label class="opt"><input type="radio" name="q205241" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">₹4,732</span><span style="font-weight:bold;font-family:'Nirmala UI'">          </span></p></span></label><label class="opt"><input type="radio" name="q205241" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">₹4,900</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="2" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q32.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">A moneylender found that when the annual interest rate was reduced from 18% to 15%, his annual income decreased by Rs.750. What is the amount of that? | एक साहूकार ने पाया कि वार्षिक ब्याज दर 18% से घटकर 15% होने पर, उसकी वार्षिक आय Rs.750 कम हो जाती है। उसकी धनराशि कितनी है?</span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205242" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">Rs.25,500</span></p></span></label><label class="opt"><input type="radio" name="q205242" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">Rs.25,000</span></p></span></label><label class="opt"><input type="radio" name="q205242" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">Rs.5,000</span></p></span></label><label class="opt"><input type="radio" name="q205242" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">Rs.2,500</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="2" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q33.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">8800 becomes₹ 12000 at a certain rate of interest in 4 years. If rate of interest would be 3% more, then find the amount at the end of 7 years. | एक निश्चित ब्याज दर से 4 वर्षों में ₹ 8800 की धनराशि ₹ 12,000 हो जाती है। यदि ब्याज दर को 3% अधिक कर दिया जाए, तो 7 वर्षों के अंत में मिश्रधन ज्ञात करें।</span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205243" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">14,120</span></p></span></label><label class="opt"><input type="radio" name="q205243" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">16,248</span></p></span></label><label class="opt"><input type="radio" name="q205243" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">15,456</span></p></span></label><label class="opt"><input type="radio" name="q205243" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">17,424</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="1" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q34.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">1120 becomes ₹ 1792 at a certain rate of simple interest in 8 years. If rate of interest would be 4% less, then find the amount at the end of 10 years. | एक निश्चित ब्याज दर से 8 वर्षों में ₹ 1120 की धनराशि ₹ 1792 हो जाती है। यदि ब्याज दर को 4% कम कर दिया जाए, तो 10 वर्षों के अंत में मिश्रधन ज्ञात करें।</span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205244" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">1512</span></p></span></label><label class="opt"><input type="radio" name="q205244" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">1572</span></p></span></label><label class="opt"><input type="radio" name="q205244" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">1601.60</span></p></span></label><label class="opt"><input type="radio" name="q205244" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">1448</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="2" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q35.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">At simple interest, a certain sum of money amounts to ₹1,250 in 2 years and ₹2,000 in 4 years. Find the annual rate of interest. साधारण ब्याज पर, एक निश्चित धनराशि 2 वर्ष में ₹1,250 तथा 4 वर्ष में ₹2,000 हो जाती है। वार्षिक ब्याज की दर ज्ञात कीजिए। </span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205245" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">80%</span></p></span></label><label class="opt"><input type="radio" name="q205245" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">75%</span></p></span></label><label class="opt"><input type="radio" name="q205245" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">85%</span></p></span></label><label class="opt"><input type="radio" name="q205245" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">70%</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="2" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q36.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">A sum amounts to ₹6,600 in 2 years and ₹7,200 in 4 years at simple interest. What is the rate of interest per annum? एक धनराशि साधारण ब्याज पर 2 वर्ष में ₹6,600 तथा 4 वर्ष में ₹7,200 हो जाती है। प्रति वर्ष ब्याज दर क्या है?</span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205246" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">8%</span><span style="width:10.04pt;font-weight:bold;display:inline-block;font-family:'Nirmala UI'"> </span></p></span></label><label class="opt"><input type="radio" name="q205246" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">5%</span></p></span></label><label class="opt"><input type="radio" name="q205246" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">6%</span></p></span></label><label class="opt"><input type="radio" name="q205246" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">9%</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="1" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q37.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">A certain sum on simple interest becomes Rs. 49,600 in 3 years and Rs. 56,000 in 5 years. If the rate of interest had been 2% more, then in how many years would the sum have doubled? | कोई राशि साधारण ब्याज पर 3 वर्षों में Rs. 49,600 और 5 वर्षों में Rs.56,000 हो जाती है। यदि ब्याज की दर 2% अधिक होती, तो राशि कितने वर्षों में दोगुनी हो जाती?</span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205247" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">10</span></p></span></label><label class="opt"><input type="radio" name="q205247" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">8</span></p></span></label><label class="opt"><input type="radio" name="q205247" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">12</span></p></span></label><label class="opt"><input type="radio" name="q205247" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">20</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="2" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q38.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">A certain sum amounts of Rs 81840 in 3 years and to Rs 92400 in 5 years at x% p.a. under simple interest. If the rate of interest becomes (x+2)%, then in how many years will the same sum double itself? | x% वार्षिक साधारण ब्यज की दर पर, कोई निश्चित राशि 3 वर्ष में 81840 रुपये ओर 5 वर्ष में 92400 रुपये हो जाती है। यदि ब्याज दर (x + 2)% हो जाती है, तो कितने वर्ष में वही राशि स्वयं की दोगुनी हो जाएगी?</span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205248" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">12</span><img src="https://static-appxdb-v2.akamai.net.in/website/bulk_uploader_images/1778842838992_image001.png" width="12" height="43" alt style="vertical-align:middle" ></p></span></label><label class="opt"><input type="radio" name="q205248" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">10</span></p></span></label><label class="opt"><input type="radio" name="q205248" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">8</span></p></span></label><label class="opt"><input type="radio" name="q205248" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">20</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="1" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q39.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">A certain sum amounts to Rs15,748 in 3 years at r % p.a. simple interest. The same sum amounts to Rs 16,510 at (r + 2) % p.a. simple interest in the same time. What is the value of r? | एक निश्चित धनराशि r% वार्षिक साधारण ब्याज पर 3 वर्षों में रूपये 15,748 हो जाती है। वही धनराशि (r + 2)% वार्षिक साधारण ब्याज पर उतने ही समय में 16,510 हो जाती है। r का मान ज्ञात करें।</span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205249" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">8</span></p></span></label><label class="opt"><input type="radio" name="q205249" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">9</span></p></span></label><label class="opt"><input type="radio" name="q205249" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">9.5</span></p></span></label><label class="opt"><input type="radio" name="q205249" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">8.5</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="2" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q40.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">On simple interest, a certain sum becomes Rs. 59,200 in 6 years and Rs. 72,000 in 10 years. If the rate of interest had been. 2% more, then in how many years would the sum have become Rs. 76,000? | साधारण ब्याज पर कोई राशि 6 वर्षों में Rs.59,200 और 10 वर्षों में Rs.72,000 हो जाती है। यदि ब्याज की दर 2% अधिक होती, तो कितने वर्षों में यह राशि Rs. 76,000 हो जाती?</span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205250" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">10</span></p></span></label><label class="opt"><input type="radio" name="q205250" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">9</span></p></span></label><label class="opt"><input type="radio" name="q205250" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">8</span></p></span></label><label class="opt"><input type="radio" name="q205250" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">7</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="3" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q41.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">Two equal sums are lent at 6% and 9% simple interest per annum respectively. The interest received on both sums after 4 years differs by ₹150. Find each sum. दो बराबर राशियाँ क्रमशः 6% और 9% वार्षिक साधारण ब्याज की दर पर उधार दी जाती हैं। 4 वर्षों के बाद दोनों राशियों पर प्राप्त ब्याज में ₹150 का अंतर है। प्रत्येक राशि ज्ञात कीजिए।</span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205251" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">₹1000</span></p></span></label><label class="opt"><input type="radio" name="q205251" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">₹1125</span></p></span></label><label class="opt"><input type="radio" name="q205251" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">₹1250</span></p></span></label><label class="opt"><input type="radio" name="q205251" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">₹1350</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="1" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q42.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">If a sum of ₹ 5,000 is taken at simple interest rate of 15% per annum for 3 years and another sum of ₹ 8,000 is taken at simple interest for 4 years at 12% per annum, then find the positive difference of interest paid. | यदि ₹5,000 की राशि 3 वर्षों के लिए 15% वार्षिक साधारण ब्याज दर पर ली जाती है और ₹8,000 की अन्य राशि 4 वर्षों के लिए 12% वार्षिक साधारण ब्याज पर ली जाती है, तो भुगतान किए गए ब्याज का धनात्मक अंतर ज्ञात करें।</span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205252" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">Rs. 1,590</span></p></span></label><label class="opt"><input type="radio" name="q205252" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">Rs. 1643</span></p></span></label><label class="opt"><input type="radio" name="q205252" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">Rs. 1286</span></p></span></label><label class="opt"><input type="radio" name="q205252" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">Rs. 1378</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="3" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q43.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">A person lends a certain amount at an annual rate of 25%. The interest on the loan becomes ₹360 more than the loan amount in 6 years. What is the loan amount? | एक व्यक्ति एक निश्चित राशि को 25 प्रतिशत की वार्षिक दर पर उधार देता है। 6 वर्षों में ब्याज, उधार दी गई राशि से 360 रुपये अधिक हो जाता है। उधार दी गई राशि क्या है?</span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205253" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">Rs.600</span></p></span></label><label class="opt"><input type="radio" name="q205253" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">Rs.360</span></p></span></label><label class="opt"><input type="radio" name="q205253" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">Rs 720</span></p></span></label><label class="opt"><input type="radio" name="q205253" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">Rs.540</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="4" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q44.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">Rohit distributed 70% of the total money he had between Priya and Meena in the ratio 5:9, respectively. Priya and Meena deposited their respective shares at 6% and 10% simple interest per annum for 4 years. If the difference in the interest earned by Meena and Priya is ₹2,304, find the total amount Rohit had. रोहित ने अपने पास मौजूद कुल धनराशि का 70% हिस्सा प्रिया और मीना के बीच क्रमशः 5:9 के अनुपात में बाँट दिया। प्रिया और मीना ने अपने-अपने हिस्से को 4 साल के लिए क्रमशः 6% और 10% प्रति वर्ष की साधारण ब्याज दर पर जमा कर दिया। यदि मीना और प्रिया द्वारा अर्जित ब्याज का अंतर ₹2,304 है, तो रोहित के पास मौजूद कुल धनराशि ज्ञात कीजिए।</span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205254" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">₹23,400</span><span style="font-weight:bold;font-family:'Nirmala UI'">   </span></p></span></label><label class="opt"><input type="radio" name="q205254" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">₹33,400</span><span style="font-weight:bold;font-family:'Nirmala UI'">   </span></p></span></label><label class="opt"><input type="radio" name="q205254" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">₹16,900</span><span style="font-weight:bold;font-family:'Nirmala UI'">   </span></p></span></label><label class="opt"><input type="radio" name="q205254" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">₹19,200</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="1" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q45.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">A man distributed 80% of his total money between Kavya and Aryan in the ratio 3:5. Kavya Click here for the tests invested her share at 9% p.a. and Aryan at 6% p.a., both at simple interest for 6 years. If the difference in interest earned by Aryan and Kavya is ₹2,592, what is the total money? एक व्यक्ति ने अपनी कुल धनराशि का 80% भाग काव्या और आर्यन के बीच 3:5 के अनुपात में वितरित किया। काव्या ने अपना हिस्सा 9% प्रति वर्ष की दर पर और आर्यन ने 6% प्रति वर्ष की दर पर, दोनों ने 6 वर्षों के लिए साधारण ब्याज पर निवेश किया। यदि आर्यन और काव्या द्वारा अर्जित ब्याज का अंतर ₹2,592 है, तो कुल धनराशि कितनी है?</span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205255" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">₹1,44,000</span><span style="font-weight:bold;font-family:'Nirmala UI'">   </span></p></span></label><label class="opt"><input type="radio" name="q205255" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">₹1,12,000</span><span style="font-weight:bold;font-family:'Nirmala UI'">   </span></p></span></label><label class="opt"><input type="radio" name="q205255" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">₹1,67,000</span><span style="font-weight:bold;font-family:'Nirmala UI'">   </span></p></span></label><label class="opt"><input type="radio" name="q205255" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">₹1,21,000</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="2" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q46.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">A man has ₹15,000. He lends a part of it to X for 3 years at 10% simple interest and the remaining to Y for 3 years at 12% simple interest. If the total interest received from both X and Y after 3 years is ₹4,950, find the amount lent to X. एक आदमी के पास ₹15,000 हैं। वह इसका एक हिस्सा x को 3 साल के लिए 10% साधारण ब्याज पर और बाकी हिस्सा Y को 3 साल के लिए 12% साधारण ब्याज पर उधार देता है। यदि 3 साल बाद X और Y दोनों से प्राप्त कुल ब्याज ₹4,950 है, तो X को उधार दी गई राशि ज्ञात कीजिए।</span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205256" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">7000</span></p></span></label><label class="opt"><input type="radio" name="q205256" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">7500</span></p></span></label><label class="opt"><input type="radio" name="q205256" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">8000</span></p></span></label><label class="opt"><input type="radio" name="q205256" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">8500</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="3" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q47.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">A sum of ₹5000 is lent out in two parts, one at 6% simple interest and the other at 9% simple interest. if the annual interest is ₹390, the sum lent at 6% is: ₹5000 की राशि दो भागों में उधार दी जाती है, एक 6% साधारण ब्याज पर और दूसरा 9% साधारण ब्याज पर। यदि वार्षिक ब्याज ₹390 है, तो 6% पर उधार दी गई राशि है:</span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205257" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">2500</span></p></span></label><label class="opt"><input type="radio" name="q205257" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">3000</span></p></span></label><label class="opt"><input type="radio" name="q205257" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">2000</span></p></span></label><label class="opt"><input type="radio" name="q205257" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">3500</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="4" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q48.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">An investor divides a total of $25,000 into two different accounts. Account A earns simple interest at the rate of 4% per year. Account B earns simple interest at the rate of 6.5% per year. After three years, the total interest earned from both accounts is $3,975. What is the amount of money invested in Account A? एक निवेशक कुल $25,000 को दो अलग-अलग खातों में बाँटता है। खाता A पर सालाना 4% की दर से साधारण ब्याज मिलता है। खाता B पर सालाना 6.5% की दर से साधारण ब्याज मिलता है। तीन साल बाद, दोनों खातों से मिला कुल ब्याज $3,975 है। खाता A में कितनी रकम निवेश की गई है?</span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205258" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">$13,000</span><span style="font-weight:bold;font-family:'Nirmala UI'">   </span></p></span></label><label class="opt"><input type="radio" name="q205258" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">$10,000</span><span style="font-weight:bold;font-family:'Nirmala UI'">   </span></p></span></label><label class="opt"><input type="radio" name="q205258" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">$15,000</span><span style="font-weight:bold;font-family:'Nirmala UI'">   </span></p></span></label><label class="opt"><input type="radio" name="q205258" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">$12,000</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="3" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q49.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">A man lent Rs. 12,000 to B for three years and Rs. 10,000 to C for 4 years at the same rate of simple interest and received a total of Rs.6,080 as interest from both of them. What is the annual rate of interest? | एक व्यक्ति ने B को तीन वर्ष के लिए Rs. 12,000 और C को 4 वर्ष के लिए Rs. 10,000 साधारण ब्याज पर समान ब्याज दर पर उधार दिए और उन दोनों से ब्याज के रूप में कुल Rs.6,080 प्राप्त किए। वार्षिक ब्याज दर क्या है?</span></p><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205259" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">15 प्रतिशत</span></p></span></label><label class="opt"><input type="radio" name="q205259" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">11 प्रतिशत</span></p></span></label><label class="opt"><input type="radio" name="q205259" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">8 प्रतिशत</span></p></span></label><label class="opt"><input type="radio" name="q205259" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">5 प्रतिशत</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+<section class="q" data-correct="2" data-multi="0">
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+  <div class="q-head"><span class="q-num">Q50.</span> <p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">A person invested ₹18,000 in two schemes — Scheme X at 15% p.a. and Scheme Y at 10% p.a. both under simple interest. After 1 year, the interest earned from both schemes was ₹2,160. How much was invested in Scheme X? एक व्यक्ति ने दो योजनाओं में ₹18,000 का निवेश किया — योजना X में 15% प्रति वर्ष की दर से और योजना Y में 10% प्रति वर्ष की दर से; दोनों ही साधारण ब्याज के अंतर्गत थीं। 1 वर्ष के बाद, दोनों योजनाओं से अर्जित ब्याज ₹2,160 था। योजना X में कितनी राशि निवेश की गई थी?</span></p></div>
+  <div class="opts"><label class="opt"><input type="radio" name="q205260" value="1"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">₹6,300</span></p></span></label><label class="opt"><input type="radio" name="q205260" value="2"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">₹7,200</span></p></span></label><label class="opt"><input type="radio" name="q205260" value="3"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">₹7,700</span></p></span></label><label class="opt"><input type="radio" name="q205260" value="4"><span class="opt-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'">₹7,800</span></p></span></label></div>
+  <div class="sol" hidden>
+    <div class="sol-tag">Full Solution</div>
+    <div class="sol-body"><p style="margin-top:0pt;margin-bottom:0pt;font-size:18pt"><span style="font-weight:bold;font-family:'Nirmala UI'"> </span></p></div>
+  </div>
+  <div class="q-link"><a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></div>
+</section>
+  <div id="result"></div>
+  <footer class="credit-foot">Extracted by: <a href="https://www.allcompetitionclasses.com/social" target="_blank" rel="noopener">https://www.allcompetitionclasses.com/social</a></footer>
+</div>
+<script>
+(function() {
+  var TOTAL = 50;
+  var scoreText = document.getElementById('score-text');
+  var resultBox = document.getElementById('result');
+  var score = 0, answered = 0;
+
+  function updateScore() {
+    scoreText.textContent = 'Score: ' + score + ' / ' + TOTAL;
+    if (answered === TOTAL && TOTAL > 0) {
+      resultBox.style.display = 'block';
+      resultBox.textContent = 'Quiz complete — ' + score + ' / ' + TOTAL + ' correct';
+    }
+  }
+
+  document.querySelectorAll('.q').forEach(function(q) {
+    var correct = (q.dataset.correct || '').split(',').filter(Boolean);
+    var inputs = q.querySelectorAll('input');
+
+    function grade() {
+      if (q.classList.contains('answered')) return;
+      var chosen = Array.from(inputs).filter(function(i) { return i.checked; })
+                         .map(function(i) { return i.value; });
+      if (chosen.length === 0) return;
+
+      q.classList.add('answered');
+      inputs.forEach(function(i) {
+        var label = i.closest('.opt');
+        var isCorrect = correct.indexOf(i.value) !== -1;
+        if (isCorrect) label.classList.add('correct');
+        else if (i.checked) label.classList.add('wrong');
+        i.disabled = true;
+      });
+
+      var isRight = chosen.length === correct.length &&
+        chosen.every(function(v) { return correct.indexOf(v) !== -1; });
+      if (isRight) score++;
+      answered++;
+      var sol = q.querySelector('.sol');
+      if (sol) sol.hidden = false;
+      updateScore();
+    }
+
+    inputs.forEach(function(i) { i.addEventListener('change', grade); });
+  });
+
+  document.getElementById('reset-btn').addEventListener('click', function() {
+    location.reload();
+  });
+})();
+</script>
+</body>
+</html>

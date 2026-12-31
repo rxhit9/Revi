@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPSC EPFO APFC - General English PYQ Quiz (2002–2025)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- Header & Sticky Navigation -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800 tracking-wide uppercase">UPSC EPFO APFC</span>
+                        <span class="text-xs font-medium text-slate-500">117 Official PYQs</span>
+                    </div>
+                    <h1 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">General English Year-Wise Quiz</h1>
+                </div>
+
+                <!-- Live Scoreboard -->
+                <div class="flex flex-wrap items-center gap-2 sm:gap-3 bg-slate-100 p-2 rounded-xl border border-slate-200">
+                    <div class="px-3 py-1 bg-white rounded-lg shadow-xs text-center">
+                        <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Correct</div>
+                        <div id="stat-correct" class="text-sm sm:text-base font-bold text-emerald-600">0</div>
+                    </div>
+                    <div class="px-3 py-1 bg-white rounded-lg shadow-xs text-center">
+                        <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Wrong</div>
+                        <div id="stat-wrong" class="text-sm sm:text-base font-bold text-rose-600">0</div>
+                    </div>
+                    <div class="px-3 py-1 bg-white rounded-lg shadow-xs text-center">
+                        <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Left</div>
+                        <div id="stat-left" class="text-sm sm:text-base font-bold text-slate-700">30</div>
+                    </div>
+                    <div class="px-3 py-1 bg-white rounded-lg shadow-xs text-center">
+                        <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Accuracy</div>
+                        <div id="stat-accuracy" class="text-sm sm:text-base font-bold text-indigo-600">0%</div>
+                    </div>
+                    <button id="btn-reset" onclick="resetCurrentYear()" class="px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold rounded-lg border border-rose-200 transition-colors cursor-pointer">
+                        Reset
+                    </button>
+                </div>
+            </div>
+
+            <!-- Year Filter Tabs -->
+            <div class="mt-4 flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" id="year-tabs">
+                <!-- Tabs injected via JS -->
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-slate-200 h-1.5 rounded-full mt-3 overflow-hidden">
+                <div id="progress-bar" class="bg-indigo-600 h-1.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <!-- Category Filter & Quick Info -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+            <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider mr-1">Filter Topic:</span>
+                <select id="topic-filter" onchange="renderQuestions()" class="text-sm bg-slate-50 border border-slate-300 text-slate-800 rounded-xl px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <option value="ALL">All Topics</option>
+                    <option value="Comprehension">Reading Comprehension & Cloze</option>
+                    <option value="Vocabulary">Vocabulary (Synonyms/Antonyms/Match)</option>
+                    <option value="Grammar">Grammar (Errors/Fillers/Prepositions)</option>
+                    <option value="Para Jumbles">Sentence Rearrangement (S1-S6 / PQRS)</option>
+                    <option value="Idioms">Idioms & Phrases</option>
+                </select>
+            </div>
+            <div class="flex items-center gap-3 text-xs text-slate-500">
+                <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                    <input type="checkbox" id="toggle-all-solutions" onchange="toggleAllSolutions(this.checked)" class="rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4">
+                    <span class="font-medium text-slate-700">Show All Solutions</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Questions Feed -->
+        <div id="quiz-container" class="space-y-6">
+            <!-- Questions rendered dynamically -->
+        </div>
+    </main>
+
+    <!-- Back to Top Button -->
+    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-6 right-6 bg-indigo-600 hover:bg-indigo-700 text-white p-3 rounded-full shadow-lg transition-transform hover:scale-105 focus:outline-none z-20 cursor-pointer" title="Back to top">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+    </button>
+
+    <script>
+        // Passages & Shared Directions Repository
+        const PASSAGES = {
+            "2002_RC": {
+                title: "Reading Comprehension Passage (2002: Q19–Q23)",
+                text: `When you buy a car, examine carefully the important features of the model you are considering. Many a buyer of the latest models has got into trouble by buying a car too broad or too long for his garage. Furthermore a long car is much harder to manoeuvre in traffic and much more difficult to park. Another feature is the comfort afforded. Are the seats nice and durably upholstered? Is there enough glass area to give the driver a good view in all directions, particularly to the rear? It should be remembered that the heavier and more powerful a car is, the more expensive it will be to operate. High powered motors require expensive high-octane petrol. The greater weight means greater tyre wear and enlarged brakes. The old cliché is still true; it is not the initial cost but the upkeep which matters!`
+            },
+            "2004_RC": {
+                title: "Reading Comprehension Passage (2004: Q11–Q15)",
+                text: `Ocean water plays an indispensable role in supporting life. The great ocean basins hold about 300 million cubic miles of water. From this vast amount, about 80,000 cubic miles of water are sucked into the atmosphere each year by evaporation and returned by precipitation and drainage to the ocean. More than 24,000 cubic miles of rain descend annually upon the continents. This vast amount is required to replenish the lakes and streams, springs and water tables on which all flora and fauna are dependent. Thus, the hydrosphere permits organic existence.\n\nThe hydrosphere has strange characteristics because water has properties unlike those of any other liquid. One anomaly is that water upon freezing expands by about 9 percent, whereas most other liquids contract on cooling. For this reason, ice floats on water bodies instead of sinking to the bottom. If the ice sank, the hydrosphere would soon be frozen solidly, except for a thin layer of surface melt water during the summer season. Thus, all aquatic life would be destroyed and the interchange of warm and cold currents, which moderates climates, would be notably absent.\n\nAnother outstanding characteristic of water is that water has a heat capacity which is highest of all liquids and solids except ammonia. This characteristic enables the oceans to absorb and store vast quantities of heat, thereby often preventing climatic extremes. In addition, water dissolves more substances than any other liquid. It is this characteristic which helps make oceans a great storehouse for minerals which have been washed down from the continents. In several areas of the world these minerals are being commercially exploited. Solar evaporation of salt is widely practised, potash is extracted from the Dead Sea, and magnesium is produced from sea water along the American Gulf Coast.`
+            },
+            "2012_RC1": {
+                title: "Reading Comprehension Passage 1 (2012: Q86–Q89)",
+                text: `It has been rightly said that we spend the first half of our lives trying to understand the older generation, and the second half trying to understand the younger generation. Youth has always felt somewhat exasperated with age, and age has always been suspicious of youth. With their natural ebullience and impatience, a majority of young people are keen to act and learn on their own rather than be guided by the experience of their elders. The older people being more at home with words rather than with action, often make noises about the problems of youth. In every generation, old men are found shaking their hoary heads and waxing nostalgic about the good old days when young people knew better and showed due reverence to age and tradition. In all ages, whenever they have pondered over the ways of youth, they have foreseen nothing but ruination staring the world in its face. And yet the world goes on. Every generation passes from the spontaneity and exuberance of youth to the caution and prudence of old age, and then yield place to the next.`
+            },
+            "2012_RC2": {
+                title: "Reading Comprehension Passage 2 (2012: Q90–Q93)",
+                text: `Who deserves more severe punishment? One who gives bribes or the one who takes them? The corrupt practice of bribery is possible because there is someone who is ready to pay money for illegal action or decision in his favor. Otherwise, how can one demand a bribe? The bribe-giver tempts others to be corrupt and thus demoralizes our national character. Even Jesus Christ, fearing the power of temptation, had said, "Lead me not into temptation". A bribe-giver is generally moneyed and influential, while, on the other hand, one who demands bribe does so because of his poor circumstances and compulsions. Hence, one who gives bribe should be awarded more severe punishment because he exploits the weakness of the poor. Giving and taking bribe happens in a more vicious circle which can continue only because of money. Naturally, therefore, it is the affluent that grease this wheel of corruption and should accordingly be dealt with firmly and suitably punished to put a stop to this nefarious practice.`
+            },
+            "2023_RC": {
+                title: "Reading Comprehension Passage (2023: Q16–Q20)",
+                text: `The millet project of the MS Swaminathan Research Foundation had three objectives—to preserve crop diversity in local millet varieties, to increase production and the consumption of millets, and to enhance farm incomes. The Kolli Hills block of Namakkal district, the project area, is a distinct geographic and agroecological region of the Eastern Ghats, populated by income-poor Scheduled Tribe households.\n\nThere had been a rapid decline in minor millet cultivation, and a shift in land use towards more profitable crops such as cassava (tapioca), pineapple, coffee, and pepper. As the Indian Council of Agricultural Research (ICAR) has pointed out, the area under nutri-cereals has declined steeply in India since the mid-1980s—from 41 million hectares in the 1980s to 24 million hectares in 2017-18. The reasons for a shift in land use include low yields. Further, processing of millets is a time-consuming and laborious task, undertaken by women. Additionally, very little was marketed and a tiny share of grain was processed into value-added products.\n\nThe project intervened in three areas. First, yield enhancement was attempted, using a combination of participatory varietal trials for improved seeds, new agronomic practices, and new technology. Community seed banks were designed and constructed to conserve, restore, revive, strengthen and improve local seed systems.\n\nSecond, customized post-harvest machineries (pulverizers and dehullers) were introduced. The introduction of small-scale localized mechanical milling, operated by self-help groups, was a game-changer.\n\nThe third major initiative was training. The Kolli Hills Agrobiodiversity Conservers' Federation (KHABCOFED) was formed to oversee all activities relating to training and value-addition. Ready-to-cook products were branded under the Kolli Hills Natural Foods label and market links established. Net returns from value-added products were five to ten times higher than those from grains.\n\nYields have risen as a result of improved seeds, agronomic practices and intercropping. There have been significant improvements in incomes from millet farming. The shift from hand-pounding to milling has reduced the drudgery for women and encouraged millet consumption. The number of private mills with customized dehullers and pulverizers has risen (and the technology has been marketed to Krishi Vigyan Kendras across Tamil Nadu).`
+            },
+            "2025_RC": {
+                title: "Cloze Test & Reading Passage (2025: Q6–Q10)",
+                text: `Africa is on the move. At least 20 million ___(i)___ live outside the continent, a three-fold increase since 1990. Europe accounts for about half of African ___(ii)___ outside Africa, but its share has steadily declined since 1990. America, China, Saudi Arabia and Turkey have all seen surges in their African-born populations. It may seem otherworldly to predict that this will continue, given the fierce backlash against ___(iii)___ across the West. Notwithstanding pushback, African ___(iv)___ is an unstoppable force that will long outlast today's populists and help define the 21st century. Demography is one cause. It is well-known that in the developed world the number of people of working age will decline, exacerbating labour shortages. What is less widely appreciated is that emerging countries that are associated with exporting people, such as Mexico and the Philippines, are also getting older and richer—meaning smaller shares of their populations will, in future, wish to emigrate in search of work. In Africa, by contrast, the working-age population is forecast to increase by around 700 million people by 2050. Another cause is economics. Many African countries are entering a phase in their development in which people are still poor enough to wish to leave but, for the first time, rich enough to be able to travel long distances. African countries create only around a fifth of the number of formal jobs required to absorb their expanding workforce.`
+            }
+        };
+
+        // Complete 117 Questions Dataset
+        const QUESTIONS = [
+            // ================= 2002 (30 Questions) =================
+            {
+                id: "2002_1", year: 2002, qNum: "Q1", category: "Grammar",
+                direction: "Spotting Errors: Read each sentence to find out whether there is an error in any underlined part (a), (b), or (c). If there is no error, select (d).",
+                question: "(a) Choose only / (b) Such friends / (c) That you can trust / (d) No error",
+                options: ["(a) Choose only", "(b) Such friends", "(c) That you can trust", "(d) No error"],
+                answer: 2,
+                explanation: "Replace 'That' with 'as'. After 'such' or 'the same', the relative pronoun 'as' is used instead of 'that' or 'who' (e.g., 'Choose only such friends as you can trust')."
+            },
+            {
+                id: "2002_2", year: 2002, qNum: "Q2", category: "Grammar",
+                direction: "Spotting Errors: Identify the erroneous part (a), (b), (c), or select (d) No error.",
+                question: "(a) While he was digging sand / (b) a large mass fell / (c) and buried him completely / (d) No error",
+                options: ["(a) While he was digging sand", "(b) a large mass fell", "(c) and buried him completely", "(d) No error"],
+                answer: 0,
+                explanation: "Use the definite article 'the' before 'sand' ('While he was digging the sand') because it refers to a specific mass/area of sand being dug."
+            },
+            {
+                id: "2002_3", year: 2002, qNum: "Q3", category: "Grammar",
+                direction: "Spotting Errors: Identify the erroneous part (a), (b), (c), or select (d) No error.",
+                question: "(a) The book is well printed and attractively bound / (b) making together / (c) an attractive volume / (d) No error",
+                options: ["(a) The book is well printed and attractively bound", "(b) making together", "(c) an attractive volume", "(d) No error"],
+                answer: 1,
+                explanation: "The transitive verb 'making' requires an object ('it') and the adverb should be 'altogether' ('making it altogether an attractive volume')."
+            },
+            {
+                id: "2002_4", year: 2002, qNum: "Q4", category: "Grammar",
+                direction: "Spotting Errors: Identify the erroneous part (a), (b), (c), or select (d) No error.",
+                question: "(a) A little younger / (b) to myself we, both were / (c) devoted to cricket and boating / (d) No error",
+                options: ["(a) A little younger", "(b) to myself we, both were", "(c) devoted to cricket and boating", "(d) No error"],
+                answer: 1,
+                explanation: "Comparative adjectives ending in '-er' like 'younger' take the conjunction 'than' rather than 'to', followed by the nominative pronoun ('than I')."
+            },
+            {
+                id: "2002_5", year: 2002, qNum: "Q5", category: "Grammar",
+                direction: "Spotting Errors: Identify the erroneous part (a), (b), (c), or select (d) No error.",
+                question: "(a) He had no sooner / (b) arrived than / (c) he was asked to leave again / (d) No error",
+                options: ["(a) He had no sooner", "(b) arrived than", "(c) he was asked to leave again", "(d) No error"],
+                answer: 3,
+                explanation: "No error. 'No sooner... than' is properly paired, and the past perfect ('had arrived') correctly precedes the simple past ('was asked')."
+            },
+            {
+                id: "2002_6", year: 2002, qNum: "Q6", category: "Grammar",
+                direction: "Fill in the Blanks: Select the most suitable word to complete the sentence.",
+                question: "The Rajputs always fought ______ the last man.",
+                options: ["upto", "till", "to", "for"],
+                answer: 2,
+                explanation: "'Fight to the last man' is a standard English idiom meaning to fight until every single soldier is killed or defeated."
+            },
+            {
+                id: "2002_7", year: 2002, qNum: "Q7", category: "Grammar",
+                direction: "Fill in the Blanks: Select the most suitable word to complete the sentence.",
+                question: "I have been surfing internet ______ the last two hours.",
+                options: ["since", "for", "from", "right from"],
+                answer: 1,
+                explanation: "'For' is used with a period/duration of time ('the last two hours'), whereas 'since' is used with a specific point in time."
+            },
+            {
+                id: "2002_8", year: 2002, qNum: "Q8", category: "Grammar",
+                direction: "Fill in the Blanks: Select the most suitable word to complete the sentence.",
+                question: "You should be considerate ______ your employees and I assure you of your success in every walk of life.",
+                options: ["for", "to", "upon", "on"],
+                answer: 1,
+                explanation: "The adjective 'considerate' takes the preposition 'to' or 'towards' when referring to people ('considerate to your employees')."
+            },
+            {
+                id: "2002_9", year: 2002, qNum: "Q9", category: "Vocabulary",
+                direction: "Match List-I (Words) with List-II (Meanings) and select the correct code.",
+                question: "List-I:\nA. Obsequious\nB. Obstreperous\nC. Inveterate\nD. Impecunious\n\nList-II:\n1. Dishonest | 2. Having little or no money | 3. Too willing to obey | 4. Noisy and unruly | 5. Deep-rooted | 6. Fearless",
+                options: ["A-3, B-4, C-5, D-2", "A-2, B-6, C-5, D-3", "A-3, B-6, C-1, D-2", "A-2, B-4, C-1, D-3"],
+                answer: 0,
+                explanation: "• Obsequious (3): Obedient or attentive to an excessive/servile degree.\n• Obstreperous (4): Noisy and difficult to control.\n• Inveterate (5): Having a deep-rooted, long-established habit.\n• Impecunious (2): Having little or no money."
+            },
+            {
+                id: "2002_10", year: 2002, qNum: "Q10", category: "Vocabulary",
+                direction: "Match List-I (Words) with List-II (Meanings) and select the correct code.",
+                question: "List-I:\nA. Cadaverous\nB. Prodigal\nC. Decadence\nD. Gratuitous\n\nList-II:\n1. Falling to lower moral level | 2. Jubilation | 3. Something done or given unnecessarily | 4. Looking very pale | 5. Stout or well-built | 6. Extravagant",
+                options: ["A-4, B-5, C-1, D-6", "A-1, B-2, C-6, D-3", "A-4, B-6, C-1, D-3", "A-1, B-5, C-2, D-6"],
+                answer: 2,
+                explanation: "• Cadaverous (4): Very pale, thin, or corpse-like.\n• Prodigal (6): Wastefully extravagant.\n• Decadence (1): Moral or cultural decline.\n• Gratuitous (3): Uncalled for; done without good reason."
+            },
+            {
+                id: "2002_11", year: 2002, qNum: "Q11", category: "Vocabulary",
+                direction: "Match List-I (Words) with List-II (Meanings) and select the correct code.",
+                question: "List-I:\nA. Dilettante\nB. Profligate\nC. Prescient\nD. Parochial\n\nList-II:\n1. A person with futuristic vision | 2. Miserly | 3. A person who studies or does something without serious interest or understanding | 4. To show narrow interest | 5. Wasteful | 6. Pungent remarks",
+                options: ["A-6, B-4, C-2, D-3", "A-3, B-5, C-1, D-4", "A-6, B-5, C-2, D-4", "A-3, B-4, C-1, D-5"],
+                answer: 1,
+                explanation: "• Dilettante (3): An amateur who dabbles in an art/subject without serious commitment.\n• Profligate (5): Recklessly extravagant or wasteful.\n• Prescient (1): Having foresight or futuristic vision.\n• Parochial (4): Having a narrow or limited outlook."
+            },
+            {
+                id: "2002_12", year: 2002, qNum: "Q12", category: "Vocabulary",
+                direction: "Match List-I (Words) with List-II (Meanings) and select the correct code.",
+                question: "List-I:\nA. Iconoclast\nB. Humdinger\nC. Martinet\nD. Callow\n\nList-II:\n1. Immature and inexperienced | 2. Person who attacks established customs | 3. Excellent person or thing | 4. Popular leader | 5. Mysterious plot | 6. Person who imposes strict discipline",
+                options: ["A-6, B-3, C-4, D-1", "A-2, B-5, C-6, D-3", "A-6, B-5, C-4, D-3", "A-2, B-3, C-6, D-1"],
+                answer: 3,
+                explanation: "• Iconoclast (2): One who attacks cherished beliefs or established customs.\n• Humdinger (3): A remarkable or outstanding person or thing.\n• Martinet (6): A strict disciplinarian.\n• Callow (1): Young, inexperienced, and immature."
+            },
+            {
+                id: "2002_13", year: 2002, qNum: "Q13", category: "Vocabulary",
+                direction: "Match List-I (Words) with List-II (Meanings) and select the correct code.",
+                question: "List-I:\nA. Adjunct\nB. Contiguous\nC. Consanguine\nD. Recluse\n\nList-II:\n1. Same family relationship | 2. Diametrically opposite places | 3. A person who has withdrawn from society | 4. Enthusiastic person | 5. Thing that is less important and not essential | 6. Neighbouring",
+                options: ["A-5, B-1, C-2, D-3", "A-4, B-6, C-1, D-5", "A-5, B-6, C-1, D-3", "A-4, B-1, C-2, D-5"],
+                answer: 2,
+                explanation: "• Adjunct (5): Something supplementary rather than essential.\n• Contiguous (6): Sharing a common border; neighbouring.\n• Consanguine (1): Descended from the same ancestor/family.\n• Recluse (3): A person who lives a solitary life withdrawn from society."
+            },
+            {
+                id: "2002_14", year: 2002, qNum: "Q14", category: "Idioms",
+                direction: "Idioms & Phrases: Select the choice which conveys the closest meaning of the given phrase/idiom.",
+                question: "The world is one's oyster",
+                options: [
+                    "One feels that nobody in the world would help him/her.",
+                    "The feeling one gets when he lands in an unfamiliar country.",
+                    "One is able to enjoy all the pleasures and opportunities that life has to offer.",
+                    "When one has an uphill task to perform"
+                ],
+                answer: 2,
+                explanation: "'The world is one's oyster' (from Shakespeare) means one is in a position to take full advantage of all the opportunities and pleasures life offers."
+            },
+            {
+                id: "2002_15", year: 2002, qNum: "Q15", category: "Idioms",
+                direction: "Idioms & Phrases: Select the choice which conveys the closest meaning of the given phrase/idiom.",
+                question: "To go for the jugular",
+                options: [
+                    "To work very hard for the success.",
+                    "To make a fierce destructive attack on the weakest point in an opponent's argument.",
+                    "To go in for the costliest thing.",
+                    "To go in for dishonest means."
+                ],
+                answer: 1,
+                explanation: "'To go for the jugular' means to attack an opponent's most vulnerable or weakest point aggressively and decisively."
+            },
+            {
+                id: "2002_16", year: 2002, qNum: "Q16", category: "Idioms",
+                direction: "Idioms & Phrases: Select the choice which conveys the closest meaning of the given phrase/idiom.",
+                question: "To follow the primrose path",
+                options: [
+                    "To follow one's objectives very steadfastly.",
+                    "To go on wandering.",
+                    "To trek to the mountains.",
+                    "To go in for pursuit of pleasure or an easy life."
+                ],
+                answer: 3,
+                explanation: "'The primrose path' refers to the pursuit of pleasure and self-indulgence, often leading to negative consequences."
+            },
+            {
+                id: "2002_17", year: 2002, qNum: "Q17", category: "Idioms",
+                direction: "Idioms & Phrases: Select the choice which conveys the closest meaning of the given phrase/idiom.",
+                question: "A bee in one's bonnet",
+                options: [
+                    "To be very enterprising",
+                    "To be very timid and shy",
+                    "To have an impractical idea",
+                    "To have a particular idea which occupies one's thoughts continually"
+                ],
+                answer: 3,
+                explanation: "To have 'a bee in one's bonnet' means to be obsessed or continually preoccupied with a particular idea."
+            },
+            {
+                id: "2002_18", year: 2002, qNum: "Q18", category: "Idioms",
+                direction: "Idioms & Phrases: Select the choice which conveys the closest meaning of the given phrase/idiom.",
+                question: "To take a rain-check",
+                options: [
+                    "To decline an offer but promise to accept it later.",
+                    "To go through the weather report.",
+                    "To proceed on sightseeing.",
+                    "To take to farming as a source of livelihood."
+                ],
+                answer: 0,
+                explanation: "'To take a rain-check' means to politely decline an invitation or offer now while indicating a wish to accept it at a later date."
+            },
+            {
+                id: "2002_19", year: 2002, qNum: "Q19", category: "Comprehension", passageId: "2002_RC",
+                direction: "Comprehension: Answer the question based on the passage above.",
+                question: "According to this passage, the two factors that the buyer of a new car should keep in mind are",
+                options: ["its price and size", "its model and upholstery", "its size and the comfort it offers", "its upholstery and glass area"],
+                answer: 1,
+                explanation: "Official UPSC/EduTap Answer Key marks (b) 'its model and upholstery' based on the opening lines ('examine carefully the important features of the model... Are the seats nice and durably upholstered?')."
+            },
+            {
+                id: "2002_20", year: 2002, qNum: "Q20", category: "Comprehension", passageId: "2002_RC",
+                direction: "Comprehension: Answer the question based on the passage above.",
+                question: "The size of the car should be in accordance with",
+                options: ["the money one can afford to pay", "the size of the garage the buyer has", "the width of the road where the buyer lives", "the volume of traffic on the road"],
+                answer: 1,
+                explanation: "The passage states: 'Many a buyer of the latest models has got into trouble by buying a car too broad or too long for his garage.'"
+            },
+            {
+                id: "2002_21", year: 2002, qNum: "Q21", category: "Comprehension", passageId: "2002_RC",
+                direction: "Comprehension: Answer the question based on the passage above.",
+                question: "The writer favours a car with a wide glass area so that the driver can",
+                options: ["enjoy the scene outside while driving", "have a good view of the rear", "roll down the glasspanes to get enough fresh air", "display his beautiful upholstery with pride"],
+                answer: 1,
+                explanation: "The passage asks: 'Is there enough glass area to give the driver a good view in all directions, particularly to the rear?'"
+            },
+            {
+                id: "2002_22", year: 2002, qNum: "Q22", category: "Comprehension", passageId: "2002_RC",
+                direction: "Comprehension: Answer the question based on the passage above.",
+                question: "It is very expensive to maintain a large car because it",
+                options: ["is heavy", "requires more space for parking", "needs changing its tyres more frequently", "needs more durable upholstery"],
+                answer: 2,
+                explanation: "The passage explicitly notes: 'The greater weight means greater tyre wear and enlarged brakes.'"
+            },
+            {
+                id: "2002_23", year: 2002, qNum: "Q23", category: "Comprehension", passageId: "2002_RC",
+                direction: "Comprehension: Answer the question based on the passage above.",
+                question: "While buying a new car, one should specially consider its",
+                options: ["price", "maintenance cost", "upholstery", "brakes"],
+                answer: 1,
+                explanation: "The concluding line states: 'it is not the initial cost but the upkeep [maintenance cost] which matters!'"
+            },
+            {
+                id: "2002_24", year: 2002, qNum: "Q24", category: "Vocabulary",
+                direction: "Synonyms: Choose the word/phrase nearest in meaning to the underlined part.",
+                question: "I rather like the <u>quaint</u> little house at the end of the street.",
+                options: ["old", "quiet", "unusual", "haunted"],
+                answer: 2,
+                explanation: "'Quaint' means attractively unusual or old-fashioned in a charming way."
+            },
+            {
+                id: "2002_25", year: 2002, qNum: "Q25", category: "Vocabulary",
+                direction: "Synonyms: Choose the word/phrase nearest in meaning to the underlined part.",
+                question: "If she continues to spend her time in such a <u>frivolous</u> manner, she will fail in her examinations.",
+                options: ["frightful", "leisurely", "non-serious", "calculated"],
+                answer: 2,
+                explanation: "'Frivolous' means not having any serious purpose or value; carefree and non-serious."
+            },
+            {
+                id: "2002_26", year: 2002, qNum: "Q26", category: "Vocabulary",
+                direction: "Synonyms: Choose the word/phrase nearest in meaning to the underlined part.",
+                question: "<u>Sanguine</u> as he is in his attitude to life and its problems, he cannot but be noticed wherever he goes.",
+                options: ["optimistic", "enthusiastic", "realistic", "dispassionate"],
+                answer: 0,
+                explanation: "'Sanguine' means cheerfully optimistic or positive, especially in a difficult situation."
+            },
+            {
+                id: "2002_27", year: 2002, qNum: "Q27", category: "Vocabulary",
+                direction: "Synonyms: Choose the word/phrase nearest in meaning to the underlined part.",
+                question: "One's <u>remonstration</u> against social ills has to be consistent to be fruitful.",
+                options: ["outrage", "demonstration", "protest", "criticism"],
+                answer: 2,
+                explanation: "'Remonstration' means a forcefully reproachful protest or objection."
+            },
+            {
+                id: "2002_28", year: 2002, qNum: "Q28", category: "Vocabulary",
+                direction: "Antonyms: Select the word or phrase which is closest to the opposite in meaning of the underlined word.",
+                question: "The advice rendered to him sounded to be quite <u>sagacious</u>.",
+                options: ["stupid", "shallow", "impracticable", "insincere"],
+                answer: 0,
+                explanation: "'Sagacious' means wise, shrewd, or showing keen discernment; its direct opposite is 'stupid'."
+            },
+            {
+                id: "2002_29", year: 2002, qNum: "Q29", category: "Vocabulary",
+                direction: "Antonyms: Select the word or phrase which is closest to the opposite in meaning of the underlined word.",
+                question: "The Indian cultural fair was held at Rome in a <u>grandiose</u> manner.",
+                options: ["unobtrusive", "unimposing", "unimpressive", "simple"],
+                answer: 2,
+                explanation: "'Grandiose' means impressive and imposing in appearance or style; its antonym is 'unimpressive'."
+            },
+            {
+                id: "2002_30", year: 2002, qNum: "Q30", category: "Vocabulary",
+                direction: "Antonyms: Select the word or phrase which is closest to the opposite in meaning of the underlined word.",
+                question: "His voice sounded <u>haughty</u> when I spoke to him over the telephone.",
+                options: ["pleasant", "humble", "soft", "cheerful"],
+                answer: 1,
+                explanation: "'Haughty' means arrogantly superior and disdainful; its opposite is 'humble'."
+            },
+
+            // ================= 2004 (25 Questions) =================
+            {
+                id: "2004_1", year: 2004, qNum: "Q1", category: "Para Jumbles",
+                direction: "Ordering of Sentences (S1–S6): Find the proper sequence of the middle four sentences P, Q, R, and S.",
+                question: "S1: We Indians by nature are extremely emotional.\nP: Had the political parties in India not been busy in fighting among themselves, they would have asked the Central Government to refuse visa to Hayden.\nQ: Statisticians are working overtime to prove how our players have not been selfish.\nR: Suddenly Hayden has become a villain.\nS: Without realizing Hayden's intent in calling subcontinent players selfish, we have reacted angrily.\nS6: What must be appreciated is that none of the members of the Indian team has reacted to this mind game utterance of Hayden.",
+                options: ["S-P-R-Q", "R-Q-S-P", "S-Q-R-P", "R-P-S-Q"],
+                answer: 2,
+                explanation: "S1 introduces Indians being emotional; S connects directly ('we have reacted angrily') and introduces Hayden's remark about 'selfish' players; Q follows up on 'selfish' with statisticians; R states Hayden became a villain; P concludes with political parties' hypothetical reaction before S6."
+            },
+            {
+                id: "2004_2", year: 2004, qNum: "Q2", category: "Para Jumbles",
+                direction: "Ordering of Sentences (S1–S6): Find the proper sequence of P, Q, R, and S.",
+                question: "S1: In the roll call of human history, the sleepy capital town of Madhya Pradesh is indelibly linked with one of the world's worst man-made catastrophes.\nP: More than 2,000 died instantly.\nQ: On the night of December 3, 1984, a poisonous grey cloud spread out from the Union Carbide Plant in Bhopal, suffocating more than three lakhs of its unsuspecting residents.\nR: The disaster shook the world, especially when hindsight revealed that almost all safety regulations had been flouted by the plant.\nS: The rest were doomed to wheeze, hobble and gasp their way through life, their organs eaten up by the deadly combination of gases that leaked out of the plant.\nS6: Industries across the globe became less complacent and began tightening their safety protocols.",
+                options: ["Q-R-S-P", "S-P-Q-R", "Q-P-S-R", "S-R-Q-P"],
+                answer: 2,
+                explanation: "Q identifies the catastrophe in Bhopal (capital of MP); P gives the immediate death toll ('More than 2,000 died'); S describes the survivors ('The rest were doomed...'); R explains the global shock leading to S6."
+            },
+            {
+                id: "2004_3", year: 2004, qNum: "Q3", category: "Para Jumbles",
+                direction: "Ordering of Sentences (S1–S6): Find the proper sequence of P, Q, R, and S.",
+                question: "S1: From an importer of milk powder to the world's largest milk producer.\nP: Operation Flood is arguably India's biggest and most successful revolution since the Quit India Movement.\nQ: India's Operation Flood has come a long way from the days when even baby food was imported to producing 84 million tonnes a year.\nR: From abject desperation to becoming a global player in the dairy sector.\nS: From a mere few villagers and a 275-litre processing plant to an operation spread across 23 States, 170 Districts and 90,000 Village Cooperatives.\nS6: And to think that it began as a simple experiment in a village in Gujarat only in the 1960s.",
+                options: ["P-S-Q-R", "R-Q-S-P", "P-Q-S-R", "R-S-Q-P"],
+                answer: 0,
+                explanation: "P introduces Operation Flood right after the headline S1; S details its structural expansion; Q highlights the production milestone; R summarizes the journey leading directly into S6."
+            },
+            {
+                id: "2004_4", year: 2004, qNum: "Q4", category: "Para Jumbles",
+                direction: "Ordering of Sentences (S1–S6): Find the proper sequence of P, Q, R, and S.",
+                question: "S1: One of the ironies of the Indian economy's consistent under-performance is that it has been planned.\nP: It is another matter that in each of the nine Five-Year Plans, barring the first, more targets were missed than met.\nQ: Within two months of India becoming a Republic, the Planning Commission was set up to prepare a blueprint for India's future, roughly once in five years.\nR: Yet the process of planning didn't change and excuses were found—wars and droughts in the 1960s, war and oil shocks in the 70s.\nS: Elaborate models were developed, backed by immaculate calculations, on the investments and policies required to achieve the targets.\nS6: As planning prospered, regional imbalances widened and competitiveness and free enterprise were crushed—defeating the fundamental purpose of planned development.",
+                options: ["Q-S-P-R", "P-R-Q-S", "Q-R-P-S", "P-S-Q-R"],
+                answer: 0,
+                explanation: "Q introduces the setting up of the Planning Commission; S describes how elaborate models and targets were created; P contrasts this with missed targets; R notes that excuses were found yet planning continued, leading to S6."
+            },
+            {
+                id: "2004_5", year: 2004, qNum: "Q5", category: "Para Jumbles",
+                direction: "Ordering of Sentences (S1–S6): Find the proper sequence of P, Q, R, and S.",
+                question: "S1: In neighbouring Tamil Nadu, Kodaikanal has fallen on bad times.\nP: Trouble started when the focus was shifted from Ooty to Kodai in the mid 80s.\nQ: The once pristine surroundings have been destroyed by construction that paid scant respect to the ecological sensitivity of the area.\nR: Commercial forces took over the hill station; large-scale activities and building commenced around the artificial lake created in the 1800s.\nS: There is large-scale deforestation as well.\nS6: It is still a source of water—albeit unpotable for the thirsty Kodai.",
+                options: ["P-S-Q-R", "Q-R-P-S", "Q-S-P-R", "P-R-Q-S"],
+                answer: 3,
+                explanation: "P explains when trouble started; R describes commercial forces and building around the artificial lake; Q details the ecological destruction; S adds deforestation, and S6 refers back to the 'artificial lake' as a source of water."
+            },
+            {
+                id: "2004_6", year: 2004, qNum: "Q6", category: "Para Jumbles",
+                direction: "Sentence Rearrangement (PQRS): Re-arrange the parts P, Q, R, and S to produce the correct sentence.",
+                question: "'War minus shooting' — but there was nothing to suggest any (P) / was how cricket between India and Pakistan (Q) / increase of animosity between the players or the spectators (R) / was visualised before the first ball was bowled (S).",
+                options: ["P-R-Q-S", "Q-S-P-R", "P-S-Q-R", "Q-R-P-S"],
+                answer: 1,
+                explanation: "'War minus shooting' was how cricket between India and Pakistan (Q) was visualised before the first ball was bowled (S), but there was nothing to suggest any (P) increase of animosity between the players or the spectators (R)."
+            },
+            {
+                id: "2004_7", year: 2004, qNum: "Q7", category: "Para Jumbles",
+                direction: "Sentence Rearrangement (PQRS): Re-arrange P, Q, R, and S to produce the correct sentence.",
+                question: "In 1997, NASA — fact-finding mission on microgravity (P) / by becoming the first Indian woman to rocket into space on a (Q) / to reach out for the stars, created history (R) / Kalpana Chawla, a Karnal girl who wanted (S).",
+                options: ["S-R-Q-P", "P-Q-R-S", "S-Q-R-P", "P-R-Q-S"],
+                answer: 0,
+                explanation: "In 1997, NASA [or Kalpana Chawla...] — Subject S ('Kalpana Chawla, a Karnal girl who wanted') + R ('to reach out for the stars, created history') + Q ('by becoming the first Indian woman to rocket into space on a') + P ('fact-finding mission on microgravity')."
+            },
+            {
+                id: "2004_8", year: 2004, qNum: "Q8", category: "Para Jumbles",
+                direction: "Sentence Rearrangement (PQRS): Re-arrange P, Q, R, and S to produce the correct sentence.",
+                question: "That so — suggests that there are certain cultural resources (P) / many Indians excel as expatriates (Q) / that enable them to succeed while living away from home (R) / perhaps unique to Indians (S).",
+                options: ["S-P-Q-R", "Q-R-S-P", "S-R-Q-P", "Q-P-S-R"],
+                answer: 1,
+                explanation: "That so many Indians excel as expatriates (Q) that enable them to succeed while living away from home (R) perhaps unique to Indians (S) suggests that there are certain cultural resources (P)."
+            },
+            {
+                id: "2004_9", year: 2004, qNum: "Q9", category: "Para Jumbles",
+                direction: "Sentence Rearrangement (PQRS): Re-arrange P, Q, R, and S to produce the correct sentence.",
+                question: "The advent — we entertained and informed ourselves (P) / of satellite television was a silent (Q) / and completely changed the way (R) / revolution which created a whole new industry (S).",
+                options: ["Q-R-S-P", "P-S-R-Q", "Q-S-R-P", "P-R-S-Q"],
+                answer: 2,
+                explanation: "The advent of satellite television was a silent (Q) revolution which created a whole new industry (S) and completely changed the way (R) we entertained and informed ourselves (P)."
+            },
+            {
+                id: "2004_10", year: 2004, qNum: "Q10", category: "Para Jumbles",
+                direction: "Sentence Rearrangement (PQRS): Re-arrange P, Q, R, and S to produce the correct sentence.",
+                question: "The President — the aspirations of the Scheduled Castes and the Scheduled Tribes (P) / with political parties, industry and other bodies (Q) / revealed that the Government would initiate a dialogue (R) / on how best the private sector could fulfill (S).",
+                options: ["S-P-R-Q", "R-Q-S-P", "S-Q-R-P", "R-P-S-Q"],
+                answer: 1,
+                explanation: "The President revealed that the Government would initiate a dialogue (R) with political parties, industry and other bodies (Q) on how best the private sector could fulfill (S) the aspirations of the Scheduled Castes and the Scheduled Tribes (P)."
+            },
+            {
+                id: "2004_11", year: 2004, qNum: "Q11", category: "Comprehension", passageId: "2004_RC",
+                direction: "Comprehension: Answer the question based on what is stated or implied in the passage.",
+                question: "Which one of the following is correct? According to the passage, the hydrosphere is not",
+                options: ["responsible for all forms of life", "able to modify weather", "a source of natural resources", "in danger of freezing over"],
+                answer: 3,
+                explanation: "Because water expands upon freezing and ice floats on top rather than sinking, the hydrosphere is protected from freezing solidly over."
+            },
+            {
+                id: "2004_12", year: 2004, qNum: "Q12", category: "Comprehension", passageId: "2004_RC",
+                direction: "Comprehension: Answer the question based on what is stated or implied in the passage.",
+                question: "What is the reason that fish can survive in the oceans?",
+                options: ["They do not need oxygen", "Ice floats on the surface of the oceans", "Evaporation and condensation create a water cycle", "There are ocean currents in the oceans"],
+                answer: 1,
+                explanation: "The passage explains that if ice sank, the oceans would freeze solid and destroy all aquatic life; because ice floats, aquatic life survives."
+            },
+            {
+                id: "2004_13", year: 2004, qNum: "Q13", category: "Comprehension", passageId: "2004_RC",
+                direction: "Comprehension: Answer the question based on what is stated or implied in the passage.",
+                question: "What is the author's main purpose in the passage given above?",
+                options: ["To describe the properties and uses of water", "To illustrate the importance of conserving water", "To explain how water is used in commerce and industry", "To reveal the extent of the earth's ocean masses"],
+                answer: 1,
+                explanation: "Official UPSC/EduTap Key marks (b) 'To illustrate the importance of conserving water' (highlighting how the hydrosphere sustains all organic existence)."
+            },
+            {
+                id: "2004_14", year: 2004, qNum: "Q14", category: "Comprehension", passageId: "2004_RC",
+                direction: "Comprehension: Answer the question based on what is stated or implied in the passage.",
+                question: "What is the reason that climatic extremes are prevented in nature?",
+                options: ["A vast quantity of water is held in the great ocean basins", "The heat capacity of water is very high", "Solar evaporation from the oceans uses high technology", "Water dissolves many substances"],
+                answer: 1,
+                explanation: "Paragraph 3 states: 'water has a heat capacity which is highest of all liquids and solids except ammonia. This characteristic enables the oceans to absorb and store vast quantities of heat, thereby often preventing climatic extremes.'"
+            },
+            {
+                id: "2004_15", year: 2004, qNum: "Q15", category: "Comprehension", passageId: "2004_RC",
+                direction: "Comprehension: Answer the question based on what is stated or implied in the passage.",
+                question: "Which of the following characteristics of water does the author mention in the passage?\n1. Water expands when it is frozen\n2. Water is used as a condensing medium for thermal power plants\n3. Water is a good solvent",
+                options: ["1 only", "2 and 3", "1 and 3", "1, 2 and 3"],
+                answer: 2,
+                explanation: "Statement 1 ('water upon freezing expands by about 9 percent') and Statement 3 ('water dissolves more substances than any other liquid') are both mentioned; Statement 2 is not mentioned."
+            },
+            {
+                id: "2004_16", year: 2004, qNum: "Q16", category: "Vocabulary",
+                direction: "Antonyms: Select the word that is most nearly opposite in meaning to the word in capital letters.",
+                question: "OUTLANDISH",
+                options: ["Stubborn", "Conventional", "Agitated", "Fearful"],
+                answer: 1,
+                explanation: "'Outlandish' means bizarre, strange, or unfamiliar; its antonym is 'Conventional' (ordinary, traditional)."
+            },
+            {
+                id: "2004_17", year: 2004, qNum: "Q17", category: "Vocabulary",
+                direction: "Antonyms: Select the word that is most nearly opposite in meaning to the word in capital letters.",
+                question: "SCANTY",
+                options: ["Arrogant", "Plentiful", "Painful", "Handsome"],
+                answer: 1,
+                explanation: "'Scanty' means small or insufficient in quantity; its antonym is 'Plentiful'."
+            },
+            {
+                id: "2004_18", year: 2004, qNum: "Q18", category: "Vocabulary",
+                direction: "Antonyms: Select the word that is most nearly opposite in meaning to the word in capital letters.",
+                question: "PROPENSITY",
+                options: ["Disinclination", "Forecast", "Stagnation", "Restlessness"],
+                answer: 0,
+                explanation: "'Propensity' means a natural inclination or tendency; its antonym is 'Disinclination'."
+            },
+            {
+                id: "2004_19", year: 2004, qNum: "Q19", category: "Vocabulary",
+                direction: "Antonyms: Select the word that is most nearly opposite in meaning to the word in capital letters.",
+                question: "RECTITUDE",
+                options: ["Self-condemnation", "Deceitfulness", "Reprisal", "Punctuality"],
+                answer: 1,
+                explanation: "'Rectitude' means morally correct behavior or righteousness; its antonym is 'Deceitfulness'."
+            },
+            {
+                id: "2004_20", year: 2004, qNum: "Q20", category: "Vocabulary",
+                direction: "Antonyms: Select the word or group of words that is most nearly opposite in meaning to the word in capital letters.",
+                question: "PONTIFICATE",
+                options: ["To pilfer", "To leave one's country", "To speak in a humble manner", "To spend recklessly"],
+                answer: 2,
+                explanation: "'Pontificate' means to speak in a pompous, dogmatic, or overly authoritative manner; its opposite is 'To speak in a humble manner'."
+            },
+            {
+                id: "2004_21", year: 2004, qNum: "Q21", category: "Vocabulary",
+                direction: "Synonyms: Select the word that is most similar in meaning to the word in capital letters.",
+                question: "COMMISERATION",
+                options: ["Commission", "Vastness", "Sympathy", "Commendation"],
+                answer: 2,
+                explanation: "'Commiseration' means sympathy and sorrow for the misfortunes of others."
+            },
+            {
+                id: "2004_22", year: 2004, qNum: "Q22", category: "Vocabulary",
+                direction: "Synonyms: Select the word that is most similar in meaning to the word in capital letters.",
+                question: "SLIPSHOD",
+                options: ["Vulgar", "Careless", "Commonplace", "Retaliatory"],
+                answer: 1,
+                explanation: "'Slipshod' means characterized by a lack of care, thought, or organization; sloppy or 'Careless'."
+            },
+            {
+                id: "2004_23", year: 2004, qNum: "Q23", category: "Vocabulary",
+                direction: "Synonyms: Select the word that is most similar in meaning to the word in capital letters.",
+                question: "COGENT",
+                options: ["Forceful", "Objectionable", "Exceptional", "False"],
+                answer: 0,
+                explanation: "'Cogent' means clear, logical, and convincing; 'Forceful' in argument."
+            },
+            {
+                id: "2004_24", year: 2004, qNum: "Q24", category: "Vocabulary",
+                direction: "Synonyms: Select the word that is most similar in meaning to the word in capital letters.",
+                question: "PONDEROUS",
+                options: ["Facile", "Exorbitant", "Cautious", "Unwieldy"],
+                answer: 3,
+                explanation: "'Ponderous' means slow and clumsy because of great weight; 'Unwieldy'."
+            },
+            {
+                id: "2004_25", year: 2004, qNum: "Q25", category: "Vocabulary",
+                direction: "Synonyms: Select the word or group of words that is most similar in meaning to the word in capital letters.",
+                question: "MASQUERADE",
+                options: ["To provide support", "To go in disguise", "To mesmerize", "To run in a marathon race"],
+                answer: 1,
+                explanation: "'Masquerade' means to pretend to be someone one is not; 'To go in disguise'."
+            },
+
+            // ================= 2012 (12 Questions: Q86-Q97) =================
+            {
+                id: "2012_86", year: 2012, qNum: "Q86", category: "Comprehension", passageId: "2012_RC1",
+                direction: "Comprehension: Answer the question based on the passage above.",
+                question: "What, according to you, is the theme and the idea of the passage:",
+                options: ["Generation gap", "Problems of the youth", "Optimism of the older generation", "None of the above"],
+                answer: 0,
+                explanation: "The passage contrasts the attitudes of the older and younger generations across time, making 'Generation gap' the central theme."
+            },
+            {
+                id: "2012_87", year: 2012, qNum: "Q87", category: "Comprehension", passageId: "2012_RC1",
+                direction: "Comprehension: Answer the question based on the passage above.",
+                question: "The older generation is suspicious about the younger generation as the youngsters lack:",
+                options: ["knowledge", "experience", "patience", "time"],
+                answer: 1,
+                explanation: "The passage states that young people are keen to act on their own 'rather than be guided by the experience of their elders'."
+            },
+            {
+                id: "2012_88", year: 2012, qNum: "Q88", category: "Comprehension", passageId: "2012_RC1",
+                direction: "Comprehension: Answer the question based on the passage above.",
+                question: "The author seems to be supportive of the idea that",
+                options: [
+                    "the people of the older generation are men of words rather than action",
+                    "the young generation is impatient",
+                    "the younger generation today is much misunderstood and more maligned than it deserves",
+                    "none of the above"
+                ],
+                answer: 2,
+                explanation: "The author highlights how elders constantly foresee 'ruination' in the ways of youth, yet youth naturally matures into prudence, showing the young are unduly maligned."
+            },
+            {
+                id: "2012_89", year: 2012, qNum: "Q89", category: "Comprehension", passageId: "2012_RC1",
+                direction: "Comprehension: Answer the question based on the passage above.",
+                question: "\"And yet the world goes on\"—what is the tone of the author in this statement?",
+                options: ["Optimistic", "Pessimistic", "Cynical", "Critical"],
+                answer: 0,
+                explanation: "Despite elders predicting ruin every generation, society progresses smoothly as each generation matures—reflecting an 'Optimistic' tone."
+            },
+            {
+                id: "2012_90", year: 2012, qNum: "Q90", category: "Comprehension", passageId: "2012_RC2",
+                direction: "Comprehension: Answer the question based on the passage above.",
+                question: "The author feels that the practice of bribery is there because there are willing bribe givers.",
+                options: ["True", "False", "Partially true", "None of the above"],
+                answer: 0,
+                explanation: "The passage explicitly states: 'The corrupt practice of bribery is possible because there is someone who is ready to pay money for illegal action or decision in his favor.'"
+            },
+            {
+                id: "2012_91", year: 2012, qNum: "Q91", category: "Comprehension", passageId: "2012_RC2",
+                direction: "Comprehension: Answer the question based on the passage above.",
+                question: "Who, according to the author, is more responsible among the following?",
+                options: ["The bribe-taker", "The bribe-giver", "The witness", "The general public"],
+                answer: 1,
+                explanation: "According to the passage, 'The bribe-giver tempts others to be corrupt and thus demoralizes our national character.'"
+            },
+            {
+                id: "2012_92", year: 2012, qNum: "Q92", category: "Comprehension", passageId: "2012_RC2",
+                direction: "Comprehension: Answer the question based on the passage above.",
+                question: "Who, according to the author, should be punished more severely?",
+                options: ["The Police who allow this practice", "The bribe-giver", "The person who demands bribe", "None of the above"],
+                answer: 1,
+                explanation: "The passage states: 'Hence, one who gives bribe should be awarded more severe punishment because he exploits the weakness of the poor.'"
+            },
+            {
+                id: "2012_93", year: 2012, qNum: "Q93", category: "Comprehension", passageId: "2012_RC2",
+                direction: "Comprehension: Answer the question based on the passage above.",
+                question: "Who, according to the author, is more corrupted?",
+                options: ["Our system", "The person who demands bribe", "The affluent who exploits the weakness of the poor", "The supporter of bribe who is left with little choice"],
+                answer: 2,
+                explanation: "The passage emphasizes that 'it is the affluent that grease this wheel of corruption' and exploit the poor's compulsions."
+            },
+            {
+                id: "2012_94", year: 2012, qNum: "Q94", category: "Vocabulary",
+                direction: "One-Word Substitution: Select the most appropriate term.",
+                question: "A judgment made before all the facts are known must be called:",
+                options: ["Deliberate", "Sensible", "Premature", "Harsh"],
+                answer: 2,
+                explanation: "'Premature' means occurring or done before the usual or proper time; too hasty before all facts are known."
+            },
+            {
+                id: "2012_95", year: 2012, qNum: "Q95", category: "Vocabulary",
+                direction: "Verbal Analogy: Select the pair that expresses the same relationship.",
+                question: "Which of the following pairs of words expresses the same relationship as in ELUSIVE : CAPTURE?",
+                options: ["Sensible : decide", "Headstrong : controlled", "Elastic : stretch", "Persuasive : convince"],
+                answer: 1,
+                explanation: "Something 'elusive' is difficult to 'capture'; similarly, someone 'headstrong' (stubborn) is difficult to be 'controlled'."
+            },
+            {
+                id: "2012_96", year: 2012, qNum: "Q96", category: "Vocabulary",
+                direction: "Antonyms: Choose the word which is nearest opposite in meaning to the underlined word.",
+                question: "I wish I could <u>pursue</u> my studies.",
+                options: ["Discontinue", "Abandon", "Restrain", "Deter"],
+                answer: 1,
+                explanation: "'Pursue' means to follow or continue with a course of action; 'Abandon' means to give up completely."
+            },
+            {
+                id: "2012_97", year: 2012, qNum: "Q97", category: "Vocabulary",
+                direction: "Synonyms: Select the option closest in meaning to the given word.",
+                question: "Which of the following options is the closest in meaning to the word CIRCUITOUS?",
+                options: ["Indirect", "Confusing", "Crooked", "Cyclic"],
+                answer: 2,
+                explanation: "'Circuitous' means longer than the most direct way, winding or 'Crooked' (official UPSC/EduTap key marks c)."
+            },
+
+            // ================= 2015 (10 Questions: Q1-Q10) =================
+            {
+                id: "2015_1", year: 2015, qNum: "Q1", category: "Idioms",
+                direction: "Idioms & Phrases: Select the correct meaning of the underlined/quoted expression.",
+                question: "What is the indication out of the sentence: 'I gave him a piece of my mind'?",
+                options: ["Appreciation", "Learning", "Greeting", "Scolding"],
+                answer: 3,
+                explanation: "To 'give someone a piece of your mind' is an idiom meaning to speak angrily to someone or scold them for their behavior."
+            },
+            {
+                id: "2015_2", year: 2015, qNum: "Q2", category: "Idioms",
+                direction: "Idioms & Phrases: Select the correct meaning of the expression.",
+                question: "What is the meaning of the expression: 'Blue blood'?",
+                options: ["Polluted industrial waste water", "Sap of teak wood", "An aristocrat", "A costly object"],
+                answer: 2,
+                explanation: "'Blue blood' refers to noble, aristocratic, or upper-class birth/ancestry."
+            },
+            {
+                id: "2015_3", year: 2015, qNum: "Q3", category: "Idioms",
+                direction: "Idioms & Phrases: Select the correct meaning of the expression.",
+                question: "'He was hoist by his own petard' refers to",
+                options: [
+                    "He had problems as a result of his own plans to hurt others",
+                    "He was high up on the pole",
+                    "He would usually run away from trouble",
+                    "He was indifferent to his surroundings"
+                ],
+                answer: 0,
+                explanation: "To be 'hoist by one's own petard' (from Shakespeare's Hamlet) means to be harmed or ruined by one's own plot or device intended to hurt another."
+            },
+            {
+                id: "2015_4", year: 2015, qNum: "Q4", category: "Vocabulary",
+                direction: "Literary Terms: Select the correct definition.",
+                question: "What is Ballad?",
+                options: ["A novel", "A historical narration", "A popular story or folktale in verse", "Musical comedy"],
+                answer: 2,
+                explanation: "A 'ballad' is a poem or song narrating a popular story or folktale in short stanzas."
+            },
+            {
+                id: "2015_5", year: 2015, qNum: "Q5", category: "Vocabulary",
+                direction: "Vocabulary: Select the correct meaning of the word.",
+                question: "Plagiarism means",
+                options: [
+                    "There was an epidemic of plague in the area",
+                    "It is a sort of political philosophy",
+                    "It indicates a happy community spirit like in playing Holi",
+                    "It is presenting the work of someone else as one's own"
+                ],
+                answer: 3,
+                explanation: "'Plagiarism' is the practice of taking someone else's work or ideas and passing them off as one's own."
+            },
+            {
+                id: "2015_6", year: 2015, qNum: "Q6", category: "Idioms",
+                direction: "Idioms & Phrases: Select the correct meaning of the expression.",
+                question: "Rivalry between the two clans has become water under the bridge means",
+                options: ["The rivalry continues", "It has become a thing of the past", "It connects the two clans", "It is not forgotten"],
+                answer: 1,
+                explanation: "'Water under the bridge' refers to past events or conflicts that are over, forgiven, or no longer worth worrying about."
+            },
+            {
+                id: "2015_7", year: 2015, qNum: "Q7", category: "Grammar",
+                direction: "Syntax & Modifier Placement: Determine where the word 'only' should be placed for desired emphasis.",
+                question: "Consider the sentence:\nThe (1) teacher (2) gave (3) me (4) the (5) book (6).\nWhere shall the word 'only' be inserted if the emphasis is to be:\n(i) On the recipient\n(ii) On the uniqueness of the item given\n(iii) On the giver\nRespectively (only one at a time)?",
+                options: [
+                    "(i) Between 3-4; (ii) After 6; (iii) Between 2-3",
+                    "(i) Between 3-4; (ii) Between 5-6; (iii) Before 1",
+                    "(i) Between 4-5; (ii) Between 3-4; (iii) After 1",
+                    "(i) Between 2-3; (ii) Between 4-5; (iii) Between 1-2"
+                ],
+                answer: 1,
+                explanation: "• (i) Emphasis on recipient ('me'): 'gave only me' → Between 3-4.\n• (ii) Emphasis on uniqueness of book: 'the only book' → Between 5-6.\n• (iii) Emphasis on giver ('teacher'): 'Only the teacher' → Before 1."
+            },
+            {
+                id: "2015_8", year: 2015, qNum: "Q8", category: "Vocabulary",
+                direction: "Vocabulary: Select the correct meaning of the word.",
+                question: "What is the meaning of the term 'didactic'?",
+                options: ["Intended to be inspirational", "Teaching a moral lesson", "Received as comical", "Sharing an informative experience"],
+                answer: 1,
+                explanation: "'Didactic' means intended to teach, particularly in having moral instruction as an ulterior motive."
+            },
+            {
+                id: "2015_9", year: 2015, qNum: "Q9", category: "Vocabulary",
+                direction: "Vocabulary in Context: Select the correct meaning of the word.",
+                question: "Consider the statement: The message of peace and brotherhood permeated the address by the Chief Guest. Which of the following is meant by 'permeate' in this statement?",
+                options: ["To advocate", "To spread all over", "To anchor and stabilize", "To leave a permanent impression"],
+                answer: 1,
+                explanation: "'Permeate' means to spread throughout or pervade every part of something."
+            },
+            {
+                id: "2015_10", year: 2015, qNum: "Q10", category: "Para Jumbles",
+                direction: "Sentence Rearrangement: Arrange the parts to form a grammatically correct sentence.",
+                question: "Arrange the following to form a grammatically correct sentence:\n1. Einstein was\n2. although a great scientist\n3. weak in Arithmetic\n4. right from his school days",
+                options: ["4, 1, 3 and 2", "2, 1, 3 and 4", "4, 3, 1 and 2", "2, 3, 1 and 4"],
+                answer: 1,
+                explanation: "Correct sentence: 'Although a great scientist (2), Einstein was (1) weak in Arithmetic (3) right from his school days (4).'"
+            },
+
+            // ================= 2023 (20 Questions: Q1-Q20) =================
+            {
+                id: "2023_1", year: 2023, qNum: "Q1", category: "Vocabulary",
+                direction: "Synonyms in Context: Choose the response closest to the meaning of the underlined word.",
+                question: "The essay was badly researched and contained several <u>platitudes</u> and generalizations.",
+                options: ["Incorrect statements", "Imprecise comments", "Often used and unoriginal ideas", "Vague, subjective statements"],
+                answer: 2,
+                explanation: "'Platitudes' are remarks or statements with moral content that have been used too often to be interesting or thoughtful."
+            },
+            {
+                id: "2023_2", year: 2023, qNum: "Q2", category: "Vocabulary",
+                direction: "Synonyms in Context: Choose the response closest to the meaning of the underlined word.",
+                question: "The judgment of beauty is based on the human capacity for <u>disinterested</u> pleasure in the natural world.",
+                options: ["Indifference", "Free of all self-interest", "Not caring for something", "Extremely focused"],
+                answer: 1,
+                explanation: "'Disinterested' means impartial, unbiased, or not influenced by considerations of personal advantage ('Free of all self-interest'). Note: 'Uninterested' means lacking interest."
+            },
+            {
+                id: "2023_3", year: 2023, qNum: "Q3", category: "Vocabulary",
+                direction: "Synonyms in Context: Choose the response closest to the meaning of the underlined word.",
+                question: "The hundred-year old college building was now in a <u>derelict</u> state.",
+                options: ["Preserved for historical value", "Unsafe for occupation", "Neglected and broken down", "Retaining its original beauty"],
+                answer: 2,
+                explanation: "'Derelict' means in a very poor condition as a result of disuse and neglect."
+            },
+            {
+                id: "2023_4", year: 2023, qNum: "Q4", category: "Vocabulary",
+                direction: "Synonyms in Context: Choose the response closest to the meaning of the underlined word.",
+                question: "My <u>serendipitous</u> encounter with the man on the bus was to have a profound impact on my life.",
+                options: ["Fortunate", "Of historical significance", "Sudden and abrupt", "A chance event"],
+                answer: 0,
+                explanation: "'Serendipitous' means occurring or discovered by chance in a happy or beneficial way ('Fortunate')."
+            },
+            {
+                id: "2023_5", year: 2023, qNum: "Q5", category: "Vocabulary",
+                direction: "Synonyms in Context: Choose the response closest to the meaning of the underlined word.",
+                question: "Notwithstanding our victory today we must be careful to avoid a feeling of <u>complacency</u>.",
+                options: ["Smug and self-satisfied", "A defensive attitude", "Pride", "Feeling of superiority"],
+                answer: 0,
+                explanation: "'Complacency' is a feeling of smug or uncritical satisfaction with oneself or one's achievements."
+            },
+            {
+                id: "2023_6", year: 2023, qNum: "Q6", category: "Vocabulary",
+                direction: "Phrase Substitution: Choose the option that best describes the italicized/underlined phrase.",
+                question: "Her poetry not only succeeds in brilliantly capturing the beauty of nature but also carries the power to suggest <u>that which is too great and beautiful to be expressed in words</u>.",
+                options: ["the unknown", "the proscribed", "the intangible", "the ineffable"],
+                answer: 3,
+                explanation: "'Ineffable' means too great or extreme to be expressed or described in words."
+            },
+            {
+                id: "2023_7", year: 2023, qNum: "Q7", category: "Vocabulary",
+                direction: "Phrase Substitution: Choose the option that best describes the underlined phrase.",
+                question: "The Government's policies were aimed at relieving the distress of <u>the homeless, the unemployed and the poverty-stricken sections of society</u>.",
+                options: ["needy", "indigent", "disadvantaged", "challenged"],
+                answer: 1,
+                explanation: "'Indigent' specifically means poor, needy, and lacking the basic necessities of life."
+            },
+            {
+                id: "2023_8", year: 2023, qNum: "Q8", category: "Vocabulary",
+                direction: "Phrase Substitution: Choose the option that best describes the underlined phrase.",
+                question: "The organizers refused to allow him to speak at the function since he was known to make <u>speeches that tended to provoke and ignite passions</u>.",
+                options: ["irreverent speeches", "incendiary speeches", "unsubstantiated speeches", "irrelevant speeches"],
+                answer: 1,
+                explanation: "'Incendiary' means tending to stir up conflict, anger, or strong passions."
+            },
+            {
+                id: "2023_9", year: 2023, qNum: "Q9", category: "Vocabulary",
+                direction: "Phrase Substitution: Choose the option that best describes the underlined phrase.",
+                question: "She was criticized for her views that were <u>often restricted to small local issues and ignored matters of national importance</u>.",
+                options: ["unilateral", "illiberal", "parochial", "limited"],
+                answer: 2,
+                explanation: "'Parochial' means having a limited or narrow outlook or scope, focusing only on local matters."
+            },
+            {
+                id: "2023_10", year: 2023, qNum: "Q10", category: "Vocabulary",
+                direction: "Phrase Substitution: Choose the option that best describes the underlined phrase.",
+                question: "When profits began dropping <u>steeply all of a sudden</u> he realized that he ought to wind up his business soon.",
+                options: ["precipitously", "instantaneously", "cataclysmically", "dramatically"],
+                answer: 3,
+                explanation: "Official UPSC/EduTap Answer Key marks (d) 'dramatically' to describe a sudden and striking drop in profits."
+            },
+            {
+                id: "2023_11", year: 2023, qNum: "Q11", category: "Para Jumbles",
+                direction: "Sentence Rearrangement: Rearrange parts P, Q, R, and S to form the most appropriate sentence.",
+                question: "before the judge (P) / given that he was clearly innocent (Q) / was incomprehensible (R) / his decision to plead guilty (S)",
+                options: ["SQRP", "QPSR", "QSPR", "SRQP"],
+                answer: 2,
+                explanation: "'Given that he was clearly innocent (Q), his decision to plead guilty (S) before the judge (P) was incomprehensible (R).'"
+            },
+            {
+                id: "2023_12", year: 2023, qNum: "Q12", category: "Para Jumbles",
+                direction: "Sentence Rearrangement: Rearrange parts P, Q, R, and S to form the most appropriate sentence.",
+                question: "when your stated principles (P) / it is difficult (Q) / are at odds with your ground realities (R) / to practise what you preach (S)",
+                options: ["PRSQ", "SPRQ", "QPRS", "QSPR"],
+                answer: 3,
+                explanation: "'It is difficult (Q) to practise what you preach (S) when your stated principles (P) are at odds with your ground realities (R).'"
+            },
+            {
+                id: "2023_13", year: 2023, qNum: "Q13", category: "Para Jumbles",
+                direction: "Sentence Rearrangement: Rearrange parts P, Q, R, and S to form the most appropriate sentence.",
+                question: "people in dire need (P) / it is a truth universally acknowledged that (Q) / for assistance (R) / reach out to their friends and family (S)",
+                options: ["QPSR", "PSRQ", "QRPS", "RQPS"],
+                answer: 0,
+                explanation: "'It is a truth universally acknowledged that (Q) people in dire need (P) reach out to their friends and family (S) for assistance (R).'"
+            },
+            {
+                id: "2023_14", year: 2023, qNum: "Q14", category: "Para Jumbles",
+                direction: "Sentence Rearrangement: Rearrange parts P, Q, R, and S to form the most appropriate sentence.",
+                question: "his vengeful (P) / by the expression on his face (Q) / and diabolical nature (R) / were clearly revealed (S)",
+                options: ["QSPR", "QPRS", "PSQR", "PRSQ"],
+                answer: 3,
+                explanation: "'His vengeful (P) and diabolical nature (R) were clearly revealed (S) by the expression on his face (Q).'"
+            },
+            {
+                id: "2023_15", year: 2023, qNum: "Q15", category: "Para Jumbles",
+                direction: "Sentence Rearrangement: Rearrange parts P, Q, R, and S to form the most appropriate sentence.",
+                question: "bitter fights (P) / between the two rival teams (Q) / on more than one occasion (R) / I have witnessed (S)",
+                options: ["SRQP", "RSPQ", "QPRS", "SQRP"],
+                answer: 1,
+                explanation: "'On more than one occasion (R) I have witnessed (S) bitter fights (P) between the two rival teams (Q).'"
+            },
+            {
+                id: "2023_16", year: 2023, qNum: "Q16", category: "Comprehension", passageId: "2023_RC",
+                direction: "Comprehension: Select your answer based solely on the content of the passage.",
+                question: "What does \"agroecological region of the Eastern Ghats\" mean in the passage?",
+                options: [
+                    "Area marked by excessive agricultural yield",
+                    "Area suitable for developing tourism",
+                    "Area with pollution-free characteristics",
+                    "Area meant for sustainable farming that works in tandem with nature"
+                ],
+                answer: 3,
+                explanation: "'Agroecological' refers to applying ecological concepts to agriculture—sustainable farming working in harmony with nature."
+            },
+            {
+                id: "2023_17", year: 2023, qNum: "Q17", category: "Comprehension", passageId: "2023_RC",
+                direction: "Comprehension: Select your answer based solely on the content of the passage.",
+                question: "There has been a rapid decline in minor millet cultivation because",
+                options: [
+                    "the millet crop requires special manures to grow",
+                    "the land of Namakkal district is not suitable for growing millet",
+                    "there has been shift towards growing more profitable crops",
+                    "the land is declared as not climate-resilient for the production of millet"
+                ],
+                answer: 2,
+                explanation: "Paragraph 2 states: 'There had been a rapid decline in minor millet cultivation, and a shift in land use towards more profitable crops such as cassava (tapioca), pineapple, coffee, and pepper.'"
+            },
+            {
+                id: "2023_18", year: 2023, qNum: "Q18", category: "Comprehension", passageId: "2023_RC",
+                direction: "Comprehension: Select your answer based solely on the content of the passage.",
+                question: "What does \"a tiny share of grain was processed into value-added products\" mean in the passage?",
+                options: [
+                    "Enough was not done for the marketing of millet as a diverse food product.",
+                    "A small quantity of millet is used with other grains.",
+                    "The demand for millet is not very encouraging.",
+                    "Millet does not have potential health benefits."
+                ],
+                answer: 0,
+                explanation: "The passage notes 'very little was marketed and a tiny share of grain was processed into value-added products' prior to the KHABCOFED branding/marketing intervention."
+            },
+            {
+                id: "2023_19", year: 2023, qNum: "Q19", category: "Comprehension", passageId: "2023_RC",
+                direction: "Comprehension: Select your answer based solely on the content of the passage.",
+                question: "\"The introduction of small-scale localized mechanical milling, operated by self-help groups, was a game-changer.\" What does it mean in the passage?",
+                options: [
+                    "Machinery for processing millets is not advanced enough.",
+                    "Self-help groups are active in improving machinery for various crops.",
+                    "The use of improvised local machines for removing husk from millets has been a turning point for millet farming.",
+                    "The process of milling the millets is at a small scale."
+                ],
+                answer: 2,
+                explanation: "Customized pulverizers and dehullers (husk-removing machines) operated locally reduced women's drudgery and transformed millet processing."
+            },
+            {
+                id: "2023_20", year: 2023, qNum: "Q20", category: "Comprehension", passageId: "2023_RC",
+                direction: "Comprehension: Select your answer based solely on the content of the passage.",
+                question: "Millet yield has increased because",
+                options: [
+                    "sustainable farming practices are being followed",
+                    "farmers are exporting millet",
+                    "more labour is employed for farming",
+                    "easy bank loans are available now"
+                ],
+                answer: 0,
+                explanation: "The final paragraph states: 'Yields have risen as a result of improved seeds, agronomic practices and intercropping' (sustainable farming practices)."
+            },
+
+            // ================= 2025 (20 Questions: Q1-Q20) =================
+            {
+                id: "2025_1", year: 2025, qNum: "Q1", category: "Grammar",
+                direction: "Fill in the Blanks: Fill in the blanks with the most appropriate options.",
+                question: "The evening looked ______ against the stretched-out sky.",
+                options: [
+                    "red, beautiful and soul-quenching",
+                    "beautiful, red and soul-quenching",
+                    "soul-quenching, beautiful and red",
+                    "beautiful, soul-quenching and red"
+                ],
+                answer: 3,
+                explanation: "Following the OSASCOMP adjective order rule, Opinion adjectives ('beautiful', 'soul-quenching'—ordered from general to specific) precede Color adjectives ('red')."
+            },
+            {
+                id: "2025_2", year: 2025, qNum: "Q2", category: "Grammar",
+                direction: "Fill in the Blanks: Fill in the blanks with the most appropriate options.",
+                question: "Summers ______ be really hot at times, so make sure you stay hydrated.",
+                options: ["can", "could", "might", "may"],
+                answer: 0,
+                explanation: "The modal 'can' is used to express a general truth or recurring possibility ('Summers can be really hot at times')."
+            },
+            {
+                id: "2025_3", year: 2025, qNum: "Q3", category: "Grammar",
+                direction: "Fill in the Blanks: Fill in the blanks with the most appropriate options.",
+                question: "I was wondering which festival ______ we celebrate together this year?",
+                options: ["will", "might", "shall", "do"],
+                answer: 2,
+                explanation: "'Shall' is used with first-person pronouns ('I'/'we') in questions/indirect questions to make suggestions or seek agreement."
+            },
+            {
+                id: "2025_4", year: 2025, qNum: "Q4", category: "Grammar",
+                direction: "Fill in the Blanks: Fill in the blanks with the most appropriate options.",
+                question: "I was ______ exhausted by the end of the week spent in the library doing research work.",
+                options: ["exceedingly", "inordinately", "very", "completely"],
+                answer: 3,
+                explanation: "'Exhausted' is a non-gradable/extreme adjective; 'completely' is the most natural collocating intensifier ('completely exhausted')."
+            },
+            {
+                id: "2025_5", year: 2025, qNum: "Q5", category: "Grammar",
+                direction: "Fill in the Blanks: Fill in the blanks with the most appropriate options.",
+                question: "They ______ be very far away. I saw them a little while ago.",
+                options: ["shall not", "cannot", "should not", "ought not"],
+                answer: 1,
+                explanation: "'Cannot' is used to express logical impossibility or strong negative deduction based on evidence ('I saw them a little while ago')."
+            },
+            {
+                id: "2025_6", year: 2025, qNum: "Q6", category: "Comprehension", passageId: "2025_RC",
+                direction: "Cloze Test & Comprehension: Select the appropriate terms based on the passage.",
+                question: "In the above passage there are four blanks numbered (i), (ii), (iii) and (iv). Select the option in which the most appropriate term has been used for each blank respectively:",
+                options: [
+                    "(i) immigrants; (ii) migration; (iii) emigrants; (iv) immigration",
+                    "(i) emigrants; (ii) migrants; (iii) immigration; (iv) migration",
+                    "(i) immigrants; (ii) emigrants; (iii) immigration; (iv) migrants",
+                    "(i) emigrants; (ii) migrants; (iii) migration; (iv) emigration"
+                ],
+                answer: 1,
+                explanation: "• (i) People leaving Africa = 'emigrants'.\n• (ii) African people living outside Africa = 'migrants'.\n• (iii) Western backlash against incoming people = 'immigration'.\n• (iv) The overall global phenomenon = 'migration'."
+            },
+            {
+                id: "2025_7", year: 2025, qNum: "Q7", category: "Comprehension", passageId: "2025_RC",
+                direction: "Comprehension: Answer based on the contents of the passage alone.",
+                question: "Which of the following sentences with respect to the passage is/are correct?\n1. All rich western nations have been seeing an increase in emigration from Africa over the past few decades.\n2. Over the past thirty-five odd years, the number of African origin people living outside Africa has gone up by a factor of three.\n3. The fierce resistance to labour incursion into the West will temper emigration from Africa in the 21st century.",
+                options: ["1 and 2", "1 and 3", "2 and 3", "2 only"],
+                answer: 3,
+                explanation: "Statement 2 is correct ('At least 20 million emigrants live outside the continent, a three-fold increase since 1990'). Statement 1 is false (Europe's share declined), and Statement 3 is false (migration is called an 'unstoppable force')."
+            },
+            {
+                id: "2025_8", year: 2025, qNum: "Q8", category: "Comprehension", passageId: "2025_RC",
+                direction: "Comprehension: Answer based on the contents of the passage alone.",
+                question: "With reference to the passage, which of the following are factors that can be seen to be determining the movement of Africans to other countries to seek work?\n1. Younger populations in developing countries like the Philippines and Mexico\n2. Only about 20 per cent of the required jobs being available within African nations\n3. Fierce backlash from Western countries given the increasing immigration load",
+                options: ["1 and 2", "2 and 3", "1 and 3", "2 only"],
+                answer: 3,
+                explanation: "Only Statement 2 is correct ('African countries create only around a fifth [20%] of the number of formal jobs required'). Mexico and Philippines are getting older, not younger."
+            },
+            {
+                id: "2025_9", year: 2025, qNum: "Q9", category: "Comprehension", passageId: "2025_RC",
+                direction: "Comprehension: Answer based on the contents of the passage alone.",
+                question: "Which one of the following options most appropriately describes the phrase \"exacerbating labour shortages\"?",
+                options: [
+                    "Increasing labour shortages",
+                    "Worsening the problem of labour shortages",
+                    "Mitigating the issue of labour shortages",
+                    "Intractably unburdening labour shortages"
+                ],
+                answer: 1,
+                explanation: "'Exacerbate' means to make a problem, bad situation, or negative condition worse."
+            },
+            {
+                id: "2025_10", year: 2025, qNum: "Q10", category: "Comprehension", passageId: "2025_RC",
+                direction: "Comprehension: Answer based on the contents of the passage alone.",
+                question: "Which one of the following is the figure of speech in the expression \"Africa is on the move\"?",
+                options: ["Personification", "Irony", "Anthropomorphism", "Antithesis"],
+                answer: 0,
+                explanation: "Attributing human-like purposeful movement/agency to a continent ('Africa is on the move') is 'Personification'."
+            },
+            {
+                id: "2025_11", year: 2025, qNum: "Q11", category: "Grammar",
+                direction: "Prepositions & Phrasal Verbs: Select the sentence(s) wherein the use of the preposition or phrasal verb is/are correct.",
+                question: "1. The delivery reached its destination <u>just about time</u>.\n2. The evidence presented by Shyam states something <u>different than</u> what is being presented by Ram.\n3. That is the <u>difference of</u> somebody doing his duty and not doing his duty.",
+                options: ["1 and 2", "1 and 3", "1 only", "None of the above"],
+                answer: 3,
+                explanation: "All three are incorrect:\n1. Should be 'just in time'.\n2. Standard usage is 'different from'.\n3. Should be 'difference between'."
+            },
+            {
+                id: "2025_12", year: 2025, qNum: "Q12", category: "Grammar",
+                direction: "Prepositions & Phrasal Verbs: Select the sentence(s) wherein the use of the preposition or phrasal verb is/are correct.",
+                question: "1. <u>Amidst</u> the scuffle and the resultant confusion, the thief managed to slip away.\n2. There was not a single person <u>amongst</u> those assembled who was willing to become the leader.\n3. <u>Among</u> the members of the community the local doctor was the one who was most respected.",
+                options: ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"],
+                answer: 3,
+                explanation: "All three prepositions ('Amidst' for a situation/confusion, and 'amongst'/'among' for groups of people) are used accurately."
+            },
+            {
+                id: "2025_13", year: 2025, qNum: "Q13", category: "Grammar",
+                direction: "Prepositions & Phrasal Verbs: Select the sentence(s) wherein the use of the preposition or phrasal verb is/are correct.",
+                question: "1. Raj's apartment was three floors <u>underneath</u> the Subramanian residence.\n2. There was little space <u>below</u> the tin roof and the scaffolding for the squirrel to hide in.\n3. <u>Inside</u> the box was the secret he had been searching for all his life.",
+                options: ["3 only", "1 and 2", "2 and 3", "None of the above"],
+                answer: 2,
+                explanation: "Sentences 2 and 3 are correct ('below' for spatial lower level, 'inside' for interior of a container). Sentence 1 should use 'below' instead of 'underneath' (which implies direct physical contact/cover)."
+            },
+            {
+                id: "2025_14", year: 2025, qNum: "Q14", category: "Grammar",
+                direction: "Prepositions & Phrasal Verbs: Select the sentence(s) wherein the use of the preposition or phrasal verb is/are correct.",
+                question: "1. The ship <u>put in</u> at the first available port to repair its damaged hull.\n2. The advertisement was <u>put out</u> for wide circulation.\n3. The matter had become so urgent that it could not be <u>put off</u> for another day.",
+                options: ["1 and 2 only", "1 and 3 only", "2 and 3 only", "1, 2 and 3"],
+                answer: 3,
+                explanation: "All three phrasal verbs are correct:\n1. 'Put in' = enter a port/harbour.\n2. 'Put out' = publish or circulate.\n3. 'Put off' = postpone or delay."
+            },
+            {
+                id: "2025_15", year: 2025, qNum: "Q15", category: "Grammar",
+                direction: "Prepositions & Phrasal Verbs: Select the sentence(s) wherein the use of the preposition or phrasal verb is/are correct.",
+                question: "1. It is widely acknowledged that he <u>takes after</u> his aunt.\n2. He was reluctant to <u>take in</u> any more responsibility.\n3. He assured the client that he would <u>take out</u> the matter at the first given opportunity.",
+                options: ["1 and 2", "1 and 3", "1 only", "None of the above"],
+                answer: 2,
+                explanation: "Only Sentence 1 is correct ('takes after' = resembles). Sentence 2 should be 'take on' (accept responsibility), and Sentence 3 should be 'take up' (address a matter)."
+            },
+            {
+                id: "2025_16", year: 2025, qNum: "Q16", category: "Vocabulary",
+                direction: "Synonyms in Context: Select the option closest in meaning to the underlined word.",
+                question: "The fact that the deliberations were carried out in a <u>cordial</u> manner pleased the old guard very much.",
+                options: ["joust", "convivial", "jocular", "zestful"],
+                answer: 1,
+                explanation: "'Cordial' means warm, friendly, and polite; 'convivial' (friendly, lively, and enjoyable) is the closest match."
+            },
+            {
+                id: "2025_17", year: 2025, qNum: "Q17", category: "Vocabulary",
+                direction: "Synonyms in Context: Select the option closest in meaning to the underlined word.",
+                question: "His views on the matter have been <u>impugned</u> by those evaluating his role in the community as its erstwhile ruler.",
+                options: ["challenged", "belittled", "enhanced", "endured"],
+                answer: 0,
+                explanation: "'Impugn' means to dispute the truth, validity, or honesty of a statement or view; 'challenged'."
+            },
+            {
+                id: "2025_18", year: 2025, qNum: "Q18", category: "Vocabulary",
+                direction: "Synonyms in Context: Select the option closest in meaning to the underlined word.",
+                question: "His ad hominem comments on his colleague were considered <u>egregious</u> by those present.",
+                options: ["extensively elaborate", "flagrant and shocking", "out of context", "impromptu and unintended"],
+                answer: 1,
+                explanation: "'Egregious' means outstandingly bad or shocking ('flagrant and shocking')."
+            },
+            {
+                id: "2025_19", year: 2025, qNum: "Q19", category: "Vocabulary",
+                direction: "Synonyms in Context: Select the option closest in meaning to the underlined word.",
+                question: "Once he began to savour the taste of true wealth, he abandoned all his erstwhile ideas regarding social welfare and was subsequently labelled an <u>apostate</u>.",
+                options: ["an arrogant and haughty person", "a self-important person", "a renouncer of held beliefs", "an affluent person"],
+                answer: 2,
+                explanation: "'Apostate' means a person who renounces or abandons a religious or political belief or principle."
+            },
+            {
+                id: "2025_20", year: 2025, qNum: "Q20", category: "Vocabulary",
+                direction: "Synonyms in Context: Select the option closest in meaning to the underlined word.",
+                question: "The debate around the <u>corporeity</u> of the soul presents a compelling paradox.",
+                options: ["the quality of physical existence", "collective consciousness", "embodied in divinity", "corpuscular existence"],
+                answer: 0,
+                explanation: "'Corporeity' (corporeality) means the quality or state of having a physical, material body or existence."
+            }
+        ];
+
+        // App State
+        let currentYear = 'ALL';
+        let userAnswers = {}; // { questionId: selectedIndex }
+        let showAllSol = false;
+
+        const YEARS = [
+            { id: 'ALL', label: 'All Years (117)' },
+            { id: 2002, label: '2002 (30)' },
+            { id: 2004, label: '2004 (25)' },
+            { id: 2012, label: '2012 (12)' },
+            { id: 2015, label: '2015 (10)' },
+            { id: 2023, label: '2023 (20)' },
+            { id: 2025, label: '2025 (20)' }
+        ];
+
+        // Initialize Tabs
+        function renderTabs() {
+            const container = document.getElementById('year-tabs');
+            container.innerHTML = YEARS.map(y => {
+                const isActive = currentYear === y.id;
+                const activeClasses = isActive
+                    ? 'bg-indigo-600 text-white shadow-xs border-indigo-600'
+                    : 'bg-white text-slate-600 hover:bg-slate-100 border-slate-200';
+                return `
+                    <button onclick="selectYear(${typeof y.id === 'string' ? `'${y.id}'` : y.id})"
+                        class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border whitespace-nowrap transition-all cursor-pointer ${activeClasses}">
+                        ${y.label}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectYear(year) {
+            currentYear = year;
+            renderTabs();
+            renderQuestions();
+            updateStats();
+        }
+
+        function toggleAllSolutions(checked) {
+            showAllSol = checked;
+            renderQuestions();
+        }
+
+        function handleOptionSelect(qId, optIdx) {
+            if (userAnswers[qId] !== undefined) return; // Lock answer once selected
+            userAnswers[qId] = optIdx;
+            renderQuestions();
+            updateStats();
+        }
+
+        function resetCurrentYear() {
+            const filtered = getFilteredQuestions();
+            filtered.forEach(q => {
+                delete userAnswers[q.id];
+            });
+            renderQuestions();
+            updateStats();
+        }
+
+        function getFilteredQuestions() {
+            const topic = document.getElementById('topic-filter').value;
+            return QUESTIONS.filter(q => {
+                const yearMatch = currentYear === 'ALL' || q.year === currentYear;
+                const topicMatch = topic === 'ALL' || q.category === topic;
+                return yearMatch && topicMatch;
+            });
+        }
+
+        function updateStats() {
+            const filtered = getFilteredQuestions();
+            let correct = 0;
+            let wrong = 0;
+
+            filtered.forEach(q => {
+                if (userAnswers[q.id] !== undefined) {
+                    if (userAnswers[q.id] === q.answer) correct++;
+                    else wrong++;
+                }
+            });
+
+            const total = filtered.length;
+            const attempted = correct + wrong;
+            const left = total - attempted;
+            const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+            const progress = total > 0 ? Math.round((attempted / total) * 100) : 0;
+
+            document.getElementById('stat-correct').textContent = correct;
+            document.getElementById('stat-wrong').textContent = wrong;
+            document.getElementById('stat-left').textContent = left;
+            document.getElementById('stat-accuracy').textContent = `${accuracy}%`;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+        }
+
+        function getCategoryBadgeColor(cat) {
+            switch (cat) {
+                case 'Comprehension': return 'bg-amber-50 text-amber-700 border-amber-200';
+                case 'Vocabulary': return 'bg-purple-50 text-purple-700 border-purple-200';
+                case 'Grammar': return 'bg-sky-50 text-sky-700 border-sky-200';
+                case 'Para Jumbles': return 'bg-teal-50 text-teal-700 border-teal-200';
+                case 'Idioms': return 'bg-pink-50 text-pink-700 border-pink-200';
+                default: return 'bg-slate-100 text-slate-700 border-slate-200';
+            }
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('quiz-container');
+            const filtered = getFilteredQuestions();
+            updateStats();
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl p-10 text-center border border-slate-200">
+                        <p class="text-slate-500 font-medium">No questions found for this specific year and topic combination.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+            let lastPassageId = null;
+
+            filtered.forEach((q) => {
+                // Render Reading Passage card when a new passage group begins
+                if (q.passageId && q.passageId !== lastPassageId) {
+                    const p = PASSAGES[q.passageId];
+                    html += `
+                        <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-5 sm:p-6 shadow-xs">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="px-2.5 py-1 bg-amber-100 text-amber-900 text-xs font-bold rounded-lg uppercase tracking-wide">Reading Passage</span>
+                                <h2 class="text-sm sm:text-base font-bold text-amber-950">${p.title}</h2>
+                            </div>
+                            <div class="font-serif text-sm sm:text-[15px] leading-relaxed text-slate-800 space-y-3 bg-white/80 p-4 rounded-xl border border-amber-100">
+                                ${p.text.split('\n\n').map(para => `<p>${para}</p>`).join('')}
+                            </div>
+                        </div>
+                    `;
+                    lastPassageId = q.passageId;
+                } else if (!q.passageId) {
+                    lastPassageId = null;
+                }
+
+                const userChoice = userAnswers[q.id];
+                const isAnswered = userChoice !== undefined;
+                const isCorrect = isAnswered && userChoice === q.answer;
+                const optionLabels = ['A', 'B', 'C', 'D'];
+
+                const optionsHtml = q.options.map((opt, idx) => {
+                    let btnClass = 'border-slate-200 bg-white hover:bg-slate-50 hover:border-indigo-300 text-slate-700';
+                    let badgeClass = 'bg-slate-100 text-slate-600';
+                    let statusIcon = '';
+
+                    if (isAnswered) {
+                        if (idx === q.answer) {
+                            btnClass = 'border-emerald-500 bg-emerald-50/80 text-emerald-950 font-medium ring-1 ring-emerald-500';
+                            badgeClass = 'bg-emerald-600 text-white';
+                            statusIcon = `<svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>`;
+                        } else if (idx === userChoice && idx !== q.answer) {
+                            btnClass = 'border-rose-500 bg-rose-50/80 text-rose-950 font-medium ring-1 ring-rose-500';
+                            badgeClass = 'bg-rose-600 text-white';
+                            statusIcon = `<svg class="w-5 h-5 text-rose-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>`;
+                        } else {
+                            btnClass = 'border-slate-200 bg-slate-50/50 text-slate-400 opacity-75';
+                        }
+                    } else if (showAllSol && idx === q.answer) {
+                        btnClass = 'border-emerald-400 bg-emerald-50/40 text-emerald-900 font-medium';
+                        badgeClass = 'bg-emerald-600 text-white';
+                    }
+
+                    return `
+                        <button onclick="handleOptionSelect('${q.id}', ${idx})" ${isAnswered ? 'disabled' : ''}
+                            class="w-full text-left p-3.5 rounded-xl border transition-all flex items-center justify-between gap-3 ${btnClass} ${isAnswered ? 'cursor-default' : 'cursor-pointer'}">
+                            <div class="flex items-start gap-3">
+                                <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${badgeClass}">
+                                    ${optionLabels[idx]}
+                                </span>
+                                <span class="text-sm sm:text-[15px] leading-snug">${opt}</span>
+                            </div>
+                            ${statusIcon}
+                        </button>
+                    `;
+                }).join('');
+
+                const showExplanationBox = isAnswered || showAllSol;
+
+                html += `
+                    <article class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs transition-all">
+                        <!-- Top Metadata Row -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-900 text-white">${q.year} • ${q.qNum}</span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-semibold border ${getCategoryBadgeColor(q.category)}">${q.category}</span>
+                            </div>
+                            ${isAnswered ? `
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-full ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                                    ${isCorrect ? '✓ Correct' : '✗ Incorrect'}
+                                </span>
+                            ` : ''}
+                        </div>
+
+                        <!-- Direction -->
+                        <p class="text-xs font-medium text-slate-500 italic mb-2.5">${q.direction}</p>
+
+                        <!-- Question Stem -->
+                        <div class="text-base sm:text-[17px] font-semibold text-slate-900 leading-relaxed mb-4 whitespace-pre-line">${q.question}</div>
+
+                        <!-- Options -->
+                        <div class="grid grid-cols-1 gap-2.5">
+                            ${optionsHtml}
+                        </div>
+
+                        <!-- Detailed Explanation Box -->
+                        ${showExplanationBox ? `
+                            <div class="mt-5 p-4 rounded-xl bg-indigo-50/70 border border-indigo-100 text-sm text-slate-800">
+                                <div class="flex items-center gap-2 font-bold text-indigo-900 mb-1.5">
+                                    <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                    <span>Detailed Solution (Correct Answer: Option ${optionLabels[q.answer]})</span>
+                                </div>
+                                <p class="leading-relaxed text-slate-700 whitespace-pre-line">${q.explanation}</p>
+                            </div>
+                        ` : ''}
+                    </article>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // Initial Render
+        renderTabs();
+        renderQuestions();
+    </script>
+</body>
+</html>

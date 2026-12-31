@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bhakti & Sufi Movement - UPSC</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6f7; margin: 0; }
+    header { background: #1e272e; color: white; padding: 20px; text-align: center; }
+    #player-container { text-align: center; margin-top: 20px; }
+    iframe { width: 80%; height: 450px; border: none; border-radius: 12px; box-shadow: 0 6px 12px rgba(0,0,0,0.2); }
+    ul { list-style-type: none; padding: 0 20px; max-width: 900px; margin: 30px auto; }
+    li { background: white; margin-bottom: 10px; padding: 14px 18px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); cursor: pointer; transition: background 0.2s; }
+    li:hover { background: #dcdde1; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Bhakti & Sufi Movement for UPSC</h1>
+    <p>Select a video below to play</p>
+  </header>
+
+  <div id="player-container">
+    <iframe id="videoPlayer" src="https://www.youtube.com/embed/Yw1yNq3h6jk?modestbranding=1&rel=0&controls=1&fs=1" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+  </div>
+
+  <ul>
+<li onclick="playVideo('Yw1yNq3h6jk')">Bhakti & Sufi Movement - Part 1</li>
+<li onclick="playVideo('FTYAl4Dzlpc')">Shankaracharya vs Ramanuja - Part 2</li>
+<li onclick="playVideo('gdR0V_ims8s')">Bhakti & Sufi Movement - Part 3</li>
+<li onclick="playVideo('QoLdSc2SmHM')">Kabir - Part 4</li>
+<li onclick="playVideo('RnI3LBUMx9c')">Meera Bai, Raidas & Narsinha Mehta - Part 5</li>
+<li onclick="playVideo('H2OUpdb_iCc')">Surdas & Vallabhacharya - Part 6</li>
+<li onclick="playVideo('s8S_bAw_0NY')">Tulsidas & Dadu Dayal - Part 7</li>
+<li onclick="playVideo('OuN_mHp91Os')">Lingayats & Veershaiva - Part 8</li>
+<li onclick="playVideo('eq1YdtjD9IA')">Tukaram, Eknath, Namdev & Ramdas - Part 9</li>
+<li onclick="playVideo('ELnWI7ulntk')">Lal Ded - Part 10</li>
+<li onclick="playVideo('JNjc3lK5eyA')">Sankara Deva - Assam - Part 11</li>
+<li onclick="playVideo('jdUjVypQ-_0')">Chaitanya Mahaprabhu - Bengal - Part 12</li>
+<li onclick="playVideo('ePfCRadCdwE')">Trinity of Carnatic Music - Part 13</li>
+<li onclick="playVideo('vZM8gohP-a8')">Nimbaraka - Vaishnava Sampradaya - Part 14</li>
+<li onclick="playVideo('vjKo_kH-pWw')">Sufi Movement - Part 1</li>
+<li onclick="playVideo('T_KwQ_vLIcE')">How Sufism Entered India</li>
+<li onclick="playVideo('TLeQiAP5B54')">Muinuddin Chisti & Qutubuddin Bakhtiyar Kaki</li>
+<li onclick="playVideo('BXUSzXschXc')">Baba Farid - Chisti Silsilah</li>
+<li onclick="playVideo('_Y-T1htdPNU')">Nizamuddin Aulia - Chisti Silsilah</li>
+<li onclick="playVideo('CvUUeG2nIZo')">Salim Chisti & Chirag-e-Dehlavi</li>
+<li onclick="playVideo('bLRK9OTk33k')">Chisti Silsilah</li>
+<li onclick="playVideo('CY2lqJ-obEA')">Suhrawardi Lineage</li>
+<li onclick="playVideo('lV3dg6XZm4I')">Naqshbandi Lineage</li>
+<li onclick="playVideo('olT10rTH59Y')">Qadri Silsilah</li>
+
+  </ul>
+
+  <script>
+    function playVideo(videoId) {
+      const player = document.getElementById("videoPlayer");
+      player.src = `https://www.youtube.com/embed/${videoId}?modestbranding=1&rel=0&controls=1&fs=1`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UP SI & Constable Hindi Notes - वर्णमाला (Class #05 - Final)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --accent: #d97706;
+      --accent-bg: #fffbeb;
+      --success: #047857;
+      --success-bg: #ecfdf5;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --purple: #6d28d9;
+      --purple-bg: #f5f3ff;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
+      color: #fff;
+      padding: 36px 32px;
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(30, 58, 138, 0.25);
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .hero p {
+      color: #dbeafe;
+      font-size: 1rem;
+      margin-bottom: 16px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .print-btn {
+      margin-left: auto;
+      background: #f59e0b;
+      color: #0f172a;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .print-btn:hover {
+      background: #fbbf24;
+      transform: translateY(-1px);
+    }
+
+    /* Section Cards */
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 26px 28px;
+      margin-bottom: 22px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h2 {
+      color: var(--primary);
+      font-size: 1.38rem;
+      border-bottom: 3px solid var(--primary-light);
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .card h3 {
+      color: #0f172a;
+      font-size: 1.12rem;
+      margin: 18px 0 8px;
+      padding-left: 10px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .time-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #e2e8f0;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    ul, ol {
+      padding-left: 22px;
+      margin: 10px 0;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    /* Callout Boxes */
+    .callout {
+      border-radius: 12px;
+      padding: 15px 18px;
+      margin: 14px 0;
+      border-left: 5px solid;
+    }
+
+    .callout-amber { background: var(--accent-bg); border-color: var(--accent); }
+    .callout-green { background: var(--success-bg); border-color: var(--success); }
+    .callout-red { background: var(--danger-bg); border-color: var(--danger); }
+    .callout-purple { background: var(--purple-bg); border-color: var(--purple); }
+
+    .callout strong { color: #0f172a; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.96rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Grid Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin: 14px 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .mini-card h4 {
+      color: var(--primary);
+      margin-bottom: 6px;
+      font-size: 1.05rem;
+    }
+
+    /* Pills & Formula */
+    .pill {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 6px;
+      margin: 2px 3px 2px 0;
+      font-size: 0.95rem;
+    }
+
+    .pill-amber { background: #fef3c7; color: #92400e; }
+    .pill-green { background: #d1fae5; color: #065f46; }
+    .pill-purple { background: #ede9fe; color: #5b21b6; }
+    .pill-red { background: #fee2e2; color: #991b1b; }
+
+    .formula {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      display: inline-block;
+      margin: 2px 0;
+      font-size: 0.95rem;
+    }
+
+    /* PYQ Box */
+    .pyq-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+    }
+
+    .pyq-ans {
+      color: var(--success);
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin: 28px 0 12px;
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .print-btn { display: none; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <h1>UP SI एवं UP Police Constable Hindi — वर्णमाला (Class #05 - Final)</h1>
+      <p>शिक्षक: ममतेश कुमार सर (Rojgar with Ankit) | प्राणत्व (अल्पप्राण / महाप्राण), मांसपेशियों की दृढ़ता के आधार पर व्यंजन, अंतिम संख्या-संदेह समाधान, वर्ण-विच्छेद एवं 10 महत्वपूर्ण PYQ प्रश्न</p>
+      <div class="badge-row">
+        <span class="badge">UP SI (विनायक 2.0)</span>
+        <span class="badge">UP Police Constable</span>
+        <span class="badge">वर्णमाला समाप्त (भाग-5)</span>
+        <button class="print-btn" onclick="window.print()">🖨️ Print / Save PDF</button>
+      </div>
+    </header>
+
+    <!-- 1. प्राणत्व / बाह्य प्रयत्न के आधार पर व्यंजन -->
+    <section class="card">
+      <h2>1. प्राणत्व (बाह्य प्रयत्न) के आधार पर व्यंजनों का वर्गीकरण <span class="time-tag">[00:02:26]</span></h2>
+      <ul>
+        <li><strong>अर्थ:</strong> प्राण = <b>वायु</b> (हवा)।</li>
+        <li><strong>कामता प्रसाद गुरु के अनुसार:</strong> बाह्य प्रयत्न के आधार पर व्यंजन <b>2 प्रकार</b> के होते हैं — अल्पप्राण एवं महाप्राण।</li>
+        <li><strong>सघोष डाउट नोट:</strong> द्विगुण व्यंजन (ड़, ढ़) घोषत्व के आधार पर अपवादस्वरूप <b>सघोष</b> में रखे जाते हैं (क्योंकि उच्चारण में स्वरतंत्रिका में कंपन होता है)।</li>
+      </ul>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>प्रकार</th>
+              <th>परिभाषा</th>
+              <th>संख्या</th>
+              <th>कौन-से वर्ण आते हैं?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. अल्पप्राण</strong><br /><small>(अल्प = कम, प्राण = वायु)</small></td>
+              <td>जिन वर्णों के उच्चारण में मुख और नाक से <b>कम वायु</b> बाहर निकलती है।</td>
+              <td><strong>31</strong><br /><small>(UP SI प्रश्न)</small></td>
+              <td>
+                • प्रत्येक वर्ग का विषम अक्षर: <b>1, 3, 5</b> (3 × 5 = 15)<br />
+                • अंतस्थ व्यंजन: <b>य, र, ल, व</b> (4)<br />
+                • सभी स्वर: <b>11 स्वर</b><br />
+                • द्विगुण व्यंजन का: <b>ड़</b> (1)<br />
+                → कुल: <b>15 + 4 + 11 + 1 = 31</b>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>2. महाप्राण</strong><br /><small>(महा = अधिक, प्राण = वायु)</small></td>
+              <td>जिन वर्णों के उच्चारण में मुख और नाक से <b>अधिक वायु</b> बाहर निकलती है।</td>
+              <td><strong>15</strong></td>
+              <td>
+                • प्रत्येक वर्ग का सम अक्षर: <b>2, 4</b> (2 × 5 = 10)<br />
+                • ऊष्म व्यंजन: <b>श, ष, स, ह</b> (4)<br />
+                • द्विगुण व्यंजन का: <b>ढ़</b> (1)<br />
+                → कुल: <b>10 + 4 + 1 = 15</b>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. मांसपेशियों की दृढ़ता के आधार पर -->
+    <section class="card">
+      <h2>2. मांसपेशियों की दृढ़ता के आधार पर व्यंजन (3 भेद) <span class="time-tag">[00:11:10]</span></h2>
+      <div class="grid-3">
+        <div class="mini-card">
+          <h4>1. दृढ़ व्यंजन</h4>
+          <p><span class="pill pill-red">ट</span><span class="pill pill-red">भ</span><span class="pill pill-red">ड</span><span class="pill pill-red">ढ</span></p>
+        </div>
+        <div class="mini-card">
+          <h4>2. शिथिल व्यंजन</h4>
+          <p><span class="pill">क</span><span class="pill">न</span><span class="pill">म</span><span class="pill">र</span><span class="pill">ल</span><span class="pill">य</span></p>
+        </div>
+        <div class="mini-card">
+          <h4>3. मध्य व्यंजन</h4>
+          <p><span class="pill pill-amber">च</span><span class="pill pill-amber">ब</span><span class="pill pill-amber">श</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. अंतिम संख्या-संदेह समाधान -->
+    <section class="card">
+      <h2>3. वर्णमाला की संख्या संबंधी सभी संदेह का अंतिम समाधान <span class="time-tag">[00:12:18]</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>प्रश्न की भाषा</th>
+              <th>उत्तर</th>
+              <th>स्रोत / प्रमाण</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>हिंदी वर्णमाला में कुल वर्णों की संख्या</strong></td>
+              <td><strong>53</strong> (पुराना: 52)</td>
+              <td>केंद्रीय हिंदी निदेशालय द्वारा 1 विशिष्ट व्यंजन (ळ) जुड़ा।</td>
+            </tr>
+            <tr>
+              <td><strong>हिंदी वर्णमाला में कुल स्वरों की संख्या</strong></td>
+              <td><strong>13</strong></td>
+              <td>UP Police 31 अगस्त 2024 परीक्षा (2 अयोगवाह जोड़कर)।</td>
+            </tr>
+            <tr>
+              <td><strong>हिंदी वर्णमाला में स्वरों की संख्या (केवल)</strong></td>
+              <td><strong>11</strong></td>
+              <td>UP SI 2017 परीक्षा।</td>
+            </tr>
+            <tr>
+              <td><strong>कुल व्यंजनों की संख्या</strong></td>
+              <td><strong>40</strong> (पुराना: 39)</td>
+              <td>केंद्रीय हिंदी निदेशालय (1 विशिष्ट व्यंजन जोड़कर)।</td>
+            </tr>
+            <tr>
+              <td><strong>सामान्यतः / मूल व्यंजनों की संख्या</strong></td>
+              <td><strong>33</strong></td>
+              <td>मानक व्याकरण।</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. वर्ण-विच्छेद -->
+    <section class="card">
+      <h2>4. वर्ण-विच्छेद (महत्वपूर्ण नियम एवं उदाहरण) <span class="time-tag">[00:15:18]</span></h2>
+      <div class="callout callout-amber">
+        <strong>मुख्य नियम:</strong> कोई भी व्यंजन बिना स्वर की सहायता के नहीं बोला जाता। स्वर-रहित (शुद्ध) व्यंजन दिखाने के लिए उसके नीचे <b>हलंत (्)</b> लगाया जाता है।<br />
+        <small>※ परीक्षा पैटर्न: UP Police 2018 व UP SI 2017 में वर्ण-विच्छेद पूछा गया था (2019, 2021, 2024 में नहीं आया)।</small>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>शब्द</th>
+              <th>वर्ण-विच्छेद</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>कृपण</strong></td><td><span class="formula">क् + ऋ + प् + अ + ण् + अ</span></td></tr>
+            <tr><td><strong>मातृभूमि</strong></td><td><span class="formula">म् + आ + त् + ऋ + भ् + ऊ + म् + इ</span></td></tr>
+            <tr><td><strong>मात्र</strong></td><td><span class="formula">म् + आ + त् + र् + अ</span></td></tr>
+            <tr><td><strong>क्रम</strong></td><td><span class="formula">क् + र् + अ + म् + अ</span></td></tr>
+            <tr><td><strong>मूर्धा</strong></td><td><span class="formula">म् + ऊ + र् + ध् + आ</span></td></tr>
+            <tr><td><strong>कमल</strong></td><td><span class="formula">क् + अ + म् + अ + ल् + अ</span></td></tr>
+            <tr><td><strong>दाग</strong></td><td><span class="formula">द् + आ + ग् + अ</span></td></tr>
+            <tr><td><strong>नमक</strong></td><td><span class="formula">न् + अ + म् + अ + क् + अ</span></td></tr>
+            <tr><td><strong>रामायण</strong></td><td><span class="formula">र् + आ + म् + आ + य् + अ + ण् + अ</span></td></tr>
+            <tr><td><strong>कृषि</strong></td><td><span class="formula">क् + ऋ + ष् + इ</span></td></tr>
+            <tr><td><strong>कर्म</strong></td><td><span class="formula">क् + अ + र् + म् + अ</span></td></tr>
+            <tr><td><strong>श्रवण</strong></td><td><span class="formula">श् + र् + अ + व् + अ + ण् + अ</span></td></tr>
+            <tr><td><strong>रुपया</strong></td><td><span class="formula">र् + उ + प् + अ + य् + आ</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. 10 PYQ Practice Questions -->
+    <section class="card">
+      <h2>5. विगत परीक्षा आधारित 10 महत्वपूर्ण प्रश्न (PYQ Practice) <span class="time-tag">[00:32:13]</span></h2>
+
+      <div class="pyq-box">
+        <strong>Q1:</strong> ओष्ठ्य, अल्पप्राण एवं घोष वर्ण का उदाहरण कौन-सा है?
+        <div class="pyq-ans">✅ उत्तर: ब (ओष्ठ्य = प-वर्ग; अल्पप्राण = 1, 3, 5; घोष = 3, 4, 5 → कॉमन = 3 = 'ब')।</div>
+      </div>
+
+      <div class="pyq-box">
+        <strong>Q2:</strong> कौन-सा तालव्य वर्ण नहीं है?
+        <div class="pyq-ans">✅ उत्तर: श/स (विकल्पानुसार जो च-वर्ग, श, य, इ, ई में न हो — यहाँ दंत्य 'स' सही उत्तर है)।</div>
+      </div>
+
+      <div class="pyq-box">
+        <strong>Q3:</strong> च-वर्ग में महाप्राण व्यंजन कितने होते हैं?
+        <div class="pyq-ans">✅ उत्तर: 2 (छ एवं झ — प्रत्येक वर्ग का 2रा और 4था अक्षर)।</div>
+      </div>
+
+      <div class="pyq-box">
+        <strong>Q4:</strong> इनमें से कौन-सा वर्ण अघोष और महाप्राण है?
+        <div class="pyq-ans">✅ उत्तर: ख (अघोष = 1, 2; महाप्राण = 2, 4 → कॉमन = 2रा अक्षर = 'ख')।</div>
+      </div>
+
+      <div class="pyq-box">
+        <strong>Q5:</strong> क-वर्ग में घोष (सघोष) व्यंजन वर्ण कितने हैं?
+        <div class="pyq-ans">✅ उत्तर: 3 (ग, घ, ङ — 3रा, 4था, 5वाँ अक्षर)।</div>
+      </div>
+
+      <div class="pyq-box">
+        <strong>Q6 (2021 Shift-1):</strong> इनमें से किसका उच्चारण स्थान ओष्ठ्य है?
+        <div class="pyq-ans">✅ उत्तर: प (प-वर्ग तथा उ, ऊ)।</div>
+      </div>
+
+      <div class="pyq-box">
+        <strong>Q7 (Shift-1 & 3):</strong> 'क्ष' (क्षत्रिय) वर्ण किसके योग से मिलकर बना है?
+        <div class="pyq-ans">✅ उत्तर: क् + ष।</div>
+      </div>
+
+      <div class="pyq-box">
+        <strong>Q8:</strong> मूर्धन्य, अल्पप्राण एवं अघोष वर्ण कौन-सा है?
+        <div class="pyq-ans">✅ उत्तर: ट (मूर्धन्य = ट-वर्ग; अल्पप्राण = 1, 3, 5; अघोष = 1, 2 → कॉमन = 1ला अक्षर = 'ट')।</div>
+      </div>
+
+      <div class="pyq-box">
+        <strong>Q9:</strong> इनमें से कौन-सा व्यंजन दंत्य ध्वनि है?
+        <div class="pyq-ans">✅ उत्तर: त-वर्ग (त, थ, द, ध, न)।</div>
+      </div>
+
+      <div class="pyq-box">
+        <strong>Q10:</strong> कौन-सा वर्ण उच्चारण की दृष्टि से दंत्य नहीं है?
+        <div class="pyq-ans">✅ उत्तर: ट (यह मूर्धन्य ध्वनि है; त, द, न दंत्य हैं)।</div>
+      </div>
+    </section>
+
+    <!-- 6. Class Schedule & Worksheet Info -->
+    <section class="card">
+      <h2>6. आगामी कक्षा एवं वर्कशीट सूचना <span class="time-tag">[00:43:36]</span></h2>
+      <div class="callout callout-green">
+        <ul>
+          <li><strong>क्लास शेड्यूल:</strong> सोमवार से शुक्रवार (शनिवार व रविवार रिवीजन)।</li>
+          <li><strong>वर्णमाला वर्कशीट:</strong> शनिवार शाम <b>5:00 बजे</b> (कुल 100 PYQ प्रश्न)।</li>
+          <li><strong>अगला टॉपिक:</strong> सोमवार से <b>संधि</b>।</li>
+          <li><strong>साहित्य क्लास:</strong> जैसे ही फॉर्म आवेदन शुरू होंगे, हर रविवार को विशेष साहित्य की कक्षा शुरू होगी।</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      स्रोत वीडियो: <a href="http://www.youtube.com/watch?v=61rCY3FWMhI" target="_blank">UP SI Hindi Classes 2025 | UP Police Constable Hindi class 05 | वर्णमाला | By Mamtesh Sir</a>
+    </footer>
+  </div>
+</body>
+</html>

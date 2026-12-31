@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complete Computer Notes for CDS 2 2026 | CDS Wallah</title>
+  <style>
+    :root {
+      --primary: #0f3d3e;
+      --primary-light: #e6f4f1;
+      --accent: #b45309;
+      --accent-light: #fef3c7;
+      --blue: #1e3a8a;
+      --blue-light: #dbeafe;
+      --purple: #5b21b6;
+      --purple-light: #ede9fe;
+      --rose: #9f1239;
+      --rose-light: #ffe4e6;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #d1d5db;
+      --bg: #ffffff;
+      --card-bg: #f8fafc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: #e5e7eb;
+      line-height: 1.46;
+      font-size: 12.6px;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      background: var(--bg);
+      padding: 28px 34px;
+      border-radius: 10px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.09);
+    }
+
+    .print-bar { text-align: right; margin-bottom: 12px; }
+    .print-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .print-btn:hover { background: #0a2a2b; }
+
+    header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    header h1 { font-size: 25px; color: var(--primary); letter-spacing: -0.3px; }
+    header .subtitle { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+    header .source-box { text-align: right; font-size: 11.5px; color: var(--muted); }
+    header .source-box a { color: var(--primary); text-decoration: none; font-weight: 600; }
+
+    h2 {
+      font-size: 15.2px;
+      color: #fff;
+      background: var(--primary);
+      padding: 6px 12px;
+      border-radius: 5px;
+      margin: 20px 0 10px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    h3 {
+      font-size: 13.4px;
+      color: var(--primary);
+      border-left: 4px solid var(--accent);
+      padding-left: 8px;
+      margin: 11px 0 5px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    h4 { font-size: 12.2px; color: var(--blue); margin: 5px 0 3px; }
+
+    p { margin-bottom: 5px; }
+    ul, ol { margin: 3px 0 6px 18px; }
+    li { margin-bottom: 2.2px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin: 8px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin: 8px 0; }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 11px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .card-teal {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      padding: 8px 11px;
+      margin: 7px 0;
+      break-inside: avoid;
+    }
+
+    .card-amber {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 8px 11px;
+      margin: 7px 0;
+      break-inside: avoid;
+    }
+
+    .card-blue {
+      background: var(--blue-light);
+      border-left: 4px solid var(--blue);
+      border-radius: 6px;
+      padding: 8px 11px;
+      margin: 7px 0;
+      break-inside: avoid;
+    }
+
+    .card-purple {
+      background: var(--purple-light);
+      border-left: 4px solid var(--purple);
+      border-radius: 6px;
+      padding: 8px 11px;
+      margin: 7px 0;
+      break-inside: avoid;
+    }
+
+    .card-rose {
+      background: var(--rose-light);
+      border-left: 4px solid var(--rose);
+      border-radius: 6px;
+      padding: 8px 11px;
+      margin: 7px 0;
+      break-inside: avoid;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 9.8px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-right: 3px;
+      vertical-align: middle;
+    }
+    .b-teal { background: var(--primary-light); color: var(--primary); border: 1px solid #5eead4; }
+    .b-amber { background: var(--accent-light); color: var(--accent); border: 1px solid #fcd34d; }
+    .b-blue { background: var(--blue-light); color: var(--blue); border: 1px solid #93c5fd; }
+    .b-purple { background: var(--purple-light); color: var(--purple); border: 1px solid #c4b5fd; }
+    .b-rose { background: var(--rose-light); color: var(--rose); border: 1px solid #fda4af; }
+
+    .flow {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin: 7px 0;
+      font-size: 11.2px;
+      font-weight: 600;
+    }
+    .flow span {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 3px 7px;
+      border-radius: 4px;
+      border: 1px solid #5eead4;
+    }
+    .flow .arrow { background: none; border: none; color: var(--muted); padding: 0; font-size: 13px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 7px 0 11px;
+      font-size: 11.4px;
+    }
+    thead { display: table-header-group; }
+    tr { break-inside: avoid; page-break-inside: avoid; }
+    th {
+      background: #1f2937;
+      color: #fff;
+      text-align: left;
+      padding: 5px 8px;
+      font-weight: 600;
+    }
+    td {
+      border: 1px solid var(--border);
+      padding: 4.5px 7.5px;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #f9fafb; }
+
+    footer {
+      margin-top: 20px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; font-size: 9pt; line-height: 1.3; }
+      .container { box-shadow: none; padding: 0; max-width: 100%; }
+      .print-bar { display: none; }
+      h2, th, .card, .card-teal, .card-amber, .card-blue, .card-purple, .card-rose, .badge, .flow span {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      a { color: var(--text); text-decoration: none; }
+      @page { size: A4; margin: 9mm; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="print-bar">
+    <button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+  </div>
+
+  <header>
+    <div>
+      <h1>Complete Computer Notes (CDS 2 2026)</h1>
+      <div class="subtitle">IT Ecosystem, History, Generations, Hardware/Software, Languages, Speed &amp; Storage, ICT, 5G/6G, Supercomputers, Quantum, Networks &amp; Cybersecurity</div>
+    </div>
+    <div class="source-box">
+      <strong>Source:</strong> CDS Wallah (Lokesh Singh Sir)<br />
+      <a href="http://www.youtube.com/watch?v=O9w_dWqJCFc" target="_blank">youtube.com/watch?v=O9w_dWqJCFc</a><br />
+      <strong>Published:</strong> July 2026 · 4h 57m 24s
+    </div>
+  </header>
+
+  <!-- 1. EXAM STRATEGY & IT ECOSYSTEM -->
+  <h2>1. IT Ecosystem &amp; Computer Basics (IPO Cycle)</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Why Computer in CDS / CAPF?</h3>
+      <ul>
+        <li><strong>Low time, high return:</strong> Typically <strong>5–7 questions</strong> appear in CDS/CAPF exams.</li>
+        <li><strong>Modern Warfare Shift:</strong> Land warfare has shifted toward drones, tech coordination, digital data, UPI, privacy, and cyber security.</li>
+        <li><strong>IT Ecosystem Components:</strong> Computer hardware, Cyber Security, Data Management (data centres), Networks (5G/6G), Software (OS, databases, app stores), IT professionals &amp; End users.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>What is a Computer? &amp; Core Functions</h3>
+      <ul>
+        <li>An electronic device that collects, stores, retrieves (when required), and processes data into information.</li>
+        <li><strong>Characteristics:</strong> High speed, accuracy, diligence, versatility, and storage.</li>
+        <li><strong>IPO Cycle</strong> (<em>Input–Process–Output</em>):</li>
+      </ul>
+      <div class="flow">
+        <span>Input (text, click, voice, joystick)</span><span class="arrow">→</span>
+        <span>Process (CPU executes stored instructions)</span><span class="arrow">→</span>
+        <span>Output (display, print, sound)</span>
+      </div>
+      <p><em>Note:</em> Active/running tasks execute in <strong>RAM</strong>; long-term files sit in <strong>HDD / SSD</strong>.</p>
+    </div>
+  </div>
+
+  <!-- 2. HISTORY & FIVE GENERATIONS -->
+  <h2>2. History &amp; Five Generations of Computers</h2>
+  <div class="card">
+    <h3>Historical Milestones</h3>
+    <ul>
+      <li><strong>Abacus (~3000 BC, China):</strong> Ancient counting device with beads/balls; considered the earliest human computer.</li>
+      <li><strong>Charles Babbage:</strong> Mechanical computer revolution (analytical engineering).</li>
+      <li><strong>ENIAC:</strong> <em>Electronic Numerical Integrator and Computer</em> — early electronic calculator/computer (used by US Navy/military).</li>
+      <li><strong>Microprocessors (Intel):</strong> Transformed computing into compact, modern personal systems.</li>
+      <li><strong>Dot-com Bubble (~2007–08 reference):</strong> Rapid funding boom for ".com" websites followed by a market crash affecting IT jobs in the US and India.</li>
+    </ul>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:14%;">Generation</th>
+        <th style="width:24%;">Core Technology</th>
+        <th style="width:62%;">Key Features, Examples &amp; Evolution</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1st Gen</strong></td>
+        <td><strong>Vacuum Tubes</strong></td>
+        <td>Very large, heavy machines; small display; required extensive commands. Examples: <strong>ENIAC, UNIVAC</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>2nd Gen</strong></td>
+        <td><strong>Transistors</strong></td>
+        <td>Circuit-based replacements for vacuum tubes; significantly reduced physical size.</td>
+      </tr>
+      <tr>
+        <td><strong>3rd Gen</strong></td>
+        <td><strong>Integrated Circuits (ICs)</strong></td>
+        <td><strong>Silicon-based chips</strong> (period ~1964–1971); multiple tasks &amp; simultaneous data transfer on one IC.</td>
+      </tr>
+      <tr>
+        <td><strong>4th Gen</strong></td>
+        <td><strong>Microprocessors</strong></td>
+        <td>Compact single-chip, multi-core processors; birth of <strong>Personal Computers (PCs)</strong> — Intel, Apple, modern laptops. Boom of web services.</td>
+      </tr>
+      <tr>
+        <td><strong>5th Gen</strong></td>
+        <td><strong>AI &amp; Quantum Computing</strong></td>
+        <td><strong>Parallel processing</strong>, <strong>Natural Language Processing (NLP)</strong> (e.g., Siri, Alexa), self-driving cars (sensors), IBM Watson, offline AI tools (e.g., Google Edge).</td>
+      </tr>
+    </tbody>
+  </table>
+  <p><em>Trend across generations:</em> <strong>Size decreases</strong>, <strong>speed increases</strong>, and languages move from machine code → high-level → AI/natural language.</p>
+
+  <!-- 3. TYPES OF COMPUTERS -->
+  <h2>3. Types of Computers</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:24%;">Type</th>
+        <th style="width:76%;">Description, Primary Use &amp; Examples</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Supercomputer</strong></td><td>Highest performance (measured in <strong>FLOPS</strong>). Used for defense, climate action, space exploration, scientific simulations (e.g., COVID vaccine molecular modeling), weather forecasting.</td></tr>
+      <tr><td><strong>Mainframe Computer</strong></td><td>One central computer connected to multiple user terminals for large-scale data processing (e.g., <strong>banks, govt agencies, big corporates, CBT/online exams</strong>).</td></tr>
+      <tr><td><strong>Minicomputer</strong></td><td>Medium-sized; used for industrial automation and departmental data management.</td></tr>
+      <tr><td><strong>Personal Computer (PC)</strong></td><td>Individual use — desktops, laptops; run user-chosen applications.</td></tr>
+      <tr><td><strong>Workstation</strong></td><td>High-performance professional/personal systems for video editing, animation, gaming, and low-latency trading.</td></tr>
+      <tr><td><strong>Server</strong></td><td>Resource-provider computers hosting websites, emails, network apps, and cloud AI requests.</td></tr>
+      <tr><td><strong>Embedded Computer</strong></td><td>Designed for <strong>one dedicated task</strong> using <strong>embedded coding</strong> inside a chip (e.g., smart car keys, washing machines, mobile phones, walkie-talkies).</td></tr>
+    </tbody>
+  </table>
+
+  <!-- 4. HARDWARE & SOFTWARE -->
+  <h2>4. Computer Fundamentals: Hardware &amp; Software</h2>
+  <p><em>Analogy:</em> <strong>Hardware</strong> is the <em>body</em>; <strong>Software</strong> is the <em>soul</em> — neither functions usefully without the other. Interaction flow: <strong>User ↔ Application Software ↔ System Software ↔ Hardware</strong>.</p>
+  <div class="grid-3">
+    <div class="card">
+      <h3>Hardware Categories</h3>
+      <ul>
+        <li><strong>Input Devices:</strong> Keyboard, mouse, mic, joystick.</li>
+        <li><strong>Output Devices:</strong> Monitor, printer, headphones, speakers.</li>
+        <li><strong>Storage Devices:</strong> Internal/secondary (HDD, SSD, pen drive, SD card).</li>
+        <li><strong>Network Components:</strong> Enable internal &amp; external device communication.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>System Software &amp; Utilities</h3>
+      <ul>
+        <li><strong>Operating Systems (OS):</strong> Windows, macOS, <strong>Linux</strong> (open-source, e.g., Ubuntu — considered most secure, used in govt/online exams), Android (open-source, customizable but easier to compromise).</li>
+        <li><strong>System Utilities:</strong> File Manager, Calculator, Notepad, WordPad, Snipping Tool, Disk Repair, Firewall / Antivirus.</li>
+        <li><strong>System Services:</strong> Data management, network services, audio/video drivers, VPN software.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Application Software &amp; UI</h3>
+      <ul>
+        <li><strong>Application Software:</strong> Web browsers, MS Office, photo editors, gaming apps, YouTube, WhatsApp.</li>
+        <li><strong>User Interface (UI / UX):</strong> Visual layout, icons &amp; controls displayed to the user.</li>
+        <li><strong>Graphic Engine:</strong> Software rendering 2D and 3D visuals.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. PROGRAMMING LANGUAGES -->
+  <h2>5. Computer Programming Languages &amp; Translators</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Levels &amp; Categories</h3>
+      <ul>
+        <li><strong>Low-Level Languages:</strong>
+          <ul>
+            <li><strong>Machine Language:</strong> Binary (<strong>0 and 1</strong>).</li>
+            <li><strong>Assembly Language:</strong> Machine-specific symbolic instructions.</li>
+          </ul>
+        </li>
+        <li><strong>High-Level Languages (HLL):</strong> English-like, easier to write/read; used to build software:
+          <ul>
+            <li><strong>Object-Oriented (OOP):</strong> Java, C++, C#.</li>
+            <li><strong>Procedural / Sequential:</strong> C, Pascal.</li>
+            <li><strong>Functional:</strong> Haskell, Scala.</li>
+          </ul>
+        </li>
+        <li><strong>Scripting Languages (Web/Apps):</strong> JavaScript, PHP, Python.</li>
+        <li><strong>Markup / Special Languages:</strong> <strong>HTML</strong> (page structure), <strong>XML</strong>, <strong>CSS</strong> (visual styling/design), <strong>SQL</strong> (database queries).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Interpreter vs. Compiler</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Interpreter</th>
+            <th>Compiler</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Reading Method</strong></td><td>Reads <strong>single line</strong> at a time</td><td>Reads the <strong>entire program</strong> at once</td></tr>
+          <tr><td><strong>Error Finding</strong></td><td>Line-by-line errors</td><td>Reports all errors together after scan</td></tr>
+          <tr><td><strong>Speed</strong></td><td><strong>Slower</strong></td><td><strong>Faster</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 6. PROCESSING SPEED & STORAGE -->
+  <h2>6. Processing Speed, Storage Units &amp; File Sizes</h2>
+  <div class="grid-3">
+    <div class="card">
+      <h3>CPU Processing Speed</h3>
+      <ul>
+        <li><strong>Hertz (Hz):</strong> 1 cycle/tick per second.</li>
+        <li><strong>Megahertz (MHz):</strong> 1 million cycles/sec.</li>
+        <li><strong>Gigahertz (GHz):</strong> 1 billion cycles/sec (e.g., 3.2 GHz = 3.2 billion cycles/sec).</li>
+        <li><strong>MIPS:</strong> <em>Million Instructions Per Second</em> (general processing power).</li>
+        <li><strong>FLOPS:</strong> <em>Floating-Point Operations Per Second</em> — used for <strong>supercomputers</strong> &amp; heavy math/graphics.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Storage Units</h3>
+      <ul>
+        <li><strong>Bit (b):</strong> Single binary value (0 or 1).</li>
+        <li><strong>1 Byte (B)</strong> = <strong>8 bits</strong> (holds 1 character).</li>
+        <li><strong>1 KB</strong> = <strong>1,024 Bytes</strong>.</li>
+        <li><strong>1 MB</strong> = <strong>1,024 KB</strong>.</li>
+        <li><strong>1 GB</strong> = <strong>1,024 MB</strong>.</li>
+        <li><strong>1 TB</strong> = <strong>1,024 GB</strong>.</li>
+        <li><strong>Primary:</strong> RAM (fast, temporary; DDR3/DDR4 generations). <strong>Secondary:</strong> HDD (spinning disk, prone to corruption) vs. <strong>SSD</strong> (faster, safer).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Approx. Media File Sizes</h3>
+      <ul>
+        <li><strong>Standard Phone Photo (12 MP, JPG/HEIC):</strong> 1–2 MB.</li>
+        <li><strong>High-Res Phone Photo (48 MP+):</strong> 15–25 MB.</li>
+        <li><strong>Video (per minute):</strong>
+          <ul>
+            <li>1080p standard: ~60 MB/min</li>
+            <li>Smooth 1080p HD: ~100 MB/min</li>
+            <li>4K Ultra HD: ~350 MB/min</li>
+            <li>Cinematic 4K: 400–600 MB/min</li>
+          </ul>
+        </li>
+        <li><strong>Audio (per song):</strong> 128 kbps = 3–4 MB; 320 kbps HD = 8–12 MB.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 7. ICT, DIGITAL INDIA, 5G & 6G -->
+  <h2>7. ICT, Digital India Stack, 5G &amp; 6G Technology</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>ICT, Emerging Tech &amp; Digital Laws</h3>
+      <ul>
+        <li><strong>ICT (Information &amp; Communication Tech):</strong> Combines <em>Information (content)</em> + <em>Communication (radio, optical fiber, copper wire, satellite)</em> + <em>Technology (devices)</em>. Enables H2H, H2M, M2M, M2H exchange.</li>
+        <li><strong>Key Connectivity:</strong> Cellular (5G), <strong>Wi-Fi</strong>, <strong>Li-Fi</strong> (light-based data transfer), Space Internet (e.g., <strong>Starlink</strong>), Radio waves (reflected from <strong>Ionosphere / Thermosphere</strong>).</li>
+        <li><strong>Emerging Tech:</strong> <strong>VR</strong> (Virtual Reality), <strong>Metaverse</strong> (Meta/avatars), <strong>IoT</strong> (smart bulbs/ACs, smart cities, FASTag tolls, CCTV).</li>
+        <li><strong>India's Digital Stack:</strong> <strong>UPI</strong>, <strong>DigiLocker</strong> (time-bound selective access), <strong>APAAR ID</strong>, <strong>UMANG App</strong>, Digital Panchayat.</li>
+        <li><strong>Key Laws (2023):</strong> <strong>DPDP Act 2023</strong>, <strong>Telecommunications Act 2023</strong> (caller name display), <strong>IT Amendment Rules 2023</strong>, <strong>IT Act 2000</strong>.</li>
+        <li><strong>Right to be Forgotten:</strong> Supreme Court verdict tied to social media data permanence.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Wireless Evolution: 1G to 6G</h3>
+      <ul>
+        <li><strong>Signal Range Rule:</strong> Higher generation = <strong>higher speed, lower latency, shorter range</strong> (1G longest range → 5G shortest range, needs more antennas).</li>
+        <li><strong>1G:</strong> Voice calls/basic messaging. <strong>2G:</strong> Calls + SMS + slow internet (email). <strong>3G/4G:</strong> Faster broadband &amp; mobile web.</li>
+        <li><strong>5G:</strong> Peak speed up to <strong>10 Gbps</strong>, low latency, high capacity. Uses: IoT, UHD streaming, autonomous vehicles, remote surgery, telemedicine, AR/VR. <em>Drawbacks:</em> Limited range, high infra cost.</li>
+        <li><strong>6G (Under Research · ~2030):</strong> Target speed up to <strong>1 Tbps</strong> (100× faster than 5G), microsecond latency, terahertz spectrum. Features: <strong>Satellite-Earth integration</strong>, holographic calls, <strong>digital twins</strong>, brain-computer interfaces (e.g., Neuralink), AI/robotics integration, green/energy-efficient sustainability.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 8. SUPERCOMPUTERS & QUANTUM COMPUTING -->
+  <h2>8. Supercomputers &amp; Quantum Computing (India)</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Indian Processors &amp; Supercomputers</h3>
+      <ul>
+        <li><strong>Indigenous Processors:</strong> <strong>Vikram 3105</strong>, <strong>Kalpana 3105</strong> (ISRO/C-DAC for satellites), and <strong>Dhruv 64</strong>.</li>
+        <li><strong>National Supercomputing Mission:</strong> Computers prefixed with <strong><em>PARAM</em></strong> are generally built by <strong>C-DAC</strong> (installed across IITs).</li>
+        <li><strong>Key Indian Supercomputers (with rankings cited in class):</strong>
+          <ul>
+            <li><strong>AIRAWAT</strong> (C-DAC) — Rank #75</li>
+            <li><strong>PARAM Siddhi-AI</strong> (C-DAC Pune) — Rank #135</li>
+            <li><strong>Pratyush</strong> (IITM) — Rank #169</li>
+            <li><strong>Mihir</strong> (NCMRWF) — Rank #316</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Quantum Computing &amp; India's Mission</h3>
+      <ul>
+        <li><strong>Classical vs. Quantum:</strong>
+          <ul>
+            <li><em>Classical:</em> Bits (0/1), sequential processing, silicon chips at room temp.</li>
+            <li><em>Quantum:</em> <strong>Qubits</strong> (quantum bits), massive parallel processing at atomic scale, <strong>cryogenic</strong> quantum processors.</li>
+          </ul>
+        </li>
+        <li><strong>World Quantum Day:</strong> <strong>14 April</strong>.</li>
+        <li><strong>Project Indus (QpiAI, Bengaluru):</strong> Full-stack quantum computer under National Quantum Mission — uses <strong>Kaveri processor (64 qubits)</strong>.</li>
+        <li><strong>Quantum Valley:</strong> Being developed in <strong>Andhra Pradesh</strong> (coastal advantage: solar, wind, tidal energy, rare earth minerals, coolant availability).</li>
+        <li><strong>National Quantum Mission:</strong> Target <strong>2031</strong>, budget ~<strong>₹8,000 crore</strong> (IIT Madras, Delhi, Bombay, Kanpur, IISc Bengaluru).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 9. NETWORKS & WI-FI -->
+  <h2>9. Networks (LAN, MAN, WAN) &amp; Wi-Fi Technology</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>LAN vs. MAN vs. WAN</h3>
+      <table>
+        <thead>
+          <tr><th>Type</th><th>Area / Scope</th><th>Speed &amp; Examples</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>LAN</strong> (Local)</td><td>Home, school, small office</td><td><strong>High speed</strong>; Ethernet cable, home Wi-Fi (private)</td></tr>
+          <tr><td><strong>MAN</strong> (Metropolitan)</td><td>City, large campus</td><td>Moderate speed; cable TV, railway station/park Wi-Fi</td></tr>
+          <tr><td><strong>WAN</strong> (Wide)</td><td>Country / Continent</td><td>Lower speed vs. LAN; <strong>Internet</strong>, Starlink satellite</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Wi-Fi (Wireless Fidelity)</h3>
+      <ul>
+        <li>Wired input (<strong>Fiber / DSL</strong> copper cable) → <strong>Router</strong> converts data into <strong>radio waves</strong> → devices receive wirelessly (reverse for upload).</li>
+        <li><strong>Frequency Bands:</strong>
+          <ul>
+            <li><strong>2.4 GHz:</strong> <strong>Better range</strong>, slower speed.</li>
+            <li><strong>5 GHz:</strong> <strong>Faster speed</strong>, shorter range.</li>
+          </ul>
+        </li>
+        <li><strong>Standards:</strong> Wi-Fi 4, 5, 6, 7.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 10. CYBERSECURITY & ATTACKS -->
+  <h2>10. Computer Security, CIA Triad &amp; Cyber Attacks</h2>
+  <div class="card-teal">
+    <strong>CIA Triad (Core Objectives of Security):</strong>
+    <strong>1. Confidentiality</strong> (prevent unauthorized disclosure/privacy loss) &nbsp;·&nbsp;
+    <strong>2. Integrity</strong> (prevent unauthorized modification/destruction) &nbsp;·&nbsp;
+    <strong>3. Availability</strong> (timely, reliable access to authorized users).
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Types of Security &amp; Defenses</h3>
+      <ul>
+        <li><strong>Layers:</strong> Cyber security (overall), Information security, Application security, Network security (Firewall, VPN, IPS, IDS), Cloud security (encryption, multi-device alerts, remote wipe), Critical infrastructure (power grids, hospitals, airports), IoT security.</li>
+        <li><strong>Antivirus:</strong> Scans → detects → isolates → cleans. Methods: signature-based, heuristic analysis, real-time protection.</li>
+        <li><strong>Best Practices:</strong> Avoid public Wi-Fi, don't click unknown links, don't save bank passwords in browser, use <strong>special characters</strong> in passwords.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Major Cyber Attacks</h3>
+      <ul>
+        <li><strong>Phishing:</strong> Fake emails/links stealing passwords or money.</li>
+        <li><strong>Malware:</strong> Harmful software (virus, Trojan) entering silently.</li>
+        <li><strong>Ransomware:</strong> Locks system/files and demands money.</li>
+        <li><strong>Spyware:</strong> Secretly records info (e.g., <strong>Pegasus</strong>).</li>
+        <li><strong>Man-in-the-Middle (MITM):</strong> Secretly intercepts/watches online activity.</li>
+        <li><strong>DoS (Denial of Service):</strong> Floods/overloads system with traffic to crash/block it (note: NOTAM = <em>Notice to Airmen</em>).</li>
+        <li><strong>Spoofing:</strong> Disguises malicious entry as trusted/authorized.</li>
+        <li><strong>Polymorphic Attacks:</strong> Continuously change code/signatures to evade detection.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 11. SOLVED UPSC PYQs -->
+  <h2>11. Solved UPSC PYQs Discussed at End of Class</h2>
+  <div class="grid-2">
+    <div class="card-blue">
+      <h4>Q1 (UPSC 2025): Quantum Chip &amp; Deep Learning</h4>
+      <ol>
+        <li>The <strong>Majorana 1</strong> chip is expected to enable quantum computing. <span class="badge b-teal">Correct</span></li>
+        <li>The Majorana 1 chip was introduced by Amazon Web Services (AWS). <span class="badge b-rose">Incorrect</span> <em>(AWS is a cloud data storage service; Majorana 1 is by Microsoft)</em></li>
+        <li>Deep learning is a subset of machine learning. <span class="badge b-teal">Correct</span></li>
+      </ol>
+      <p><strong>Answer:</strong> <strong>1 and 3 only</strong>.</p>
+    </div>
+    <div class="card-blue">
+      <h4>Q2: RAM vs. ROM</h4>
+      <ol>
+        <li>ROM is faster than RAM because it stores permanent system instructions accessed less frequently by CPU. <span class="badge b-rose">False</span> <em>(RAM is faster than ROM)</em></li>
+        <li>RAM can be read from and written to by the CPU, and its contents are erased when power is turned off. <span class="badge b-teal">True</span></li>
+      </ol>
+      <p><strong>Answer:</strong> <strong>(C) First False, Second True</strong>.</p>
+    </div>
+  </div>
+
+  <footer>
+    Compiled from CDS Wallah's <em>CDS Computer: Complete Computer For CDS 2 2026 Exam</em> · <a href="http://www.youtube.com/watch?v=O9w_dWqJCFc">http://www.youtube.com/watch?v=O9w_dWqJCFc</a>
+  </footer>
+</div>
+
+</body>
+</html>

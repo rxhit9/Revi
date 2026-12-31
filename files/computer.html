@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complete Computer Notes for CDS, NDA, CAPF &amp; SSC | cds.journey</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #dbeafe;
+      --accent: #b45309;
+      --accent-light: #fef3c7;
+      --teal: #0f766e;
+      --teal-light: #ccfbf1;
+      --purple: #5b21b6;
+      --purple-light: #ede9fe;
+      --rose: #9f1239;
+      --rose-light: #ffe4e6;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #d1d5db;
+      --bg: #ffffff;
+      --card-bg: #f8fafc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: #e5e7eb;
+      line-height: 1.46;
+      font-size: 12.6px;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      background: var(--bg);
+      padding: 28px 34px;
+      border-radius: 10px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.09);
+    }
+
+    .print-bar { text-align: right; margin-bottom: 12px; }
+    .print-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .print-btn:hover { background: #1e40af; }
+
+    header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    header h1 { font-size: 25px; color: var(--primary); letter-spacing: -0.3px; }
+    header .subtitle { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+    header .source-box { text-align: right; font-size: 11.5px; color: var(--muted); }
+    header .source-box a { color: var(--primary); text-decoration: none; font-weight: 600; }
+
+    h2 {
+      font-size: 15.2px;
+      color: #fff;
+      background: var(--primary);
+      padding: 6px 12px;
+      border-radius: 5px;
+      margin: 20px 0 10px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    h3 {
+      font-size: 13.4px;
+      color: var(--primary);
+      border-left: 4px solid var(--accent);
+      padding-left: 8px;
+      margin: 11px 0 5px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    h4 { font-size: 12.2px; color: var(--teal); margin: 5px 0 3px; }
+
+    p { margin-bottom: 5px; }
+    ul, ol { margin: 3px 0 6px 18px; }
+    li { margin-bottom: 2.2px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin: 8px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin: 8px 0; }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 11px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .card-blue {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      padding: 8px 11px;
+      margin: 7px 0;
+      break-inside: avoid;
+    }
+
+    .card-amber {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 8px 11px;
+      margin: 7px 0;
+      break-inside: avoid;
+    }
+
+    .card-teal {
+      background: var(--teal-light);
+      border-left: 4px solid var(--teal);
+      border-radius: 6px;
+      padding: 8px 11px;
+      margin: 7px 0;
+      break-inside: avoid;
+    }
+
+    .card-purple {
+      background: var(--purple-light);
+      border-left: 4px solid var(--purple);
+      border-radius: 6px;
+      padding: 8px 11px;
+      margin: 7px 0;
+      break-inside: avoid;
+    }
+
+    .card-rose {
+      background: var(--rose-light);
+      border-left: 4px solid var(--rose);
+      border-radius: 6px;
+      padding: 8px 11px;
+      margin: 7px 0;
+      break-inside: avoid;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 9.8px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-right: 3px;
+      vertical-align: middle;
+    }
+    .b-blue { background: var(--primary-light); color: var(--primary); border: 1px solid #93c5fd; }
+    .b-amber { background: var(--accent-light); color: var(--accent); border: 1px solid #fcd34d; }
+    .b-teal { background: var(--teal-light); color: var(--teal); border: 1px solid #5eead4; }
+    .b-purple { background: var(--purple-light); color: var(--purple); border: 1px solid #c4b5fd; }
+    .b-rose { background: var(--rose-light); color: var(--rose); border: 1px solid #fda4af; }
+
+    .flow {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin: 7px 0;
+      font-size: 11.2px;
+      font-weight: 600;
+    }
+    .flow span {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 3px 7px;
+      border-radius: 4px;
+      border: 1px solid #93c5fd;
+    }
+    .flow .arrow { background: none; border: none; color: var(--muted); padding: 0; font-size: 13px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 7px 0 11px;
+      font-size: 11.4px;
+    }
+    thead { display: table-header-group; }
+    tr { break-inside: avoid; page-break-inside: avoid; }
+    th {
+      background: #1f2937;
+      color: #fff;
+      text-align: left;
+      padding: 5px 8px;
+      font-weight: 600;
+    }
+    td {
+      border: 1px solid var(--border);
+      padding: 4.5px 7.5px;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #f9fafb; }
+
+    .code-inline {
+      font-family: "Consolas", "Courier New", monospace;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    footer {
+      margin-top: 20px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; font-size: 9pt; line-height: 1.3; }
+      .container { box-shadow: none; padding: 0; max-width: 100%; }
+      .print-bar { display: none; }
+      h2, th, .card, .card-blue, .card-amber, .card-teal, .card-purple, .card-rose, .badge, .flow span {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      a { color: var(--text); text-decoration: none; }
+      @page { size: A4; margin: 9mm; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="print-bar">
+    <button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+  </div>
+
+  <header>
+    <div>
+      <h1>Complete Computer Notes</h1>
+      <div class="subtitle">For CDS, NDA, CAPF &amp; SSC | Fundamentals, Hardware, Memory, Networks, Languages, Malware, AI, Crypto, IT Act &amp; PYQs</div>
+    </div>
+    <div class="source-box">
+      <strong>Source:</strong> cds.journey (Live Class)<br />
+      <a href="http://www.youtube.com/watch?v=HTl2AeTtG-8" target="_blank">youtube.com/watch?v=HTl2AeTtG-8</a><br />
+      <strong>Published:</strong> Sept 2025 · 2h 19m 46s
+    </div>
+  </header>
+
+  <!-- 1. BASICS & GENERATIONS -->
+  <h2>1. Computer Basics &amp; Five Generations of Computers</h2>
+  <div class="card">
+    <p><strong>Computer:</strong> An electronic device that accepts <strong>input</strong>, <strong>processes</strong> it, <strong>stores data</strong> (numbers, text, images, sound, etc.), and produces <strong>output</strong>. <strong>Father of Computer:</strong> <strong>Charles Babbage</strong>.</p>
+    <div class="flow">
+      <span>Input</span><span class="arrow">→</span>
+      <span>Processing</span><span class="arrow">→</span>
+      <span>Storage</span><span class="arrow">→</span>
+      <span>Output</span>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:14%;">Generation</th>
+        <th style="width:13%;">Period</th>
+        <th style="width:22%;">Core Technology</th>
+        <th style="width:22%;">Language</th>
+        <th style="width:29%;">Features / Examples</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1st Gen</strong></td>
+        <td>1940–1956</td>
+        <td><strong>Vacuum Tubes</strong></td>
+        <td>Machine Language (binary 0 &amp; 1)</td>
+        <td>Huge size, very slow speed.</td>
+      </tr>
+      <tr>
+        <td><strong>2nd Gen</strong></td>
+        <td>—</td>
+        <td><strong>Transistors</strong> (replaced vacuum tubes)</td>
+        <td>Assembly Language (mnemonics like ADD, MOV)</td>
+        <td>More reliable than 1st Gen. Examples: <strong>IBM 1401, 7090</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>3rd Gen</strong></td>
+        <td>—</td>
+        <td><strong>Integrated Circuits (ICs)</strong></td>
+        <td>High-Level Languages (C, BASIC, Pascal)</td>
+        <td>Circuit-based computers replaced transistors/vacuum tubes.</td>
+      </tr>
+      <tr>
+        <td><strong>4th Gen</strong></td>
+        <td>—</td>
+        <td><strong>Microprocessors</strong></td>
+        <td>Very High-Level (SQL)</td>
+        <td>Personal computers (PCs) &amp; laptops became common.</td>
+      </tr>
+      <tr>
+        <td><strong>5th Gen</strong></td>
+        <td>Present / Future</td>
+        <td><strong>AI, Quantum Computing, Nanotechnology</strong></td>
+        <td>Python, Prolog, R, Lisp</td>
+        <td>Smart/autonomous systems &amp; modern AI.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 2. UNITS, STORAGE & ANDROID -->
+  <h2>2. Memory Units, Optical Storage &amp; Android Versions</h2>
+  <div class="grid-3">
+    <div class="card">
+      <h3>Memory Units</h3>
+      <ul>
+        <li><strong>Bit (<span class="code-inline">b</span>):</strong> Smallest unit (0 or 1).</li>
+        <li><strong>1 Byte (<span class="code-inline">B</span>)</strong> = <strong>8 bits</strong>.</li>
+        <li><strong>1 KB (Kilobyte)</strong> = <strong>1,024 Bytes</strong>.</li>
+        <li><strong>1 MB (Megabyte)</strong> = <strong>1,024 KB</strong>.</li>
+        <li><strong>1 GB (Gigabyte)</strong> = <strong>1,024 MB</strong>.</li>
+        <li><strong>1 TB (Terabyte)</strong> = <strong>1,024 GB</strong>.</li>
+        <li><strong>1 PB (Petabyte)</strong> = <strong>1,024 TB</strong>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Optical Storage Capacities</h3>
+      <ul>
+        <li><strong>CD (Compact Disc):</strong> ~<strong>700 MB</strong>.</li>
+        <li><strong>DVD:</strong> <strong>4.7 GB</strong> (single-layer) to <strong>8.5 GB</strong> (double-layer).</li>
+        <li><strong>Blu-ray Disc (BRD):</strong> <strong>25 GB</strong> (single) to <strong>50 GB</strong> (dual).</li>
+        <li><strong>HVD (Holographic Versatile Disc):</strong> ~<strong>3.9 TB</strong>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Android Versions (Named after Sweets)</h3>
+      <ul>
+        <li><strong>First Version:</strong> <strong>Android 1.1</strong>.</li>
+        <li>Named alphabetically after desserts/sweets:
+          Alpha, Beta, <em>Chocolate/Cupcake</em>, <strong>Donut</strong> (D), <strong>Eclair</strong> (E), <strong>Honeycomb</strong> (H), <strong>Ice Cream Sandwich</strong> (I), <strong>Jelly Bean</strong> (J), <strong>KitKat</strong> (K), <strong>Lollipop</strong> (L), <strong>Nougat</strong> (N), <strong>Oreo</strong> (O).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 3. CLASSIFICATION & SUPERCOMPUTERS -->
+  <h2>3. Types of Computers &amp; Supercomputers</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Classification of Computers</h3>
+      <ul>
+        <li><strong>By Purpose:</strong> General-purpose (gaming, study) vs. Specialized (ATM, traffic control).</li>
+        <li><strong>By Data Handling:</strong>
+          <ul>
+            <li><strong>Analog:</strong> Works on continuous data (voltage, temperature, speed).</li>
+            <li><strong>Digital:</strong> Works on <strong>binary (0 and 1)</strong> (contrast with decimal: digits 0–9). Example: <span class="code-inline">10</span> in binary = <span class="code-inline">1010</span>.</li>
+            <li><strong>Hybrid:</strong> Mix of analog &amp; digital.</li>
+          </ul>
+        </li>
+        <li><strong>By Size &amp; Performance:</strong>
+          <ul>
+            <li><strong>Supercomputers:</strong> Extremely powerful.</li>
+            <li><strong>Mainframe Computers:</strong> Used in <strong>banking systems &amp; airline ticketing</strong>.</li>
+            <li><strong>Minicomputers:</strong> Smaller than mainframes (rare now).</li>
+            <li><strong>Microcomputers:</strong> Desktops, laptops.</li>
+          </ul>
+        </li>
+        <li><strong>By Functionality:</strong> Servers, workstations, and embedded systems (e.g., inside cars).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Supercomputers (India &amp; World)</h3>
+      <ul>
+        <li><strong>India's 1st Supercomputer:</strong> <strong>PARAM 8000</strong> (1991, developed by <strong>C-DAC</strong>).</li>
+        <li><strong>World's 1st Supercomputer:</strong> <strong>CDC 6600</strong> (USA, by <strong>Seymour Cray</strong> — <em>"Father of Supercomputing"</em>).</li>
+        <li><strong>Notable Global Supercomputers:</strong>
+          <ul>
+            <li><strong>Frontier (USA):</strong> Fastest in 2025.</li>
+            <li><strong>Fugaku (Japan)</strong> · <strong>LUMI</strong> · <strong>TaihuLight (China)</strong>.</li>
+          </ul>
+        </li>
+        <li><strong>Indian Supercomputers &amp; Institutions:</strong>
+          <ul>
+            <li><strong>PARAM Shivay:</strong> IIT BHU</li>
+            <li><strong>PARAM Shakti:</strong> IIT Kharagpur</li>
+            <li><strong>PARAM Brahma:</strong> IISER Pune</li>
+            <li><strong>PARAM Ananta / Anant:</strong> IISc Bengaluru</li>
+            <li><strong>PARAM Sanganak:</strong> IIT Kanpur</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 4. MEMORY TYPES -->
+  <h2>4. Computer Memory (Primary, Secondary, Cache &amp; Virtual)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:20%;">Memory Type</th>
+        <th style="width:16%;">Volatility</th>
+        <th style="width:24%;">Speed / Access</th>
+        <th style="width:40%;">Key Details &amp; Examples</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Primary / Main Memory</strong></td>
+        <td>RAM: Volatile<br />ROM: Non-volatile</td>
+        <td>Directly accessible by CPU</td>
+        <td>Located internally inside the system. Includes <strong>RAM</strong> and <strong>ROM</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>RAM</strong> (Random Access Memory)</td>
+        <td><strong>Volatile</strong> (data lost on power off)</td>
+        <td>Very fast; Read &amp; Write</td>
+        <td>Short-term memory; size usually in <strong>GB</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>ROM</strong> (Read Only Memory)</td>
+        <td><strong>Non-volatile</strong> (data stays on power off)</td>
+        <td>Slower than RAM; mostly Read-only</td>
+        <td>Long-term memory; size usually in <strong>MB</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>Cache Memory</strong></td>
+        <td>Volatile</td>
+        <td><strong>Fastest memory</strong> (between CPU &amp; RAM)</td>
+        <td>Small in size, <strong>expensive</strong> (NOT less expensive!). Stores frequently accessed data to reduce CPU waiting time.</td>
+      </tr>
+      <tr>
+        <td><strong>Secondary Memory</strong></td>
+        <td><strong>Non-volatile</strong></td>
+        <td>Not directly accessed by CPU (external/attached)</td>
+        <td><strong>HDD</strong> (Hard Disk), <strong>SSD</strong>, <strong>CD</strong>, <strong>DVD</strong>, <strong>Pen Drive / USB</strong>, SD card.</td>
+      </tr>
+      <tr>
+        <td><strong>Virtual / Cloud / Other</strong></td>
+        <td>—</td>
+        <td>Extends memory capacity</td>
+        <td>Virtual memory extends RAM capacity; cloud storage (e.g., iCloud); also Flash memory &amp; Registers.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 5. HARDWARE, SOFTWARE & SHORTCUTS -->
+  <h2>5. Hardware vs. Software &amp; Shortcut Keys</h2>
+  <div class="grid-3">
+    <div class="card">
+      <h3>Hardware (Tangible)</h3>
+      <p>Physical parts you can touch: <strong>Printer, Keyboard, Mouse, Monitor, Pen Drive, Scanner, CD</strong>.</p>
+    </div>
+    <div class="card">
+      <h3>System Software</h3>
+      <p>Manages &amp; controls hardware so apps can run. Examples: <strong>Windows, Linux, macOS, iOS, Antivirus, Compilers, Linkers</strong>.</p>
+    </div>
+    <div class="card">
+      <h3>Application Software</h3>
+      <p>Apps installed for user tasks (cannot be touched): <strong>MS Word, Excel, PowerPoint, Google Docs, VLC Media Player, AutoCAD, Tally, WhatsApp, Netflix, Instagram, Facebook</strong>.</p>
+    </div>
+  </div>
+  <div class="card-blue">
+    <strong>Essential Shortcut Keys:</strong>
+    <span class="code-inline">Ctrl + C</span> Copy &nbsp;·&nbsp;
+    <span class="code-inline">Ctrl + X</span> Cut &nbsp;·&nbsp;
+    <span class="code-inline">Ctrl + V</span> Paste &nbsp;·&nbsp;
+    <span class="code-inline">Ctrl + Z</span> Undo &nbsp;·&nbsp;
+    <span class="code-inline">Ctrl + Y</span> Redo &nbsp;·&nbsp;
+    <span class="code-inline">Ctrl + A</span> Select All &nbsp;·&nbsp;
+    <span class="code-inline">Ctrl + S</span> Save &nbsp;·&nbsp;
+    <span class="code-inline">Win + R</span> Open Run Prompt &nbsp;·&nbsp;
+    <strong>PowerPoint Extension:</strong> <span class="code-inline">.pptx</span> &nbsp;·&nbsp;
+    <strong>Image Format:</strong> <span class="code-inline">.jpg / .jpeg, .gif</span> (no sound).
+  </div>
+
+  <!-- 6. SOURCE DATA AUTOMATION -->
+  <h2>6. Source Data Automation (Direct Input Devices)</h2>
+  <p>Collecting data directly from its origin to <strong>reduce human error, save time, and boost accuracy</strong>:</p>
+  <ul>
+    <li><strong>OCR (Optical Character Reader):</strong> Reads printed/written text &amp; QR/barcode scans.</li>
+    <li><strong>OMR (Optical Mark Reader):</strong> Reads marked bubbles on exam answer sheets rapidly.</li>
+    <li><strong>MICR (Magnetic Ink Character Recognition):</strong> Reads magnetic-ink codes printed on <strong>bank cheques</strong>.</li>
+    <li><strong>Optical Barcode Reader (OBR):</strong> Scans unencrypted <strong>barcodes</strong> storing product info on packaging.</li>
+    <li><strong>Biometric Systems</strong> &amp; <strong>Punch Card Readers</strong> also fall under source data automation.</li>
+  </ul>
+
+  <!-- 7. PROGRAMMING LANGUAGES -->
+  <h2>7. Computer Programming Languages</h2>
+  <p>Sets of instructions written so computers understand tasks. Divided into <strong>Low-Level</strong> (Machine, Assembly) and <strong>High-Level</strong> languages.</p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:18%;">Level / Generation</th>
+        <th style="width:28%;">Languages / Examples</th>
+        <th style="width:54%;">Key Characteristics &amp; Full Forms</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Machine Language</strong> (1st Gen)</td>
+        <td>Binary (<span class="code-inline">0</span> and <span class="code-inline">1</span>)</td>
+        <td>No translator needed; fast execution, time-consuming to write.</td>
+      </tr>
+      <tr>
+        <td><strong>Assembly Language</strong> (2nd Gen)</td>
+        <td>Mnemonics (<span class="code-inline">ADD</span>, <span class="code-inline">MOV</span>)</td>
+        <td>Needs an <strong>Assembler</strong> to convert into machine language.</td>
+      </tr>
+      <tr>
+        <td><strong>High-Level (HLL)</strong> (3rd Gen)</td>
+        <td><strong>FORTRAN</strong> (oldest), <strong>COBOL</strong>, <strong>BASIC</strong>, <strong>Pascal</strong>, <strong>C</strong>, <strong>C++</strong> (Bjarne Stroustrup), <strong>Java</strong> (Sun Microsystems), <strong>C#</strong>, <strong>ALGOL</strong>, <strong>LOGO</strong></td>
+        <td>Close to human language. <em>FORTRAN</em> = <strong>Formula Translator</strong>; <em>COBOL</em> = <strong>Common Business-Oriented Language</strong> (English-like paragraphs/divisions/sectors).</td>
+      </tr>
+      <tr>
+        <td><strong>Very High-Level</strong> (4th Gen)</td>
+        <td><strong>SQL</strong></td>
+        <td>Database querying &amp; management.</td>
+      </tr>
+      <tr>
+        <td><strong>5th Gen (AI-based)</strong></td>
+        <td><strong>Python, Prolog, Lisp, R</strong></td>
+        <td>Used for AI, automation &amp; natural-language tasks.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 8. NETWORK TOPOLOGY, DATA FLOW & NETWORK TYPES -->
+  <h2>8. Network Topology, Data Flow &amp; Network Types</h2>
+  <h3>A. Network Topology (Physical &amp; Logical Arrangement of Devices)</h3>
+  <div class="grid-3">
+    <div class="card">
+      <h4>Bus Topology <span class="badge b-amber">Cheapest</span></h4>
+      <p>All devices connect to a <strong>single central backbone cable</strong>. Easy to install; if main cable fails, entire network stops.</p>
+    </div>
+    <div class="card">
+      <h4>Star Topology <span class="badge b-blue">Offices/Homes</span></h4>
+      <p>All devices connect to a <strong>central hub/switch</strong>. Easy troubleshooting; if hub fails, whole network stops.</p>
+    </div>
+    <div class="card">
+      <h4>Ring Topology</h4>
+      <p>Devices connected in a <strong>circular path</strong>. Data travels in one (or sometimes both) directions around the ring.</p>
+    </div>
+    <div class="card">
+      <h4>Mesh Topology <span class="badge b-teal">Most Reliable</span></h4>
+      <p><strong>Every device connects to every other device</strong> directly. Maximum reliability &amp; redundancy.</p>
+    </div>
+    <div class="card">
+      <h4>Tree Topology</h4>
+      <p>Combination of <strong>Star + Bus</strong> in a hierarchical root/branch layout (used in large universities).</p>
+    </div>
+    <div class="card">
+      <h4>Hybrid Topology</h4>
+      <p>Mix of two or more different topologies (e.g., Ring + Tree).</p>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>B. Modes of Data Flow</h3>
+      <ul>
+        <li><strong>Simplex (1-way):</strong> Data flows in one direction only (e.g., <strong>TV / News broadcast</strong>).</li>
+        <li><strong>Half-Duplex (2-way, one at a time):</strong> Both sides can transmit, but only <em>one direction at a time</em> (e.g., <strong>Walkie-Talkie</strong> — "over and out").</li>
+        <li><strong>Full-Duplex (2-way, simultaneous):</strong> Both sides transmit at the same time (e.g., <strong>Mobile phone call</strong>).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>C. Types of Networks (By Area)</h3>
+      <ul>
+        <li><strong>PAN (Personal Area Network):</strong> Bluetooth, mobile hotspot.</li>
+        <li><strong>LAN (Local Area Network):</strong> Office, home, coaching Wi-Fi.</li>
+        <li><strong>WLAN:</strong> Wireless LAN.</li>
+        <li><strong>CAN (Campus Area Network):</strong> University / Army cantonment.</li>
+        <li><strong>MAN (Metropolitan Area Network):</strong> Cable TV, city broadband, railway station Wi-Fi.</li>
+        <li><strong>WAN (Wide Area Network):</strong> Countries/continents (e.g., <strong>Internet</strong>, JioFiber).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 9. INTERNET, PROTOCOLS, IOT & INCÓGNITO -->
+  <h2>9. Internet vs. Intranet vs. Extranet, Protocols &amp; IoT</h2>
+  <div class="grid-3">
+    <div class="card">
+      <h4>Internet</h4>
+      <p><strong>Public, global</strong> network of networks (Google, YouTube, email, social media).</p>
+    </div>
+    <div class="card">
+      <h4>Intranet</h4>
+      <p><strong>Private, internal</strong> network restricted to an organization (HR portal, internal file sharing).</p>
+    </div>
+    <div class="card">
+      <h4>Extranet</h4>
+      <p><strong>Private network with controlled outside access</strong> (e.g., HDFC Bank portal for logged-in customers).</p>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Key Protocols &amp; Web Terms</h3>
+      <ul>
+        <li><strong>HTTP / HTTPS:</strong> <em>HyperText Transfer Protocol</em> (<strong>S = Secure</strong>) for visiting websites.</li>
+        <li><strong>FTP:</strong> <em>File Transfer Protocol</em> — client-server file transfer (uses <strong>ports 20 &amp; 21</strong>).</li>
+        <li><strong>SMTP:</strong> <em>Simple Mail Transfer Protocol</em> — sending emails. (Also IMAP, POP3.)</li>
+        <li><strong>DNS:</strong> Domain Name System (maps website names like <span class="code-inline">cdsjourney.com</span> to addresses).</li>
+        <li><strong>Modem:</strong> Converts <strong>Analog ↔ Digital</strong> signals.</li>
+        <li><strong>Cookies:</strong> Small text files stored on user's computer by websites (login details, browsing history — "memory chip of website").</li>
+        <li><strong>Incognito Mode (Private Browsing):</strong> Does <em>not</em> save browsing history, cookies, site data, or form inputs — <strong>but does NOT hide activity from your ISP</strong> (e.g., Airtel).</li>
+        <li><strong>Metadata:</strong> Data about data. <strong>Template:</strong> Ready-made common format across pages.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>History of the Internet</h3>
+      <ul>
+        <li><strong>1950s:</strong> Computers existed without networking.</li>
+        <li><strong>1969:</strong> US Defense funded <strong>ARPANET</strong> (<em>Advanced Research Projects Agency Network</em>); <strong>1st message</strong> sent between <strong>UCLA &amp; Stanford</strong>.</li>
+        <li><strong>1971:</strong> <strong>1st email</strong> sent by <strong>Ray Tomlinson</strong>.</li>
+        <li><strong>1990:</strong> <strong>WWW (World Wide Web)</strong> invented by <strong>Tim Berners-Lee</strong>.</li>
+        <li><strong>1991:</strong> <strong>1st website</strong> launched.</li>
+        <li><strong>1995:</strong> <strong>Internet arrived in India</strong> (also global rise of Yahoo, Amazon, Google).</li>
+        <li><strong>2004–05:</strong> Facebook &amp; YouTube launched · <strong>2015:</strong> Digital India · <strong>5G</strong>.</li>
+      </ul>
+      <h3>Internet of Things (IoT)</h3>
+      <p>Physical objects with <strong>sensors, actuators, processors &amp; connectivity</strong> (Wi-Fi/Bluetooth) that collect data, process/store it, and act autonomously — e.g., smart AC, Siri/Alexa, smartwatches, traffic sensors, smart meters, smart bulbs, healthcare &amp; agriculture.</p>
+    </div>
+  </div>
+
+  <!-- 10. MALWARE & SECURITY -->
+  <h2>10. Malware, Viruses &amp; Cyber Security</h2>
+  <p><strong>Malware (Malicious Software):</strong> Harmful programs that infect/damage systems. <strong>First-ever virus:</strong> <strong>Creeper</strong>. Spread stages: <em>Entry → Activation → Replication → Propagation</em>. <strong>Protection:</strong> <strong>Firewall</strong> (prevents <strong>unauthorized access</strong> to a computer via the internet).</p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:22%;">Malware Type</th>
+        <th style="width:78%;">Behavior / Definition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Virus</strong></td><td>Attaches to a host file/program; <strong>requires user action</strong> (running the file) to spread &amp; replicate.</td></tr>
+      <tr><td><strong>Worm</strong></td><td>Self-replicates and spreads across networks <strong>without a host file or user action</strong>.</td></tr>
+      <tr><td><strong>Trojan Horse</strong></td><td>Misleading/disguised malicious software (fake lottery/clickbait links).</td></tr>
+      <tr><td><strong>Ransomware</strong></td><td>Locks/hacks system and demands <strong>ransom (money)</strong>.</td></tr>
+      <tr><td><strong>Spyware</strong></td><td>Secretly monitors user activity and collects data.</td></tr>
+      <tr><td><strong>Adware</strong></td><td>Displays unwanted pop-up ads.</td></tr>
+      <tr><td><strong>Keylogger</strong></td><td>Records <strong>every keystroke</strong> typed by the user.</td></tr>
+      <tr><td><strong>Rootkit / Wiper</strong></td><td><em>Rootkit</em> hides other malware; <em>Wiper</em> permanently deletes data instead of stealing it.</td></tr>
+    </tbody>
+  </table>
+
+  <!-- 11. AI, SEMICONDUCTORS, CRYPTO & IT ACT -->
+  <h2>11. AI, Semiconductors, Cryptocurrency &amp; IT Act Updates</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Artificial Intelligence (AI)</h3>
+      <ul>
+        <li><strong>Father of AI:</strong> <strong>John McCarthy</strong>.</li>
+        <li><strong>Definition:</strong> Ability of a machine to perform tasks requiring human intelligence (learning, reasoning, problem-solving, language, decision-making).</li>
+        <li><strong>Types (by capability):</strong> <strong>Narrow AI</strong> (single task: Siri/Alexa/translate), <strong>General AI</strong> (human-like thinking across tasks), <strong>Super AI</strong> (beyond human).</li>
+        <li><strong>Subfields:</strong> <strong>Machine Learning (ML)</strong> (learn from data), <strong>Deep Learning</strong> (neural networks), <strong>NLP</strong> (Natural Language Processing), Computer Vision, Robotics, Chatbots, Data Mining.</li>
+        <li><strong>Algorithm:</strong> Set of rules followed by AI. <strong>LLM (Large Language Model):</strong> AI working on text data to generate/interact in human language (GPT, Llama, NotebookLM).</li>
+        <li><strong>Major Models Mentioned:</strong> Google (<strong>Gemini, Gemma, Genie, AlphaEvolve</strong>), OpenAI (<strong>ChatGPT</strong>), Meta (<strong>Llama</strong>), Anthropic (<strong>Claude</strong>), <strong>Perplexity</strong> (Indian founder), <strong>DeepSeek</strong>, Alibaba.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Semiconductors, Crypto &amp; IT Act 2023</h3>
+      <ul>
+        <li><strong>Semiconductors:</strong> Materials between conductor &amp; insulator — <strong>Silicon, Germanium</strong>. Used to make chips, CPUs, GPUs, RAM. New Indian projects in Odisha, Punjab &amp; Andhra Pradesh.</li>
+        <li><strong>Cryptocurrency:</strong> Decentralized virtual currency using <strong>blockchain &amp; cryptography</strong>; usually fixed supply. 1st crypto: <strong>Bitcoin</strong> (by <strong>Satoshi Nakamoto</strong>). Others: <em>Ethereum, Ripple, Litecoin, Dogecoin</em>.
+          <ul>
+            <li><strong>India's Stand:</strong> <strong>NOT legal tender</strong>. Trading allowed with <strong>30% tax on profits</strong>. RBI developing <strong>CBDC (Digital e-Rupee)</strong>.</li>
+          </ul>
+        </li>
+        <li><strong>IT Act / Rules 2023 Amendments:</strong>
+          <ul>
+            <li>Deepfakes made punishable; strict takedown timelines.</li>
+            <li><strong>Data Retention:</strong> Platforms must preserve user data for <strong>180 days</strong> (even if account deleted).</li>
+            <li><strong>First Originator:</strong> Platforms must trace who originally posted content.</li>
+            <li><strong>Fact-Checking Unit (2023):</strong> Struck down as unconstitutional by <strong>Bombay High Court</strong>.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 12. ALL SOLVED PYQs & PRACTICE MCQs -->
+  <h2>12. All Solved PYQs &amp; Practice MCQs from the Class</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>A. CDS / CAPF PYQs</h3>
+      <ol>
+        <li><strong>CAPF — Cache memory features:</strong> Small? Yes. Less expensive? No. Fast? Yes. → <strong>1 &amp; 3 only</strong>.</li>
+        <li><strong>LLMs (Large Language Models):</strong> Used for search engines, healthcare, summaries, prompts → <strong>All four</strong>.</li>
+        <li><strong>Oldest computer language:</strong> <strong>FORTRAN</strong>.</li>
+        <li><strong>Application of AI:</strong> <strong>Natural Language Processing (NLP)</strong>.</li>
+        <li><strong>Main characteristic of AI:</strong> Replicates human intelligence.</li>
+        <li><strong>1 Gigabyte =</strong> <strong>1,024 MB</strong>.</li>
+        <li><strong>Purpose of Firewall:</strong> <strong>Preventing unauthorized access</strong> via the internet.</li>
+        <li><strong>NOT an application software:</strong> <strong>Linker</strong> (it is system software; Spreadsheet, AutoCAD, PowerPoint are apps).</li>
+        <li><strong>Malicious software:</strong> <strong>Trojan Horse</strong>.</li>
+        <li><strong>Interactive combo of text, graphics, video, audio &amp; images:</strong> <strong>Multimedia</strong>.</li>
+        <li><strong>Correct term for a set of wires:</strong> <strong>Bus</strong>.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>B. Extra Practice / SSC PYQs</h3>
+      <ol>
+        <li>CPU understands: <strong>Machine language</strong>.</li>
+        <li>Computer cannot boot without: <strong>Operating System (OS)</strong>.</li>
+        <li>Junk email is called: <strong>Spam</strong>.</li>
+        <li>Fastest memory: <strong>Cache memory</strong>.</li>
+        <li>Railway station Wi-Fi: <strong>MAN</strong>.</li>
+        <li>Most cost-effective topology: <strong>Bus topology</strong>.</li>
+        <li>Analog ↔ Digital conversion: <strong>Modem</strong>.</li>
+        <li>Free-of-cost software: <strong>Open Source Software</strong>.</li>
+        <li>Software used in banking systems: <strong>Finacle</strong>.</li>
+        <li>Banking cheque reader: <strong>MICR</strong>.</li>
+        <li>Unencrypted product info format on packaging: <strong>Barcode</strong>.</li>
+        <li>First version of Android: <strong>1.1</strong>.</li>
+        <li>First-ever created virus: <strong>Creeper</strong>.</li>
+        <li>Data about data: <strong>Metadata</strong>.</li>
+        <li>Bluetooth network type: <strong>PAN</strong>.</li>
+        <li>Mobile phone transmission: <strong>Full-Duplex</strong>.</li>
+        <li>IRCTC architecture: <strong>Client-Server</strong>.</li>
+        <li>GIF format type: <strong>Image</strong> (no audio).</li>
+        <li>Father of AI: <strong>John McCarthy</strong>.</li>
+        <li>5th Gen technology: <strong>AI</strong>.</li>
+        <li>Java is a product of: <strong>Sun Microsystems</strong>.</li>
+        <li>.NET is a: <strong>Programming platform</strong>.</li>
+        <li>PowerPoint extension: <strong>.pptx</strong>.</li>
+        <li>Run prompt shortcut: <strong>Win + R</strong>.</li>
+        <li>Example of ISP: <strong>Airtel</strong>.</li>
+        <li>Ready-made format across pages: <strong>Template</strong>.</li>
+        <li>Largest optical storage: <strong>HVD</strong> (3.9 TB).</li>
+        <li>Who invented WWW: <strong>Tim Berners-Lee</strong>.</li>
+      </ol>
+    </div>
+  </div>
+
+  <footer>
+    Compiled from cds.journey's <em>COMPUTER Based Questions for CDS &amp; NDA 2 2025 and CAPF 2026</em> · <a href="http://www.youtube.com/watch?v=HTl2AeTtG-8">http://www.youtube.com/watch?v=HTl2AeTtG-8</a>
+  </footer>
+</div>
+
+</body>
+</html>

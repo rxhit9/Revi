@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complete Ancient History Notes (UPSC) | Bookstawa 8-Hour Marathon</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #dbeafe;
+      --accent: #b45309;
+      --accent-light: #fef3c7;
+      --teal: #0f766e;
+      --teal-light: #ccfbf1;
+      --rose: #9f1239;
+      --rose-light: #ffe4e6;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #d1d5db;
+      --bg: #ffffff;
+      --card-bg: #f8fafc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: #e5e7eb;
+      line-height: 1.42;
+      font-size: 11.8px;
+      padding: 18px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: var(--bg);
+      padding: 24px 30px;
+      border-radius: 10px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.09);
+    }
+
+    .print-bar { text-align: right; margin-bottom: 10px; }
+    .print-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .print-btn:hover { background: #1e40af; }
+
+    header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    header h1 { font-size: 22px; color: var(--primary); letter-spacing: -0.3px; }
+    header .subtitle { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    header .source-box { text-align: right; font-size: 10.8px; color: var(--muted); }
+    header .source-box a { color: var(--primary); text-decoration: none; font-weight: 600; }
+
+    h2 {
+      font-size: 13.8px;
+      color: #fff;
+      background: var(--primary);
+      padding: 5px 11px;
+      border-radius: 5px;
+      margin: 15px 0 7px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    h3 {
+      font-size: 12.2px;
+      color: var(--primary);
+      border-left: 4px solid var(--accent);
+      padding-left: 7px;
+      margin: 7px 0 4px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    p { margin-bottom: 3px; }
+    ul, ol { margin: 2px 0 5px 16px; }
+    li { margin-bottom: 1.8px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 5px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 5px 0; }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 9px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .card-amber {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 6px 9px;
+      margin: 5px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .card-teal {
+      background: var(--teal-light);
+      border-left: 4px solid var(--teal);
+      border-radius: 6px;
+      padding: 6px 9px;
+      margin: 5px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 8.8px;
+      font-weight: 700;
+      padding: 1px 4px;
+      border-radius: 3px;
+      text-transform: uppercase;
+      margin-right: 3px;
+      vertical-align: middle;
+    }
+    .b-blue { background: var(--primary-light); color: var(--primary); border: 1px solid #93c5fd; }
+    .b-amber { background: var(--accent-light); color: var(--accent); border: 1px solid #fcd34d; }
+    .b-teal { background: var(--teal-light); color: var(--teal); border: 1px solid #5eead4; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 5px 0 8px;
+      font-size: 10.6px;
+    }
+    thead { display: table-header-group; }
+    tr { break-inside: avoid; page-break-inside: avoid; }
+    th {
+      background: #1f2937;
+      color: #fff;
+      text-align: left;
+      padding: 4px 6px;
+      font-weight: 600;
+    }
+    td {
+      border: 1px solid var(--border);
+      padding: 3.5px 6px;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #f9fafb; }
+
+    footer {
+      margin-top: 14px;
+      padding-top: 7px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 10.2px;
+      color: var(--muted);
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; font-size: 8.2pt; line-height: 1.24; }
+      .container { box-shadow: none; padding: 0; max-width: 100%; }
+      .print-bar { display: none; }
+      h2, th, .card, .card-amber, .card-teal, .badge {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      a { color: var(--text); text-decoration: none; }
+      @page { size: A4; margin: 8mm; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="print-bar">
+    <button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+  </div>
+
+  <header>
+    <div>
+      <h1>Complete Ancient History Notes (UPSC)</h1>
+      <div class="subtitle">Zero-Skip Consolidated Master Notes: Stone Age → Chalcolithic → IVC → Vedic → Jainism &amp; Buddhism → Mahajanapadas → Mauryas → Post-Mauryan → Guptas → Harsha → South India &amp; Imperial Cholas</div>
+    </div>
+    <div class="source-box">
+      <strong>Source:</strong> Bookstawa (8-Hour Marathon)<br />
+      <a href="http://www.youtube.com/watch?v=xk1OLvJxlzs" target="_blank">youtu.be/xk1OLvJxlzs</a><br />
+      <strong>Period:</strong> 3.5 MYA to 647 CE (+ Imperial Cholas)
+    </div>
+  </header>
+
+  <div class="card-teal">
+    <strong>Chronological Overview:</strong> Ancient History ends with <strong>Harsha's death (647 CE)</strong>; Medieval spans 7th–18th c. (until 1st Carnatic War, 1746 CE); Modern starts 1746 CE onwards.
+  </div>
+
+  <!-- ======================== 1. STONE AGE ======================== -->
+  <h2>1. Prehistoric Period: The Stone Age (3.5 MYA – 1000 BCE)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:17%;">Phase &amp; Dates</th>
+        <th style="width:17%;">Climate &amp; Era</th>
+        <th style="width:22%;">Tools &amp; Materials</th>
+        <th style="width:24%;">Lifestyle &amp; Economy</th>
+        <th style="width:20%;">Key Sites</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Lower Palaeolithic</strong><br />3.5 MYA – 100,000 yrs ago<br /><em>(India: ~500,000 yrs)</em></td>
+        <td>Pleistocene (Ice Age)<br />Cold &amp; dry</td>
+        <td><strong>Core tools</strong> (unpolished, rough): handaxes, cleavers, pebble tools. Hard <strong>quartzite</strong>.</td>
+        <td><em>Homo erectus</em>. Cave/rock-shelter dwellers. Hunting &amp; gathering; no farming or houses.</td>
+        <td>Belan Valley (Mirzapur UP), Soan Valley (PK), <strong>Bhimbetka</strong> (MP), Thar, Kashmir, Chota Nagpur, Deccan.</td>
+      </tr>
+      <tr>
+        <td><strong>Middle Palaeolithic</strong><br />100,000 – 40,000 yrs ago</td>
+        <td>Ice Age; heavy rain in tropics</td>
+        <td><strong>Flake-based tools</strong>: scrapers, borers (handaxes decline).</td>
+        <td><strong>Fire invented</strong>; wheel &amp; farming still unknown. Rock caves.</td>
+        <td>Belan, Soan, Didwana (RJ), Bhimbetka, Narmada, Tungabhadra, Visakhapatnam coast.</td>
+      </tr>
+      <tr>
+        <td><strong>Upper Palaeolithic</strong><br />40,000 – 10,000 yrs ago</td>
+        <td>Last phase of Ice Age; warming</td>
+        <td><strong>Parallel-sided blades</strong> (length ≥2× width), <strong>burins</strong> (groove/hole makers). <strong>Bone tools</strong>.</td>
+        <td><strong><em>Homo sapiens</em></strong> appear. Early animal domestication signs. Ostrich eggshells (bowls, beads).</td>
+        <td>566 sites. Kurnool &amp; Muchchatla Chintamani Gavi (AP, bone tools), Sanghao Caves &amp; Rohri Hills (PK), Bhimbetka.</td>
+      </tr>
+      <tr>
+        <td><strong>Mesolithic</strong><br />8000 – 4000 BCE<br /><em>(10,000–6,000 yrs ago)</em></td>
+        <td><strong>Holocene</strong> begins (warm &amp; rainy)</td>
+        <td><strong>Microliths</strong> (1–5 cm, geometric: triangular, trapezoid, rhomboid) fitted on bone/wood handles. Chert, jasper, agate.</td>
+        <td>Hunting, fishing, transition to animal husbandry &amp; early cultivation. <strong>Pottery</strong> traces (Mirzapur).</td>
+        <td><strong>Bagor (RJ)</strong>, <strong>Adamgarh (MP)</strong>, Loteshwar &amp; Ratanpur (GJ), Chopani Mando (UP), Birbhanpur (WB), burials at <strong>Damdama &amp; Mahadaha (UP)</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>Neolithic</strong><br />7000 – 1000 BCE<br /><em>("Neolithic Revolution" – Gordon Childe)</em></td>
+        <td>Holocene (warm)</td>
+        <td>Polished stone tools, <strong>stone celts</strong> (for tilling), <strong>bone tools</strong>. <strong>Potter's wheel</strong> (~6500 BCE).</td>
+        <td><strong>Plant &amp; animal domestication</strong> (surplus storage → granaries), sedentary mud villages (circular/rectangular). Ragi, horse gram, rice.</td>
+        <td><strong>Mehrgarh (Balochistan, oldest &amp; largest)</strong>, <strong>Burzahom &amp; Gufkral (Kashmir)</strong>, <strong>Chirand (BR)</strong>, <strong>Koldihwa &amp; Mahagara (UP, rice)</strong>, Ash mounds: <strong>Utnur, Piklihal, Kupgal</strong> (South).</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="card">
+    <strong>Neolithic Site Must-Knows:</strong> <strong>Mehrgarh</strong> ("Bread basket" — wheat, barley, dates, figs; mud-brick houses &amp; granaries; wheel pottery ~4500 BCE). <strong>Burzahom</strong> ("Place of birch") &amp; <strong>Gufkral</strong> ("Cave of potter") — pit dwellings, coarse grey pottery, bone tools, <strong>dogs buried with humans</strong>. <strong>Chirand</strong> (Bihar) — only non-Kashmir bone-tool site. <strong>South India</strong> (south of Godavari) — granite hilltops, millets/pulses, <strong>ash mounds</strong> (burnt dung heaps).
+  </div>
+
+  <!-- ======================== 2. CHALCOLITHIC ======================== -->
+  <h2>2. Chalcolithic Period (Copper–Stone Age, ~4000 – 2000 BCE)</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Technology, Settlements &amp; Regional Cultures</h3>
+      <ul>
+        <li><strong>First Metal:</strong> <strong>Copper</strong> (Greek: <em>chalkos</em> = copper, <em>lithos</em> = stone). Soft metal → stone still used for heavy cutting/ploughing.</li>
+        <li><strong>Metallurgy:</strong> Smelting (in pits/simple furnaces), casting in moulds, annealing &amp; hammering. No mass-scale burnt bricks yet (mud/sun-dried bricks, wattle-and-daub, thatched roofs).</li>
+        <li><strong>5 Regional Groups:</strong> <strong>Jorwe Culture (MH)</strong> — fortified villages, <em>Daimabad</em> (copper hoards), <em>Inamgaon</em> (check dams, canals); <strong>Kayatha &amp; Malwa (MP)</strong> — deep pit silos for grain storage; <strong>Ganga–Yamuna Doab</strong> — Ochre Coloured Pottery (OCP); <strong>Ahar–Banas (SE RJ)</strong> — mixed farming, copper metallurgy; <strong>Bihar</strong>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Economy, Society, Pottery &amp; Religion</h3>
+      <ul>
+        <li><strong>Economy:</strong> Agrarian + pastoral (cattle, buffalo, goat, sheep, pig). Digging sticks, sickles, slash-and-burn (Jhum). Long-distance trade (copper, beads, semi-precious stones) → <strong>craft specialization</strong> → unequal house sizes &amp; social hierarchy (chiefs in centre).</li>
+        <li><strong>Pottery:</strong> <strong>Black-and-Red Ware (BRW)</strong> (red inside, black outside) &amp; <strong>OCP</strong> (light red-yellow clay).</li>
+        <li><strong>Religion &amp; Burials:</strong> Terracotta Mother Goddess &amp; bull imagery (nature/fertility-centric). <strong>Urn burials</strong> (~1 m jars) &amp; <strong>fractional burials</strong> (bones/skull) with grave goods (N–S / E–W orientation) → belief in afterlife &amp; status.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ======================== 3. IVC ======================== -->
+  <h2>3. Indus Valley Civilization (IVC) / Harappan Civilization (Bronze Age)</h2>
+  <div class="card-amber">
+    <strong>Phases &amp; Scale:</strong> Early (2900–2500 BCE), Mature/Middle (2500–2000 BCE), Late (2000–1700 BCE). <strong>1,500+ sites</strong> over <strong>1.5 million sq km</strong> (largest ancient civilization; contemporary with Egypt/Nile, Mesopotamia/Tigris-Euphrates, China/Yellow River). Term "Harappan" coined by <strong>John Marshall</strong>. <strong>Max sites in Haryana.</strong>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Extreme Points (N / S / E / W) &amp; Rivers</h3>
+      <ul>
+        <li><strong>North:</strong> <strong>Manda</strong> (J&amp;K) — R. <strong>Chenab</strong>.</li>
+        <li><strong>South:</strong> <strong>Daimabad</strong> (MH) — R. <strong>Pravara</strong>.</li>
+        <li><strong>East:</strong> <strong>Alamgirpur</strong> (UP) — R. <strong>Hindon</strong>.</li>
+        <li><strong>West:</strong> <strong>Sutkagendor</strong> (Balochistan, PK) — R. <strong>Dasht</strong>.</li>
+        <li><strong>Other key rivers:</strong> Harappa (Ravi); Mohenjo-daro, Kot Diji, Chanhudaro, Allahdino (Indus); Ropar (Sutlej); Kalibangan &amp; Banawali (Ghaggar); Lothal (Bhogava); Dholavira (Rann of Kutch, Mansar &amp; Manhar seasonal streams).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Town Planning &amp; Seals</h3>
+      <ul>
+        <li><strong>Grid System:</strong> Streets intersect at 90°. Doors open into side lanes, <em>not</em> main streets. <strong>Western Citadel</strong> (raised, fortified, admin/ritual buildings, granaries, public bath) + <strong>Eastern Lower City</strong> (commoners). <strong>No temples found.</strong></li>
+        <li><strong>Bricks &amp; Drainage:</strong> Standardized burnt bricks (<strong>7×14×28 cm</strong>) + gypsum mortar; double-storey houses, private wells, sloped bathrooms connected to <strong>covered underground drains</strong>.</li>
+        <li><strong>Seals (2,000+):</strong> Mostly soft <strong>steatite</strong> (square, 0.5–2.5 in); also agate, chert, copper, faience, terracotta, silver, gold, ivory. Most common: <strong>Unicorn</strong> (humpless bull; 60% Mohenjo-daro, 46% Harappa). Also rhino, tiger, elephant, buffalo, bison, goat, hare, crocodile (<strong>no cow</strong>).</li>
+        <li><strong>Special Seals:</strong> <em>Pashupati / Proto-Shiva</em> (padmasana, 3-horned headgear; deer below, rhino+buffalo right, tiger+elephant left — Mohenjo-daro); <em>Earth Mother</em> (Harappa); <em>Swastika</em>; <em>Mesopotamian cylindrical</em> (Mohenjo-daro, Kalibangan); <em>Persian Gulf circular</em> (Lothal).</li>
+      </ul>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:18%;">Major IVC Site</th>
+        <th style="width:20%;">Location &amp; Excavator</th>
+        <th style="width:62%;">Key Discoveries &amp; Unique Features</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Harappa</strong> (1st discovered)</td>
+        <td>Ravi R., Punjab (PK)<br />Daya Ram Sahni (1921)</td>
+        <td><strong>2 rows of 6 granaries</strong> (close to river, outside citadel); single-room worker barracks; max wheat grains; phallus worship; Earth Mother seal; red sandstone nude male torso; terracotta dice; <strong>R-37 &amp; H cemeteries</strong>; wooden coffin traces. Mentioned as <em>Hariyupiya</em> in Rigveda.</td>
+      </tr>
+      <tr>
+        <td><strong>Mohenjo-daro</strong><br />("Mound of the Dead")</td>
+        <td>Indus R., Sindh (PK)<br />R.D. Banerjee (1922)</td>
+        <td><strong>Largest IVC site.</strong> <strong>Great Bath</strong> (11.88×7.01×2.43 m; gypsum + bitumen waterproofing); <strong>Great Granary</strong> (45.71×15.23 m, largest building); pillared Assembly Hall (27×27 m); 9 m wide main street; <strong>Dancing Girl</strong> (10.8 cm bronze, <em>lost-wax technique</em>, Delhi museum); <strong>Priest-King</strong> (17.5 cm steatite, PK museum via 1972 Simla Agreement); <strong>Pashupati seal</strong>; 3 burials (complete, fractional, post-cremation).</td>
+      </tr>
+      <tr>
+        <td><strong>Lothal</strong><br />("Mound of the Dead" – Guj.)</td>
+        <td>Bhogava R., Gujarat<br />S.R. Rao</td>
+        <td><strong>World's 1st tidal port / artificial dockyard</strong> (sluice gates, spill channels); citadel <em>not</em> fortified/separate; rice cultivation; <strong>"Manchester of IVC"</strong> (cotton trade with Mesopotamia = <em>Meluhha</em>); bead factory; coppersmith workshop (5 furnaces); earliest chessboard; fire altars; <strong>double burials</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>Dholavira</strong><br />(UNESCO 2021)</td>
+        <td>Khadir Island, Rann of Kutch (GJ)<br />J.P. Joshi / R.S. Bisht</td>
+        <td><strong>3 fortified divisions</strong> (Citadel + <strong>Middle Town</strong> + Lower Town) + Bailey; <strong>16 water reservoirs</strong> + dams on Mansar &amp; Manhar streams; <strong>sandstone architecture</strong>; ceremonial ground + earliest stadium; <strong>10-letter white gypsum signboard</strong> (37×25 cm/letter); megalithic burials; 2 stone pillars in citadel.</td>
+      </tr>
+      <tr>
+        <td><strong>Kalibangan</strong><br />("Black Bangles")</td>
+        <td>Ghaggar R., Rajasthan<br />B.B. Lal &amp; A. Ghosh</td>
+        <td>Proto-Harappan + Harappan. <strong>Earliest ploughed field</strong> (mixed cropping); mud bricks used extensively; <strong>well in every house</strong>; fire altars; <strong>no Mother Goddess figurines</strong>; cylindrical seal with human sacrifice motif.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p><strong>Decline (~1700 BCE):</strong> Disappearance of <em>Meluhha</em> in Mesopotamian records. Multi-causal: recurring floods (Mohenjo-daro), earthquakes (Dholavira fault line), fire (Kot Diji), drying rivers, abrupt end (Kalibangan, Banawali), Aryan invasion theory.</p>
+
+  <!-- ======================== 4. VEDIC PERIOD ======================== -->
+  <h2>4. The Vedic Period (1500 – 600 BCE)</h2>
+  <p><strong>Literature:</strong> <em>Veda</em> (from root <em>vid</em> = to know). 4 Vedas: Rigveda (1,028 hymns, earliest), Yajurveda, Samaveda, Atharvaveda; plus Brahmanas, Aranyakas, Upanishads, Ramayana (Valmiki), Mahabharata (Ved Vyas). <em>Aryan</em> = linguistic group (Indo-European), <em>not</em> ethnic; most accepted homeland: <strong>Southern Russia</strong> (north of Black Sea; B.G. Tilak argued Arctic).</p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:16%;">Dimension</th>
+        <th style="width:42%;">Early / Rigvedic Period (1500–1000 BCE)</th>
+        <th style="width:42%;">Later Vedic Period (1000–600 BCE)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Geography</strong></td>
+        <td><strong>Sapta Sindhu</strong>: Indus, Saraswati, Jhelum (<em>Vitasta</em>), Chenab (<em>Asikni</em>), Ravi (<em>Parushni</em>), Beas (<em>Vipasha</em>), Sutlej (<em>Shutudri</em>). Ganga (1×), Yamuna (2×).</td>
+        <td>Expanded to entire Gangetic plains via <strong>iron axe &amp; plough</strong>. 3 divisions: <em>Aryavarta</em> (N), <em>Madhyadesha</em> (Central), <em>Dakshinapatha</em> (S).</td>
+      </tr>
+      <tr>
+        <td><strong>Polity</strong></td>
+        <td>Highest unit: <strong>Jana</strong> (tribe; <em>no fixed territory</em>). Kula → Grama (<em>Gramani</em>) → Vish (<em>Vishapati</em>) → Jana (<strong>Rajan / Gopati</strong>). Assisted by Purohita, Senani (no standing army), <strong>Sabha</strong> (elders) &amp; <strong>Samiti</strong> (general body). 5 major tribes (Panchajana): Turvasha, Anu, Yadu, Puru, Matysa/Bharata.</td>
+        <td><strong>Janapadas</strong> (territorial kingdoms: <em>Kuru</em> [Puru+Bharata, Hastinapur], <em>Panchala</em>, Kashi, Kosala, Videha [Janaka]). Sabha/Samiti weakened; king powerful (titles: <em>Ekarat, Samrat</em>). New officers: treasurer, tax collector. Rituals: <strong>Rajasuya</strong>, <strong>Ashvamedha</strong>, <strong>Vajapeya</strong> (chariot race).</td>
+      </tr>
+      <tr>
+        <td><strong>Society &amp; Women</strong></td>
+        <td>Patriarchal (<em>Grihapati</em>), mostly monogamy (polygamy in royals). <strong>No child marriage, no sati.</strong> Women attended assemblies, studied Vedas, performed yajnas (<strong>Apala, Vishvara, Ghosha, Lopamudra</strong>). Flexible 4-fold varna (<em>Purusha</em> hymn, later Rigveda).</td>
+        <td>Patriarchy deepened (<em>Aitareya Brahmana</em>: daughter = source of misery). <strong>Child marriage &amp; sati began.</strong> Women barred from Sabha/Samiti (though <strong>Gargi</strong> debated Yajnavalkya). <strong>Rigid birth-based 4-fold varna</strong> (Brahmana, Kshatriya, Vaishya, Shudra).</td>
+      </tr>
+      <tr>
+        <td><strong>Economy</strong></td>
+        <td><strong>Pastoral</strong> (cattle = wealth; <em>Gomat</em>; cow = <em>Aghanya</em> [not to be killed]; battle = <em>Gavishthi</em>; daughter = <em>Duhitri</em>; guest = <em>Goghna</em>). Barter + gold coin <strong>Nishka</strong>.</td>
+        <td><strong>Agricultural</strong> (iron plough, manure; barley, rice, wheat). Foreign trade (Babylon). Guilds (<em>Ganas</em>). Coins: <strong>Satamana</strong> (gold), <strong>Krishnala</strong> (silver).</td>
+      </tr>
+      <tr>
+        <td><strong>Religion</strong></td>
+        <td>Natural forces (33 gods). Chief: <strong>Indra</strong> (250 hymns, <em>Purandara</em>), <strong>Agni</strong> (200 hymns, mediator), <strong>Varuna</strong> (cosmic order). Goddesses: Aditi, Usha, <strong>Savitri</strong> (Gayatri Mantra). Vishnu minor. <strong>No temples/idols.</strong></td>
+        <td>New supreme triad: <strong>Prajapati</strong> (creator), <strong>Vishnu</strong> (protector), <strong>Rudra</strong> (destroyer). Rituals &amp; sacrifices became elaborate &amp; priest-dominated (<em>Vedism → Brahmanism</em>).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ======================== 5. JAINISM ======================== -->
+  <h2>5. Jainism (6th Century BCE)</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Origin, Mahavira &amp; Core Philosophy</h3>
+      <ul>
+        <li><strong>Causes of Rise (62 sects):</strong> Tension from 4-fold varna; Vedic cattle sacrifice hurt iron-plough agriculture; wealthy Vaishyas lacked social status.</li>
+        <li><strong>24 Tirthankaras:</strong> 1st <strong>Rishabhanatha / Adinatha</strong> (Ayodhya); 2nd Ajit, 22nd Nemi (both+Rishabha in Yajurveda); 23rd <strong>Parshvanatha</strong> (Banaras); 24th <strong>Vardhamana Mahavira</strong>.</li>
+        <li><strong>Mahavira:</strong> Born <strong>540 BCE</strong> at <strong>Kundagrama</strong> (Vaishali, BR); father Siddhartha (Jnatrika clan), mother Trishala (sister of Lichchhavi chief Chetaka), wife Yashoda, daughter Anojja. Renounced at 30 → <strong>Kaivalya</strong> after 12 yrs (498 BCE, <strong>Jrimbhikagrama</strong>, R. Rijupalika, sal tree). Died <strong>468 BCE</strong> (age 72) at <strong>Pavapuri</strong> (Rajgir).</li>
+        <li><strong>Triratna (3 Jewels):</strong> <em>Samyak Darshana</em> (right faith), <em>Samyak Jnana</em> (right knowledge: <strong>no God</strong>, eternal universe, <strong>soul in every object</strong>), <em>Samyak Charitra</em> (right conduct: <strong>5 vows</strong> — Ahimsa, Satya, Asteya, Aparigraha + <strong>Brahmacharya added by Mahavira</strong>; <em>Mahavratas</em> for monks, <em>Anuvratas</em> for lay).</li>
+        <li><strong>Other:</strong> <em>Syadvada</em> ("maybeness", conditional judgments). Agriculture deemed sinful (prefer trade). No root veggies (potato/onion). Motto: <em>Parasparopagraho Jivanam</em> (Tattvartha Sutra).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Councils, Schism &amp; Jain Literature</h3>
+      <ul>
+        <li><strong>Sangha:</strong> Open to all (men &amp; women: Muni, Aryika, Shravaka, Shravika). <strong>11 Ganadharas</strong> (only <strong>Arya Sudharman</strong> outlived Mahavira → 1st Thera; 6th Thera: <strong>Bhadrabahu</strong>, author of <em>Kalpasutra</em>).</li>
+        <li><strong>Schism (4th c. BCE famine):</strong> Bhadrabahu + <strong>Chandragupta Maurya</strong> migrated to <strong>Shravanabelagola (KA)</strong> (<em>Sallekhana / Santhara</em>) → <strong>Digambara</strong> (sky-clad). <strong>Sthulabhadra</strong> stayed in Magadha → <strong>Svetambara</strong> (white-clad).</li>
+        <li><strong>2 Councils (Ardhamagadhi):</strong> <strong>1st (3rd c. BCE, Pataliputra)</strong> — Sthulabhadra; compiled <strong>12 Angas</strong> (12th includes 14 Purvas); Digambaras boycotted. <strong>2nd (5th/6th c. CE, Vallabhi, GJ)</strong> — Devardhi Kshamashramana; final 12 Angas, 12 Upangas, etc.</li>
+        <li><strong>Canonical (Agamas/Siddhantas):</strong> <em>12 Angas</em> (Acharanga, Sutrakritanga, Bhagavati Sutra [largest, Mahajanapadas + Makkhali Gosala]), <em>12 Upangas</em> (Raya Pasenaijja), 10 Prakirnakas, 6 Chhedasutras (Kappa), 4 Mulasutras (<strong>Uttaradhyayana</strong> = "Gita of Jainism"), Nandi &amp; Anuyogadvara. <strong>Common to both:</strong> <em>Tattvartha Sutra</em> (Mokshashastra).</li>
+        <li><strong>Digambara:</strong> Adi Purana (Jinasena/Gunabhadra), Harivamsha Purana, Mahapurana (63 <em>Salakapurushas</em>). <strong>Svetambara Charitas:</strong> <em>Parishishtaparvan</em> (<strong>Hemachandra</strong>).</li>
+        <li><strong>Non-Canonical:</strong> Prakrit (<em>Niryuktis</em> [dictionary], <em>Bhashyas</em>, <em>Churnis</em>); Sanskrit (<em>Tikas, Vrittis, Avachurnis</em>).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ======================== 6. BUDDHISM ======================== -->
+  <h2>6. Buddhism (6th Century BCE)</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Buddha's Life, Symbols &amp; Core Teachings</h3>
+      <ul>
+        <li><strong>Siddhartha Gautama:</strong> Born <strong>567 BCE</strong> at <strong>Lumbini</strong> (NP); father Shuddhodana (Shakya), mother Maya Devi (raised by aunt Prajapati Gautami), wife Yashodhara, son Rahula, charioteer Channa, horse Kanthaka.</li>
+        <li><strong>5 Great Events &amp; Symbols:</strong> Birth → <strong>Lotus</strong>; Renunciation (age 29) → <strong>Horse</strong>; Enlightenment/Nirvana (age 35, <strong>Bodh Gaya</strong>, R. Niranjana/Phalgu, pipal tree, 49 days) → <strong>Bodhi Tree</strong>; 1st Sermon (<strong>Sarnath</strong>, <em>Dhammachakrapravartana</em>) → <strong>8-Spoked Wheel</strong>; Death/Parinirvana (age 80, <strong>Kushinagar</strong>) → <strong>Stupa</strong>.</li>
+        <li><strong>4 Noble Truths (Arya Satya):</strong> <em>Dukkha</em> (suffering), <em>Samudaya</em> (cause = desire), <em>Nirodha</em> (cessation), <em>Magga</em> (path = <strong>Eightfold Path / Ashtangika Marga</strong>: Wisdom [<em>Prajna</em>], Morality [<em>Shila</em>], Concentration [<em>Samadhi</em>] = <strong>Middle Path</strong>).</li>
+        <li><strong>Stance:</strong> Agnostic on God; rejected Vedas, caste &amp; permanent soul (<em>Anatma</em>). Preached in <strong>Pali</strong>.</li>
+        <li><strong>Sangha Ceremonies:</strong> <em>Pabbajja</em> (become Upasaka), <em>Upasampada</em> (full monk/Bhikkhu). <em>Patimokkha</em> (227 rules monks, 311 nuns); 4 grave offences = <em>Parajika</em> (defeat/expulsion). Monsoon retreat = <strong>Vassavasa</strong>; closing ceremony = <strong>Pavarana</strong>. Barred: soldiers (w/o king's OK), slaves, debtors.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Councils, Sects, Bodhisattvas &amp; Literature</h3>
+      <table>
+        <thead><tr><th># / Year</th><th>Place</th><th>Patron / Chair</th><th>Key Outcome</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1st</strong> (483 BCE)</td><td>Rajagriha</td><td>Ajatashatru / Mahakassapa</td><td><strong>Sutta Pitaka</strong> (Ananda) + <strong>Vinaya Pitaka</strong> (Upali).</td></tr>
+          <tr><td><strong>2nd</strong> (383 BCE)</td><td>Vaishali</td><td>Kalashoka / Sabakami</td><td>Split: <strong>Sthaviravadins</strong> (orthodox) vs <strong>Mahasanghikas</strong>.</td></tr>
+          <tr><td><strong>3rd</strong> (250 BCE)</td><td>Pataliputra</td><td>Ashoka / Moggaliputta Tissa</td><td><strong>Abhidhamma Pitaka</strong> (Tripitaka complete).</td></tr>
+          <tr><td><strong>4th</strong> (1st c. CE)</td><td>Kashmir (Kundalvana)</td><td>Kanishka / Vasumitra</td><td>Split: <strong>Hinayana/Theravada</strong> vs <strong>Mahayana</strong> (<em>Ashvaghosha</em>).</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>Sects:</strong> Sthaviravada → <em>Sarvastivada, Vibhajyavada, Pudgalavada</em> (Vatsiputriyas). Mahasanghika → <em>Gokulika, Chaityaka, Ekavyavaharika, Lokottaravada</em> (Shunyata).</li>
+        <li><strong>5 Bodhisattvas (10 Paramitas):</strong> <strong>Maitreya</strong> (future Buddha, vase, kindest), <strong>Avalokiteshvara / Padmapani</strong> (lotus + chintamani, compassion), <strong>Manjushri</strong> (sword + Prajnaparamita, wisdom), <strong>Vajrapani</strong> (thunderbolt, strength), <strong>Tara</strong> (female, 8 fears).</li>
+        <li><strong>Literature:</strong> <em>Canonical (Pali Tripitaka):</em> Sutta (5 Nikayas: Digha, Majjhima, Samyutta, <strong>Anguttara</strong>, Khuddaka [Jatakas, Dhammapada, Theragatha, Therigatha]), Vinaya, Abhidhamma (7 books, <em>Kathavatthu</em>). <em>Non-Canonical:</em> <strong>Milinda Panho</strong> (Menander–Nagasena, Pali), <em>Dipavamsa &amp; Mahavamsa</em> (SL), <em>Mahavastu, Lalitavistara, Buddhacharita</em> (Ashvaghosha), <strong>Buddhaghosa's <em>Visuddhimagga</em></strong> (5th c. CE, SL).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ======================== 7. MAHAJANAPADAS & MAGADHA ======================== -->
+  <h2>7. 16 Mahajanapadas, Rise of Magadha &amp; Foreign Invasions</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>16 Mahajanapadas (Anguttara Nikaya)</h3>
+      <p><strong>Republics (Non-monarchical):</strong> <strong>Vajji</strong> (8 clans incl. Lichchhavi, Vaishali) &amp; <strong>Malla</strong> (Kushinagar, Pava).</p>
+      <p><strong>Key Capitals:</strong> Kashi (Varanasi), Kosala (Ayodhya/Shravasti), Anga (Champa), <strong>Magadha (Rajagriha/Girivraja → Pataliputra)</strong>, Chedi (Shaktimati), Surasena (Mathura), Kuru (Indraprastha/Hastinapur), Panchala (Ahichchhatra/Kampilya), Matsya (Virat), Kamboja (Rajapura), Gandhara (Taxila), <strong>Assaka (Podana — only south of Vindhyas, Godavari)</strong>, Avanti (Ujjain [N] &amp; Mahishmati [S]).</p>
+      <h3>Magadha Dynasties (6th–4th c. BCE)</h3>
+      <ul>
+        <li><strong>Brihadratha</strong> (Jarasandha) → Pradyota → <strong>Haryanka:</strong> <strong>Bimbisara</strong> (544–492 BCE, <em>Seniya</em> = 1st standing army; married Kosala Devi [Kashi], Chellana, Madra; sent physician <em>Jivaka</em> to Avanti); <strong>Ajatashatru</strong> (492–460 BCE, killed father; <em>Rathamushala &amp; Mahashilakantaka</em>; 1st Buddhist Council); <strong>Udayin</strong> (460–444 BCE, fort at Pataligrama).</li>
+        <li><strong>Shishunaga (444–368 BCE):</strong> Shishunaga (annexed Avanti; capital Vaishali); <strong>Kalashoka</strong> (2nd Buddhist Council; capital Pataliputra); last: Mahanandin.</li>
+        <li><strong>Nanda (366–321 BCE):</strong> <strong>Mahapadma Nanda</strong> (non-Kshatriya, <em>Ekarat, Sarvakshatrantaka</em>; conquered Kalinga — Hathigumpha); <strong>Dhanananda</strong> (insulted Chanakya; wealth in <em>Ahananuru</em>).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Persian &amp; Greek Invasions (NW India)</h3>
+      <ul>
+        <li><strong>Achaemenid (Persian, ~200 yrs):</strong> <strong>Cyrus I</strong> (558–530 BCE) conquered Gandhara/Kamboja; <strong>Darius I</strong> (522–486 BCE) made NW India <strong>20th Satrapy</strong> (1/3 of empire's revenue; sent Skylax); <strong>Xerxes</strong> used Indian troops vs Greece.</li>
+        <li><strong>Impact:</strong> <strong>Kharoshthi script</strong> (right to left), Persian influence on Ashokan monolithic pillars &amp; rock edicts.</li>
+        <li><strong>Alexander the Great (356–323 BCE, Macedonia):</strong> Defeated Darius III (Battle of Arbela, 330 BCE). Crossed <strong>Khyber Pass (327 BCE)</strong>. Ambhi (Taxila) surrendered. <strong>Battle of Hydaspes (Jhelum, May 326 BCE):</strong> defeated <strong>Porus</strong> (returned kingdom). Army mutinied at <strong>Beas River</strong> (tired + Nanda army fear). Appointed <strong>Seleucus Nicator</strong>. Died in <strong>Babylon (323 BCE)</strong>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ======================== 8. MAURYAN EMPIRE ======================== -->
+  <h2>8. The Mauryan Empire (321 – 184 BCE)</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Rulers &amp; Major Events</h3>
+      <ul>
+        <li><strong>Chandragupta Maurya (321–297 BCE):</strong> Mentored by <strong>Chanakya / Kautilya</strong> (<em>Arthashastra</em>, 15 books, 180 chapters, found by R. Shamasastry 1904). Overthrew Dhanananda. Defeated <strong>Seleucus Nicator (305 BCE)</strong> → gained <em>Aria (Herat), Arachosia (Kandahar), Gedrosia (Balochistan)</em>; received Greek ambassador <strong>Megasthenes</strong> (<em>Indica</em>). Adopted Jainism, died at <strong>Shravanabelagola</strong> (<em>Sallekhana</em>).</li>
+        <li><strong>Bindusara (297–272 BCE):</strong> <em>Amitrochates</em> (slayer of enemies). Extended to Mysore. Asked Antiochus I for sweet wine, dried figs &amp; sophist (got wine &amp; figs). Ambassador: <strong>Deimachus</strong>. Patronized <strong>Ajivika</strong> sect.</li>
+        <li><strong>Ashoka (268–232 BCE):</strong> 4-yr succession war. <strong>Kalinga War (260 BCE)</strong> → converted to Buddhism under <strong>Upagupta / Moggaliputta Tissa</strong>. Sent son <strong>Mahendra</strong> &amp; daughter <strong>Sanghamitra</strong> to Sri Lanka. Policy of <strong>Dhamma</strong> (non-violence, tolerance, welfare — <em>not</em> strictly a religion).</li>
+        <li><strong>Decline:</strong> Split after Ashoka (Kunala W, Dasharatha E). Last ruler <strong>Brihadratha</strong> killed by commander <strong>Pushyamitra Shunga (184 BCE)</strong>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Mauryan Administration (Highly Centralized)</h3>
+      <ul>
+        <li><strong>Central:</strong> King + <em>Mantriparishad</em> + <em>Amatyas</em> (civil servants).</li>
+        <li><strong>5 Provinces (Viceroy/Governor):</strong> Magadha (Pataliputra), Uttarapatha (Taxila), Avantipatha (Ujjain), Prachyapatha (Tosali), Dakshinapatha (Suvarnagiri).</li>
+        <li><strong>Local:</strong> Division (<em>Pradeshika</em>) → District (<em>Rajuka</em> + <em>Yukta</em>) → Group of villages (<em>Sthanika</em> + <em>Gopa</em>) → Village (<em>Gramani</em>, elected).</li>
+        <li><strong>Municipal (Pataliputra):</strong> <em>Nagarika</em> + <strong>6 committees × 5 members (30 total)</strong>.</li>
+        <li><strong>Military:</strong> 6 wings (infantry, cavalry, elephants, chariots, navy, transport) under <em>Senapati</em> (30-member board).</li>
+        <li><strong>Revenue &amp; Law:</strong> Chief revenue officer = <strong>Samaharta</strong> (land tax 1/6th); commerce = <em>Adhyakshas</em>. Supreme Court: <em>Dharmadhikari</em>. Courts: <strong>Dharmasthiya</strong> (civil), <strong>Kantakashodhana</strong> (criminal). Lockup: <em>Charaka</em>; Jail: <em>Bandhanagara</em>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <strong>Ashokan Edicts (Deciphered by James Prinsep, Girnar Brahmi):</strong> <strong>14 Major Rock Edicts</strong> at 10 sites (Mansera, Shahbazgarhi [PK, Kharoshthi]; Kandahar [AF, Greek+Aramaic]; Kalsi, Girnar, Sopara, Dhauli &amp; Jaugada [2 separate Kalinga edicts], Sannati, Yerragudi [Prakrit, Brahmi]). Key content: <em>RE 1</em> ban animal slaughter; <em>RE 2</em> southern neighbours (Chola, Pandya, Satyaputra, Chera); <em>RE 3</em> Yukta/Pradeshika/Rajuka tours every 5 yrs; <em>RE 4</em> Dhammaghosha &gt; Bherighosha; <em>RE 5</em> <strong>Dhamma Mahamattas</strong>; <em>RE 7 &amp; 12</em> religious tolerance; <em>RE 13</em> <strong>Kalinga War &amp; largest edict</strong>. <strong>Personal name "Ashoka"</strong> on 4 Minor REs: <strong>Maski, Gujjara, Nittur, Udegolam</strong>. <strong>Pillars:</strong> Monolithic Chunar sandstone; <strong>Sarnath</strong> (4 lions, bull/elephant/lion/horse abacus = National Emblem); <strong>Sanchi</strong> (4 lions, pecking geese); Rampurva (lion + bull).
+  </div>
+
+  <!-- ======================== 9. POST-MAURYAN ======================== -->
+  <h2>9. Post-Mauryan Period (184 BCE – 3rd Century CE)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:20%;">Dynasty / Origin</th>
+        <th style="width:22%;">Capital &amp; Key Rulers</th>
+        <th style="width:58%;">Major Events, Coins, Literature &amp; Inscriptions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Shunga Dynasty</strong><br />(184 BCE, native)</td>
+        <td>Vidisha (MP)<br />Pushyamitra Shunga, Bhagabhadra</td>
+        <td>2 Ashvamedhas; <strong>Manusmriti</strong> composed (Bhrigu); Sanchi &amp; Bharhut stupas renovated. <strong>Heliodorus Pillar / Besnagar</strong> (Garudadhwaja, Vidisha) by Greek ambassador Heliodorus.</td>
+      </tr>
+      <tr>
+        <td><strong>Indo-Greeks</strong><br />(Bactrian, pushed by Yueh-chi)</td>
+        <td>Taxila, Sialkot (Sagala), Sindh<br />Demetrius, <strong>Menander</strong>, Antialcidas</td>
+        <td><strong>Menander (Milinda, 130 BCE)</strong> converted by Nagasena (<em>Milinda Panho</em>, Pali). Great Wall of China (220 BCE) triggered westward tribal migrations.</td>
+      </tr>
+      <tr>
+        <td><strong>Shakas</strong><br />(Scythians, 1st c. BCE)</td>
+        <td>5 branches (W India longest)<br />Maues (founder), <strong>Rudradaman I</strong></td>
+        <td>Ujjain king defeated Shakas in <strong>57 BCE → Vikram Samvat</strong>. <strong>Rudradaman I:</strong> repaired <strong>Sudarshana Lake</strong> (built by Pushyagupta); <strong>Junagadh Inscription</strong> (1st long Sanskrit inscription).</td>
+      </tr>
+      <tr>
+        <td><strong>Indo-Parthians</strong> (1st c. CE)</td>
+        <td>NW India · <strong>Gondophernes</strong></td>
+        <td>Christian missionary <strong>St. Thomas</strong> visited court (later killed in Mylapore, Chennai).</td>
+      </tr>
+      <tr>
+        <td><strong>Kushanas</strong><br />(Yueh-chi branch, 50–250 CE)</td>
+        <td>Peshawar (Purushapura), Mathura<br />Kujula &amp; Vima Kadphises, <strong>Kanishka (78–120 CE)</strong></td>
+        <td><strong>Vima:</strong> gold coins, Shiva devotee. <strong>Kanishka:</strong> <strong>78 CE = Shaka Era</strong>; defeated Pan Yang (Kashgar, Yarkand, Khotan); <strong>4th Buddhist Council</strong>; Kanishka Stupa (Peshawar); patronized <strong>Ashvaghosha</strong> (<em>Buddhacharita</em>), <strong>Charaka</strong>, <strong>Nagarjuna</strong>, <strong>Vasumitra</strong>. Last: Vasudeva.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ======================== 10. GUPTA PERIOD ======================== -->
+  <h2>10. The Gupta Period — "Golden Age" (320 – 550 CE)</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Rulers &amp; Achievements</h3>
+      <ul>
+        <li><strong>Sri Gupta (240–280) &amp; Ghatotkacha (280–320):</strong> Feudatories of Kushanas (<em>Maharaja</em>).</li>
+        <li><strong>Chandragupta I (320–330):</strong> Married Lichchhavi princess <strong>Kumaradevi</strong> (coins); <em>Maharajadhiraja</em>.</li>
+        <li><strong>Samudragupta (330–380):</strong> <strong>"Napoleon of India"</strong> (never defeated). <strong>Allahabad Pillar Inscription</strong> by <strong>Harisena</strong> (Sanskrit, <em>Prayaga Prashasti</em>): 5 groups incl. <strong>12 Dakshinapatha kings</strong> (tributaries). Title <em>Kaviraja</em> (veena coins), Ashvamedha, allowed SL king Meghavarman to build Bodh Gaya monastery.</li>
+        <li><strong>Chandragupta II / Vikramaditya (380–415):</strong> Married daughter <strong>Prabhavatigupta</strong> to Vakataka Rudrasena II; defeated last Shaka (Rudrasimha III → <em>Shakari</em>); controlled Gujarat ports (Roman gold → max gold coins); 2nd capital <strong>Ujjain</strong>. <strong>Navaratnas:</strong> <em>Kalidasa</em> (Meghadutam), <em>Varahamihira</em>, <em>Harisena</em>, <em>Vishakhadatta</em> (Mudrarakshasa), <em>Amarasimha</em> (Amarakosha), <em>Shudraka</em> (Mrichchhakatika), <em>Dhanvantari</em>, <em>Shanku</em>. <strong>Mehrauli Iron Pillar</strong> (rustless, 7 m, King Chandra).</li>
+        <li><strong>Kumaragupta I (415–455):</strong> Peacock symbol; founded <strong>Nalanda University</strong> (free boarding; 100–200 villages' revenue; entrance test 30% pass; professors: Dharmapala, Shilabadra).</li>
+        <li><strong>Skandagupta (455–467):</strong> Repulsed <strong>Hunas</strong>. Weak successors → Huna chiefs <strong>Toramana</strong> (Eran Varaha) &amp; <strong>Mihirakula</strong> (defeated by <strong>Yashodharman</strong> of Malwa &amp; Narasimhagupta). Last: Vishnugupta.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Gupta Administration, Decline &amp; Fa-Hien</h3>
+      <ul>
+        <li><strong>Decentralized &amp; Feudal:</strong> Provinces (<strong>Bhuktis</strong>) under <em>Uparikas</em>; Districts (<strong>Vishayas</strong>) under <em>Vishayapatis</em>; Towns under <em>Nagarashreshthi</em>; Villages under <em>Gramikas</em>. Key officers: <em>Sandhivigrahika</em> (foreign affairs), <em>Kumaramatyas</em>.</li>
+        <li><strong>3 Causes of Decline:</strong> 1) Huna invasions &amp; weak successors; 2) Feudatory structure (<em>Parivrajaka</em>); 3) <strong>Land grants</strong> in perpetuity with salt, mine, admin &amp; judicial rights (vs. Mauryan monopoly).</li>
+        <li><strong>Fa-Hien (399–414 CE, China, under Chandragupta II):</strong> Arrived via Khotan, stayed 3 yrs in Pataliputra (learned Sanskrit), left via <strong>Tamralipti</strong> port. Noted: <strong>no spy system</strong>, safe roads, mild punishments (fines, no death penalty), <em>Chandalas</em> outside villages, Buddhism flourishing in NW but neglected in Gangetic valley. <em>Did NOT mention Chandragupta II by name or Nalanda.</em></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ======================== 11. HARSHA & 12. SOUTH INDIA ======================== -->
+  <h2>11. Harshavardhana (606 – 647 CE) — Pushyabhuti / Vardhana Dynasty</h2>
+  <div class="card">
+    <p>Original capital: <strong>Thanesar</strong> (Prabhakaravardhana). After brother <strong>Rajyavardhana</strong> was treacherously killed by Gauda king <strong>Shashanka</strong> (who also cut Bodhi Tree at Gaya), <strong>Harsha (606–647 CE)</strong> rescued sister Rajyashri, defeated Shashanka, and made <strong>Kannauj</strong> his capital. Defeated Vallabhi (Dhruvasena II). <strong>Defeated by Chalukya Pulakeshin II at Narmada</strong> (<strong>Aihole Inscription</strong> &amp; Hiuen Tsang) → Narmada became southern boundary. Converted to Mahayana under <strong>Hiuen Tsang</strong>; held <strong>Kannauj Assembly</strong> (23 days) &amp; <strong>Prayag / Allahabad Conference</strong> (emptied treasury every 5 yrs).</p>
+  </div>
+
+  <h2>12. South India: Sangam Age, Satavahanas, Pallavas, Chalukyas, Rashtrakutas &amp; Imperial Cholas</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Sangam Age (300 BCE – 300 CE)</h3>
+      <ul>
+        <li><strong>3 Sangams (Mucchangam, Pandya patronage):</strong> 1st Madurai (lost); 2nd Kapatapuram (only <strong>Tolkappiyam</strong> by Tolkappiyar survived — Tamil grammar); 3rd Madurai (<em>Mudathirumaran</em>).</li>
+        <li><strong>Literature:</strong> <em>Melkanakku</em> (narrative — <em>Ettutogai</em> [8 anthologies: Padirruppattu = Cheras], <em>Pattupattu</em> [10 idylls: Pattinappalai = Cholas, Madurai Kanchi = Pandyas]); <em>Kilkanakku</em> (didactic — 18 works incl. <strong>Thirukkural</strong> by Thiruvalluvar). <strong>Epics:</strong> <strong>Silappadikaram</strong> (Ilango Adigal; Kovalan &amp; Kannagi → <em>Pattini cult</em>) &amp; <strong>Manimekalai</strong> (Sittalai Sattanar).</li>
+        <li><strong>3 Kingdoms:</strong> <strong>Cheras</strong> (Vanji/Karur; ports Muziris, Tondi; <strong>Cheran Senguttuvan</strong> — Pattini cult). <strong>Cholas</strong> (Uraiyur → Puhar; <strong>Karikala</strong> — 160 km Kaveri embankment, Battle of Venni; Chera suicide by starvation = <em>Vattakirutal</em>). <strong>Pandyas</strong> (Madurai, port Korkai, famous for pearls; <em>Aryappadai Kadantha Nedunjeliyan</em>).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Satavahanas (Andhras, ~220 CE end)</h3>
+      <ul>
+        <li>Deccan (capital: <strong>Pratishthana / Paithan</strong>); Mauryan subordinates who declared independence.</li>
+        <li><strong>Simuka</strong> (founder) → <strong>Sri Satakarni I</strong> (1st great; <strong>Nanaghat Inscription</strong> by queen Naganika, <em>Dakshinapathapati</em>) → <strong>Hala</strong> (17th; wrote <em>Gatha Saptashati</em> in Prakrit) → <strong>Gautamiputra Satakarni (106–130 CE, greatest)</strong> (destroyed Shaka Nahapana, 8,000 restruck silver coins; <strong>Nasik Inscription</strong> by mother Gautami Balashri) → <strong>Vashishthiputra Pulumavi</strong> (defeated twice by father-in-law Rudradaman I; repaired Amaravati Stupa; ship coins) → <strong>Yajna Sri Satakarni</strong> (last great; recovered Malwa).</li>
+      </ul>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:19%;">Dynasty &amp; Period</th>
+        <th style="width:17%;">Capital</th>
+        <th style="width:64%;">Key Rulers, Battles, Architecture &amp; Literature</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Pallavas</strong><br />(550–985 CE after Kalabhras)</td>
+        <td>Kanchipuram<br />(Tondaimandalam)</td>
+        <td><strong>Simhavishnu</strong> (ended Kalabhra "Dark Age"); <strong>Mahendravarman I</strong> (<em>Mattavilasa Prahasana</em>, <em>Kudumiyanmalai</em> music inscr., Mandagapattu rock-cut, title <em>Vichitrachitta</em>); <strong>Narasimhavarman I / Mamalla</strong> (founded <strong>Mamallapuram</strong> Rathas; defeated Pulakeshin II → <em>Vatapikonda</em>, Kuram copper plates); <strong>Narasimhavarman II / Rajasimha</strong> (<strong>Shore Temple</strong>, <strong>Kailasanatha Temple</strong>, patronized Dandin).</td>
+      </tr>
+      <tr>
+        <td><strong>Chalukyas of Badami</strong><br />(543–755 CE)</td>
+        <td>Badami / Vatapi<br /><em>(Branch: Vengi)</em></td>
+        <td><strong>Pulakeshin I</strong> (founder); <strong>Pulakeshin II (608–642 CE)</strong> (defeated <strong>Harsha</strong> at Narmada — <em>Aihole Inscription</em>; visited by Hiuen Tsang; defeated by Narasimhavarman I); <strong>Vikramaditya I</strong> (plundered Kanchi); <strong>Kirtivarman II</strong> (overthrown by Dantidurga).</td>
+      </tr>
+      <tr>
+        <td><strong>Rashtrakutas</strong><br />(755–975 CE)</td>
+        <td>Manyakheta / Malkhed</td>
+        <td><strong>Dantidurga</strong> (founder; Tripartite Struggle for Kannauj vs Palas &amp; Gurjara-Pratiharas); <strong>Krishna I</strong> (<strong>Ellora Kailasa monolith temple</strong>); <strong>Govinda III</strong> (captured Kannauj — Sanjan inscr.); <strong>Amoghavarsha</strong> (<em>Kavirajamarga</em>, 1st Kannada work); <strong>Krishna III</strong> (<strong>Battle of Takkolam 948 CE</strong> vs Cholas; Rameshwaram temple).</td>
+      </tr>
+      <tr>
+        <td><strong>Imperial Cholas</strong><br />(855–1279 CE)</td>
+        <td>Tanjore → Gangaikonda Cholapuram</td>
+        <td><strong>Vijayalaya</strong> (founder, 855 CE); <strong>Aditya</strong> (defeated Pallava Aparajita); <strong>Parantaka I</strong> (golden vimana at Chidambaram; lost Takkolam); <strong>Rajaraja I (985–1014 CE)</strong> (defeated Cheras, Pandyas, N. Sri Lanka, Maldives, W. Chalukyas [Tungabhadra boundary], E. Chalukyas [marital alliance]; <strong>Brihadeshwara Temple, Tanjore</strong>); <strong>Rajendra I (1014–1044 CE)</strong> (full Sri Lanka, <strong>Ganga valley → <em>Gangaikonda Cholapuram</em></strong> &amp; Cholagangam tank, <strong>SE Asia / Srivijaya → <em>Kadaramkondan</em></strong>, Bay of Bengal = Chola lake). Last: <strong>Rajendra III</strong> (defeated by Pandya Jatavarman Sundara Pandya II).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <footer>
+    Compiled from Bookstawa's <em>COMPLETE Ancient History in 8 Hours for UPSC</em> · <a href="http://www.youtube.com/watch?v=xk1OLvJxlzs">youtu.be/xk1OLvJxlzs</a> · Ready for A4 Printing
+  </footer>
+</div>
+
+</body>
+</html>

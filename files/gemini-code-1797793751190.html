@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complete Physics One Shot Notes - RRB NTPC 2026-27</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1a365d;
+      --primary-light: #ebf4ff;
+      --secondary: #2b6cb0;
+      --accent: #b91c1c;
+      --accent-bg: #fef2f2;
+      --success: #166534;
+      --success-bg: #f0fdf4;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+      color: var(--text);
+      background: #f1f5f9;
+      line-height: 1.5;
+      font-size: 12.5px;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 24px 28px;
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .print-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+    .print-btn:hover { background: #0f2544; }
+
+    .header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .header h1 { font-size: 21px; color: var(--primary); margin-bottom: 4px; }
+    .header .subtitle { font-size: 12.5px; color: var(--muted); }
+    .meta-badge {
+      background: var(--primary-light);
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 11px;
+      color: var(--primary);
+      text-align: right;
+    }
+
+    h2.chapter-title {
+      background: var(--primary);
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 5px;
+      font-size: 14px;
+      margin: 18px 0 10px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    .ts {
+      font-family: 'Inter', monospace;
+      font-size: 10.5px;
+      background: rgba(255,255,255,0.2);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 400;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .box {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 9px 11px;
+      background: #fff;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .box h3 {
+      font-size: 12.5px;
+      color: var(--secondary);
+      margin-bottom: 5px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 3px;
+    }
+    .box ul { padding-left: 16px; margin-top: 3px; }
+    .box li { margin-bottom: 2px; }
+
+    .formula {
+      background: var(--success-bg);
+      border: 1px solid #bbf7d0;
+      color: var(--success);
+      font-family: 'Inter', monospace;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 4px;
+      display: inline-block;
+      margin: 3px 0;
+      font-size: 11.5px;
+    }
+
+    .note {
+      background: var(--accent-bg);
+      border-left: 3px solid var(--accent);
+      padding: 5px 8px;
+      margin-top: 5px;
+      font-size: 11.5px;
+      border-radius: 0 4px 4px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px 0;
+      font-size: 11.5px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 5px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .footer {
+      margin-top: 20px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; font-size: 10.5px; }
+      .container { box-shadow: none; padding: 0; max-width: 100%; }
+      .no-print { display: none !important; }
+      h2.chapter-title {
+        background: #1a365d !important;
+        color: #fff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        margin: 12px 0 6px 0;
+      }
+      th, .formula, .note, .meta-badge {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .grid-2, .grid-3 { gap: 6px; }
+      .box { padding: 6px 8px; }
+      @page { size: A4; margin: 9mm; }
+    }
+    @media (max-width: 720px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <button class="print-btn no-print" onclick="window.print()">🖨️ प्रिंट करें / PDF सेव करें</button>
+
+    <!-- Header -->
+    <div class="header">
+      <div>
+        <h1>Complete Physics One Shot | Detailed Notes</h1>
+        <div class="subtitle">RRB NTPC 2026-27, Station Master, ALP, Group D &amp; SSC Exams • <strong>Nandini Ma'am</strong> (Toppers' Wisdom)</div>
+      </div>
+      <div class="meta-badge">
+        <strong>दिनांक:</strong> 06 दिसंबर 2026<br />
+        <strong>अवधि:</strong> 12:33:16 घंटे (9 अध्याय)
+      </div>
+    </div>
+
+    <!-- Chapter 1 -->
+    <h2 class="chapter-title">
+      <span>1. मात्रक एवं मापन (Units &amp; Measurements)</span>
+      <span class="ts">[00:12:00]</span>
+    </h2>
+    <div class="grid-2">
+      <div class="box">
+        <h3>भौतिक राशियाँ एवं 7 मूल मात्रक (SI Base Units)</h3>
+        <table>
+          <thead>
+            <tr><th>मूल राशि (Quantity)</th><th>SI मात्रक</th><th>प्रतीक</th><th>विमा</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>लंबाई (Length)</td><td>मीटर (Metre)</td><td>m</td><td>[L]</td></tr>
+            <tr><td>द्रव्यमान (Mass)</td><td>किलोग्राम (Kilogram)</td><td>kg</td><td>[M]</td></tr>
+            <tr><td>समय (Time)</td><td>सेकंड (Second)</td><td>s</td><td>[T]</td></tr>
+            <tr><td>विद्युत धारा (Current)</td><td>एम्पियर (Ampere)</td><td>A</td><td>[A/I]</td></tr>
+            <tr><td>तापमान (Temperature)</td><td>केल्विन (Kelvin)</td><td>K</td><td>[K]</td></tr>
+            <tr><td>पदार्थ की मात्रा</td><td>मोल (Mole)</td><td>mol</td><td>[mol]</td></tr>
+            <tr><td>ज्योति तीव्रता</td><td>कैंडेला (Candela)</td><td>cd</td><td>[cd]</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="box">
+        <h3>मापन पद्धतियाँ एवं पूरक मात्रक</h3>
+        <ul>
+          <li><strong>पूरक मात्रक (Supplementary Units):</strong> विमाहीन होती हैं — समतल कोण (Plane Angle) = <strong>रेडियन (rad)</strong>, ठोस कोण (Solid Angle) = <strong>स्टेरेडियन (sr)</strong>।</li>
+          <li><strong>FPS (ब्रिटिश):</strong> फुट – पाउंड – सेकंड</li>
+          <li><strong>CGS:</strong> सेंटीमीटर – ग्राम – सेकंड</li>
+          <li><strong>MKS:</strong> मीटर – किलोग्राम – सेकंड (SI का आधार)</li>
+          <li><strong>अदिश (Scalar):</strong> केवल परिमाण (दूरी, चाल, समय, द्रव्यमान, कार्य, ऊर्जा, दाब, आवृत्ति)।</li>
+          <li><strong>सदिश (Vector):</strong> परिमाण + दिशा (विस्थापन, वेग, त्वरण, बल, भार, संवेग, आवेग, बल आघूर्ण)।</li>
+        </ul>
+        <div class="note"><strong>महत्वपूर्ण कन्वर्ज़न:</strong> 1 क्विंटल = 100 kg | 1 कैरेट = 200 mg (1 g = 5 कैरेट) | 1 हॉर्स पावर (HP) = <strong>746 W</strong> | 1 क्यूरी = 3.7 × 10<sup>10</sup> विघटन/सेकंड (Bq) | 1 रोएंटजन = 2.58 × 10<sup>-4</sup> C/kg।</div>
+      </div>
+    </div>
+
+    <div class="box" style="margin-bottom:10px;">
+      <h3>प्रमुख SI व्युत्पन्न मात्रक, विमाएँ एवं विमाहीन राशियाँ</h3>
+      <table>
+        <thead>
+          <tr><th>राशि</th><th>SI मात्रक</th><th>विमीय सूत्र</th><th>राशि</th><th>SI मात्रक</th><th>विमीय सूत्र</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>क्षेत्रफल / आयतन</td><td>m² / m³</td><td>[L²] / [L³]</td><td>दाब (Pressure)</td><td>पास्कल (N/m²)</td><td>[ML⁻¹T⁻²]</td></tr>
+          <tr><td>चाल / वेग</td><td>m/s</td><td>[LT⁻¹]</td><td>कार्य / ऊर्जा</td><td>जूल (J)</td><td>[ML²T⁻²]</td></tr>
+          <tr><td>त्वरण (Acceleration)</td><td>m/s²</td><td>[LT⁻²]</td><td>शक्ति (Power)</td><td>वाट (W)</td><td>[ML²T⁻³]</td></tr>
+          <tr><td>बल / भार</td><td>न्यूटन (N)</td><td>[MLT⁻²]</td><td>घनत्व (Density)</td><td>kg/m³</td><td>[ML⁻³]</td></tr>
+          <tr><td>संवेग / आवेग</td><td>kg·m/s (N·s)</td><td>[MLT⁻¹]</td><td>प्रतिरोध / प्रतिरोधकता</td><td>ओम (Ω) / Ω·m</td><td>—</td></tr>
+          <tr><td>ध्वनि तीव्रता</td><td>W/m²</td><td>—</td><td>लेंस की क्षमता / आवृत्ति</td><td>डायोप्टर (D) / हर्ट्ज़ (Hz)</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <p><strong>SI उपसर्ग (Prefixes):</strong> गीगा (10<sup>9</sup>), मेगा (10<sup>6</sup>), किलो (10<sup>3</sup>), हेक्टो (10<sup>2</sup>), डेका (10<sup>1</sup>), डेसी (10<sup>-1</sup>), सेंटी (10<sup>-2</sup>), मिली (10<sup>-3</sup>), माइक्रो (10<sup>-6</sup>), नैनो (10<sup>-9</sup>), पिको (10<sup>-12</sup>), फर्मी (10<sup>-15</sup>)।<br />
+      <strong>विमाहीन राशियाँ:</strong> अपवर्तनांक, सापेक्ष घनत्व, घर्षण गुणांक, विकृति (Strain), प्वासों अनुपात, दक्षता, समतल व ठोस कोण।</p>
+    </div>
+
+    <!-- Chapter 2 -->
+    <h2 class="chapter-title">
+      <span>2. बल एवं गति के नियम (Force &amp; Laws of Motion)</span>
+      <span class="ts">[01:01:00]</span>
+    </h2>
+    <div class="grid-2">
+      <div class="box">
+        <h3>बल (Force) एवं प्रकार</h3>
+        <div class="formula">F = m × a | 1 N = 10⁵ डाइन | विमा: [MLT⁻²]</div>
+        <ul>
+          <li><strong>संपर्क बल (Contact):</strong> घर्षण बल (हमेशा गति के विपरीत), अभिलंब बल (लंबवत), तनाव बल, स्प्रिंग बल।</li>
+          <li><strong>असंपर्क बल (Non-Contact):</strong> गुरुत्वाकर्षण बल (हमेशा आकर्षण), स्थिरवैद्युत बल (आकर्षण/प्रतिकर्षण), चुंबकीय बल (आकर्षण/प्रतिकर्षण)।</li>
+          <li><strong>संतुलित बल:</strong> नेट बल = 0 (अवस्था में कोई परिवर्तन नहीं)।</li>
+          <li><strong>असंतुलित बल:</strong> नेट बल ≠ 0 (गति, दिशा या आकार में परिवर्तन)।</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>न्यूटन के गति के नियम</h3>
+        <ul>
+          <li><strong>प्रथम नियम (जड़त्व का नियम):</strong> बिना बाह्य असंतुलित बल के वस्तु अपनी विराम/गति की अवस्था बनाए रखती है। <em>जड़त्व ∝ द्रव्यमान</em>। (उदा: बस चलने पर पीछे झुकना, ब्रेक पर आगे झुकना, कंबल पीटने पर धूल झड़ना)।</li>
+          <li><strong>द्वितीय नियम:</strong> संवेग परिवर्तन की दर लगाए गए बल के समानुपाती होती है। <span class="formula">p = m × v</span> | <span class="formula">आवेग I = F × Δt = Δp</span> (उदा: कैच पकड़ते समय हाथ पीछे खींचना, एयरबैग्स)।</li>
+          <li><strong>तृतीय नियम (क्रिया-प्रतिक्रिया):</strong> प्रत्येक क्रिया की समान व विपरीत प्रतिक्रिया होती है (अलग-अलग वस्तुओं पर)। उदा: बंदूक का रिकॉइल, रॉकेट, तैरना, नाव से उतरना।</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="box">
+        <h3>दाब, प्रणोद (Thrust) एवं उत्प्लावन बल</h3>
+        <div class="formula">दाब P = F / A (मात्रक: पास्कल, Pa) | 1 atm = 1.01 × 10⁵ Pa</div>
+        <ul>
+          <li>क्षेत्रफल बढ़ने पर दाब घटता है (चौड़ी बैग स्ट्रैप्स)।</li>
+          <li><strong>आर्किमिडीज सिद्धांत / उत्प्लावन बल:</strong> किसी तरल में डुबोई गई वस्तु पर ऊपर की ओर लगने वाला बल हटाए गए तरल के भार के बराबर होता है।</li>
+          <li>वस्तु का घनत्व &lt; द्रव का घनत्व ⇒ <strong>तैरेगी</strong>; अधिक ⇒ <strong>डूब जाएगी</strong>।</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>अभिकेंद्रीय एवं अपकेंद्रीय बल</h3>
+        <div class="formula">F_c = mv² / r</div>
+        <ul>
+          <li><strong>अभिकेंद्रीय बल (Centripetal):</strong> वृत्तीय पथ में केंद्र की ओर लगने वाला वास्तविक बल।</li>
+          <li><strong>अपकेंद्रीय बल (Centrifugal):</strong> केंद्र से बाहर की ओर अनुभव होने वाला काल्पनिक/छद्म बल (वाशिंग मशीन ड्रायर, झूला)।</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Chapter 3 -->
+    <h2 class="chapter-title">
+      <span>3. गति एवं शुद्धगतिकी (Motion &amp; Kinematics)</span>
+      <span class="ts">[03:02:39]</span>
+    </h2>
+    <div class="grid-2">
+      <div class="box">
+        <h3>दूरी, विस्थापन, चाल, वेग एवं त्वरण</h3>
+        <ul>
+          <li><strong>दूरी (Distance):</strong> कुल तय पथ (अदिश, कभी ऋणात्मक नहीं)।</li>
+          <li><strong>विस्थापन (Displacement):</strong> प्रारंभिक व अंतिम बिंदु के बीच न्यूनतम सीधी दूरी (सदिश; धनात्मक, ऋणात्मक या शून्य हो सकता है)।</li>
+          <li><strong>औसत चाल:</strong> कुल दूरी / कुल समय | <strong>कन्वर्ज़न:</strong> km/h से m/s = × (5/18); m/s से km/h = × (18/5)।</li>
+          <li><strong>त्वरण:</strong> <span class="formula">a = (v - u) / t</span> (ऋणात्मक त्वरण = मंदन/Retardation)।</li>
+          <li><strong>एकसमान वृत्तीय गति:</strong> चाल स्थिर लेकिन दिशा लगातार बदलने के कारण <strong>वेग बदलता है</strong> (त्वरित गति)।</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>गति के समीकरण एवं ग्राफ</h3>
+        <ul>
+          <li><strong>पहला समीकरण:</strong> <span class="formula">v = u + at</span></li>
+          <li><strong>दूसरा समीकरण:</strong> <span class="formula">s = ut + ½at²</span></li>
+          <li><strong>तीसरा समीकरण:</strong> <span class="formula">v² = u² + 2as</span></li>
+          <li><strong>औसत वेग से:</strong> <span class="formula">s = [(u + v) / 2] × t</span></li>
+          <li><strong>विस्थापन-समय ग्राफ का ढाल:</strong> वेग (Velocity) देता है।</li>
+          <li><strong>वेग-समय ग्राफ का क्षेत्रफल:</strong> विस्थापन (Displacement) देता है।</li>
+          <li><strong>प्रक्षेप्य गति (Projectile):</strong> पथ परवलयाकार (Parabola) होता है; शीर्ष बिंदु पर ऊर्ध्वाधर वेग = 0।</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Chapter 4 -->
+    <h2 class="chapter-title">
+      <span>4. गुरुत्वाकर्षण (Gravitation)</span>
+      <span class="ts">[04:08:06]</span>
+    </h2>
+    <div class="grid-2">
+      <div class="box">
+        <h3>सार्वत्रिक नियम एवं गुरुत्वीय त्वरण (g)</h3>
+        <div class="formula">F = G (m₁m₂ / r²) | G = 6.67 × 10⁻¹¹ N·m²/kg²</div>
+        <div class="formula">g = GM / R² | पृथ्वी पर g = 9.8 m/s²</div>
+        <ul>
+          <li>पृथ्वी की औसत त्रिज्या R ≈ <strong>6400 km</strong>; द्रव्यमान ≈ <strong>6 × 10²⁴ kg</strong>।</li>
+          <li><strong>g का परिवर्तन:</strong> ध्रुवों (Poles) पर <strong>अधिकतम</strong>, विषुवत रेखा (Equator) पर <strong>न्यूनतम</strong>, केंद्र पर <strong>शून्य</strong>। ऊँचाई व गहराई बढ़ने पर g घटता है।</li>
+          <li>निर्वात में मुक्त पतन (Free Fall) के दौरान सभी वस्तुएँ (हल्की व भारी) समान समय में गिरती हैं।</li>
+          <li><strong>द्रव्यमान (m):</strong> अदिश, स्थिर रहता है (kg) | <strong>भार (W = mg):</strong> सदिश, स्थान के साथ बदलता है (N)। चंद्रमा पर भार = पृथ्वी का <strong>1/6</strong>।</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>पलायन वेग, उपग्रह एवं केप्लर के नियम</h3>
+        <div class="formula">v_escape = √(2gR) = 11.2 km/s (पृथ्वी) | v_orbital = √(gR)</div>
+        <ul>
+          <li><strong>भू-स्थिर उपग्रह (Geostationary):</strong> ऊँचाई ≈ 36,000 km, आवर्तकाल = 24 घंटे, दिशा = पश्चिम से पूर्व (संचार व मौसम)।</li>
+          <li><strong>ध्रुवीय उपग्रह (Polar):</strong> मानचित्रण व रिमोट सेंसिंग।</li>
+          <li><strong>केप्लर के नियम:</strong> (1) कक्षाएँ दीर्घवृत्ताकार (सूर्य एक फोकस पर); (2) समान समय में समान क्षेत्रफल; (3) <span class="formula">T² ∝ a³</span>।</li>
+          <li><strong>ज्वार-भाटा:</strong> सूर्य, पृथ्वी व चंद्रमा सीधी रेखा में ⇒ <strong>स्प्रिंग टाइड</strong> (उच्च); 90° पर ⇒ <strong>नीप टाइड</strong> (निम्न)।</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Chapter 5 -->
+    <h2 class="chapter-title">
+      <span>5. कार्य, शक्ति एवं ऊर्जा (Work, Power &amp; Energy)</span>
+      <span class="ts">[05:13:32]</span>
+    </h2>
+    <div class="grid-3">
+      <div class="box">
+        <h3>कार्य (Work)</h3>
+        <div class="formula">W = F · s · cosθ (SI: जूल)</div>
+        <ul>
+          <li><strong>धनात्मक:</strong> बल व विस्थापन एक दिशा में (θ &lt; 90°)।</li>
+          <li><strong>शून्य:</strong> विस्थापन = 0 या θ = 90° (जैसे कुली द्वारा सिर पर बोझ ले जाना)।</li>
+          <li><strong>ऋणात्मक:</strong> बल व विस्थापन विपरीत (θ = 180°)।</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>ऊर्जा (Energy)</h3>
+        <div class="formula">KE = ½mv² | PE = mgh</div>
+        <ul>
+          <li><strong>यांत्रिक ऊर्जा:</strong> KE + PE = नियत (ऊर्जा संरक्षण)।</li>
+          <li><strong>कार्य-ऊर्जा प्रमेय:</strong> <span class="formula">W = ΔKE = ½m(v² - u²)</span></li>
+          <li>1 किलोवाट-घंटा (1 यूनिट) = <strong>3.6 × 10⁶ J</strong>।</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>शक्ति (Power)</h3>
+        <div class="formula">P = W / t (SI: वाट, W)</div>
+        <ul>
+          <li>1 W = 1 J/s</li>
+          <li>1 kW = 1000 W</li>
+          <li>1 MW = 10⁶ W</li>
+          <li>1 HP = <strong>746 W</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Chapter 6 -->
+    <h2 class="chapter-title">
+      <span>6. तरंग एवं ध्वनि (Waves &amp; Sound)</span>
+      <span class="ts">[06:28:39]</span>
+    </h2>
+    <div class="grid-2">
+      <div class="box">
+        <h3>तरंग के प्रकार एवं गुण</h3>
+        <div class="formula">v = f × λ | f = 1 / T</div>
+        <ul>
+          <li><strong>यांत्रिक तरंग:</strong> माध्यम आवश्यक (ध्वनि तरंग — निर्वात में नहीं चलती)।</li>
+          <li><strong>विद्युत चुंबकीय तरंग:</strong> माध्यम आवश्यक नहीं (प्रकाश, रेडियो, माइक्रो, इंफ्रारेड, UV, एक्स-रे, गामा)।</li>
+          <li><strong>अनुप्रस्थ (Transverse):</strong> कण लंबवत कंपन (श्रृंग/गर्त — प्रकाश तरंग)।</li>
+          <li><strong>अनुदैर्ध्य (Longitudinal):</strong> कण समानांतर कंपन (संपीडन/विरलन — ध्वनि तरंग, समुद्र तल विस्फोट)।</li>
+          <li>माध्यम बदलने पर तरंग की चाल व तरंगदैर्ध्य बदलते हैं, लेकिन <strong>आवृत्ति (Frequency) कभी नहीं बदलती</strong>।</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>ध्वनि के गुण, चाल एवं रेंज</h3>
+        <ul>
+          <li><strong>ध्वनि की चाल:</strong> ठोस &gt; द्रव &gt; गैस (स्टील ≈ 5960 m/s, पानी ≈ 1480 m/s, शुष्क हवा 20°C ≈ 344 m/s, 0°C ≈ 332 m/s)।</li>
+          <li><strong>तापमान:</strong> 1°C बढ़ने पर चाल ≈ 0.61 m/s बढ़ती है। आर्द्र वायु में चाल अधिक। स्थिर ताप पर दाब का कोई प्रभाव नहीं।</li>
+          <li><strong>तारत्व (Pitch):</strong> आवृत्ति पर निर्भर। <strong>प्रबलता (Loudness):</strong> आयाम पर (डेसिबल dB)। <strong>गुणता (Timbre):</strong> समान पिच की ध्वनियों में अंतर।</li>
+          <li><strong>रेंज:</strong> अवश्रव्य (&lt; 20 Hz), श्रव्य (20 Hz – 20 kHz), पराश्रव्य (&gt; 20 kHz)।</li>
+          <li><strong>प्रतिध्वनि (Echo):</strong> न्यूनतम समय अंतराल <strong>0.1 सेकंड</strong> (न्यूनतम दूरी ≈ 17 m)।</li>
+          <li><strong>डॉपलर प्रभाव:</strong> स्रोत व श्रोता की सापेक्ष गति से आवृत्ति में आभासी परिवर्तन। <strong>सोनार:</strong> गहराई/वस्तु का पता लगाने में।</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Chapter 7 -->
+    <h2 class="chapter-title">
+      <span>7. विद्युत (Electricity)</span>
+      <span class="ts">[07:35:33]</span>
+    </h2>
+    <div class="grid-2">
+      <div class="box">
+        <h3>आवेश, धारा, विभवांतर एवं ओम का नियम</h3>
+        <div class="formula">I = Q / t | V = W / Q | V = I × R</div>
+        <ul>
+          <li>1 इलेक्ट्रॉन पर आवेश = <strong>1.6 × 10⁻¹⁹ C</strong> | 1 A = 6.25 × 10¹⁸ इलेक्ट्रॉन/सेकंड।</li>
+          <li><strong>धारा की दिशा:</strong> इलेक्ट्रॉन प्रवाह (ऋणात्मक → धनात्मक) के <strong>विपरीत</strong> (धनात्मक → ऋणात्मक)।</li>
+          <li><strong>कूलॉम का नियम:</strong> <span class="formula">F = k (q₁q₂ / r²)</span></li>
+          <li><strong>अमीटर (Ammeter):</strong> हमेशा <strong>श्रेणी क्रम (Series)</strong> में | <strong>वोल्टमीटर:</strong> हमेशा <strong>समानांतर क्रम (Parallel)</strong> में।</li>
+          <li><strong>जूल तापन नियम:</strong> <span class="formula">H = I²Rt</span> (गीजर, हीटर, आयरन, ओवन)।</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>प्रतिरोध, प्रतिरोधकता एवं घरेलू परिपथ</h3>
+        <div class="formula">R = ρ (L / A) | श्रेणी: R = R₁+R₂ | समानांतर: 1/R = 1/R₁+1/R₂</div>
+        <ul>
+          <li>प्रतिरोध (R, Ω) लंबाई व तापमान बढ़ने पर बढ़ता है; मोटाई (A) बढ़ने पर घटता है।</li>
+          <li>प्रतिरोधकता (ρ, Ω·m) केवल <strong>पदार्थ की प्रकृति</strong> पर निर्भर करती है।</li>
+          <li><strong>घरेलू परिपथ:</strong> सभी उपकरण <strong>समानांतर क्रम</strong> में जुड़े होते हैं (समान वोल्टेज)।</li>
+          <li><strong>तारों के रंग:</strong> लाल = लाइव (Live), काला = न्यूट्रल (Neutral), हरा = अर्थिंग (Earth)। फ्यूज हमेशा लाइव वायर में लगता है।</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Chapter 8 -->
+    <h2 class="chapter-title">
+      <span>8. विद्युत धारा का चुंबकीय प्रभाव</span>
+      <span class="ts">[09:00:33]</span>
+    </h2>
+    <div class="grid-2">
+      <div class="box">
+        <h3>चुंबकीय क्षेत्र, परिनालिका एवं नियम</h3>
+        <div class="formula">F = BIL sinθ | फ्लक्स Φ = BA cosθ</div>
+        <ul>
+          <li>खोज: <strong>हंस क्रिश्चियन ऑर्स्टेड (1820)</strong>। SI मात्रक: क्षेत्र = <strong>टेस्ला (T)</strong> (1 T = 10⁴ गॉस), फ्लक्स = <strong>वेबर (Wb)</strong>, प्रेरकत्व = <strong>हेनरी (H)</strong>।</li>
+          <li><strong>चुंबकीय क्षेत्र रेखाएँ:</strong> काल्पनिक, बंद वक्र बनाती हैं, कभी एक-दूसरे को नहीं काटतीं। दिशा: बाहर <strong>N → S</strong>, अंदर <strong>S → N</strong>।</li>
+          <li><strong>परिनालिका (Solenoid):</strong> दंड चुंबक की तरह व्यवहार; अंदर चुंबकीय क्षेत्र एकसमान व समानांतर। विद्युत चुंबक के क्रोड में <strong>नरम लोहा</strong> उपयोग होता है।</li>
+          <li><strong>नियम:</strong> दाएँ हाथ का अंगूठा नियम (सीधे चालक/लूप में क्षेत्र की दिशा); <strong>फ्लेमिंग बाएँ हाथ नियम</strong> (मोटर); <strong>फ्लेमिंग दाएँ हाथ नियम</strong> (जनरेटर)।</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>विद्युत चुंबकीय प्रेरण, मोटर एवं जनरेटर</h3>
+        <ul>
+          <li><strong>फैराडे के नियम:</strong> चुंबकीय फ्लक्स में परिवर्तन से प्रेरित EMF और धारा उत्पन्न होती है।</li>
+          <li><strong>लेंज का नियम:</strong> प्रेरित धारा की दिशा उस कारण (फ्लक्स परिवर्तन) का विरोध करती है जिससे वह उत्पन्न होती है (ऊर्जा संरक्षण पर आधारित)।</li>
+          <li><strong>स्वप्रेरण (Self-Induction):</strong> एक ही कुंडली में धारा परिवर्तन से EMF। <strong>अन्योन्य प्रेरण (Mutual):</strong> दो कुंडलियाँ (ट्रांसफार्मर)।</li>
+          <li><strong>विद्युत मोटर:</strong> विद्युत ऊर्जा → यांत्रिक ऊर्जा (स्प्लिट रिंग कम्यूटेटर)।</li>
+          <li><strong>जनरेटर:</strong> यांत्रिक ऊर्जा → विद्युत ऊर्जा (AC में स्लिप रिंग, DC में स्प्लिट रिंग)।</li>
+          <li><strong>माइसनर प्रभाव:</strong> अतिचालक (Superconducting) अवस्था में पदार्थ के अंदर से चुंबकीय क्षेत्र पूरी तरह निष्कासित हो जाता है।</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Chapter 9 -->
+    <h2 class="chapter-title">
+      <span>9. प्रकाश, दर्पण, लेंस एवं मानव नेत्र (Light &amp; Optics)</span>
+      <span class="ts">[10:17:25]</span>
+    </h2>
+    <div class="grid-2">
+      <div class="box">
+        <h3>प्रकाश, परावर्तन, अपवर्तन एवं प्रिज्म</h3>
+        <div class="formula">c = 3 × 10⁸ m/s (निर्वात) | μ = c / v | n₁sinθ₁ = n₂sinθ₂</div>
+        <ul>
+          <li>प्रकाश एक <strong>अनुप्रस्थ विद्युत चुंबकीय तरंग</strong> है जो सीधी रेखा में चलती है। चाल: हवा &gt; द्रव &gt; ठोस।</li>
+          <li><strong>परावर्तन:</strong> ∠i = ∠r। <strong>समतल दर्पण:</strong> आभासी, सीधा, समान आकार, समान दूरी, पार्श्व उत्क्रमण (Lateral Inversion)। पूरी छवि के लिए दर्पण की न्यूनतम लंबाई = वस्तु की आधी।</li>
+          <li><strong>पूर्ण आंतरिक परावर्तन (TIR):</strong> सघन → विरल माध्यम, ∠i &gt; क्रांतिक कोण। उदा: हीरे का चमकना, ऑप्टिकल फाइबर।</li>
+          <li><strong>अपवर्तन (Refraction):</strong> विरल → सघन (अभिलंब की ओर); सघन → विरल (अभिलंब से दूर)। उदा: सूर्योदय/सूर्यास्त का समय, पानी में चम्मच का मुड़ा दिखना।</li>
+          <li><strong>अपवर्तनांक:</strong> निर्वात = 1, वायु = 1.0003, पानी = 1.33, कांच = 1.5, हीरा = 2.42।</li>
+          <li><strong>विक्षेपण:</strong> प्रिज्म द्वारा 7 रंग (VIBGYOR)। लाल रंग का प्रकीर्णन सबसे कम होता है (खतरे के सिग्नल लाल)।</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>दर्पण, लेंस एवं मानव नेत्र दोष</h3>
+        <div class="formula">दर्पण सूत्र: 1/f = 1/v + 1/u | क्षमता P = 1/f (डायोप्टर) | f = R/2</div>
+        <ul>
+          <li><strong>अवतल दर्पण (अभिसारी):</strong> वास्तविक व उल्टा (अपवाद: F व P के बीच आभासी, सीधा व बड़ा)। शेविंग मिरर में उपयोग।</li>
+          <li><strong>उत्तल दर्पण (अपसारी):</strong> हमेशा आभासी, सीधा व छोटा (वाहनों में रियर-व्यू मिरर)।</li>
+          <li><strong>उत्तल लेंस (अभिसारी):</strong> क्षमता धनात्मक (+D)। <strong>अवतल लेंस (अपसारी):</strong> क्षमता ऋणात्मक (-D)।</li>
+          <li><strong>मानव नेत्र:</strong> नेत्रदान में <strong>कॉर्निया</strong> दिया जाता है। आइरिस पुतली के आकार को नियंत्रित करता है। रेटिना पर <strong>वास्तविक व उल्टा</strong> प्रतिबिंब बनता है (द्वि-उत्तल लेंस)। स्पष्ट दृष्टि की न्यूनतम दूरी = <strong>25 cm</strong>, दूर बिंदु = अनंत।</li>
+          <li><strong>नेत्र दोष एवं निवारण:</strong> मायोपिया (निकट दृष्टि) ⇒ <strong>अवतल लेंस</strong> | हाइपरमेट्रोपिया (दूर दृष्टि) ⇒ <strong>उत्तल लेंस</strong> | प्रेस बायोपिया (वृद्धावस्था) ⇒ <strong>बाइफोकल लेंस</strong> | एस्टिगमेटिज्म ⇒ <strong>बेलनाकार लेंस</strong> | मोतियाबिंद ⇒ सर्जरी।</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span><strong>स्रोत:</strong> Toppers' Wisdom — http://www.youtube.com/watch?v=3JZZiQlgeA0</span>
+      <span>प्रिंट-रेडी भौतिकी महामैराथन नोट्स • All Rights Reserved to Original Content Creator</span>
+    </div>
+  </div>
+</body>
+</html>

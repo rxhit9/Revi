@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UP SI & Constable Hindi Notes - वर्णमाला (Demo #01)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --accent: #d97706;
+      --accent-bg: #fffbeb;
+      --success: #047857;
+      --success-bg: #ecfdf5;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
+      color: #fff;
+      padding: 36px 32px;
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(30, 58, 138, 0.25);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .hero p {
+      color: #dbeafe;
+      font-size: 1rem;
+      margin-bottom: 16px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .print-btn {
+      margin-left: auto;
+      background: #f59e0b;
+      color: #0f172a;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .print-btn:hover {
+      background: #fbbf24;
+      transform: translateY(-1px);
+    }
+
+    /* Section Cards */
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 26px 28px;
+      margin-bottom: 22px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h2 {
+      color: var(--primary);
+      font-size: 1.38rem;
+      border-bottom: 3px solid var(--primary-light);
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .card h3 {
+      color: #0f172a;
+      font-size: 1.12rem;
+      margin: 18px 0 8px;
+      padding-left: 10px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .time-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #e2e8f0;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    ul, ol {
+      padding-left: 22px;
+      margin: 10px 0;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    /* Callout Boxes */
+    .callout {
+      border-radius: 12px;
+      padding: 15px 18px;
+      margin: 14px 0;
+      border-left: 5px solid;
+    }
+
+    .callout-amber {
+      background: var(--accent-bg);
+      border-color: var(--accent);
+    }
+
+    .callout-green {
+      background: var(--success-bg);
+      border-color: var(--success);
+    }
+
+    .callout-red {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+    }
+
+    .callout strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #0f172a;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.96rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Grid Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin: 14px 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .mini-card h4 {
+      color: var(--primary);
+      margin-bottom: 6px;
+      font-size: 1.05rem;
+    }
+
+    .pill {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 6px;
+      margin: 2px 3px 2px 0;
+      font-size: 0.95rem;
+    }
+
+    .pill-amber {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .formula {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      margin: 8px 0;
+      display: inline-block;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin: 28px 0 12px;
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .print-btn {
+        display: none;
+      }
+      .card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <h1>UP SI एवं UP Police Constable Hindi — वर्णमाला (Demo #01)</h1>
+      <p>शिक्षक: ममतेश कुमार सर (Rojgar with Ankit) | संपूर्ण परीक्षा-उपयोगी हस्तलिखित पैटर्न डिजिटल नोट्स</p>
+      <div class="badge-row">
+        <span class="badge">विनायक 2.0 बैच (UP SI)</span>
+        <span class="badge">दीवानजी बैच (UP Police)</span>
+        <span class="badge">लक्ष्य: UP SI (40/40) | UPP (37/37)</span>
+        <button class="print-btn" onclick="window.print()">🖨️ Print / Save PDF</button>
+      </div>
+    </header>
+
+    <!-- 1. Batch Timetable -->
+    <section class="card">
+      <h2>1. बैच टाइम-टेबल (Class Schedule) <span class="time-tag">[00:01:28]</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>UP SI (विनायक 2.0 बैच)</th>
+              <th>समय</th>
+              <th>UP Police (दीवानजी बैच)</th>
+              <th>समय</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Maths (गणित)</td><td>सुबह 7:00 बजे</td><td>Maths (गणित)</td><td>सुबह 11:00 बजे</td></tr>
+            <tr><td>Reasoning (तर्कशक्ति)</td><td>सुबह 8:00 बजे</td><td><strong>Hindi (हिंदी)</strong></td><td><strong>दोपहर 12:00 बजे</strong></td></tr>
+            <tr><td>Polity / Eco / Science (GK)</td><td>सुबह 10:00 बजे</td><td>Polity / Eco / Science</td><td>दोपहर 2:00 बजे</td></tr>
+            <tr><td><strong>Hindi (हिंदी)</strong></td><td><strong>दोपहर 12:00 बजे</strong></td><td>History / Geography / Static GK</td><td>शाम 5:00 बजे</td></tr>
+            <tr><td>मूल विधि (Mool Vidhi)</td><td>शाम 4:00 बजे</td><td>UP GK</td><td>शाम 6:00 बजे</td></tr>
+            <tr><td>History / Geography / Static GK</td><td>शाम 5:00 बजे</td><td>Reasoning (तर्कशक्ति)</td><td>शाम 8:00 बजे</td></tr>
+            <tr><td>UP GK</td><td>शाम 6:00 बजे</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. Syllabus -->
+    <section class="card">
+      <h2>2. संपूर्ण हिंदी पाठ्यक्रम (UP SI & UPP समान सिलेबस) <span class="time-tag">[00:02:55]</span></h2>
+      <p>दोनों परीक्षाओं के पाठ्यक्रम में कोई अंतर नहीं है। इस क्लास में दोनों का स्तर (Deep Level) कवर किया जाएगा:</p>
+      <div class="grid-3">
+        <div class="mini-card">
+          <h4>भाषा व मौलिक व्याकरण</h4>
+          <ul>
+            <li>हिंदी और अन्य भारतीय भाषाएँ (साहित्य)</li>
+            <li>वर्णमाला</li>
+            <li>तद्भव एवं तत्सम</li>
+            <li>पर्यायवाची शब्द</li>
+            <li>विलोम शब्द</li>
+            <li>अनेकार्थक शब्द</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>शब्द-भंडार व विकारी/अविकारी</h4>
+          <ul>
+            <li>वाक्यांशों के स्थान पर एक शब्द</li>
+            <li>समरूपी भिन्नार्थक शब्द</li>
+            <li>अशुद्ध वाक्यों को शुद्ध करना</li>
+            <li>संज्ञा, सर्वनाम, विशेषण, क्रिया</li>
+            <li>लिंग, वचन, कारक</li>
+            <li>काल, वाच्य, अव्यय</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>रचना व साहित्य</h4>
+          <ul>
+            <li>उपसर्ग, प्रत्यय, संधि, समास</li>
+            <li>विराम चिह्न</li>
+            <li>मुहावरे एवं लोकोक्तियाँ</li>
+            <li>रस, छंद, अलंकार</li>
+            <li>अपठित बोध (गद्यांश व पद्यांश)</li>
+            <li>प्रसिद्ध कवि, लेखक, रचनाएँ व <strong>हिंदी भाषा में पुरस्कार</strong> (2024 परीक्षा में सर्वाधिक प्रश्न यहीं से बने)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Basic Introduction of Hindi -->
+    <section class="card">
+      <h2>3. 'हिंदी' शब्द का परिचय एवं प्रमुख दिवस <span class="time-tag">[00:05:04]</span></h2>
+      <div class="grid-2">
+        <div class="callout callout-amber">
+          <strong>📌 UP SI परीक्षा के सीधे प्रश्न:</strong>
+          <ul>
+            <li><strong>'हिंदी' मूलतः किस भाषा का शब्द है?</strong> → <b>फ़ारसी (पारसी) भाषा</b> का।</li>
+            <li><strong>'हिंदी' शब्द की निष्पत्ति किसने की?</strong> → <b>ईरानियों</b> ने।</li>
+          </ul>
+        </div>
+        <div class="callout callout-green">
+          <strong>📌 संवैधानिक मान्यता:</strong>
+          <ul>
+            <li>भारतीय संविधान में हिंदी को मान्यता कब मिली? → <b>14 सितंबर 1949</b></li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>प्रमुख हिंदी एवं भाषा दिवस (कंफ्यूज न हों) <span class="time-tag">[00:06:33]</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>दिवस</th>
+              <th>तिथि</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>हिंदी दिवस</strong> (राष्ट्रीय)</td><td><b>14 सितंबर</b></td></tr>
+            <tr><td><strong>विश्व हिंदी दिवस</strong></td><td><b>10 जनवरी</b></td></tr>
+            <tr><td><strong>अंतर्राष्ट्रीय मातृभाषा दिवस</strong></td><td><b>21 फरवरी</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. Varnamala Basics -->
+    <section class="card">
+      <h2>4. वर्णमाला का मूल परिचय एवं परिभाषाएँ <span class="time-tag">[00:09:14]</span></h2>
+      <ul>
+        <li><strong>वर्णमाला का शाब्दिक विच्छेद:</strong> <span class="formula">वर्ण (ध्वनि) + माला (समुदाय)</span></li>
+        <li><strong>वर्णमाला की परिभाषा:</strong> वर्णों के समुदाय (व्यवस्थित/सुव्यवस्थित क्रम) को <b>वर्णमाला</b> कहते हैं।</li>
+        <li><strong>भाषा की सबसे छोटी लिखित इकाई:</strong> <b>वर्ण</b> (UP Police 2019 प्रश्न)</li>
+        <li><strong>भाषा की सबसे छोटी मौखिक इकाई:</strong> <b>ध्वनि</b></li>
+        <li><strong>वर्णमाला के मुख्य भाग (2 भाग — UP Police 2018 प्रश्न):</strong>
+          <ol>
+            <li><strong>स्वर</strong> — दूसरा नाम: <b>अच्</b></li>
+            <li><strong>व्यंजन</strong> — दूसरा नाम: <b>हल्</b></li>
+          </ol>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 5. Total Number of Letters (53 vs 52 vs 45 vs 43) -->
+    <section class="card">
+      <h2>5. हिंदी वर्णमाला में कुल वर्णों की संख्या (महत्वपूर्ण अपडेट) <span class="time-tag">[00:14:00]</span></h2>
+
+      <div class="callout callout-red">
+        <strong>🔥 वर्तमान लेखन के आधार पर नया अपडेट (केंद्रीय हिंदी निदेशालय द्वारा):</strong>
+        अब तक कुल वर्ण <b>52</b> माने जाते थे, किंतु <b>केंद्रीय हिंदी निदेशालय (शिक्षा मंत्रालय, उच्चतर शिक्षा विभाग, भारत सरकार)</b> के प्रमाण अनुसार <b>1 विशिष्ट व्यंजन (ण)</b> जोड़े जाने से कुल संख्या <b>52 + 1 = 53</b> हो गई है।
+        <br /><em>परीक्षा नियम:</em> यदि विकल्प में <b>53</b> हो तो <b>53</b> चुनें; यदि 53 न हो तब <b>52</b> चुनें।
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>वर्ण का प्रकार</th>
+              <th>संख्या (लेखन के आधार पर)</th>
+              <th>संख्या (उच्चारण के आधार पर)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>स्वर</td><td>11 (मूल स्वर)</td><td>10 ('ऋ' को छोड़कर)</td></tr>
+            <tr><td>स्पर्श व्यंजन</td><td>25</td><td>25</td></tr>
+            <tr><td>ऊष्म व्यंजन</td><td>4</td><td>4</td></tr>
+            <tr><td>अंतस्थ व्यंजन</td><td>4</td><td>4</td></tr>
+            <tr><td>संयुक्त व्यंजन</td><td>4</td><td>—</td></tr>
+            <tr><td>द्विगुण / उत्क्षिप्त व्यंजन</td><td>2</td><td>2</td></tr>
+            <tr><td>अयोगवाह (अं, अः)</td><td>2</td><td>—</td></tr>
+            <tr><td>विशिष्ट व्यंजन (नया जुड़ा)</td><td>1</td><td>—</td></tr>
+            <tr>
+              <th>कुल योग</th>
+              <th><strong>53</strong> (पुराना: 52)</th>
+              <th><strong>45</strong> (10 स्वर + 35 व्यंजन)</th>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-amber">
+        <strong>📌 कामता प्रसाद गुरु के अनुसार वर्णों की संख्या:</strong>
+        <b>43 वर्ण</b> <span class="time-tag">[00:20:54]</span>
+      </div>
+    </section>
+
+    <!-- 6. Swar (Vowels) -->
+    <section class="card">
+      <h2>6. स्वर (अच्) — परिभाषा एवं संख्या <span class="time-tag">[00:22:54]</span></h2>
+      <ul>
+        <li><strong>परिभाषा:</strong> जिन वर्णों का उच्चारण <b>स्वतंत्र रूप से</b> होता है, उन्हें <b>स्वर</b> कहते हैं।</li>
+        <li><strong>कुल स्वरों की संख्या (UP Police 31 अगस्त 2024, Shift-2 Official Answer Key):</strong>
+          <ul>
+            <li>आयोग/भर्ती बोर्ड ने <b>11</b> को निरस्त कर <b>13</b> (अयोगवाह <b>अं, अः</b> को जोड़कर) को सही माना।</li>
+            <li><b>परीक्षा नियम:</b> यदि विकल्प में 11 और 13 दोनों हों तो <b>13</b> लगाएँ; यदि 13 न हो तब <b>11</b> चुनें।</li>
+          </ul>
+        </li>
+        <li><strong>13 स्वर इस प्रकार हैं:</strong><br />
+          <span class="pill">अ</span><span class="pill">आ</span><span class="pill">इ</span><span class="pill">ई</span><span class="pill">उ</span><span class="pill">ऊ</span><span class="pill">ऋ</span><span class="pill">ए</span><span class="pill">ऐ</span><span class="pill">ओ</span><span class="pill">औ</span> + <span class="pill pill-amber">अं</span><span class="pill pill-amber">अः</span> (अयोगवाह)
+        </li>
+        <li><strong>उच्चारण के आधार पर स्वर:</strong> <b>10</b> ('ऋ' को छोड़कर)।</li>
+      </ul>
+    </section>
+
+    <!-- 7. Classification of Vowels -->
+    <section class="card">
+      <h2>7. स्वरों का वर्गीकरण <span class="time-tag">[00:28:32]</span></h2>
+
+      <h3>(क) उत्पत्ति के आधार पर स्वर (2 प्रकार)</h3>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>1. मूल स्वर / मौलिक स्वर (संख्या: 4)</h4>
+          <p>जिन स्वरों का निर्माण <b>एक खंड</b> द्वारा होता है, उन्हें मूल स्वर कहते हैं। (UP SI 2017 प्रश्न)</p>
+          <p><span class="pill">अ</span><span class="pill">इ</span><span class="pill">उ</span><span class="pill">ऋ</span></p>
+          <p><small>※ इन्हीं को <b>ह्रस्व स्वर</b> भी कहा जाता है।</small></p>
+        </div>
+        <div class="mini-card">
+          <h4>2. संधि स्वर (2 उप-प्रकार)</h4>
+          <p>जिन स्वरों का निर्माण <b>दो खंडों के मेल</b> द्वारा होता है।</p>
+          <ul>
+            <li><strong>सजातीय स्वर (संख्या: 3)</strong> — समान जाति के योग से</li>
+            <li><strong>विजातीय / संयुक्त स्वर (संख्या: 4)</strong> — विभिन्न जाति के योग से</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>संधि स्वर प्रकार</th>
+              <th>संख्या</th>
+              <th>स्वर</th>
+              <th>निर्माण (योग)</th>
+              <th>विशेष उच्चारण नाम</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td rowspan="3"><strong>सजातीय स्वर</strong><br />(समान जाति)</td>
+              <td rowspan="3"><strong>3</strong></td>
+              <td><span class="pill">आ</span></td>
+              <td>अ + अ</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><span class="pill">ई</span></td>
+              <td>इ + इ</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><span class="pill">ऊ</span></td>
+              <td>उ + उ</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td rowspan="4"><strong>विजातीय स्वर</strong><br />(संयुक्त स्वर / विभिन्न जाति)</td>
+              <td rowspan="4"><strong>4</strong></td>
+              <td><span class="pill pill-amber">ए</span></td>
+              <td>अ + इ</td>
+              <td rowspan="2"><b>कंठतालव्य</b> (अ=कंठ, इ=तालु)</td>
+            </tr>
+            <tr>
+              <td><span class="pill pill-amber">ऐ</span></td>
+              <td>अ + ए</td>
+            </tr>
+            <tr>
+              <td><span class="pill pill-amber">ओ</span></td>
+              <td>अ + उ</td>
+              <td rowspan="2"><b>कंठोष्ठ्य</b> (अ=कंठ, उ=ओष्ठ)</td>
+            </tr>
+            <tr>
+              <td><span class="pill pill-amber">औ</span></td>
+              <td>अ + ओ</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>(ख) मात्रा या कालमान के आधार पर स्वर (3 प्रकार) <span class="time-tag">[00:44:09]</span></h3>
+      <p>अपडेट किताबों के अनुसार मात्रा (कालमान) के आधार पर स्वरों के <b>3 प्रकार</b> होते हैं (पहले VDO 2018 में 2 माने गए थे):</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>प्रकार</th>
+              <th>अन्य नाम</th>
+              <th>परिभाषा / समय</th>
+              <th>संख्या</th>
+              <th>उदाहरण</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. ह्रस्व स्वर</strong></td>
+              <td>लघु स्वर / एकमात्रिक</td>
+              <td>उच्चारण में कम समय लगता है (UP SI 2021 प्रश्न)</td>
+              <td><strong>4</strong></td>
+              <td><span class="pill">अ</span><span class="pill">इ</span><span class="pill">उ</span><span class="pill">ऋ</span></td>
+            </tr>
+            <tr>
+              <td><strong>2. दीर्घ स्वर</strong></td>
+              <td>गुरु स्वर / द्विमात्रिक</td>
+              <td>ह्रस्व स्वरों की अपेक्षा अधिक (दोगुना) समय लगता है</td>
+              <td><strong>7</strong></td>
+              <td><span class="pill">आ</span><span class="pill">ई</span><span class="pill">ऊ</span><span class="pill">ए</span><span class="pill">ऐ</span><span class="pill">ओ</span><span class="pill">औ</span></td>
+            </tr>
+            <tr>
+              <td><strong>3. प्लुत स्वर</strong></td>
+              <td>त्रिमात्रिक</td>
+              <td>ह्रस्व और दीर्घ दोनों से अधिक (तीन गुना) समय लगता है</td>
+              <td>—</td>
+              <td><span class="pill pill-amber">ओ३म् (ॐ)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 8. Exam PYQ & Practice -->
+    <section class="card">
+      <h2>8. विगत परीक्षा प्रश्न (PYQ) <span class="time-tag">[00:55:22]</span></h2>
+      <div class="callout callout-green">
+        <strong>प्रश्न (UP Police 2019):</strong> व्यंजन को स्वर-रहित लिखने के लिए किस चिह्न का प्रयोग किया जाता है?<br />
+        <strong>उत्तर:</strong> <b>हलंत (्)</b> (जैसे: क्, ख्, ग्)।
+      </div>
+    </section>
+
+    <footer>
+      स्रोत वीडियो: <a href="http://www.youtube.com/watch?v=WqZSe3bhjLM" target="_blank">UP SI Hindi Classes 2025 | UP Police Constable Hindi Demo #01 | वर्णमाला | By Mamtesh Sir</a>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complete Physics One Shot Notes - RRB NTPC 2026-27</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1a365d;
+      --primary-light: #ebf4ff;
+      --secondary: #2b6cb0;
+      --accent: #b91c1c;
+      --accent-bg: #fef2f2;
+      --success: #166534;
+      --success-bg: #f0fdf4;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: #f1f5f9;
+      line-height: 1.5;
+      font-size: 12.5px;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 24px 28px;
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .print-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+    .print-btn:hover { background: #0f2544; }
+
+    .header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .header h1 { font-size: 21px; color: var(--primary); margin-bottom: 4px; }
+    .header .subtitle { font-size: 12.5px; color: var(--muted); }
+    .meta-badge {
+      background: var(--primary-light);
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 11px;
+      color: var(--primary);
+      text-align: right;
+    }
+
+    h2.chapter-title {
+      background: var(--primary);
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 5px;
+      font-size: 14px;
+      margin: 18px 0 10px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    .ts {
+      font-family: 'Inter', monospace;
+      font-size: 10.5px;
+      background: rgba(255,255,255,0.2);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 400;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .box {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 9px 11px;
+      background: #fff;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .box h3 {
+      font-size: 12.5px;
+      color: var(--secondary);
+      margin-bottom: 5px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 3px;
+    }
+    .box ul { padding-left: 16px; margin-top: 3px; }
+    .box li { margin-bottom: 2px; }
+
+    .formula {
+      background: var(--success-bg);
+      border: 1px solid #bbf7d0;
+      color: var(--success);
+      font-family: 'Inter', monospace;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 4px;
+      display: inline-block;
+      margin: 3px 0;
+      font-size: 11.5px;
+    }
+
+    .note {
+      background: var(--accent-bg);
+      border-left: 3px solid var(--accent);
+      padding: 5px 8px;
+      margin-top: 5px;
+      font-size: 11.5px;
+      border-radius: 0 4px 4px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px 0;
+      font-size: 11.5px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 5px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .footer {
+      margin-top: 20px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; font-size: 10.5px; }
+      .container { box-shadow: none; padding: 0; max-width: 100%; }
+      .no-print { display: none !important; }
+      h2.chapter-title {
+        background: #1a365d !important;
+        color: #fff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        margin: 12px 0 6px 0;
+      }
+      th, .formula, .note, .meta-badge {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .grid-2, .grid-3 { gap: 6px; }
+      .box { padding: 6px 8px; }
+      @page { size: A4; margin: 9mm; }
+    }
+    @media (max-width: 720px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <button class="print-btn no-print" onclick="window.print()">🖨️ Print / Save as PDF</button>
+
+    <!-- Header -->
+    <div class="header">
+      <div>
+        <h1>Complete Physics One Shot | Detailed Notes</h1>
+        <div class="subtitle">RRB NTPC 2026-27, Station Master, ALP, Group D &amp; SSC Exams • <strong>Nandini Ma'am</strong> (Toppers' Wisdom)</div>
+      </div>
+      <div class="meta-badge">
+        <strong>Date:</strong> 06 December 2026<br />
+        <strong>Duration:</strong> 12:33:16 Hours (9 Chapters)
+      </div>
+    </div>
+
+    <!-- Chapter 1 -->
+    <h2 class="chapter-title">
+      <span>1. Units &amp; Measurements</span>
+      <span class="ts">[00:12:00]</span>
+    </h2>
+    <div class="grid-2">
+      <div class="box">
+        <h3>Physical Quantities &amp; 7 SI Base Units</h3>
+        <table>
+          <thead>
+            <tr><th>Fundamental Quantity</th><th>SI Unit</th><th>Symbol</th><th>Dimension</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Length</td><td>Metre</td><td>m</td><td>[L]</td></tr>
+            <tr><td>Mass</td><td>Kilogram</td><td>kg</td><td>[M]</td></tr>
+            <tr><td>Time</td><td>Second</td><td>s</td><td>[T]</td></tr>
+            <tr><td>Electric Current</td><td>Ampere</td><td>A</td><td>[A/I]</td></tr>
+            <tr><td>Temperature</td><td>Kelvin</td><td>K</td><td>[K]</td></tr>
+            <tr><td>Amount of Substance</td><td>Mole</td><td>mol</td><td>[mol]</td></tr>
+            <tr><td>Luminous Intensity</td><td>Candela</td><td>cd</td><td>[cd]</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="box">
+        <h3>Measurement Systems &amp; Supplementary Units</h3>
+        <ul>
+          <li><strong>Supplementary Units (Dimensionless):</strong> Plane Angle = <strong>Radian (rad)</strong>, Solid Angle = <strong>Steradian (sr)</strong>.</li>
+          <li><strong>FPS (British):</strong> Foot – Pound – Second</li>
+          <li><strong>CGS:</strong> Centimetre – Gram – Second</li>
+          <li><strong>MKS:</strong> Metre – Kilogram – Second (Basis of SI)</li>
+          <li><strong>Scalar Quantities:</strong> Magnitude only (distance, speed, time, mass, work, energy, pressure, frequency).</li>
+          <li><strong>Vector Quantities:</strong> Magnitude + direction (displacement, velocity, acceleration, force, weight, momentum, impulse, torque).</li>
+        </ul>
+        <div class="note"><strong>Key Conversions:</strong> 1 Quintal = 100 kg | 1 Carat = 200 mg (1 g = 5 Carat) | 1 Horsepower (HP) = <strong>746 W</strong> | 1 Curie = 3.7 × 10<sup>10</sup> disintegrations/s (Bq) | 1 Roentgen = 2.58 × 10<sup>-4</sup> C/kg.</div>
+      </div>
+    </div>
+
+    <div class="box" style="margin-bottom:10px;">
+      <h3>Important SI Derived Units, Dimensions &amp; Dimensionless Quantities</h3>
+      <table>
+        <thead>
+          <tr><th>Quantity</th><th>SI Unit</th><th>Dimension</th><th>Quantity</th><th>SI Unit</th><th>Dimension</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Area / Volume</td><td>m² / m³</td><td>[L²] / [L³]</td><td>Pressure</td><td>Pascal (N/m²)</td><td>[ML⁻¹T⁻²]</td></tr>
+          <tr><td>Speed / Velocity</td><td>m/s</td><td>[LT⁻¹]</td><td>Work / Energy</td><td>Joule (J)</td><td>[ML²T⁻²]</td></tr>
+          <tr><td>Acceleration</td><td>m/s²</td><td>[LT⁻²]</td><td>Power</td><td>Watt (W)</td><td>[ML²T⁻³]</td></tr>
+          <tr><td>Force / Weight</td><td>Newton (N)</td><td>[MLT⁻²]</td><td>Density</td><td>kg/m³</td><td>[ML⁻³]</td></tr>
+          <tr><td>Momentum / Impulse</td><td>kg·m/s (N·s)</td><td>[MLT⁻¹]</td><td>Resistance / Resistivity</td><td>Ohm (Ω) / Ω·m</td><td>—</td></tr>
+          <tr><td>Sound Intensity</td><td>W/m²</td><td>—</td><td>Lens Power / Frequency</td><td>Dioptre (D) / Hertz (Hz)</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <p><strong>SI Prefixes:</strong> Giga (10<sup>9</sup>), Mega (10<sup>6</sup>), Kilo (10<sup>3</sup>), Hecto (10<sup>2</sup>), Deca (10<sup>1</sup>), Deci (10<sup>-1</sup>), Centi (10<sup>-2</sup>), Milli (10<sup>-3</sup>), Micro (10<sup>-6</sup>), Nano (10<sup>-9</sup>), Pico (10<sup>-12</sup>), Fermi (10<sup>-15</sup>).<br />
+      <strong>Dimensionless Quantities:</strong> Refractive index, relative density, coefficient of friction, strain, Poisson's ratio, efficiency, plane angle, solid angle.</p>
+    </div>
+
+    <!-- Chapter 2 -->
+    <h2 class="chapter-title">
+      <span>2. Force &amp; Laws of Motion</span>
+      <span class="ts">[01:01:00]</span>
+    </h2>
+    <div class="grid-2">
+      <div class="box">
+        <h3>Force &amp; Its Types</h3>
+        <div class="formula">F = m × a | 1 N = 10⁵ dyne | Dim: [MLT⁻²]</div>
+        <ul>
+          <li><strong>Contact Forces:</strong> Friction (opposes motion), normal reaction (perpendicular), tension, spring force.</li>
+          <li><strong>Non-Contact Forces:</strong> Gravitational (attractive only), electrostatic (attractive/repulsive), magnetic (attractive/repulsive).</li>
+          <li><strong>Balanced Force:</strong> Net force = 0 (no change in state of motion).</li>
+          <li><strong>Unbalanced Force:</strong> Net force ≠ 0 (changes speed, direction, or shape).</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Newton's Laws of Motion</h3>
+        <ul>
+          <li><strong>1st Law (Law of Inertia):</strong> An object remains at rest or in uniform motion unless acted upon by an external unbalanced force. <em>Inertia ∝ Mass</em>. (Ex: passengers jerk backward when a bus starts, forward on braking; dust falls when beating a carpet).</li>
+          <li><strong>2nd Law:</strong> Rate of change of momentum is proportional to applied force. <span class="formula">p = m × v</span> | <span class="formula">Impulse I = F × Δt = Δp</span> (Ex: cricketer pulls hands back while catching; car airbags).</li>
+          <li><strong>3rd Law (Action–Reaction):</strong> Every action has an equal and opposite reaction acting on different bodies. Ex: gun recoil, rocket propulsion, swimming, stepping off a boat.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="box">
+        <h3>Pressure, Thrust &amp; Buoyancy</h3>
+        <div class="formula">Pressure P = F / A (Unit: Pascal, Pa) | 1 atm = 1.01 × 10⁵ Pa</div>
+        <ul>
+          <li>Larger area reduces pressure (e.g., wide school bag straps).</li>
+          <li><strong>Archimedes' Principle / Buoyant Force:</strong> Upward force on an object submerged in a fluid equals the weight of the fluid displaced.</li>
+          <li>Object density &lt; fluid density ⇒ <strong>floats</strong>; greater ⇒ <strong>sinks</strong>.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Centripetal &amp; Centrifugal Force</h3>
+        <div class="formula">F_c = mv² / r</div>
+        <ul>
+          <li><strong>Centripetal Force:</strong> Real force acting toward the center of a circular path.</li>
+          <li><strong>Centrifugal Force:</strong> Apparent/fictitious force directed outward from the center (washing machine dryer, spinning swing).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Chapter 3 -->
+    <h2 class="chapter-title">
+      <span>3. Motion &amp; Kinematics</span>
+      <span class="ts">[03:02:39]</span>
+    </h2>
+    <div class="grid-2">
+      <div class="box">
+        <h3>Distance, Displacement, Speed, Velocity &amp; Acceleration</h3>
+        <ul>
+          <li><strong>Distance:</strong> Total path length covered (scalar, never negative).</li>
+          <li><strong>Displacement:</strong> Shortest straight-line distance from initial to final position (vector; positive, negative, or zero).</li>
+          <li><strong>Average Speed:</strong> Total distance / Total time | <strong>Conversion:</strong> km/h to m/s = × (5/18); m/s to km/h = × (18/5).</li>
+          <li><strong>Acceleration:</strong> <span class="formula">a = (v - u) / t</span> (negative acceleration = retardation/deceleration).</li>
+          <li><strong>Uniform Circular Motion:</strong> Speed is constant, but direction changes continuously, so <strong>velocity changes</strong> (accelerated motion).</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Equations of Motion &amp; Graphs</h3>
+        <ul>
+          <li><strong>1st Equation:</strong> <span class="formula">v = u + at</span></li>
+          <li><strong>2nd Equation:</strong> <span class="formula">s = ut + ½at²</span></li>
+          <li><strong>3rd Equation:</strong> <span class="formula">v² = u² + 2as</span></li>
+          <li><strong>Using Average Velocity:</strong> <span class="formula">s = [(u + v) / 2] × t</span></li>
+          <li><strong>Slope of Displacement–Time graph:</strong> Velocity.</li>
+          <li><strong>Area under Velocity–Time graph:</strong> Displacement.</li>
+          <li><strong>Projectile Motion:</strong> Path is a parabola; vertical velocity at the highest point = 0.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Chapter 4 -->
+    <h2 class="chapter-title">
+      <span>4. Gravitation</span>
+      <span class="ts">[04:08:06]</span>
+    </h2>
+    <div class="grid-2">
+      <div class="box">
+        <h3>Universal Law &amp; Acceleration due to Gravity (g)</h3>
+        <div class="formula">F = G (m₁m₂ / r²) | G = 6.67 × 10⁻¹¹ N·m²/kg²</div>
+        <div class="formula">g = GM / R² | On Earth g = 9.8 m/s²</div>
+        <ul>
+          <li>Earth's average radius R ≈ <strong>6400 km</strong>; mass ≈ <strong>6 × 10²⁴ kg</strong>.</li>
+          <li><strong>Variation of g:</strong> <strong>Maximum</strong> at Poles, <strong>minimum</strong> at Equator, <strong>zero</strong> at Earth's center. Decreases with height and depth.</li>
+          <li>In vacuum (free fall), light and heavy objects fall and hit the ground at the same time.</li>
+          <li><strong>Mass (m):</strong> Scalar, constant everywhere (kg) | <strong>Weight (W = mg):</strong> Vector, varies with location (N). Weight on Moon = <strong>1/6</strong> of weight on Earth.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Escape Velocity, Satellites &amp; Kepler's Laws</h3>
+        <div class="formula">v_escape = √(2gR) = 11.2 km/s (Earth) | v_orbital = √(gR)</div>
+        <ul>
+          <li><strong>Geostationary Satellite:</strong> Height ≈ 36,000 km, time period = 24 hours, direction = West to East (communication &amp; weather).</li>
+          <li><strong>Polar Satellite:</strong> Mapping and remote sensing.</li>
+          <li><strong>Kepler's Laws:</strong> (1) Elliptical orbits (Sun at one focus); (2) Equal areas swept in equal times; (3) <span class="formula">T² ∝ a³</span>.</li>
+          <li><strong>Tides:</strong> Sun, Earth &amp; Moon in a straight line ⇒ <strong>Spring Tide</strong> (high); at 90° ⇒ <strong>Neap Tide</strong> (low).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Chapter 5 -->
+    <h2 class="chapter-title">
+      <span>5. Work, Power &amp; Energy</span>
+      <span class="ts">[05:13:32]</span>
+    </h2>
+    <div class="grid-3">
+      <div class="box">
+        <h3>Work</h3>
+        <div class="formula">W = F · s · cosθ (SI: Joule)</div>
+        <ul>
+          <li><strong>Positive:</strong> Force and displacement in same direction (θ &lt; 90°).</li>
+          <li><strong>Zero:</strong> Displacement = 0 or θ = 90° (e.g., porter carrying load on head).</li>
+          <li><strong>Negative:</strong> Force and displacement opposite (θ = 180°).</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Energy</h3>
+        <div class="formula">KE = ½mv² | PE = mgh</div>
+        <ul>
+          <li><strong>Mechanical Energy:</strong> KE + PE = constant (law of conservation).</li>
+          <li><strong>Work–Energy Theorem:</strong> <span class="formula">W = ΔKE = ½m(v² - u²)</span></li>
+          <li>1 kWh (1 commercial unit) = <strong>3.6 × 10⁶ J</strong>.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Power</h3>
+        <div class="formula">P = W / t (SI: Watt, W)</div>
+        <ul>
+          <li>1 W = 1 J/s</li>
+          <li>1 kW = 1000 W</li>
+          <li>1 MW = 10⁶ W</li>
+          <li>1 HP = <strong>746 W</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Chapter 6 -->
+    <h2 class="chapter-title">
+      <span>6. Waves &amp; Sound</span>
+      <span class="ts">[06:28:39]</span>
+    </h2>
+    <div class="grid-2">
+      <div class="box">
+        <h3>Wave Types &amp; Characteristics</h3>
+        <div class="formula">v = f × λ | f = 1 / T</div>
+        <ul>
+          <li><strong>Mechanical Waves:</strong> Require a medium (sound waves — cannot travel in vacuum).</li>
+          <li><strong>Electromagnetic Waves:</strong> Do not require a medium (light, radio, micro, infrared, UV, X-rays, gamma).</li>
+          <li><strong>Transverse:</strong> Particles vibrate perpendicular to wave direction (crest/trough — light waves).</li>
+          <li><strong>Longitudinal:</strong> Particles vibrate parallel to wave direction (compression/rarefaction — sound waves, sea-bed explosion).</li>
+          <li>When changing medium, wave speed and wavelength change, but <strong>frequency remains unchanged</strong>.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Sound Properties, Speed &amp; Range</h3>
+        <ul>
+          <li><strong>Speed of Sound:</strong> Solid &gt; Liquid &gt; Gas (steel ≈ 5960 m/s, water ≈ 1480 m/s, dry air at 20°C ≈ 344 m/s, at 0°C ≈ 332 m/s).</li>
+          <li><strong>Temperature:</strong> Increases by ~0.61 m/s per 1°C rise. Faster in humid air. Independent of pressure at constant temperature.</li>
+          <li><strong>Pitch:</strong> Depends on frequency. <strong>Loudness:</strong> Depends on amplitude (decibel, dB). <strong>Timbre:</strong> Distinguishes sounds of same pitch/loudness.</li>
+          <li><strong>Frequency Range:</strong> Infrasonic (&lt; 20 Hz), Audible (20 Hz – 20 kHz), Ultrasonic (&gt; 20 kHz).</li>
+          <li><strong>Echo:</strong> Minimum time gap <strong>0.1 s</strong> (minimum distance ≈ 17 m).</li>
+          <li><strong>Doppler Effect:</strong> Apparent change in frequency due to relative motion. <strong>SONAR:</strong> Measures underwater depth/objects.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Chapter 7 -->
+    <h2 class="chapter-title">
+      <span>7. Electricity</span>
+      <span class="ts">[07:35:33]</span>
+    </h2>
+    <div class="grid-2">
+      <div class="box">
+        <h3>Charge, Current, Voltage &amp; Ohm's Law</h3>
+        <div class="formula">I = Q / t | V = W / Q | V = I × R</div>
+        <ul>
+          <li>Charge on 1 electron = <strong>1.6 × 10⁻¹⁹ C</strong> | 1 A = 6.25 × 10¹⁸ electrons/s.</li>
+          <li><strong>Conventional Current Direction:</strong> Opposite to electron flow (positive → negative terminal).</li>
+          <li><strong>Coulomb's Law:</strong> <span class="formula">F = k (q₁q₂ / r²)</span></li>
+          <li><strong>Ammeter:</strong> Connected in <strong>series</strong> | <strong>Voltmeter:</strong> Connected in <strong>parallel</strong>.</li>
+          <li><strong>Joule's Law of Heating:</strong> <span class="formula">H = I²Rt</span> (geyser, heater, iron, oven).</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Resistance, Resistivity &amp; Domestic Circuits</h3>
+        <div class="formula">R = ρ (L / A) | Series: R = R₁+R₂ | Parallel: 1/R = 1/R₁+1/R₂</div>
+        <ul>
+          <li>Resistance (R, Ω) increases with length and temperature; decreases with cross-sectional area (A).</li>
+          <li>Resistivity (ρ, Ω·m) depends only on the <strong>nature of the material</strong>.</li>
+          <li><strong>Domestic Circuits:</strong> All appliances are connected in <strong>parallel</strong> (same voltage).</li>
+          <li><strong>Wire Colors:</strong> Red = Live, Black = Neutral, Green = Earth. Fuse is placed on the live wire.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Chapter 8 -->
+    <h2 class="chapter-title">
+      <span>8. Magnetic Effect of Electric Current</span>
+      <span class="ts">[09:00:33]</span>
+    </h2>
+    <div class="grid-2">
+      <div class="box">
+        <h3>Magnetic Field, Solenoid &amp; Rules</h3>
+        <div class="formula">F = BIL sinθ | Flux Φ = BA cosθ</div>
+        <ul>
+          <li>Discovery: <strong>Hans Christian Oersted (1820)</strong>. SI units: Field = <strong>Tesla (T)</strong> (1 T = 10⁴ Gauss), Flux = <strong>Weber (Wb)</strong>, Inductance = <strong>Henry (H)</strong>.</li>
+          <li><strong>Magnetic Field Lines:</strong> Imaginary, form closed loops, never intersect. Direction: outside <strong>N → S</strong>, inside <strong>S → N</strong>.</li>
+          <li><strong>Solenoid:</strong> Acts like a bar magnet; field inside is uniform and parallel. Electromagnets use a <strong>soft iron</strong> core.</li>
+          <li><strong>Rules:</strong> Right-hand thumb rule (field direction around wire/loop); <strong>Fleming's left-hand rule</strong> (motor); <strong>Fleming's right-hand rule</strong> (generator).</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Electromagnetic Induction, Motor &amp; Generator</h3>
+        <ul>
+          <li><strong>Faraday's Laws:</strong> Changing magnetic flux induces EMF and current in a closed circuit.</li>
+          <li><strong>Lenz's Law:</strong> Induced current opposes the cause (flux change) that produces it (conservation of energy).</li>
+          <li><strong>Self-Induction:</strong> EMF induced in the same coil due to current change. <strong>Mutual Induction:</strong> Two coils (transformer).</li>
+          <li><strong>Electric Motor:</strong> Electrical → Mechanical energy (uses split-ring commutator).</li>
+          <li><strong>Generator:</strong> Mechanical → Electrical energy (AC uses slip rings, DC uses split-ring commutator).</li>
+          <li><strong>Meissner Effect:</strong> In a superconducting state, magnetic field is completely expelled from the interior of the material.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Chapter 9 -->
+    <h2 class="chapter-title">
+      <span>9. Light, Mirrors, Lenses &amp; Human Eye (Optics)</span>
+      <span class="ts">[10:17:25]</span>
+    </h2>
+    <div class="grid-2">
+      <div class="box">
+        <h3>Light, Reflection, Refraction &amp; Prism</h3>
+        <div class="formula">c = 3 × 10⁸ m/s (vacuum) | μ = c / v | n₁sinθ₁ = n₂sinθ₂</div>
+        <ul>
+          <li>Light is a <strong>transverse electromagnetic wave</strong> travelling in straight lines. Speed: air &gt; liquid &gt; solid.</li>
+          <li><strong>Reflection:</strong> ∠i = ∠r. <strong>Plane Mirror:</strong> Virtual, erect, same size, equal distance, lateral inversion. Minimum mirror height for full image = half the object's height.</li>
+          <li><strong>Total Internal Reflection (TIR):</strong> Denser → rarer medium, ∠i &gt; critical angle. Ex: sparkling diamond, optical fiber.</li>
+          <li><strong>Refraction:</strong> Rarer → denser (bends toward normal); denser → rarer (away from normal). Ex: apparent sunrise/sunset shift, bent spoon in water.</li>
+          <li><strong>Refractive Index:</strong> Vacuum = 1, air = 1.0003, water = 1.33, glass = 1.5, diamond = 2.42.</li>
+          <li><strong>Dispersion:</strong> Prism splits white light into 7 colors (VIBGYOR). Red scatters the least (used in danger signals).</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Mirrors, Lenses &amp; Eye Defects</h3>
+        <div class="formula">Mirror Formula: 1/f = 1/v + 1/u | Power P = 1/f (Dioptre) | f = R/2</div>
+        <ul>
+          <li><strong>Concave Mirror (Converging):</strong> Real &amp; inverted (exception: between F &amp; P gives virtual, erect, magnified). Used as shaving mirror.</li>
+          <li><strong>Convex Mirror (Diverging):</strong> Always virtual, erect &amp; diminished (vehicle rear-view mirror).</li>
+          <li><strong>Convex Lens (Converging):</strong> Positive power (+D). <strong>Concave Lens (Diverging):</strong> Negative power (-D).</li>
+          <li><strong>Human Eye:</strong> <strong>Cornea</strong> is donated. Iris controls pupil size. Retina forms a <strong>real &amp; inverted</strong> image (bi-convex lens). Least distance of distinct vision = <strong>25 cm</strong>; far point = infinity.</li>
+          <li><strong>Defects &amp; Correction:</strong> Myopia (nearsightedness) ⇒ <strong>Concave lens</strong> | Hypermetropia (farsightedness) ⇒ <strong>Convex lens</strong> | Presbyopia (old age) ⇒ <strong>Bifocal lens</strong> | Astigmatism ⇒ <strong>Cylindrical lens</strong> | Cataract ⇒ Surgery.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span><strong>Source:</strong> Toppers' Wisdom — http://www.youtube.com/watch?v=3JZZiQlgeA0</span>
+      <span>Print-Ready Physics Marathon Notes • All Rights Reserved to Original Content Creator</span>
+    </div>
+  </div>
+</body>
+</html>

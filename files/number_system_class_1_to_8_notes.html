@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Complete Number System Notes (Class 1–8) | Formulas, Tricks & Examples</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --ink: #1e293b;
+    --muted: #475569;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --accent-border: #bfdbfe;
+    --trap-bg: #fef2f2;
+    --trap-border: #fecaca;
+    --trap-ink: #991b1b;
+    --ex-bg: #f0fdf4;
+    --ex-border: #bbf7d0;
+    --ex-ink: #166534;
+    --gold-bg: #fffbeb;
+    --gold-border: #fde68a;
+    --gold-ink: #92400e;
+    --border: #e2e8f0;
+    --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+    color: #fff;
+    padding: 2.2rem 1.5rem 2rem;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.2);
+  }
+  header h1 {
+    margin: 0 0 0.4rem;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    letter-spacing: -0.02em;
+  }
+  header p {
+    margin: 0 auto;
+    max-width: 720px;
+    color: #dbeafe;
+    font-size: 0.98rem;
+  }
+  .header-actions {
+    margin-top: 1.1rem;
+    display: flex;
+    gap: 0.6rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn {
+    border: none;
+    border-radius: 999px;
+    padding: 0.5rem 1.1rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+  .btn-print { background: #ffffff; color: #1e3a8a; }
+  .btn-top { background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
+
+  /* Layout */
+  .container {
+    max-width: 1120px;
+    margin: 1.5rem auto 3rem;
+    padding: 0 1rem;
+  }
+
+  /* Quick Navigation */
+  nav.toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1rem 1.2rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 1.5rem;
+  }
+  nav.toc h2 {
+    margin: 0 0 0.7rem;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.5rem;
+  }
+  .toc-grid a {
+    display: block;
+    text-decoration: none;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    border-radius: 8px;
+    padding: 0.45rem 0.7rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: background 0.15s ease;
+  }
+  .toc-grid a:hover { background: #dbeafe; }
+
+  /* Class Sections */
+  section.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem 1.6rem;
+    margin-bottom: 1.6rem;
+    box-shadow: var(--shadow);
+    page-break-inside: auto;
+  }
+  .class-badge {
+    display: inline-block;
+    background: #1e3a8a;
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.22rem 0.7rem;
+    border-radius: 999px;
+    margin-bottom: 0.4rem;
+  }
+  section.card h2 {
+    margin: 0.1rem 0 0.9rem;
+    font-size: 1.38rem;
+    color: #0f172a;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 0.45rem;
+  }
+  section.card h3 {
+    margin: 1.25rem 0 0.5rem;
+    font-size: 1.06rem;
+    color: #1e3a8a;
+  }
+
+  /* Grid & Boxes */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 0.9rem;
+    margin: 0.6rem 0;
+  }
+  .sub-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    background: #f8fafc;
+    break-inside: avoid;
+  }
+  .sub-card h4 {
+    margin: 0 0 0.4rem;
+    font-size: 0.96rem;
+    color: #0f172a;
+  }
+  .formula-box {
+    background: var(--accent-soft);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 0.65rem 0.95rem;
+    margin: 0.55rem 0;
+    font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+    font-size: 1.02rem;
+    color: #0f172a;
+    break-inside: avoid;
+  }
+  .ex-box {
+    background: var(--ex-bg);
+    border: 1px solid var(--ex-border);
+    border-left: 4px solid #16a34a;
+    border-radius: 0 8px 8px 0;
+    padding: 0.6rem 0.9rem;
+    margin: 0.5rem 0;
+    font-size: 0.93rem;
+    color: var(--ex-ink);
+    break-inside: avoid;
+  }
+  .trap-box {
+    background: var(--trap-bg);
+    border: 1px solid var(--trap-border);
+    border-left: 4px solid #dc2626;
+    border-radius: 0 8px 8px 0;
+    padding: 0.6rem 0.9rem;
+    margin: 0.5rem 0;
+    font-size: 0.93rem;
+    color: var(--trap-ink);
+    break-inside: avoid;
+  }
+  .trick-box {
+    background: var(--gold-bg);
+    border: 1px solid var(--gold-border);
+    border-left: 4px solid #d97706;
+    border-radius: 0 8px 8px 0;
+    padding: 0.6rem 0.9rem;
+    margin: 0.5rem 0;
+    font-size: 0.93rem;
+    color: var(--gold-ink);
+    break-inside: avoid;
+  }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin: 0.6rem 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0.55rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #1e293b;
+    color: #fff;
+    font-weight: 600;
+  }
+  tbody tr:nth-child(even) { background: #f8fafc; }
+
+  ul, ol { margin: 0.35rem 0 0.65rem; padding-left: 1.3rem; }
+  li { margin-bottom: 0.25rem; }
+  code {
+    background: #e2e8f0;
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.88em;
+    color: #0f172a;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    padding: 1.5rem 1rem 2.5rem;
+  }
+
+  @media print {
+    body { background: #fff; font-size: 11pt; }
+    header { background: #1e3a8a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 1.2rem; }
+    .header-actions, nav.toc { display: none; }
+    .container { max-width: 100%; margin: 0; padding: 0; }
+    section.card { box-shadow: none; border: 1px solid #cbd5e1; margin-bottom: 1rem; padding: 1rem; page-break-after: auto; }
+    .formula-box, .ex-box, .trap-box, .trick-box, th, .class-badge {
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body id="top">
+
+<header>
+  <h1>Complete Number System Notes (Class 1 – 8)</h1>
+  <p>Every formula, shortcut trick, exam trap, and worked example extracted cleanly from Prashant Sir's SSC Repeater Batch PDFs (Lectures 1 to 8) — ready for revision and printing.</p>
+  <div class="header-actions">
+    <button class="btn btn-print" onclick="window.print()">Print / Save as PDF</button>
+    <a href="#toc" class="btn btn-top" style="text-decoration:none;">Jump to Index</a>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc" id="toc">
+    <h2>Quick Chapter Index</h2>
+    <div class="toc-grid">
+      <a href="#pdf1">PDF 1: Divisibility Rules &amp; Osculator</a>
+      <a href="#pdf2">PDF 2: Special Patterns &amp; Range Counting</a>
+      <a href="#pdf3">PDF 3: Remainder Theorem (Basic &amp; Same Divisor)</a>
+      <a href="#pdf4">PDF 4: Binomial, Fermat, Euler, Wilson &amp; CRT</a>
+      <a href="#pdf5">PDF 5: Polynomial, Consecutive/Successive &amp; Classification</a>
+      <a href="#pdf6">PDF 6: Unit Digit, Trailing Zeroes &amp; Factors</a>
+      <a href="#pdf7">PDF 7: AP, GP, HP, Means &amp; Telescoping Series</a>
+      <a href="#pdf8">PDF 8: Binary/Octal/Hex &amp; Miscellaneous Tricks</a>
+    </div>
+  </nav>
+
+  <!-- ==================== PDF 1 ==================== -->
+  <section class="card" id="pdf1">
+    <span class="class-badge">Class 1 · PDF 1</span>
+    <h2>Divisibility Rules, Composite Factors &amp; Osculator Method</h2>
+
+    <h3>1. Basic Divisibility Rules (Type-1)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Divisor</th><th>Rule</th><th>Quick Example</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>2, 4, 8, 16, 32 (2<sup>n</sup>)</strong></td><td>Last <em>n</em> digits must be divisible by 2<sup>n</sup> (last 1 for 2, last 2 for 4, last 3 for 8, last 4 for 16, last 5 for 32).</td><td><code>43377p08</code> ÷ 8 → check <code>p08</code>; max <em>p</em> = 8 (808 ÷ 8 = 101).</td></tr>
+          <tr><td><strong>5, 25, 125, 625 (5<sup>n</sup>)</strong></td><td>Last <em>n</em> digits must be divisible by 5<sup>n</sup>.</td><td><code>537xy5</code> ÷ 125 → endings: 125, 375, 625, 875 (4 numbers).</td></tr>
+          <tr><td><strong>3 and 9</strong></td><td>Sum of all digits must be divisible by 3 (or 9).</td><td><code>8764x5</code> ÷ 9 → 30 + <em>x</em> = 3 + <em>x</em>; smallest 2-digit <em>x</em> = 15.</td></tr>
+          <tr><td><strong>6 and 10</strong></td><td>6 = divisible by both 2 and 3. 10 = last digit is 0 (2 and 5).</td><td><code>87m6203m</code> ÷ 6 → <em>m</em> even &amp; 8<em>m</em>+2 div by 3 → <em>m</em> = 2, 8 (sum = 10).</td></tr>
+          <tr><td><strong>11</strong></td><td>|(Sum of digits at odd places) − (Sum of digits at even places)| must be 0, 11, 22, …</td><td><code>5445</code> → (5+4) − (4+5) = 0 (divisible by 11).</td></tr>
+          <tr><td><strong>7 (Two Methods)</strong></td><td><strong>(i) Osculator (−2):</strong> Multiply last digit by 2, subtract from rest. <strong>(ii) Triplet:</strong> Group digits in 3s from right, take alternating difference.</td><td><code>7864K3</code> ÷ 7 → 786 − 4K3 = 343 ⇒ K = 4 (since 343 = 7³).</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="trick-box">
+      <strong>Quick 8-Divisibility Trick (H–T–O Positional Weights 4, 2, 1):</strong>
+      For the last 3 digits <code>abc</code>, compute <code>4a + 2b + c</code>. Shortcut: if hundreds digit <code>a</code> is <strong>even</strong>, just check <code>bc ÷ 8</code>; if <code>a</code> is <strong>odd</strong>, check <code>(bc + 4) ÷ 8</code>.
+    </div>
+
+    <h3>2. Osculator Method (For Prime &amp; Ending-in-1/9 Divisors)</h3>
+    <div class="grid-2">
+      <div class="sub-card">
+        <h4>Positive Osculator (<em>Ekadhika</em> — ends in 9)</h4>
+        <p>Add 1 to make a multiple of 10; multiply last digit by the tens digit and <strong>ADD</strong> to remaining digits.</p>
+        <ul>
+          <li><strong>9:</strong> 9 + 1 = 10 → <strong>+1</strong></li>
+          <li><strong>19:</strong> 19 + 1 = 20 → <strong>+2</strong></li>
+          <li><strong>29:</strong> 29 + 1 = 30 → <strong>+3</strong></li>
+          <li><strong>69:</strong> 69 + 1 = 70 → <strong>+7</strong></li>
+          <li><strong>13:</strong> 13 × 3 = 39 + 1 = 40 → <strong>+4</strong></li>
+          <li><strong>23:</strong> 23 × 3 = 69 + 1 = 70 → <strong>+7</strong></li>
+        </ul>
+      </div>
+      <div class="sub-card">
+        <h4>Negative Osculator (ends in 1)</h4>
+        <p>Subtract 1 to make a multiple of 10; multiply last digit by the tens digit and <strong>SUBTRACT</strong> from remaining digits.</p>
+        <ul>
+          <li><strong>11:</strong> 11 − 1 = 10 → <strong>−1</strong></li>
+          <li><strong>21 (or 7):</strong> 21 − 1 = 20 → <strong>−2</strong></li>
+          <li><strong>31:</strong> 31 − 1 = 30 → <strong>−3</strong></li>
+          <li><strong>41:</strong> 41 − 1 = 40 → <strong>−4</strong></li>
+          <li><strong>17:</strong> 17 × 3 = 51 − 1 = 50 → <strong>−5</strong></li>
+          <li><strong>97:</strong> 97 × 3 = 291 − 1 = 290 → <strong>−29</strong></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ex-box">
+      <strong>Example (Divisibility by 41 using −4):</strong> Check <code>7995</code> → 799 − (5×4) = 779 → 77 − (9×4) = 41 (divisible by 41!).
+    </div>
+
+    <h3>3. Composite Rules (Type-2) &amp; Triplet Rule (Type-3)</h3>
+    <div class="formula-box">
+      Split composite divisor into <strong>co-prime factors</strong> (HCF = 1): &nbsp;
+      12 = 3×4 · 22 = 2×11 · 24 = 3×8 · 36 = 4×9 · 38 = 2×19 · 40 = 5×8 · 44 = 4×11 · 45 = 5×9 · 55 = 5×11 · 56 = 7×8 · 72 = 8×9 · 88 = 8×11 · 99 = 9×11
+    </div>
+    <div class="formula-box">
+      <strong>Triplet Rule (7, 11, 13):</strong> (1st triplet + 3rd triplet + …) − (2nd triplet + 4th triplet + …) → check divisibility by 7, 11, or 13.
+    </div>
+    <div class="formula-box">
+      <strong>AP Count Formula (for counting valid pairs):</strong> n = (l − a) / d + 1 &nbsp;|&nbsp; <strong>Multi-divisor:</strong> Divisible by 3, 5, 7 ⇒ divisible by LCM(3, 5, 7) = 105.
+    </div>
+    <div class="ex-box">
+      <strong>Example (8-digit <code>123456xy</code> ÷ 8):</strong> Last 3 digits <code>6xy</code> (6 is even) ⇒ <code>xy</code> ∈ {00, 08, 16, …, 96}. Total pairs = (96 − 0)/8 + 1 = <strong>13</strong>.
+    </div>
+  </section>
+
+  <!-- ==================== PDF 2 ==================== -->
+  <section class="card" id="pdf2">
+    <span class="class-badge">Class 2 · PDF 2</span>
+    <h2>Special Repeating Patterns, Power Series &amp; Range Counting</h2>
+
+    <h3>1. Special Repeating Digit Patterns &amp; Cyclic Sum</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Pattern Form</th><th>Always Divisible By</th><th>Example / Note</th></tr></thead>
+        <tbody>
+          <tr><td><code>abab</code></td><td><strong>101</strong></td><td><code>2323 = 23 × 101</code></td></tr>
+          <tr><td><code>ababab</code></td><td><strong>10101</strong> → <strong>3, 7, 13, 37</strong></td><td><code>252525 = 25 × 10101</code></td></tr>
+          <tr><td><code>abcabc</code></td><td><strong>1001</strong> → <strong>7, 11, 13</strong></td><td><code>479xyz</code> div by 7, 11, 13 ⇒ <code>479479</code></td></tr>
+          <tr><td><code>999999</code> / <code>xxxxxx</code></td><td><strong>3, 7, 11, 13, 37</strong></td><td>Any 6 identical digits</td></tr>
+          <tr><td><code>abc + bca + cab</code></td><td><strong>111(a + b + c)</strong> → <strong>3, 37, 111, (a+b+c)</strong></td><td>Not necessarily divisible by 31 or 35</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>2. Power Series Common-Factor Trick &amp; Multi-Divisor LCM Trick</h3>
+    <div class="formula-box">
+      Factor out the lowest power: &nbsp; a<sup>n</sup> + a<sup>n+1</sup> + a<sup>n+2</sup> + a<sup>n+3</sup> = a<sup>n</sup>(1 + a + a<sup>2</sup> + a<sup>3</sup>)
+    </div>
+    <div class="ex-box">
+      <strong>Example:</strong> <code>4<sup>12</sup> + 4<sup>13</sup> + 4<sup>14</sup> + 4<sup>15</sup> = 4<sup>12</sup>(1 + 4 + 16 + 64) = 4<sup>12</sup> × 85</code> → divisible by <strong>17</strong> (and 5).
+    </div>
+    <div class="trick-box">
+      <strong>Missing Last 2 Digits LCM Trick:</strong> Put <code>99</code> at the end, divide by <code>LCM</code>, and subtract the remainder. E.g., <code>750PQ</code> div by 3, 7, 11 → LCM = 231. Divide <code>75099 ÷ 231</code> (R = 24) ⇒ <code>75099 − 24 = 75075</code>.
+    </div>
+
+    <h3>3. Counting Numbers in a Range ("From" vs. "Between")</h3>
+    <div class="grid-2">
+      <div class="sub-card">
+        <h4>From <em>a</em> to <em>b</em> (Inclusive: [a, b])</h4>
+        <div class="formula-box">⌊b / k⌋ − ⌊(a − 1) / k⌋</div>
+        <div class="ex-box"><strong>1 to 500 ÷ 7:</strong> ⌊500/7⌋ = <strong>71</strong>.</div>
+      </div>
+      <div class="sub-card">
+        <h4>Between <em>a</em> and <em>b</em> (Exclusive: [a+1, b−1])</h4>
+        <div class="formula-box">⌊(b − 1) / k⌋ − ⌊a / k⌋</div>
+        <div class="ex-box"><strong>Between 100 and 300 ÷ 7:</strong> ⌊299/7⌋ − ⌊100/7⌋ = 42 − 14 = <strong>28</strong>.</div>
+      </div>
+    </div>
+
+    <h3>4. All 6 Counting Varieties (Venn Diagram Rules)</h3>
+    <ul>
+      <li><strong>Variety-I (Single divisor A):</strong> Count = <code>n(A)</code></li>
+      <li><strong>Variety-II (A AND B):</strong> Count = <code>n(LCM(A, B))</code></li>
+      <li><strong>Variety-III (A but NOT B):</strong> Count = <code>n(A) − n(LCM(A, B))</code></li>
+      <li><strong>Variety-IV (A OR B):</strong> Count = <code>n(A) + n(B) − n(LCM(A, B))</code></li>
+      <li><strong>Variety-V (A or B, NOT C):</strong> Draw 3-circle Venn diagram: find <code>n(A ∪ B)</code> and exclude all multiples overlapping with C.</li>
+      <li><strong>Variety-VI (NEITHER A NOR B):</strong> Count = <code>Total numbers in range − n(A or B)</code>.</li>
+    </ul>
+    <div class="trap-box">
+      <strong>Subset Overlap Trap (Neither 2, 4 nor 5):</strong> Every multiple of 4 is already a multiple of 2, so the 4-circle sits completely inside the 2-circle. Just compute <code>Total − n(2 or 5)</code>.
+    </div>
+  </section>
+
+  <!-- ==================== PDF 3 ==================== -->
+  <section class="card" id="pdf3">
+    <span class="class-badge">Class 3 · PDF 3</span>
+    <h2>Remainder Theorem (Basic, Negative, Factorials &amp; Same Divisor)</h2>
+
+    <div class="formula-box">
+      Dividend = (Divisor × Quotient) + Remainder &nbsp;&nbsp;|&nbsp;&nbsp; 0 ≤ r &lt; d &nbsp;&nbsp;|&nbsp;&nbsp; N = d·q + r
+    </div>
+
+    <h3>1. Core Remainder Tricks</h3>
+    <div class="grid-2">
+      <div class="sub-card">
+        <h4>Negative Remainder Trick</h4>
+        <p>Take the nearest multiple above the number for a smaller negative remainder. Convert back using:</p>
+        <div class="formula-box">Positive R = Divisor + (Negative R)</div>
+        <div class="ex-box"><code>78 ÷ 9</code> → −3 ⇒ 9 − 3 = <strong>6</strong>.</div>
+      </div>
+      <div class="sub-card">
+        <h4>Cancellation Factor Trick</h4>
+        <p>If you cancel a common factor <em>k</em> from numerator and denominator to simplify, <strong>multiply the final remainder back by <em>k</em></strong>.</p>
+        <div class="ex-box"><code>25 / 10</code> → divide by 5 → <code>5 / 2</code> (R = 1) ⇒ Actual R = 1 × 5 = <strong>5</strong>.</div>
+      </div>
+    </div>
+
+    <div class="trick-box">
+      <strong>Factorial Sum Remainder Trick:</strong> In <code>(1! + 2! + 3! + … + n!) ÷ d</code>, stop as soon as a factorial is divisible by <code>d</code> — every term after it gives remainder 0. E.g., for <code>d = 24</code>, since <code>4! = 24</code>, just compute <code>(1 + 2 + 6) ÷ 24 = 9</code>.
+    </div>
+
+    <h3>2. Add / Subtract / Equate / Unknown Divisor Rules</h3>
+    <ul>
+      <li><strong>Smallest number to Subtract:</strong> Subtract <code>r</code> directly.</li>
+      <li><strong>Smallest number to Add:</strong> Add <code>(d − r)</code>.</li>
+      <li><strong>Divisor–Quotient–Remainder Ratio:</strong> Set up chain equality <code>d = a·Q = b·R</code>, solve for <code>d</code> and <code>Q</code> from given <code>R</code>, then compute <code>d·Q + R</code>.</li>
+      <li><strong>Same-Divisor Substitution:</strong> If <code>N ÷ d</code> leaves remainder <code>r</code>, directly replace <code>N</code> with <code>r</code> in expressions like <code>r² + 6r + 7</code> or <code>4x − 2y + 3z</code> modulo <code>d</code>.</li>
+      <li><strong>Factor-Divisor Shortcut:</strong> If <code>N ÷ d₁</code> leaves <code>r₁</code> and <code>d₂</code> divides <code>d₁</code>, then <code>Rem(N/d₂) = Rem(r₁/d₂)</code>.</li>
+    </ul>
+
+    <div class="formula-box">
+      <strong>Finding Unknown Divisor D (Always enforce D &gt; largest given remainder):</strong><br/>
+      • Sum case (N→r₁, M→r₂, N+M→r₃): D divides <code>(r₁ + r₂ − r₃)</code><br/>
+      • Multiple case (N→r₁, kN→r₂): D divides <code>(k·r₁ − r₂)</code><br/>
+      • Square case (N→r₁, N²→r₂): D divides <code>(r₁² − r₂)</code>
+    </div>
+    <div class="ex-box">
+      <strong>Example (Counting valid D):</strong> <code>N ÷ D → R = 10</code>, <code>N² ÷ D → R = 4</code>. So D divides <code>10² − 4 = 96</code> with <code>D &gt; 10</code>. Total factors of 96 = 12; factors ≤ 10 are {1,2,3,4,6,8} (6 factors) ⇒ 12 − 6 = <strong>6 values</strong>.
+    </div>
+  </section>
+
+  <!-- ==================== PDF 4 ==================== -->
+  <section class="card" id="pdf4">
+    <span class="class-badge">Class 4 · PDF 4</span>
+    <h2>Binomial, Fermat, Euler Totient, Wilson, CRT &amp; Algebraic Rules</h2>
+
+    <div class="grid-2">
+      <div class="sub-card">
+        <h4>1. Binomial Theorem</h4>
+        <div class="formula-box">Rem((x + a)<sup>n</sup> / x) = Rem(a<sup>n</sup> / x)</div>
+        <p><strong>Power of 6 shortcuts:</strong> <code>2<sup>even</sup>/6 → R=4</code>, <code>2<sup>odd</sup>/6 → R=2</code>, <code>4<sup>any</sup>/6 → R=4</code>, <code>10<sup>any</sup>/6 → R=4</code>.</p>
+        <div class="ex-box"><code>2<sup>33</sup>/9 = (2<sup>3</sup>)<sup>11</sup>/9 = 8<sup>11</sup>/9 = (−1)<sup>11</sup> → R = 9−1 = <strong>8</strong></code>.</div>
+      </div>
+      <div class="sub-card">
+        <h4>2. Fermat's Theorem (Prime <em>p</em>)</h4>
+        <div class="formula-box">Rem(a<sup>p−1</sup> / p) = 1 &nbsp; (gcd(a, p) = 1)</div>
+        <p>Divide the exponent by <code>(p − 1)</code> and keep only the remainder as the new power.</p>
+        <div class="ex-box"><code>33<sup>34</sup>/7 → 5<sup>34</sup>/7</code>. Fermat no. = 6. <code>34 ÷ 6 → R=4</code> ⇒ <code>5<sup>4</sup>/7 = 625/7 → R = <strong>2</strong></code>.</div>
+      </div>
+      <div class="sub-card">
+        <h4>3. Euler's Totient Theorem (Any <em>D</em>)</h4>
+        <div class="formula-box">φ(N) = N(1 − 1/a)(1 − 1/b)(1 − 1/c)<br/>Rem(a<sup>n·φ(D)</sup> / D) = 1 &nbsp; (gcd(a, D) = 1)</div>
+        <p>Common values: <code>φ(6)=2, φ(9)=6, φ(16)=8, φ(18)=6, φ(25)=20, φ(49)=42</code>.</p>
+        <div class="ex-box"><code>5<sup>75</sup>/18 → φ(18)=6. 75 mod 6 = 3</code> ⇒ <code>5<sup>3</sup>/18 = 125/18 = −1 → R = <strong>17</strong></code>.</div>
+      </div>
+      <div class="sub-card">
+        <h4>4. Wilson's Theorem (Factorials)</h4>
+        <div class="formula-box">
+          Prime p: (p−1)!/p → <strong>−1 (or p−1)</strong> · (p−2)!/p → <strong>1</strong> · (p−3)!/p → <strong>(p−1)/2</strong><br/>
+          Composite N ≥ 4: (N−1)!/N → <strong>0</strong>
+        </div>
+        <div class="ex-box"><code>126!/127 → R = <strong>−1 (126)</strong></code> &nbsp;|&nbsp; <code>14!/17 → (17−1)/2 = <strong>8</strong></code>.</div>
+      </div>
+    </div>
+
+    <h3>5. Chinese Remainder Theorem (CRT) &amp; Algebraic Rules</h3>
+    <ul>
+      <li><strong>CRT:</strong> Split divisor into co-prime factors <code>D = d₁ × d₂</code>. Find <code>r₁</code> (mod <code>d₁</code>) and <code>r₂</code> (mod <code>d₂</code>). If equal, that's the answer; otherwise equate <code>d₁q₁ + r₁ = d₂q₂ + r₂</code>.</li>
+      <li><strong>a<sup>n</sup> − b<sup>n</sup>:</strong> Odd <em>n</em> → div by <code>(a − b)</code> | Even <em>n</em> → div by <code>(a − b)(a + b)</code>.</li>
+      <li><strong>a<sup>n</sup> + b<sup>n</sup>:</strong> Odd <em>n</em> → div by <code>(a + b)</code> | Even <em>n</em> → neither <code>(a+b)</code> nor <code>(a−b)</code>.</li>
+      <li><strong>a<sup>b</sup> + b<sup>a</sup>:</strong> Divisible by <code>(a + b)</code> when <em>a</em> and <em>b</em> are odd.</li>
+      <li><strong>Consecutive Products:</strong> Product of <em>k</em> consecutive integers is always divisible by <strong>k!</strong> (e.g., 5 consecutive → 5! = 120; 7 consecutive → 7! = 5040).</li>
+      <li><strong>4 Consecutive + 1:</strong> <code>n(n+1)(n+2)(n+3) + 1</code> is always a <strong>perfect square</strong>.</li>
+    </ul>
+  </section>
+
+  <!-- ==================== PDF 5 ==================== -->
+  <section class="card" id="pdf5">
+    <span class="class-badge">Class 5 · PDF 5</span>
+    <h2>Polynomial, Consecutive/Successive Remainders &amp; Classification</h2>
+
+    <h3>1. Polynomial Remainder Theorem &amp; 4-Term Pairing Trick</h3>
+    <div class="formula-box">
+      To divide f(x) by (ax + b): set <strong>ax + b = 0 ⇒ x = −b/a</strong>, and substitute directly into f(x).
+    </div>
+    <div class="trap-box">
+      <strong>Linear Divisor Trap:</strong> For <code>(2x − 4)</code>, set <code>2x − 4 = 0 ⇒ x = 2</code> (do <strong>not</strong> plug in 4).
+    </div>
+    <div class="trick-box">
+      <strong>4-Term Even Power Pairing Trick:</strong> For <code>a<sup>n</sup> + b<sup>n</sup> − c<sup>n</sup> − d<sup>n</sup></code> (<em>n</em> even), pair in two ways: (1) <code>(a<sup>n</sup>−c<sup>n</sup>)+(b<sup>n</sup>−d<sup>n</sup>)</code> → common factor F₁; (2) <code>(a<sup>n</sup>−d<sup>n</sup>)+(b<sup>n</sup>−c<sup>n</sup>)</code> → common factor F₂. Answer = <strong>F₁ × F₂</strong>. E.g., <code>19<sup>342</sup>+17<sup>342</sup>−13<sup>342</sup>−11<sup>342</sup></code> → F₁ = 30, F₂ = 6 ⇒ <strong>180</strong>.
+    </div>
+
+    <h3>2. Consecutive vs. Successive Remainders</h3>
+    <div class="grid-2">
+      <div class="sub-card">
+        <h4>Consecutive Remainders (Find Divisor)</h4>
+        <p>Subtract each remainder from its partial dividend in long division, then take the <strong>HCF</strong> of the resulting multiples.</p>
+        <div class="ex-box"><strong>525 → R = 4, 9:</strong> 52−4 = 48, 45−9 = 36 ⇒ HCF(48, 36) = <strong>12</strong>.</div>
+      </div>
+      <div class="sub-card">
+        <h4>Successive Remainders (Reverse Table)</h4>
+        <p>Work <strong>bottom to top</strong> with <code>Dividend = Divisor × Q + R</code>. Use final quotient <code>x = 0</code> for the least number (or <code>x = 1</code> if question specifies last quotient is 1).</p>
+        <div class="ex-box"><strong>Div by 5, 3, 7 → R = 2, 1, 2:</strong> N = 105x + 37. For x=0, N = 37; for x=1, N = <strong>142</strong>.</div>
+      </div>
+    </div>
+
+    <h3>3. Number Classification Facts &amp; Exam Traps</h3>
+    <div class="trap-box">
+      <strong>Rational × Irrational Trap:</strong> Always Irrational <em>only if rational ≠ 0</em>. Since <code>0 × √3 = 0</code> (Rational), choose "Sometimes Rational, Sometimes Irrational" if non-zero is not specified!
+    </div>
+    <ul>
+      <li><strong>Hierarchy:</strong> <code>Natural (N) ⊂ Whole (W) ⊂ Integers (Z) ⊂ Rational (Q) ⊂ Real (R) ⊂ Complex (C)</code>.</li>
+      <li><strong>Rational ∩ Irrational:</strong> <strong>Empty (∅)</strong>. Every point on the number line is a <strong>Real number</strong>.</li>
+      <li><strong>Prime Counts:</strong> 1–50 = <strong>15</strong> | 50–100 = <strong>10</strong> | 1–100 = <strong>25</strong> | 100–200 = <strong>21</strong>.</li>
+      <li><strong>Key Prime Facts:</strong> 1 is neither prime nor composite. 2 is the only even prime. Smallest composite = <strong>4</strong>; smallest odd composite = <strong>9</strong>. Only consecutive prime triplet <code>N, N+2, N+4</code> is <strong>(3, 5, 7)</strong>. Every prime &gt; 3 has form <code>6n ± 1</code> (converse not always true, e.g., 25).</li>
+      <li><strong>Sum of 3 Primes = Even:</strong> Forces one prime to be <strong>2</strong> (since O+O+O = O).</li>
+      <li><strong>Perfect Numbers:</strong> Sum of proper factors = number itself (<strong>6, 28, 496</strong>).</li>
+      <li><strong>Counting Perfect Squares in [A, B]:</strong> Take √A (round up to <em>a</em>) and √B (round down to <em>b</em>) ⇒ Count = <code>(b − a) + 1</code>.</li>
+    </ul>
+  </section>
+
+  <!-- ==================== PDF 6 ==================== -->
+  <section class="card" id="pdf6">
+    <span class="class-badge">Class 6 · PDF 6</span>
+    <h2>Unit Digit, Trailing Zeroes &amp; Complete Factor Formulas</h2>
+
+    <h3>1. Unit Digit (इकाई अंक)</h3>
+    <ul>
+      <li><strong>Cyclicity of 4 (digits 2, 3, 7, 8):</strong> Divide power by 4; if remainder = 0, use power <strong>4</strong> (never 0). E.g., <code>7<sup>103</sup> → 7<sup>3</sup> → <strong>3</strong></code>.</li>
+      <li><strong>Fixed digits (0, 1, 5, 6):</strong> Always end in themselves for any positive power.</li>
+      <li><strong>4 &amp; 9 Rule:</strong> <code>4<sup>odd</sup>→4, 4<sup>even</sup>→6</code> | <code>9<sup>odd</sup>→9, 9<sup>even</sup>→1</code>.</li>
+      <li><strong>Even × 5 = 0 Rule:</strong> Any product containing an even number and a multiple of 5 ends in <strong>0</strong>.</li>
+      <li><strong>Factorial Rule:</strong> For <code>n ≥ 5</code>, unit digit of <code>n!</code> is <strong>0</strong> (so sum <code>1! + 2! + … + 99!</code> → <code>1+2+6+24 = 33 → <strong>3</strong></code>). For <code>n ≥ 4</code>, <code>n!</code> is div by 4.</li>
+      <li><strong>Page Numbering Digits:</strong> 1–9 → <strong>9</strong> digits | 10–99 → <strong>180</strong> digits | 100–N → <strong>(N − 99) × 3</strong> digits. E.g., 428 pages = 9 + 180 + 329×3 = <strong>1176</strong>.</li>
+    </ul>
+
+    <h3>2. Trailing Zeroes &amp; Highest Power in n!</h3>
+    <div class="formula-box">
+      Trailing Zeroes = min(Power of 2, Power of 5) &nbsp;&nbsp;|&nbsp;&nbsp; Highest Power of Prime p in n! = ⌊n/p⌋ + ⌊n/p²⌋ + ⌊n/p³⌋ + …
+    </div>
+    <div class="ex-box">
+      <strong>Example (Zeroes in 500!):</strong> 500/5 = 100 → 100/5 = 20 → 20/5 = 4 ⇒ 100+20+4 = <strong>124 zeroes</strong>.
+    </div>
+
+    <h3>3. Complete Factor Formulas (For N = 2<sup>a</sup> · p<sub>1</sub><sup>b</sup> · p<sub>2</sub><sup>c</sup>)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Metric</th><th>Formula / Trick</th><th>Example (24 = 2³ × 3¹)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Prime Factors</strong></td><td>Sum of powers: <code>a + b + c</code></td><td>3 + 1 = <strong>4</strong></td></tr>
+          <tr><td><strong>Total Factors (T.F.)</strong></td><td><code>(a + 1)(b + 1)(c + 1)</code></td><td>(3+1)(1+1) = <strong>8</strong></td></tr>
+          <tr><td><strong>Odd Factors</strong></td><td>Ignore <code>2<sup>a</sup></code> → <code>(b + 1)(c + 1)</code></td><td>(1+1) = <strong>2</strong></td></tr>
+          <tr><td><strong>Even Factors</strong></td><td>Pull out one <code>2</code> → <code>a(b + 1)(c + 1)</code></td><td>3×(1+1) = <strong>6</strong></td></tr>
+          <tr><td><strong>Sum of All Factors</strong></td><td><code>(2⁰+…+2ᵃ)(p₁⁰+…+p₁ᵇ)…</code></td><td>(15)(4) = <strong>60</strong></td></tr>
+          <tr><td><strong>Sum of Odd Factors</strong></td><td>Ignore <code>2ᵃ</code> bracket</td><td>(1+3) = <strong>4</strong></td></tr>
+          <tr><td><strong>Sum of Even Factors</strong></td><td>Pull out one <code>2</code>, sum the rest</td><td>2(1+2+4)(1+3) = <strong>56</strong></td></tr>
+          <tr><td><strong>Multiples of <em>k</em></strong></td><td>Factor out <em>k</em>, apply T.F. to remainder inside</td><td>Div by 4: 2²(2¹·3¹) → <strong>4</strong></td></tr>
+          <tr><td><strong>Product of Factors</strong></td><td><code>N<sup>T.F. / 2</sup></code></td><td>24<sup>8/2</sup> = <strong>24⁴</strong></td></tr>
+          <tr><td><strong>Average of Factors</strong></td><td><code>Sum of Factors / T.F.</code></td><td>60 / 8 = <strong>15/2</strong></td></tr>
+          <tr><td><strong>Sum of Reciprocals</strong></td><td><code>Sum of Factors / N</code></td><td>60 / 24 = <strong>5/2</strong></td></tr>
+          <tr><td><strong>Perfect Square / Cube</strong></td><td>Divide exponents by 2 (or 3), floor, add 1, multiply</td><td>Sq: (⌊3/2⌋+1)(0+1) = <strong>2</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="trick-box">
+      <strong>Special Factor Rules:</strong> Odd T.F. ⇔ <strong>Perfect Square</strong> | Exact 3 factors ⇔ <strong>(Prime)²</strong> | <em>k</em>-th factor × (T.F. − k + 1)-th factor = <strong>N</strong> (e.g., for 800, T.F.=18, 6th×13th = 800 ⇒ 13th = 80).
+    </div>
+  </section>
+
+  <!-- ==================== PDF 7 ==================== -->
+  <section class="card" id="pdf7">
+    <span class="class-badge">Class 7 · PDF 7</span>
+    <h2>AP, GP, HP, Means &amp; Telescoping Series</h2>
+
+    <div class="grid-2">
+      <div class="sub-card">
+        <h4>1. Arithmetic Progression (AP)</h4>
+        <div class="formula-box">
+          T<sub>n</sub> = l = a + (n − 1)d<br/>
+          n = (l − a)/d + 1<br/>
+          S<sub>n</sub> = (n/2)[2a + (n − 1)d] = (n/2)(a + l)
+        </div>
+        <ul>
+          <li><strong>3 terms:</strong> a−d, a, a+d | <strong>4 terms:</strong> a−3d, a−d, a+d, a+3d | <strong>5 terms:</strong> a−2d, a−d, a, a+d, a+2d.</li>
+          <li><strong>From S<sub>n</sub> to T<sub>n</sub>:</strong> a₁ = S₁, a₂ = S₂ − S₁, d = a₂ − a₁.</li>
+          <li><strong>Zero-term trick:</strong> T<sub>m</sub> = 0 ⇒ a = −(m−1)d.</li>
+          <li><strong>Index sum:</strong> t<sub>p</sub> + t<sub>q</sub> = t<sub>r</sub> + t<sub>s</sub> when p + q = r + s.</li>
+        </ul>
+      </div>
+      <div class="sub-card">
+        <h4>2. Geometric Progression (GP)</h4>
+        <div class="formula-box">
+          T<sub>n</sub> = a·r<sup>n−1</sup> &nbsp;&nbsp;|&nbsp;&nbsp; S<sub>∞</sub> = a / (1 − r)<br/>
+          S<sub>n</sub> = a(r<sup>n</sup> − 1) / (r − 1)
+        </div>
+        <ul>
+          <li><strong>Sum Ratio Shortcut:</strong> If S<sub>2k</sub>/S<sub>k</sub> = M ⇒ <code>r<sup>k</sup> + 1 = M</code>.</li>
+          <li><strong>Bouncing Ball Total Distance:</strong> <code>2H/(1 − r) − H</code>. E.g., H=500, r=4/5 ⇒ 5000 − 500 = <strong>4500 m</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>3. HP, Means &amp; Standard Summations</h3>
+    <div class="formula-box">
+      AM = (a + c)/2 &nbsp;|&nbsp; GM = √(ac) &nbsp;|&nbsp; HM = 2ac/(a + c) &nbsp;&nbsp;|&nbsp;&nbsp; <strong>AM ≥ GM ≥ HM</strong> &nbsp;|&nbsp; <strong>AM × HM = (GM)²</strong>
+    </div>
+    <div class="formula-box">
+      ∑n = n(n+1)/2 &nbsp;|&nbsp; ∑n² = n(n+1)(2n+1)/6 &nbsp;|&nbsp; ∑n³ = [n(n+1)/2]² &nbsp;|&nbsp; Even: n(n+1) &nbsp;|&nbsp; Odd: n² &nbsp;|&nbsp; ∑n(n+1) = n(n+1)(n+2)/3
+    </div>
+
+    <h3>4. Telescoping Series (Partial Fraction) Tricks</h3>
+    <div class="formula-box">
+      <strong>2-Term Split:</strong> (1/d) [ 1/(First Factor) − 1/(Last Factor) ]<br/>
+      <strong>3-Term Split:</strong> (1 / (Last − First)) [ 1/(First 2 factors) − 1/(Last 2 factors) ]
+    </div>
+    <div class="ex-box">
+      <strong>Example (a² − b² form):</strong> <code>1/(2²−1) + … + 1/(20²−1) = 1/(1×3) + … + 1/(19×21) = (1/2)[1 − 1/21] = <strong>10/21</strong></code>.
+    </div>
+  </section>
+
+  <!-- ==================== PDF 8 ==================== -->
+  <section class="card" id="pdf8">
+    <span class="class-badge">Class 8 · PDF 8</span>
+    <h2>Binary / Octal / Hexadecimal &amp; Miscellaneous Tricks</h2>
+
+    <h3>1. Base Conversion Rules</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Conversion</th><th>Method / Shortcut</th><th>Worked Example</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Decimal → Any Base</strong></td><td>Repeatedly divide by target base (2, 8, or 16); read remainders <strong>bottom to top</strong>.</td><td>(241)<sub>10</sub> → <strong>(11110001)<sub>2</sub></strong> | (555)<sub>10</sub> → <strong>(22B)<sub>16</sub></strong></td></tr>
+          <tr><td><strong>Any Base → Decimal</strong></td><td>Multiply each digit by <code>Base<sup>position</sup></code> (from 0 on right) and add.</td><td>(11001)<sub>2</sub> = 16+8+1 = <strong>(25)<sub>10</sub></strong> | (DC)<sub>16</sub> = 13×16+12 = <strong>(220)<sub>10</sub></strong></td></tr>
+          <tr><td><strong>Binary ↔ Octal</strong></td><td>Group in <strong>3s</strong> from right using weights <strong>4-2-1</strong>.</td><td>(11001)<sub>2</sub> → <code>011 001</code> → <strong>(31)<sub>8</sub></strong></td></tr>
+          <tr><td><strong>Binary ↔ Hex</strong></td><td>Group in <strong>4s</strong> from right using weights <strong>8-4-2-1</strong>.</td><td>(DC)<sub>16</sub> → <code>1101 1100</code> → <strong>(11011100)<sub>2</sub></strong></td></tr>
+          <tr><td><strong>Octal ↔ Hex</strong></td><td>Always use <strong>Binary as a bridge</strong> (4-2-1 → regroup as 8-4-2-1).</td><td>(247)<sub>8</sub> → <code>010 100 111</code> → <code>1010 0111</code> → <strong>(A7)<sub>16</sub></strong></td></tr>
+          <tr><td><strong>Binary Division</strong></td><td>Convert both numbers to decimal, then divide.</td><td>(11111111)<sub>2</sub> ÷ (1111)<sub>2</sub> = 255 ÷ 15 = <strong>17</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>2. Miscellaneous Word Problems &amp; Number Tricks</h3>
+    <ul>
+      <li><strong>Digit Shuffling Divisibility:</strong> Shuffling preserves digit sum ⇒ divisibility by <strong>3 or 9</strong> is always preserved (not 11 or 19).</li>
+      <li><strong>Two-Digit Reversal:</strong> Sum = <code>11(x + y)</code> | Difference = <code>9(x − y)</code>.</li>
+      <li><strong>Ratio Trick (Product with Digit Sum):</strong> Divide the two products to cancel <code>(x + y)</code>, reduce to 2-digit ratio to read off <em>x</em> and <em>y</em>. E.g., <code>424/280 = 53/35 ⇒ x=5, y=3 ⇒ x+y = <strong>8</strong></code>.</li>
+      <li><strong>3-Factor <code>abcabc</code> Rule:</strong> <code>abc = p²</code>, <code>abcabc = p² × 7 × 11 × 13</code> → <strong>16 factors</strong> (if p = 11 or 13) or <strong>24 factors</strong> (otherwise).</li>
+      <li><strong>Counting Between n-th Roots:</strong> Raise limits to power <em>n</em> to get exclusive range <code>(a<sup>n</sup>, b<sup>n</sup>)</code>, count = <code>(Last − First) + 1</code>. E.g., <code>∛N</code> between 6 and 7 → N ∈ [217, 342] ⇒ <strong>126 integers</strong>.</li>
+      <li><strong>Error in Division (% Ratio):</strong> <code>New Q = Old Q × (Dividend Factor / Divisor Factor)</code>. E.g., +10% dividend, +25% divisor, Old Q=25 ⇒ <code>25 × (1.1/1.25) = <strong>22</strong></code>.</li>
+      <li><strong>Factor-Scaling Cost:</strong> Divide whole equation directly (e.g., <code>32 pen + 12 pencil = 790</code> ÷ 4 ⇒ <code>8 pen + 3 pencil = <strong>197.5</strong></code>).</li>
+      <li><strong>Consecutive 6-Digit Number:</strong> Always divisible by <strong>3</strong> (digit sum is a multiple of 3).</li>
+      <li><strong>Reversible 2-Digit Primes (Emirps):</strong> (13,31), (17,71), (37,73), (79,97) → total sum = <strong>418</strong>.</li>
+      <li><strong>3-Term Surd Rationalization:</strong> Group two terms to use <code>(a+b)(a−b)</code>. E.g., <code>(√2+√3+√5)(√2+√3−√5) = 2√6</code> → multiply by <code>√6</code> ⇒ factor = <strong>(√2+√3−√5)√6</strong>.</li>
+    </ul>
+  </section>
+
+</div>
+
+<footer>
+  Complete Number System Formula &amp; Trick Notes · Extracted from Lectures 1–8 (SSC Repeater Batch 2026) · Use the Print button above to save as PDF.
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profit & Loss Interactive Quiz (Q1 - Q60)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+    }
+    .hindi-text {
+      font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+    }
+    /* Custom scrollbar for question grid */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">
+          P&L
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Profit &amp; Loss Interactive Quiz</h1>
+          <p class="text-xs text-slate-500">Sequential Questions Q1 &ndash; Q60 &bull; Bilingual (EN / HI)</p>
+        </div>
+      </div>
+
+      <!-- Controls: Timer, Score, Language, Reset -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <!-- Timer -->
+        <div class="flex items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-lg text-sm font-semibold text-slate-700" title="Elapsed Time">
+          <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"/>
+          </svg>
+          <span id="timerDisplay">00:00</span>
+        </div>
+
+        <!-- Score Badge -->
+        <div class="flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-lg text-sm font-semibold text-emerald-700">
+          <span>Score:</span>
+          <span id="scoreDisplay">0</span>/<span id="attemptedDisplay">0</span>
+        </div>
+
+        <!-- Language Mode Toggle -->
+        <div class="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-xs font-medium">
+          <button type="button" data-lang="both" class="lang-btn px-2.5 py-1 rounded-md bg-white text-indigo-700 shadow-sm transition">Both</button>
+          <button type="button" data-lang="en" class="lang-btn px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition">EN</button>
+          <button type="button" data-lang="hi" class="lang-btn px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition">HI</button>
+        </div>
+
+        <!-- Reset Button -->
+        <button id="openResetModalBtn" type="button" class="px-3 py-1.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs sm:text-sm font-semibold transition">
+          Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="w-full bg-slate-200 h-1.5">
+      <div id="progressBar" class="bg-indigo-600 h-1.5 transition-all duration-300" style="width: 1.66%;"></div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+    <!-- Left: Question Card / Results View -->
+    <section class="lg:col-span-8 flex flex-col gap-4">
+
+      <!-- Quiz Card -->
+      <div id="quizCard" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 fade-in">
+        <!-- Meta Row -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-4 border-b border-slate-100">
+          <div class="flex items-center gap-2">
+            <span id="questionCounter" class="inline-flex items-center px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs sm:text-sm font-bold">
+              Question 1 / 60
+            </span>
+            <span id="statusBadge" class="hidden inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold"></span>
+          </div>
+          <span id="examBadge" class="inline-flex items-center px-2.5 py-1 rounded-md bg-amber-50 border border-amber-200 text-amber-800 text-xs font-medium">
+            CHSL TIER I
+          </span>
+        </div>
+
+        <!-- Question Text -->
+        <div class="space-y-3 mb-6">
+          <p id="questionEn" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed"></p>
+          <p id="questionHi" class="hindi-text text-base sm:text-lg font-medium text-slate-700 leading-relaxed bg-slate-50 border-l-4 border-indigo-400 pl-3.5 py-2 rounded-r-lg"></p>
+        </div>
+
+        <!-- Options Grid -->
+        <div id="optionsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Instant Feedback Box -->
+        <div id="feedbackBox" class="hidden mb-6 p-4 rounded-xl border text-sm font-medium flex items-center justify-between gap-3">
+          <span id="feedbackText"></span>
+          <span id="correctAnsBadge" class="px-2.5 py-1 rounded-lg bg-white/80 font-bold text-xs whitespace-nowrap"></span>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
+          <button id="prevBtn" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            Previous
+          </button>
+
+          <button id="finishBtn" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition">
+            View Results
+          </button>
+
+          <button id="nextBtn" type="button" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5">
+            Next
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Results Summary Screen -->
+      <div id="resultsCard" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 text-center fade-in">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
+          <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <h2 class="text-2xl font-extrabold text-slate-900 mb-1">Quiz Results Summary</h2>
+        <p class="text-sm text-slate-500 mb-6">Profit &amp; Loss Interactive Quiz (Q1 &ndash; Q60)</p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+            <div class="text-xs text-slate-500 font-medium">Total Score</div>
+            <div id="resScore" class="text-2xl font-extrabold text-indigo-600 mt-1">0 / 60</div>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
+            <div class="text-xs text-emerald-700 font-medium">Correct</div>
+            <div id="resCorrect" class="text-2xl font-extrabold text-emerald-600 mt-1">0</div>
+          </div>
+          <div class="bg-rose-50 border border-rose-200 rounded-xl p-4">
+            <div class="text-xs text-rose-700 font-medium">Incorrect</div>
+            <div id="resIncorrect" class="text-2xl font-extrabold text-rose-600 mt-1">0</div>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+            <div class="text-xs text-amber-700 font-medium">Accuracy</div>
+            <div id="resAccuracy" class="text-2xl font-extrabold text-amber-600 mt-1">0%</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 text-sm text-slate-600 mb-6">
+          <span>Unanswered: <strong id="resUnanswered">60</strong></span>
+          <span>&bull;</span>
+          <span>Time Taken: <strong id="resTime">00:00</strong></span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button id="backToQuizBtn" type="button" class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">
+            Review Questions
+          </button>
+          <button id="retryQuizBtn" type="button" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition">
+            Retry Quiz
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Right: Question Navigator Grid -->
+    <aside class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sticky top-24">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-sm font-bold text-slate-900">Question Navigator (1&ndash;60)</h2>
+        <span id="navProgressText" class="text-xs font-semibold text-slate-500">0/60 done</span>
+      </div>
+
+      <!-- Filter Pills -->
+      <div class="flex flex-wrap gap-1.5 mb-3">
+        <button type="button" data-filter="all" class="filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition">All (60)</button>
+        <button type="button" data-filter="unanswered" class="filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Unanswered</button>
+        <button type="button" data-filter="correct" class="filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition">Correct</button>
+        <button type="button" data-filter="incorrect" class="filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100 transition">Incorrect</button>
+      </div>
+
+      <!-- Legend -->
+      <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-500 mb-3 pb-3 border-b border-slate-100">
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-200 inline-block"></span> Unanswered</span>
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span> Correct</span>
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span> Incorrect</span>
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm ring-2 ring-indigo-600 inline-block"></span> Current</span>
+      </div>
+
+      <!-- Grid -->
+      <div id="navigatorGrid" class="grid grid-cols-6 sm:grid-cols-10 lg:grid-cols-6 gap-2 max-h-80 overflow-y-auto custom-scroll pr-1">
+        <!-- Populated dynamically -->
+      </div>
+    </aside>
+  </main>
+
+  <!-- Custom Reset Confirmation Modal (No native confirm/alert) -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200 fade-in">
+      <h3 class="text-lg font-bold text-slate-900 mb-2">Reset Quiz Progress?</h3>
+      <p class="text-sm text-slate-600 mb-5">All your selected answers, score, and timer will be cleared and restarted from Question 1.</p>
+      <div class="flex justify-end gap-2.5">
+        <button id="cancelResetBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition">Cancel</button>
+        <button id="confirmResetBtn" type="button" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-sm font-semibold hover:bg-rose-700 transition">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Complete dataset of all 60 questions sequentially
+    const QUESTIONS = [
+      { id: 1, exam: "CHSL TIER I - 20/11/2025 - SHIFT 1", en: "A car was sold for ₹3,30,000 at a 10% profit. For what price should the car be sold to gain a 25% profit?", hi: "एक कार ₹3,30,000 में 10% लाभ पर बेची गई। 25% लाभ कमाने के लिए कार को किस कीमत पर बेचा जाना चाहिए?", options: ["₹3,65,000", "₹3,75,000", "₹3,89,000", "₹3,96,678"], ans: 1 },
+      { id: 2, exam: "CGL TIER 1 - 20/09/2025 - SHIFT 3", en: "A businessman invests Rs. 50,000 in buying items and spends Rs. 5,000 on transportation and Rs. 3,000 on storage. If he sells the items for Rs. 63,000, what is the profit or loss percentage?", hi: "एक व्यवसायी सामान खरीदने में ₹50,000 का निवेश करता है, परिवहन पर ₹5,000 और भंडारण पर ₹3,000 खर्च करता है। यदि वह सामान को ₹63,000 में बेचता है, तो लाभ या हानि प्रतिशत क्या है?", options: ["8.62% profit", "8.62% loss", "7.26% loss", "7.26% profit"], ans: 0 },
+      { id: 3, exam: "CGL TIER 1 - 25/09/2025 - SHIFT 3", en: "A man got 10% profit on his investment. If he invested Rs. 5000, and the profit was reinvested, what will be the total value after the second year with the same profit rate?", hi: "एक व्यक्ति को अपने निवेश पर 10% का लाभ हुआ। यदि उसने Rs. 5000 का निवेश किया, और लाभ को पुनः निवेश कर दिया, तो उसी लाभ दर पर दूसरे वर्ष के अंत में कुल मूल्य क्या होगा?", options: ["Rs. 6000", "Rs. 6050", "Rs. 6100", "Rs. 6150"], ans: 1 },
+      { id: 4, exam: "CHSL TIER I - 15/11/2025 - SHIFT 2", en: "A trader buys 200 mixed stationery boxes at a rate of ₹120 each. He spends ₹1,800 on transportation and packaging. He sells 100 boxes at ₹150 each and the remaining at ₹130 each. What is his total profit percentage?", hi: "एक व्यापारी 200 मिश्रित स्टेशनरी बॉक्स खरीदता है, जिनकी दर ₹120 प्रति बॉक्स है। वह परिवहन और पैकेजिंग पर ₹1,800 खर्च करता है। वह 100 बॉक्स ₹150 प्रति बॉक्स की दर से और शेष बॉक्स ₹130 प्रति बॉक्स की दर से बेचता है। उसका कुल लाभ प्रतिशत क्या है?", options: ["8%", "8.53%", "8.75%", "9%"], ans: 1 },
+      { id: 5, exam: "CGL TIER 1 - 23/09/2025 - SHIFT 2", en: "If the selling price of an item is increased by 25% and the profit also increases from 20% to 30%, what is the percentage increase in cost price?", hi: "यदि किसी वस्तु का विक्रय मूल्य 25% बढ़ा दिया जाता है और लाभ भी 20% से बढ़कर 30% हो जाता है, तो क्रय मूल्य में कितने प्रतिशत की वृद्धि हुई है?", options: ["4.5%", "15%", "11.11%", "15.38%"], ans: 3 },
+      { id: 6, exam: "RRB NTPC GL 24/06/2025", en: "By selling cloth at the rate of ₹344/m, a shopkeeper incurs a loss of 57%. To earn a profit of 71%, at what rate (in ₹/m) should he sell the cloth?", hi: "₹344/m की दर से कपड़ा बेचने पर एक दुकानदार को 57% की हानि होती है। 71% का लाभ अर्जित करने के लिए उसे कपड़ा किस दर (₹/m में) पर बेचना चाहिए?", options: ["1,368", "1,365", "1,366", "1,367"], ans: 0 },
+      { id: 7, exam: "NTPC GL 2025", en: "Mukesh sold a car for ₹2,03,700 at a loss of 10%. To earn a profit of 68%, at what price (in ₹) should he sell the car?", hi: "मुकेश ने एक कार 10% की हानि पर ₹2,03,700 में बेची। 68% लाभ अर्जित करने के लिए उसे कार को किस मूल्य (₹ में) पर बेचना चाहिए?", options: ["3,80,240", "3,80,237", "3,80,238", "3,80,243"], ans: 0 },
+      { id: 8, exam: "SSC CGL 20/07/2023 (1st shift)", en: "A shopkeeper sold a pair of headphones for Rs. 5,520 at a profit of 20%. If it was sold for Rs. 4,370, what would have been the gain or loss percentage?", hi: "एक दुकानदार ने 20% के लाभ पर हेडफोन की एक जोड़ी ₹5,520 में बेची। यदि इसे ₹4,370 में बेचा जाता, तो लाभ या हानि प्रतिशत क्या होता?", options: ["15% profit / लाभ", "5% loss / हानि", "2% profit / लाभ", "10% loss / हानि"], ans: 1 },
+      { id: 9, exam: "CHSL 2024", en: "The difference between the cost price and selling price of an article is ₹1,800. If there is a profit of 20%, then what is the cost price of the article?", hi: "एक वस्तु के क्रय मूल्य और विक्रय मूल्य के बीच का अंतर ₹1,800 है। यदि 20% का लाभ होता है, तो वस्तु का क्रय मूल्य है:", options: ["₹7,000", "₹9,000", "₹11,000", "₹8,000"], ans: 1 },
+      { id: 10, exam: "SSC CGL 14/07/2023 (4th shift)", en: "If the selling price of the article is increased by Rs. 324, a shopkeeper makes a profit of 20% instead of 16% loss. What is the cost price of the article?", hi: "यदि वस्तु के विक्रय मूल्य में ₹324 की वृद्धि की जाती है तो एक दुकानदार को 16% हानि के स्थान पर 20% का लाभ होता है। वस्तु का क्रय मूल्य क्या है?", options: ["₹900", "₹750", "₹1,350", "₹600"], ans: 0 },
+      { id: 11, exam: "CHSL 2024", en: "A seller reduced the selling price of each article from ₹5,000 to ₹4,680, which increased his loss percentage by 4%. If he wants to earn a profit of 4%, what should be the selling price of the article?", hi: "एक विक्रेता ने प्रत्येक वस्तु का विक्रय मूल्य ₹5,000 से घटाकर ₹4,680 कर दिया, जिससे उसका हानि प्रतिशत 4% बढ़ गया। यदि उसे 4% लाभ प्राप्त करना है, तो वस्तु का विक्रय मूल्य क्या होना चाहिए?", options: ["₹8,840", "₹7,280", "₹8,320", "₹7,800"], ans: 2 },
+      { id: 12, exam: "IB ACIO 2025", en: "Pallavi bought a toy for ₹460, then spent ₹20 on its decoration and sold the toy for ₹94. Find the loss or profit percentage.", hi: "पल्लवी ने ₹460 में एक खिलौना खरीदा, फिर उस खिलौने की सजावट पर ₹20 का व्यय किया और खिलौने को ₹94 में बेच दिया। हानि या लाभ प्रतिशत ज्ञात कीजिए।", options: ["Profit 975/12%", "Loss 965%", "Profit 965/12%", "Loss 965/12%"], ans: 3 },
+      { id: 13, exam: "RRB NTPC UGL 29/08/2025", en: "The selling price of 50 books is equal to the cost price of 15 books. Find the loss or profit percentage on these books.", hi: "50 पुस्तकों का विक्रय मूल्य 15 पुस्तकों के क्रय मूल्य के बराबर है। इन पुस्तकों पर हानि या लाभ प्रतिशत ज्ञात कीजिए।", options: ["70% profit / लाभ", "100/35% loss / हानि", "100/35% profit / लाभ", "70% loss / हानि"], ans: 3 },
+      { id: 14, exam: "CHSL 2024", en: "If the selling price of 100 pens is equal to the cost price of 140 pens, find the profit percentage.", hi: "यदि 100 कलमों का विक्रय मूल्य, 140 कलमों के क्रय मूल्य के बराबर है, तो लाभ प्रतिशत ज्ञात कीजिए।", options: ["55%", "50%", "40%", "60%"], ans: 2 },
+      { id: 15, exam: "CPO 2024", en: "The cost price of 36 items is equal to the selling price of N items. If the profit is 20%, then find the value of N.", hi: "36 वस्तुओं का क्रय मूल्य N वस्तुओं के विक्रय मूल्य के बराबर है। यदि लाभ 20% है, तो N का मान ज्ञात कीजिए।", options: ["25", "30", "42", "40"], ans: 1 },
+      { id: 16, exam: "SSC CHSL 21/03/2023 (4th Shift)", en: "The cost price of 44 articles is equal to the selling price of x articles. If the profit is 10%, what is the value of x?", hi: "44 वस्तुओं का क्रय मूल्य, x वस्तुओं के विक्रय मूल्य के समान है। यदि लाभ 10% है, तो x का मान क्या है?", options: ["30", "36", "40", "45"], ans: 2 },
+      { id: 17, exam: "Profit & Loss", en: "An article is sold at a certain price. If it is sold at 80% of this price, then there will be a loss of 10%. What is the profit or loss percentage when article is sold at original S.P?", hi: "एक लेख एक निश्चित मूल्य पर बेचा जाता है। अगर इसे इस कीमत के 80% पर बेचा जाता है, तो 10% की हानि होगी। जब लेख को मूल विक्रय मूल्य पर बेचा जाता है, तो लाभ या हानि प्रतिशत क्या है?", options: ["10%", "12.5%", "15%", "8%"], ans: 1 },
+      { id: 18, exam: "RRB NTPC UGL 13/08/2025", en: "By selling an article at 4/14 of its original selling price, Akash incurs a loss of 30%. If he sells it at 54% of its original selling price, then find the profit percentage.", hi: "किसी वस्तु को उसके वास्तविक विक्रय मूल्य के 4/14 पर बेचने पर, आकाश को 30% की हानि होती है। यदि वह इसे इसके वास्तविक विक्रय मूल्य के 54% पर बेचता है, तो लाभ प्रतिशत ज्ञात कीजिए।", options: ["34.8%", "33.8%", "32.6%", "32.3%"], ans: 3 },
+      { id: 19, exam: "RRB NTPC UGL 09/09/2025", en: "Selling an article at 4/13th of its original selling price, Hitesh incurs a loss of 22%. If he sells this article at 60% of its original selling price, find the profit percentage.", hi: "किसी वस्तु को उसके वास्तविक विक्रय मूल्य के 4/13 पर बेचने पर, हितेश को 22% की हानि होती है। यदि वह इस वस्तु को उसके वास्तविक विक्रय मूल्य के 60% पर बेचता है, तो लाभ प्रतिशत ज्ञात कीजिए।", options: ["52.1%", "52.5%", "54.2%", "53.9%"], ans: 0 },
+      { id: 20, exam: "Profit & Loss", en: "An article is sold at certain price. If it is sold at 33.33% of this price there is a loss of 33.33%. What is the profit percentage when it is sold at 60% of the original S.P?", hi: "एक लेख निश्चित मूल्य पर बेचा जाता है। यदि इसे इस मूल्य के 33.33% पर बेचा जाता है तो 33.33% की हानि होती है। यदि लेख विक्रय मूल्य के 60% पर बेचे जाय तो लाभ प्रतिशत क्या होगा?", options: ["10%", "12.5%", "20%", "25%"], ans: 2 },
+      { id: 21, exam: "Profit & Loss", en: "A TV is sold at a certain price. If it is sold at 86% of this price, there would be a loss of 16%. What is the profit or loss percent when the TV is sold at 7/6th of the original selling price?", hi: "एक टीवी एक निश्चित कीमत पर बेचा जाता है। अगर इसे इस कीमत के 86% पर बेचा जाता है, तो 16% का नुकसान होगा। जब टीवी को मूल बिक्री मूल्य के 7/6 पर बेचा जाता है तो लाभ या हानि प्रतिशत क्या होता है?", options: ["12.82% profit", "13.95% profit", "13.95% loss", "12.22% loss"], ans: 1 },
+      { id: 22, exam: "CGL TIER I - 17/09/2025 - S2", en: "A fruit vendor sells 15 kg of apples for Rs.750, thereby gaining the cost price of 5 kg of apples. What is his profit percentage?", hi: "एक फल विक्रेता 15 kg सेब ₹750 में बेचता है, जिससे उसे 5 kg सेबों के क्रय मूल्य के बराबर लाभ होता है। उसका लाभ प्रतिशत क्या है?", options: ["28.65%", "33.33%", "26.32%", "31.56%"], ans: 1 },
+      { id: 23, exam: "CHSL 03/07/2024", en: "A shopkeeper earns a profit equal to the selling price of 10 meters of cloth by selling 30 meters of cloth. What is the selling price of 1 meter of cloth if the cost price of 1 meter is ₹480?", hi: "30 मीटर कपड़ा बेचकर एक दुकानदार 10 मीटर कपड़े के विक्रय मूल्य के बराबर लाभ अर्जित करता है। 1 मीटर कपड़े का विक्रय मूल्य ज्ञात कीजिए, जब 1 मीटर कपड़े का क्रय मूल्य ₹480 है।", options: ["₹820", "₹520", "₹960", "₹720"], ans: 3 },
+      { id: 24, exam: "SSC MTS 03/05/2023 (Evening)", en: "Akhil bought 13 kg apples for Rs. 2,400. He sold them at a profit equal to the selling price of 7 kg of apples. Find the selling price of apple per kilogram.", hi: "अखिल ने 13 kg सेब Rs. 2,400 में खरीदे। उसने 7 kg सेब के विक्रय मूल्य के बराबर लाभ पर इन्हें बेच दिया। सेब का प्रति किलोग्राम विक्रय मूल्य ज्ञात कीजिए।", options: ["Rs. 400", "Rs. 350", "Rs. 650", "Rs. 600"], ans: 0 },
+      { id: 25, exam: "SSC CGL Tier II (12/09/2019)", en: "By selling two articles for Rs 800, a person makes a profit equal to the purchase price of three articles. The profit percentage is:", hi: "800 रुपये में दो वस्तुओं को बेचने पर एक व्यक्ति को तीन वस्तुओं के क्रय मूल्य के बराबर लाभ होता है। लाभ का प्रतिशत है:", options: ["125", "140", "120", "150"], ans: 3 },
+      { id: 26, exam: "SSC CHSL 21/10/2020 (Afternoon)", en: "By selling 26 balls for Rs 1,350, there is a loss equal to the cost price of eight balls. The cost price of one ball is:", hi: "26 गेंदों को 1,350 रुपये में बेचने पर, आठ गेंदों की लागत मूल्य के बराबर नुकसान होता है। एक गेंद की लागत मूल्य है:", options: ["Rs. 70", "Rs. 65", "Rs. 60", "Rs. 75"], ans: 3 },
+      { id: 27, exam: "SSC CHSL 01/06/2022 (Morning)", en: "If the selling price is doubled the profit triples. What is the profit percentage?", hi: "यदि विक्रय मूल्य को दोगुना कर दिया जाए तो लाभ तीन गुना हो जाता है। लाभ प्रतिशत क्या है?", options: ["110", "50", "100", "28"], ans: 2 },
+      { id: 28, exam: "SSC CGL 17/07/2023 (4th shift)", en: "If the selling price of an item is doubled, the profit becomes four times. What was the original profit percentage?", hi: "यदि किसी वस्तु का विक्रय मूल्य दोगुना कर दिया जाए तो लाभ चार गुना हो जाता है। मूल लाभ प्रतिशत क्या था?", options: ["75%", "100%", "50%", "25%"], ans: 2 },
+      { id: 29, exam: "Profit & Loss", en: "If the selling price is increased to 7/3 of itself, the profit would have become 4 times, find the profit percentage.", hi: "यदि विक्रय मूल्य को स्वयं के 7/3 तक बढ़ा दिया जाता है, तो लाभ 4 गुना हो जाता, लाभ प्रतिशत ज्ञात कीजिए।", options: ["100%", "80%", "75%", "72%"], ans: 1 },
+      { id: 30, exam: "Profit & Loss", en: "If the selling price is twice the cost price, what will be the profit percentage if the cost price is doubled and the selling price of the article is tripled?", hi: "यदि विक्रय मूल्य लागत मूल्य का दो गुना है, अगर लागत मूल्य दोगुनी हो जाती है और लेख के विक्रय मूल्य को तीन गुना कर दिया जाता है, तो क्या लाभ प्रतिशत होगा?", options: ["100", "200", "300", "400"], ans: 1 },
+      { id: 31, exam: "Profit & Loss", en: "If the purchasing price of an item is increased by 5 times and the selling price of the item is increased by 9 times. Find the profit percentage, given that the selling price is 3 times the cost price.", hi: "यदि किसी वस्तु का क्रय मूल्य 5 गुना और वस्तु का विक्रय मूल्य 9 गुना किया जाता है। लाभ प्रतिशत ज्ञात कीजिए, यह देखते हुए कि विक्रय मूल्य क्रय मूल्य का 3 गुना है।", options: ["180%", "440%", "140%", "240%"], ans: 1 },
+      { id: 32, exam: "SSC CHSL 03/06/2022", en: "A woman sold her earphone for ₹2,000 and got a percentage profit equal to the numerical value of cost price. The cost price of the earphone is:", hi: "एक महिला ने अपना ईयरफोन ₹2,000 में बेचा और क्रय मूल्य के बराबर प्रतिशत लाभ प्राप्त किया। ईयरफोन का क्रय मूल्य कितना है?", options: ["500", "200", "600", "400"], ans: 3 },
+      { id: 33, exam: "SSC CPO 09/11/2022 (Evening)", en: "A wristwatch is sold for Rs. 1,200 at a profit equal to its cost price. Find the cost price of the wristwatch.", hi: "एक कलाई घड़ी को उसके क्रय मूल्य के बराबर लाभ प्रतिशत पर ₹1,200 में बेचा जाता है। कलाई घड़ी का क्रय मूल्य ज्ञात करें।", options: ["₹400", "₹250", "₹350", "₹300"], ans: 3 },
+      { id: 34, exam: "SSC CGL 18/08/2021 (Afternoon)", en: "By selling an article for Rs. 131.25, a trader makes a profit in a percentage equal to the points of the cost price of the article. At what price (in Rs) should the article be sold to earn a profit of 40%?", hi: "एक वस्तु को 131.25 रुपये में बेचने पर, एक व्यापारी को वस्तु के क्रय मूल्य के अंकों के बराबर प्रतिशत में लाभ होता है। 40% लाभ प्राप्त करने के लिए वस्तु को किस कीमत पर (रु में) बेचना चाहिए?", options: ["100", "140", "105", "75"], ans: 2 },
+      { id: 35, exam: "Profit & Loss", en: "If the selling price is made 3 times and the cost price is made 2 times of itself, the profit would become 60%. What is the profit percent?", hi: "यदि विक्रय मूल्य 3 गुना किया जाता है और लागत मूल्य स्वयं का 2 गुना किया जाता है, तो लाभ 60% हो जाएगा। लाभ प्रतिशत क्या है?", options: ["3.33%", "6%", "6.67%", "66.7%"], ans: 2 },
+      { id: 36, exam: "Profit & Loss", en: "After selling 10 candles a man earns a profit of SP of 3 pens. While selling 10 pens a man loses SP of 4 candles. Numerically value of P% and L% is equal and the CP of candle is half the CP of pen. Find the ratio of SP of candle to pen.", hi: "10 मोमबत्तियाँ बेचने के बाद एक आदमी को 3 पेन के विक्रय मूल्य के बराबर लाभ मिलता है। 10 पेन बेचते समय एक आदमी को 4 मोमबत्तियों के विक्रय मूल्य का नुकसान होता है। P% और L% का मान बराबर है और मोमबत्ती का क्रय मूल्य पेन के क्रय मूल्य का आधा है। मोमबत्ती SP तथा पेन के SP का अनुपात ज्ञात करें।", options: ["2:3", "3:2", "2:5", "5:1"], ans: 1 },
+      { id: 37, exam: "Profit & Loss", en: "A fruit seller sells mangoes and bananas in such a way that when he sells 35 bananas, he makes a profit equal to the selling price of 7 mangoes and when he sells 35 mangoes, he loses the selling price of 15 bananas. In this transaction, the numerical value of profit percentage is equal to loss percentage. If the ratio of cost price per unit of Banana and Mango is 1:2, then what is the ratio of selling price per unit of Mango and Banana?", hi: "एक फल विक्रेता आम और केले इस तरह बेचता है कि जब वह 35 केले बेचता है, तो उसे 7 आमों के विक्रय मूल्य के बराबर लाभ होता है और जब वह 35 आम बेचता है, तो उसे 15 केलों के विक्रय मूल्य की हानि होती है। इस लेन-देन में, लाभ प्रतिशत का संख्यात्मक मान हानि प्रतिशत के बराबर है। यदि केले और आम के प्रति इकाई लागत मूल्य का अनुपात 1:2 है, तो आम और केले के प्रति इकाई विक्रय मूल्य का अनुपात क्या है?", options: ["14:15", "7:15", "15:7", "15:14"], ans: 3 },
+      { id: 38, exam: "SSC CGL 25/09/2024", en: "Aditi sells her scooter for ₹40620 and earns a profit equal to 1/5th of the selling price. Find her profit percent.", hi: "अदिति अपने स्कूटर को ₹40620 में बेचकर, विक्रय मूल्य के 1/5 भाग के बराबर लाभ अर्जित करती है। उसका लाभ प्रतिशत ज्ञात कीजिए।", options: ["10%", "35%", "25%", "20%"], ans: 2 },
+      { id: 39, exam: "CHSL TIER I - 27/11/2025 - SHIFT 2", en: "If profit earned is 25% of the selling price, what is the profit percentage on cost price?", hi: "यदि अर्जित लाभ विक्रय मूल्य का 25% है, तो क्रय मूल्य पर लाभ प्रतिशत कितना है?", options: ["33.33%", "20%", "25%", "30%"], ans: 0 },
+      { id: 40, exam: "SSC CGL 17/08/2021 (Morning)", en: "By selling an article for Rs. 640, a man incurs a loss of 15% of its selling price. At what price (in Rs) should he sell it to earn a profit of 15% on his cost price?", hi: "एक वस्तु को 640 रुपये में बेचने पर, एक व्यक्ति को उसके विक्रय मूल्य का 15% की हानि होती है। उसे उसके क्रय मूल्य पर 15% का लाभ प्राप्त करने के लिए उसे किस कीमत पर (रु में) बेचना चाहिए?", options: ["835", "832", "836.6", "846.4"], ans: 3 },
+      { id: 41, exam: "SSC MTS 13/08/2019 (Afternoon)", en: "Parikh sold his pen at a profit of Rs. 11. He calculated his profit percentage on selling price and found it to be 25%. What is the cost price (in Rs) of the pen?", hi: "पारीख ने अपना पेन 11 रुपये के लाभ पर बेचा। उसने अपने लाभ के प्रतिशत की गणना विक्रय मूल्य पर की और इसे 25% पाया। पेन का क्रय मूल्य (रुपये में) ज्ञात करें?", options: ["33", "24", "36", "44"], ans: 0 },
+      { id: 42, exam: "IB SA 2025", en: "The profit made on a product is 29%. What is the loss percentage (correct to two decimal places) incurred on the sale if the figures of both cost price and selling price are interchanged?", hi: "एक उत्पाद पर अर्जित लाभ 29% है। यदि क्रय मूल्य और विक्रय मूल्य दोनों के आंकड़ों को आपस में बदल दिया जाए, तो बिक्री पर होने वाली हानि प्रतिशत (दो दशमलव स्थानों तक सही) क्या है?", options: ["19.97%", "22.48%", "24.34%", "19.84%"], ans: 1 },
+      { id: 43, exam: "RRB NTPC GL 2025", en: "The profit made on a product is 79%. If the figures of both cost price and selling price are interchanged, what is the loss percentage (correct to two decimal places) on the sale?", hi: "एक उत्पाद पर प्राप्त लाभ 79% है। यदि क्रय मूल्य और विक्रय मूल्य दोनों के आंकड़े परस्पर बदल दिए जाएं, तो बिक्री पर होने वाला हानि प्रतिशत (दो दशमलव स्थानों तक सही) कितना है?", options: ["45.77%", "45.18%", "46.79%", "44.13%"], ans: 3 },
+      { id: 44, exam: "SSC CGL 25/07/2023 (2nd shift)", en: "Mona bought two sets of Jewellery for ₹4,000 each. He sold one of these sets of ornaments at a profit of 8% and the other at a loss of 6%. Calculate the total loss or profit he will have to make in the entire transaction.", hi: "मोना ने आभूषणों के दो सेट प्रत्येक ₹4,000 में खरीदे। उसने आभूषणों के इन सेटों में से एक को 8% लाभ पर और दूसरे को 6% की हानि पर बेचा। इस पूरे लेन-देन में उसे होने वाले कुल हानि या लाभ की गणना कीजिए।", options: ["₹120 लाभ", "₹80 लाभ", "₹80 हानि", "₹120 हानि"], ans: 1 },
+      { id: 45, exam: "CHSL TIER I - 15/11/2025 - SHIFT 1", en: "A dealer buys a batch of 25 pressure cookers at ₹800 each. He sells 15 of them at 20% profit and the remaining at 10% loss. Find the overall profit or loss percentage.", hi: "एक डीलर 25 प्रेशर कुकरों का एक बैच खरीदता है, जिनमें से प्रत्येक की कीमत ₹800 है। वह उनमें से 15 कुकरों को 20% लाभ पर और शेष को 10% हानि पर बेचता है। कुल लाभ या हानि प्रतिशत ज्ञात कीजिए।", options: ["6% Profit", "8% Profit", "10% Profit", "12% Loss"], ans: 1 },
+      { id: 46, exam: "CGL TIER 1 - 25/09/2025 - SHIFT 1", en: "A shopkeeper sells two shirts at Rs. 500 each. On one, he gains 25%, and on the other, he loses 25%. What is his net gain or loss?", hi: "एक दुकानदार दो शर्ट, प्रत्येक 500 रुपये में बेचता है। एक पर उसे 25% का लाभ होता है, और दूसरी पर उसे 25% की हानि होती है। उसका शुद्ध लाभ या हानि क्या है?", options: ["Rs. 31.25 loss", "Rs. 31.25 gain", "Rs. 66.67 gain", "Rs. 66.67 loss"], ans: 3 },
+      { id: 47, exam: "CHSL TIER I - 17/11/2025 - SHIFT 2", en: "A trader sells two articles at ₹960 each. On one, he gains 20%, and on the other, he loses 20%. What is his overall profit or loss percentage?", hi: "एक व्यापारी दो वस्तुएँ प्रत्येक ₹960 में बेचता है। एक पर उसे 20% का लाभ होता है, और दूसरी पर उसे 20% की हानि होती है। उसका कुल लाभ या हानि प्रतिशत क्या है?", options: ["5% Profit", "4% Loss", "4% Profit", "5% Loss"], ans: 1 },
+      { id: 48, exam: "SSC CHSL 13/03/2023 (1st Shift)", en: "A trader sells two machines at the rate of Rs. 15000 each. On one machine he makes a profit of 20% and on the other he loses 40%. What is his profit/loss percentage in the entire transaction?", hi: "एक व्यापारी Rs. 15000 प्रति मशीन की दर से दो मशीनें बेचता है। एक मशीन पर उसे 20 प्रतिशत का लाभ होता है और दूसरी पर उसे 40 प्रतिशत की हानि होती है। पूरे लेन-देन में उसका लाभ/हानि प्रतिशत कितना है?", options: ["20% loss / हानि", "10% loss / हानि", "10% profit / लाभ", "20% profit / लाभ"], ans: 0 },
+      { id: 49, exam: "SSC CHSL 16/03/2023 (1st Shift)", en: "Manoj bought two TVs for Rs. 2,280. He sold one at a loss of 20 per cent and the other at a profit of 10 per cent. If each T.V was sold at the same price, then what is the cost price of the T.V which was sold at a loss?", hi: "मनोज ने Rs. 2,280 में दो टीवी खरीदे। उसने एक को 20 प्रतिशत की हानि पर और दूसरे को 10 प्रतिशत के लाभ पर बेचा। यदि प्रत्येक T.V को समान मूल्य पर बेचा गया था, तो उस T.V का क्रय मूल्य क्या है जिसे हानि पर बेचा गया था?", options: ["Rs.1,380", "Rs.1,320", "Rs.1,050", "Rs.1,440"], ans: 1 },
+      { id: 50, exam: "SSC CGL 09/12/2022 (4th Shift)", en: "A man sells two cows for Rs.15,640 each, making a profit of 15% on the first and a loss of 15% on the second. Find his total profit or loss.", hi: "एक आदमी दो गायों को Rs.15,640 प्रत्येक में बेचता है, पहली पर 15% का लाभ और दूसरी पर 15% की हानि होती है। उसका कुल लाभ या हानि ज्ञात कीजिए।", options: ["Rs.720 loss / हानि", "Rs.360 loss / हानि", "Rs.720 profit / लाभ", "Rs.360 profit / लाभ"], ans: 0 },
+      { id: 51, exam: "SSC CGL Tier II (08/08/2022)", en: "The selling price of items A and B are same. A is sold at a profit of 28% and B is sold at a loss of 24%. If the total selling price of the two articles together is Rs. 48640, then what is the cost price of A and B respectively?", hi: "वस्तु A और B के विक्रय मूल्य समान हैं। A को 28 प्रतिशत के लाभ पर बेचा जाता है और B को 24 प्रतिशत की हानि पर बेचा जाता है। यदि दोनों वस्तुओं का कुल विक्रय मूल्य ₹48640 है, तो क्रमशः A और B का क्रय मूल्य क्या है?", options: ["₹26000, ₹40000", "₹24000, ₹38000", "₹17000, ₹28000", "₹19000, ₹32000"], ans: 3 },
+      { id: 52, exam: "SSC CGL 07/03/2020 (Afternoon)", en: "A man bought two watches 'A' and 'B' at a total cost of Rs. 800. He sold both the watches at the same selling price and made a profit of 18% on watch A while on watch B he incurred a loss of 22%. What is the cost price of both the watches?", hi: "एक व्यक्ति दो घड़ी 'A' और 'B' को कुल 800 रुपये की लागत में क्रय करता है। वह दोनों घड़ियों को समान विक्रय मूल्य पर बेच देता है तथा घड़ी A पर 18% का लाभ कमाता है जबकि घड़ी B पर उसे 22% की हानि होती है। दोनों घड़ियों का क्रय मूल्य कितना है?", options: ["A = ₹350.32 & B = ₹450.68", "A = ₹318.37 & B = ₹481.63", "A = ₹220 & B = ₹580", "A = ₹317 & B = ₹483"], ans: 1 },
+      { id: 53, exam: "SSC CGL 10/06/2019 (Afternoon)", en: "Two articles are sold at the rate of one for Rs. 9720. On the first article, the seller makes a profit of 8% and on the second article he loses 10%. What is his total profit or loss?", hi: "दो वस्तुएँ 9720 रुपये में एक की दर से बेची जाती हैं। पहली वस्तु पर, विक्रेता को 8% का लाभ होता है तथा दूसरी पर उसे 10% की हानि होती है। उसका कुल लाभ या हानि क्या है?", options: ["Rs.380 profit / लाभ", "Rs.380 loss / हानि", "Rs.360 loss / हानि", "Rs.360 profit / लाभ"], ans: 2 },
+      { id: 54, exam: "CPO 2024", en: "A man bought two buffaloes for ₹11,520. One buffalo was sold at a loss of 15% and the other buffalo at a profit of 19%. If the selling price of both the buffaloes is equal, then find the cost price of the first buffalo.", hi: "एक व्यक्ति ने ₹11,520 में दो भैंसें खरीदीं। एक भैंस को 15% की हानि पर बेचा और दूसरी भैंस को 19% के लाभ पर बेचा। यदि दोनों भैंसों का विक्रय मूल्य बराबर है, तो पहली भैंस का क्रय मूल्य ज्ञात कीजिए।", options: ["₹6,700", "₹6,710", "₹6,720", "₹6,715"], ans: 2 },
+      { id: 55, exam: "SSC CHSL 09/03/2023 (3rd Shift)", en: "Ram buys two watches for Rs.3500. By selling one watch at a profit of 25% and the other at a loss of 10%, he neither earns profit nor incurs loss in the whole transaction. What is the cost price of each watch?", hi: "राम Rs.3500 में दो घड़ियाँ खरीदता है। एक घड़ी को 25 प्रतिशत के लाभ पर और दूसरी को 10 प्रतिशत की हानि पर बेचकर वह पूरे लेन-देन में न तो लाभ अर्जित करता है और न ही हानि उठाता है। प्रत्येक घड़ी का क्रय मूल्य क्या है?", options: ["Rs. 1500 & Rs. 2000", "Rs. 1500 & Rs. 1720", "Rs. 1000 & Rs. 2500", "Rs. 1250 & Rs. 2250"], ans: 2 },
+      { id: 56, exam: "IB ACIO 2025", en: "I bought two music players for ₹1,200. I sold the first music player at a loss of 13% and the second music player at a profit of 17%. If, in total, I neither incurred any loss nor gain, then what was the cost price (in ₹) of the first music player?", hi: "मैंने ₹1,200 में दो म्यूजिक प्लेयर खरीदे। मैंने पहले म्यूजिक प्लेयर को 13% की हानि पर और दूसरे म्यूजिक प्लेयर को 17% के लाभ पर बेचा। यदि कुल मिलाकर मुझे न तो हानि हुई और न ही लाभ हुआ, तो पहले म्यूजिक प्लेयर का क्रय मूल्य (₹ में) कितना था?", options: ["Rs. 680", "Rs. 664", "Rs. 700", "Rs. 704"], ans: 0 },
+      { id: 57, exam: "IB ACIO 2025", en: "I bought two shirts for ₹1,200. I sold the first shirt at a loss of 13% and the second shirt at a profit of 26%. If I neither lost nor made a profit overall, then find the cost price (in ₹) of the first shirt?", hi: "मैंने ₹1,200 में दो शर्ट खरीदीं। मैंने पहली शर्ट 13% की हानि पर और दूसरी शर्ट 26% के लाभ पर बेची। यदि कुल मिलाकर मुझे न तो हानि हुई और न ही लाभ हुआ, तो पहली शर्ट का क्रय मूल्य (₹ में) ज्ञात कीजिए।", options: ["Rs. 820", "Rs. 824", "Rs. 784", "Rs. 800"], ans: 3 },
+      { id: 58, exam: "PHASE XIII(GRAD) - 31/07/2025-SHIFT3", en: "A shopkeeper finds that profit from selling a watch for 1100 equals loss when selling for 900. What is the percentage loss if sold for 850?", hi: "एक दुकानदार को पता चलता है कि एक घड़ी को ₹1100 में बेचने पर होने वाला लाभ, उसे ₹900 में बेचने पर होने वाली हानि के बराबर है। यदि उसे ₹850 में बेचा जाए, तो हानि का प्रतिशत क्या होगा?", options: ["15%", "16%", "17%", "18%"], ans: 0 },
+      { id: 59, exam: "CGL TIER I - 12/09/2025 - SHIFT 3", en: "The profit made on an item sold for ₹2200 is equal to the loss incurred when it is sold for ₹1800. What will be the profit or loss percentage if the item is sold for ₹2050?", hi: "₹2200 में बेची गई किसी वस्तु पर हुआ लाभ, ₹1800 में बेचे जाने पर हुई हानि के बराबर है। यदि वस्तु को ₹2050 में बेचा जाए, तो लाभ या हानि प्रतिशत क्या होगा?", options: ["Profit of 2.25%", "Loss of 3.5%", "Profit of 2.5%", "Loss of 4.25%"], ans: 2 },
+      { id: 60, exam: "RRB NTPC GL 12/06/2025", en: "On selling a stool for ₹8,378, the value of the profit is 20% more than the value of the loss incurred on selling it for ₹1,756. To get a 50% profit, find the selling price (in ₹).", hi: "एक स्टूल को ₹8,378 में बेचने पर, लाभ का मूल्य इसे ₹1,756 में बेचने पर हुई हानि के मूल्य से 20% अधिक है। 50% लाभ प्राप्त करने करने के लिए, विक्रय मूल्य (₹ में) ज्ञात कीजिए।", options: ["7,150", "7,148", "7,151", "7,149"], ans: 3 }
+    ];
+
+    // App State
+    const OPTION_LABELS = ["A", "B", "C", "D"];
+    let currentIndex = 0;
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+    let langMode = "both"; // 'both' | 'en' | 'hi'
+    let activeFilter = "all"; // 'all' | 'unanswered' | 'correct' | 'incorrect'
+    let elapsedSeconds = 0;
+    let timerInterval = null;
+
+    // DOM Elements
+    const quizCard = document.getElementById("quizCard");
+    const resultsCard = document.getElementById("resultsCard");
+    const questionCounter = document.getElementById("questionCounter");
+    const statusBadge = document.getElementById("statusBadge");
+    const examBadge = document.getElementById("examBadge");
+    const questionEn = document.getElementById("questionEn");
+    const questionHi = document.getElementById("questionHi");
+    const optionsContainer = document.getElementById("optionsContainer");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const feedbackText = document.getElementById("feedbackText");
+    const correctAnsBadge = document.getElementById("correctAnsBadge");
+    const progressBar = document.getElementById("progressBar");
+    const scoreDisplay = document.getElementById("scoreDisplay");
+    const attemptedDisplay = document.getElementById("attemptedDisplay");
+    const timerDisplay = document.getElementById("timerDisplay");
+    const navigatorGrid = document.getElementById("navigatorGrid");
+    const navProgressText = document.getElementById("navProgressText");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const finishBtn = document.getElementById("finishBtn");
+    const resetModal = document.getElementById("resetModal");
+
+    // Utility: Format seconds to MM:SS
+    function formatTime(secs) {
+      const m = Math.floor(secs / 60);
+      const s = secs % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        elapsedSeconds++;
+        timerDisplay.textContent = formatTime(elapsedSeconds);
+      }, 1000);
+    }
+
+    // Compute stats
+    function getStats() {
+      let correct = 0;
+      let incorrect = 0;
+      let attempted = 0;
+      userAnswers.forEach((ans, idx) => {
+        if (ans !== null) {
+          attempted++;
+          if (ans === QUESTIONS[idx].ans) correct++;
+          else incorrect++;
+        }
+      });
+      return { correct, incorrect, attempted, unanswered: QUESTIONS.length - attempted };
+    }
+
+    function updateHeaderStats() {
+      const stats = getStats();
+      scoreDisplay.textContent = stats.correct;
+      attemptedDisplay.textContent = stats.attempted;
+      navProgressText.textContent = `${stats.attempted}/${QUESTIONS.length} done`;
+      progressBar.style.width = `${((currentIndex + 1) / QUESTIONS.length) * 100}%`;
+    }
+
+    // Render current question
+    function renderQuestion() {
+      const q = QUESTIONS[currentIndex];
+      const userChoice = userAnswers[currentIndex];
+
+      questionCounter.textContent = `Question ${q.id} / ${QUESTIONS.length}`;
+      examBadge.textContent = q.exam;
+
+      // Language display
+      questionEn.textContent = q.en;
+      questionHi.textContent = q.hi;
+      questionEn.classList.toggle("hidden", langMode === "hi");
+      questionHi.classList.toggle("hidden", langMode === "en");
+
+      // Status badge
+      if (userChoice === null) {
+        statusBadge.classList.add("hidden");
+      } else if (userChoice === q.ans) {
+        statusBadge.className = "inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800";
+        statusBadge.textContent = "Correct";
+      } else {
+        statusBadge.className = "inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800";
+        statusBadge.textContent = "Incorrect";
+      }
+
+      // Options
+      optionsContainer.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.disabled = userChoice !== null;
+
+        let classes = "w-full text-left p-4 rounded-xl border-2 transition flex items-center gap-3 font-medium text-sm sm:text-base ";
+        let labelClasses = "w-8 h-8 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 ";
+
+        if (userChoice === null) {
+          classes += "border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/40 text-slate-800 cursor-pointer";
+          labelClasses += "bg-slate-100 text-slate-700";
+        } else if (idx === q.ans) {
+          classes += "border-emerald-500 bg-emerald-50 text-emerald-900 cursor-default";
+          labelClasses += "bg-emerald-500 text-white";
+        } else if (idx === userChoice && idx !== q.ans) {
+          classes += "border-rose-500 bg-rose-50 text-rose-900 cursor-default";
+          labelClasses += "bg-rose-500 text-white";
+        } else {
+          classes += "border-slate-200 bg-slate-50 text-slate-400 cursor-default opacity-75";
+          labelClasses += "bg-slate-200 text-slate-500";
+        }
+
+        btn.className = classes;
+        btn.innerHTML = `<span class="${labelClasses}">${OPTION_LABELS[idx]}</span><span>${optText}</span>`;
+        btn.addEventListener("click", () => selectOption(idx));
+        optionsContainer.appendChild(btn);
+      });
+
+      // Instant Feedback
+      if (userChoice !== null) {
+        feedbackBox.classList.remove("hidden");
+        if (userChoice === q.ans) {
+          feedbackBox.className = "mb-6 p-4 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-800 text-sm font-medium flex items-center justify-between gap-3";
+          feedbackText.textContent = "Great job! Your answer is correct.";
+          correctAnsBadge.textContent = `Answer: ${OPTION_LABELS[q.ans]}`;
+        } else {
+          feedbackBox.className = "mb-6 p-4 rounded-xl border border-rose-200 bg-rose-50 text-rose-800 text-sm font-medium flex items-center justify-between gap-3";
+          feedbackText.textContent = `Incorrect. You selected ${OPTION_LABELS[userChoice]}.`;
+          correctAnsBadge.textContent = `Correct: ${OPTION_LABELS[q.ans]} (${q.options[q.ans]})`;
+        }
+      } else {
+        feedbackBox.classList.add("hidden");
+      }
+
+      // Navigation buttons
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === QUESTIONS.length - 1;
+
+      updateHeaderStats();
+      renderNavigator();
+    }
+
+    function selectOption(optionIdx) {
+      if (userAnswers[currentIndex] !== null) return;
+      userAnswers[currentIndex] = optionIdx;
+      renderQuestion();
+    }
+
+    // Render 1-60 Question Navigator Grid
+    function renderNavigator() {
+      navigatorGrid.innerHTML = "";
+      QUESTIONS.forEach((q, idx) => {
+        const ans = userAnswers[idx];
+        const status = ans === null ? "unanswered" : ans === q.ans ? "correct" : "incorrect";
+
+        if (activeFilter !== "all" && status !== activeFilter) return;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = q.id;
+
+        let classes = "h-9 rounded-lg text-xs font-bold transition flex items-center justify-center ";
+        if (status === "unanswered") {
+          classes += "bg-slate-100 text-slate-700 hover:bg-slate-200";
+        } else if (status === "correct") {
+          classes += "bg-emerald-500 text-white hover:bg-emerald-600";
+        } else {
+          classes += "bg-rose-500 text-white hover:bg-rose-600";
+        }
+
+        if (idx === currentIndex) {
+          classes += " ring-2 ring-offset-2 ring-indigo-600";
+        }
+
+        btn.className = classes;
+        btn.addEventListener("click", () => {
+          currentIndex = idx;
+          resultsCard.classList.add("hidden");
+          quizCard.classList.remove("hidden");
+          renderQuestion();
+        });
+        navigatorGrid.appendChild(btn);
+      });
+
+      if (navigatorGrid.children.length === 0) {
+        navigatorGrid.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-slate-400">No questions match this filter.</div>`;
+      }
+    }
+
+    // Show Results Summary
+    function showResults() {
+      const stats = getStats();
+      const accuracy = stats.attempted > 0 ? ((stats.correct / stats.attempted) * 100).toFixed(1) : "0.0";
+
+      document.getElementById("resScore").textContent = `${stats.correct} / ${QUESTIONS.length}`;
+      document.getElementById("resCorrect").textContent = stats.correct;
+      document.getElementById("resIncorrect").textContent = stats.incorrect;
+      document.getElementById("resAccuracy").textContent = `${accuracy}%`;
+      document.getElementById("resUnanswered").textContent = stats.unanswered;
+      document.getElementById("resTime").textContent = formatTime(elapsedSeconds);
+
+      quizCard.classList.add("hidden");
+      resultsCard.classList.remove("hidden");
+    }
+
+    // Reset Quiz
+    function resetQuiz() {
+      userAnswers = new Array(QUESTIONS.length).fill(null);
+      currentIndex = 0;
+      activeFilter = "all";
+      elapsedSeconds = 0;
+      timerDisplay.textContent = "00:00";
+      startTimer();
+      updateFilterButtonsUI();
+      resultsCard.classList.add("hidden");
+      quizCard.classList.remove("hidden");
+      renderQuestion();
+    }
+
+    function updateFilterButtonsUI() {
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        const isActive = btn.dataset.filter === activeFilter;
+        btn.classList.toggle("ring-2", isActive);
+        btn.classList.toggle("ring-indigo-400", isActive);
+        btn.classList.toggle("ring-offset-1", isActive);
+      });
+    }
+
+    // Event Listeners
+    prevBtn.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (currentIndex < QUESTIONS.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      }
+    });
+
+    finishBtn.addEventListener("click", showResults);
+
+    document.getElementById("backToQuizBtn").addEventListener("click", () => {
+      resultsCard.classList.add("hidden");
+      quizCard.classList.remove("hidden");
+      renderQuestion();
+    });
+
+    document.getElementById("retryQuizBtn").addEventListener("click", resetQuiz);
+
+    // Language toggle
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        langMode = btn.dataset.lang;
+        document.querySelectorAll(".lang-btn").forEach(b => {
+          b.className = "lang-btn px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition";
+        });
+        btn.className = "lang-btn px-2.5 py-1 rounded-md bg-white text-indigo-700 shadow-sm transition";
+        renderQuestion();
+      });
+    });
+
+    // Navigator filter buttons
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.dataset.filter;
+        updateFilterButtonsUI();
+        renderNavigator();
+      });
+    });
+
+    // Reset Modal
+    document.getElementById("openResetModalBtn").addEventListener("click", () => resetModal.classList.remove("hidden"));
+    document.getElementById("cancelResetBtn").addEventListener("click", () => resetModal.classList.add("hidden"));
+    document.getElementById("confirmResetBtn").addEventListener("click", () => {
+      resetModal.classList.add("hidden");
+      resetQuiz();
+    });
+
+    // Keyboard shortcuts (Left/Right arrows)
+    document.addEventListener("keydown", (e) => {
+      if (!resultsCard.classList.contains("hidden") || !resetModal.classList.contains("hidden")) return;
+      if (e.key === "ArrowRight" && currentIndex < QUESTIONS.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else if (e.key === "ArrowLeft" && currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    // Initialize
+    startTimer();
+    updateFilterButtonsUI();
+    renderQuestion();
+  </script>
+</body>
+</html>

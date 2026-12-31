@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complete Biology One-Shot Notes | SSC &amp; Railway (Radhika Mam)</title>
+  <style>
+    :root {
+      --primary: #0f4c5c;
+      --primary-light: #e0f2fe;
+      --accent: #b45309;
+      --accent-light: #fef3c7;
+      --teal: #0f766e;
+      --teal-light: #ccfbf1;
+      --purple: #5b21b6;
+      --purple-light: #ede9fe;
+      --rose: #9f1239;
+      --rose-light: #ffe4e6;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #d1d5db;
+      --bg: #ffffff;
+      --card-bg: #f8fafc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: #e5e7eb;
+      line-height: 1.46;
+      font-size: 12.6px;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      background: var(--bg);
+      padding: 28px 34px;
+      border-radius: 10px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.09);
+    }
+
+    .print-bar { text-align: right; margin-bottom: 12px; }
+    .print-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .print-btn:hover { background: #0b3a47; }
+
+    header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    header h1 { font-size: 25px; color: var(--primary); letter-spacing: -0.3px; }
+    header .subtitle { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+    header .source-box { text-align: right; font-size: 11.5px; color: var(--muted); }
+    header .source-box a { color: var(--primary); text-decoration: none; font-weight: 600; }
+
+    h2 {
+      font-size: 15.2px;
+      color: #fff;
+      background: var(--primary);
+      padding: 6px 12px;
+      border-radius: 5px;
+      margin: 20px 0 10px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    h3 {
+      font-size: 13.4px;
+      color: var(--primary);
+      border-left: 4px solid var(--accent);
+      padding-left: 8px;
+      margin: 11px 0 5px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    h4 { font-size: 12.2px; color: var(--teal); margin: 5px 0 3px; }
+
+    p { margin-bottom: 5px; }
+    ul, ol { margin: 3px 0 6px 18px; }
+    li { margin-bottom: 2.2px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin: 8px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin: 8px 0; }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 11px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .card-teal {
+      background: var(--teal-light);
+      border-left: 4px solid var(--teal);
+      border-radius: 6px;
+      padding: 8px 11px;
+      margin: 7px 0;
+      break-inside: avoid;
+    }
+
+    .card-amber {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 8px 11px;
+      margin: 7px 0;
+      break-inside: avoid;
+    }
+
+    .card-purple {
+      background: var(--purple-light);
+      border-left: 4px solid var(--purple);
+      border-radius: 6px;
+      padding: 8px 11px;
+      margin: 7px 0;
+      break-inside: avoid;
+    }
+
+    .card-rose {
+      background: var(--rose-light);
+      border-left: 4px solid var(--rose);
+      border-radius: 6px;
+      padding: 8px 11px;
+      margin: 7px 0;
+      break-inside: avoid;
+    }
+
+    .formula {
+      font-family: "Consolas", "Courier New", monospace;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 11.4px;
+      font-weight: 700;
+      color: #0f172a;
+      display: inline-block;
+      margin: 2px 0;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 9.8px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-right: 3px;
+      vertical-align: middle;
+    }
+    .b-blue { background: var(--primary-light); color: var(--primary); border: 1px solid #7dd3fc; }
+    .b-amber { background: var(--accent-light); color: var(--accent); border: 1px solid #fcd34d; }
+    .b-teal { background: var(--teal-light); color: var(--teal); border: 1px solid #5eead4; }
+    .b-purple { background: var(--purple-light); color: var(--purple); border: 1px solid #c4b5fd; }
+    .b-rose { background: var(--rose-light); color: var(--rose); border: 1px solid #fda4af; }
+
+    .flow {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin: 7px 0;
+      font-size: 11.2px;
+      font-weight: 600;
+    }
+    .flow span {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 3px 7px;
+      border-radius: 4px;
+      border: 1px solid #7dd3fc;
+    }
+    .flow .arrow { background: none; border: none; color: var(--muted); padding: 0; font-size: 13px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 7px 0 11px;
+      font-size: 11.4px;
+    }
+    thead { display: table-header-group; }
+    tr { break-inside: avoid; page-break-inside: avoid; }
+    th {
+      background: #1f2937;
+      color: #fff;
+      text-align: left;
+      padding: 5px 8px;
+      font-weight: 600;
+    }
+    td {
+      border: 1px solid var(--border);
+      padding: 4.5px 7.5px;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #f9fafb; }
+
+    footer {
+      margin-top: 20px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; font-size: 8.9pt; line-height: 1.29; }
+      .container { box-shadow: none; padding: 0; max-width: 100%; }
+      .print-bar { display: none; }
+      h2, th, .card, .card-teal, .card-amber, .card-purple, .card-rose, .badge, .flow span {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      a { color: var(--text); text-decoration: none; }
+      @page { size: A4; margin: 9mm; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="print-bar">
+    <button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+  </div>
+
+  <header>
+    <div>
+      <h1>Complete Biology One-Shot Notes</h1>
+      <div class="subtitle">Railway NTPC, Group D, RPF, SSC CGL, CHSL, CPO &amp; Defence | Detailed Print-Ready Notes</div>
+    </div>
+    <div class="source-box">
+      <strong>Source:</strong> Radhika Mam (SelectionWay / 12-Hour Marathon)<br />
+      <a href="http://www.youtube.com/watch?v=U0vd15zoNQE" target="_blank">youtube.com/watch?v=U0vd15zoNQE</a><br />
+      <strong>Duration:</strong> 11h 54m 59s
+    </div>
+  </header>
+
+  <!-- 1. INTRO, BRANCHES & TAXONOMY -->
+  <h2>1. Introduction to Biology, Branches &amp; Taxonomy</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Basics &amp; Founding Fathers</h3>
+      <ul>
+        <li><strong>Biology:</strong> Combination of two <strong>Greek</strong> words: <em>Bios</em> (living) + <em>Logos</em> (study) = Study of living things.</li>
+        <li><strong>Term "Biology" coined by:</strong> <strong>Jean-Baptiste de Lamarck &amp; Treviranus</strong> (1801–1802).</li>
+        <li><strong>Father of Biology &amp; Zoology:</strong> <strong>Aristotle</strong> (<em>Book:</em> <strong><em>Historia Animalium</em></strong>).</li>
+        <li><strong>Father of Botany:</strong> <strong>Theophrastus</strong> (<em>Book:</em> <strong><em>Historia Plantarum</em></strong>).</li>
+        <li><strong>Organization Hierarchy:</strong>
+          <div class="flow">
+            <span>Cell</span><span class="arrow">→</span><span>Tissue</span><span class="arrow">→</span><span>Organ</span><span class="arrow">→</span><span>Organ System</span><span class="arrow">→</span><span>Human Body</span>
+          </div>
+          <em>Chemistry smallest unit:</em> Atom → Molecule → Cell Organelle → Cell.
+        </li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Key Branches of Biology</h3>
+      <ul>
+        <li><strong>Stomach:</strong> Gastroenterology (<em>Gastrology</em>) · <strong>Liver:</strong> Hepatology · <strong>Intestine:</strong> Enterology</li>
+        <li><strong>Lungs:</strong> Pulmonology · <strong>Heart:</strong> Cardiology · <strong>Brain/Nerves:</strong> Neurology</li>
+        <li><strong>Endocrine Glands/Hormones:</strong> Endocrinology · <strong>Bones:</strong> Osteology · <strong>Joints:</strong> Arthrology</li>
+        <li><strong>Kidneys:</strong> Nephrology · <strong>Blood:</strong> Hematology · <strong>Cell:</strong> Cytology · <strong>Tissue:</strong> Histology</li>
+        <li><strong>Fungi:</strong> Mycology · <strong>Insects:</strong> Entomology · <strong>Birds:</strong> Ornithology</li>
+        <li><strong>Microbiology:</strong> Antonie van Leeuwenhoek (1st living cell: bacteria)</li>
+        <li><strong>Genetics:</strong> Gregor Johann Mendel (DNA/genes) · <strong>Ecology:</strong> Eugene Odum (E. Odum) · <strong>Evolution:</strong> Charles Darwin</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card-teal">
+    <strong>Taxonomy &amp; Binomial Nomenclature (Carolus Linnaeus — "Father of Taxonomy"):</strong>
+    <ul>
+      <li>3 Steps: <strong>Identification → Characterization → Nomenclature</strong>.</li>
+      <li><strong>Taxonomic Hierarchy</strong> (<em>Trick:</em> <strong>K</strong>eep <strong>P</strong>ot <strong>C</strong>lean <strong>O</strong>r <strong>F</strong>amily <strong>G</strong>ets <strong>S</strong>ick):
+        <strong>Kingdom → Phylum</strong> (animals) / <strong>Division</strong> (plants) <strong>→ Class → Order → Family → Genus → Species</strong> (basic/smallest unit).</li>
+      <li><strong>Binomial Nomenclature:</strong> 1st word = <em>Genus</em>, 2nd word = <em>Species</em>. Examples: Human (<em>Homo sapiens</em>), Potato (<em>Solanum tuberosum</em>), Tomato (<em>Solanum lycopersicum</em>), Brinjal (<em>Solanum melongena</em>), Pea (<em>Pisum sativum</em>), Mango (<em>Mangifera indica</em>), Tiger (<em>Panthera tigris</em>), Frog (<em>Rana tigrina</em>), Rose (<em>Rosa indica</em>).</li>
+    </ul>
+  </div>
+
+  <!-- 2. CELL -->
+  <h2>2. Cell (The Fundamental Unit of Life)</h2>
+  <ul>
+    <li><strong>Cell</strong> (Latin: <em>Cellula</em> = small room): Structural &amp; functional unit of life. Study = <strong>Cytology</strong>.</li>
+    <li><strong>1st Dead Cell:</strong> Discovered by <strong>Robert Hooke (1665)</strong> in cork (bark of tree). Considered Father of Cytology / Cell Biology.</li>
+    <li><strong>1st Living Cell:</strong> Discovered by <strong>Antonie van Leeuwenhoek</strong> in <strong>pond water</strong> (Bacteria; later protozoa, sperm). Father of Microbiology.</li>
+    <li><strong>Cell Theory:</strong> Proposed by <strong>Schleiden &amp; Schwann (1838–39)</strong> (plants/animals made of cells). Modified by <strong>Rudolf Virchow (1855)</strong>: <em>"Omnis cellula-e-cellula"</em> (all cells arise from pre-existing cells via division).</li>
+    <li><strong>Unicellular vs. Multicellular:</strong> Unicellular (single cell does all work, e.g., bacteria, amoeba); Multicellular (division of labour, e.g., plants, animals, humans).</li>
+    <li><strong>Prokaryotic vs. Eukaryotic:</strong> Prokaryotic = primitive, no true nucleus/nuclear membrane (has <strong>nucleoid</strong>), circular DNA without histone protein, only ribosomes (e.g., bacteria). Eukaryotic = advanced, true nucleus + membrane-bound organelles, DNA with histone protein (uni- or multicellular).</li>
+  </ul>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:22%;">Cell Part / Organelle</th>
+        <th style="width:18%;">Discoverer / Year</th>
+        <th style="width:60%;">Structure, Key Features &amp; Exam Functions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Cell Wall</strong><br /><span class="badge b-amber">Absent in Animals</span></td>
+        <td>—</td>
+        <td>Outermost rigid layer in <strong>Plants &amp; Algae</strong> (cellulose), <strong>Fungi</strong> (chitin), <strong>Bacteria</strong> (peptidoglycan). Layers: Primary wall, Secondary wall, Middle lamella.</td>
+      </tr>
+      <tr>
+        <td><strong>Plasma / Cell Membrane</strong></td>
+        <td><strong>Singer &amp; Nicolson (1972)</strong></td>
+        <td><strong>Fluid Mosaic Model:</strong> Phospholipid bilayer + intrinsic/extrinsic proteins + carbohydrates. <strong>Semi-permeable</strong> (checks entry/exit). Present in both plants &amp; animals.</td>
+      </tr>
+      <tr>
+        <td><strong>Nucleus</strong><br /><span class="badge b-teal">Double Membrane</span></td>
+        <td><strong>Robert Brown (1831/1833)</strong></td>
+        <td>Control &amp; coordinating center. Contains nucleoplasm, nuclear pores, nucleolus &amp; DNA (<strong>functional unit = Gene</strong>). Has own DNA.</td>
+      </tr>
+      <tr>
+        <td><strong>Mitochondria</strong><br /><span class="badge b-teal">Double Membrane</span></td>
+        <td>Kölliker (obs.), <strong>R. Altman (1894, "Bioblast")</strong>, Carl Benda (name)</td>
+        <td><strong>Powerhouse / Energy House of Cell.</strong> Inner folded membrane = <strong>Cristae</strong>. Synthesizes <strong>ATP</strong> (<em>Adenosine Triphosphate</em>) via cellular respiration (~36–38 ATP). Has own DNA.</td>
+      </tr>
+      <tr>
+        <td><strong>Endoplasmic Reticulum (ER)</strong></td>
+        <td><strong>Porter (1945)</strong></td>
+        <td>2 Types: <strong>Smooth ER (SER)</strong> synthesizes <strong>lipids</strong>; <strong>Rough ER (RER)</strong> has ribosomes on surface → synthesizes <strong>proteins</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>Golgi Body</strong></td>
+        <td><strong>Camillo Golgi</strong></td>
+        <td>Flat plates called <strong>Cisternae</strong>. <strong>Packaging &amp; transportation ("Traffic Police")</strong> of the cell.</td>
+      </tr>
+      <tr>
+        <td><strong>Lysosome</strong></td>
+        <td><strong>Christian de Duve</strong></td>
+        <td><strong>Suicidal Bag / Atom Bomb / Cleaner of cell.</strong> Performs intracellular digestion using <strong>hydrolytic enzymes</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>Ribosome</strong></td>
+        <td><strong>George Palade</strong></td>
+        <td><strong>Protein Factory of the cell</strong> (protein synthesis from amino acids).</td>
+      </tr>
+      <tr>
+        <td><strong>Vacuole</strong></td>
+        <td>—</td>
+        <td>Stores water, sap &amp; minerals (both plants &amp; animals). Outer membrane = <strong>Tonoplast</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>Plastids</strong><br /><span class="badge b-amber">Plants Only</span> <span class="badge b-teal">Double Mem.</span></td>
+        <td><strong>E. Haeckel</strong></td>
+        <td><strong>Kitchen of the cell</strong> (has own DNA). 3 types:
+          <br />• <strong>Chloroplast:</strong> Green (chlorophyll) → photosynthesis.
+          <br />• <strong>Chromoplast:</strong> Coloured (xanthophyll, carotene, fucoxanthin) → fruits/flowers.
+          <br />• <strong>Leucoplast:</strong> Colourless/white → storage: <em>Proteinoplast</em> (protein), <em>Amyloplast</em> (starch), <em>Elaioplast</em> (oil/fat).
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p><strong>Double Membrane + Own DNA Trick:</strong> <em>"Mujhe Nahi Pata"</em> → <strong>M</strong>itochondria, <strong>N</strong>ucleus, <strong>P</strong>lastid.</p>
+
+  <!-- 3. NUTRITION -->
+  <h2>3. Nutrition: Vitamins, Carbohydrates, Proteins &amp; Fats</h2>
+  <p><strong>Macronutrients</strong> (large daily need): Carbohydrates, Proteins, Fats. <strong>Micronutrients</strong> (small need): Vitamins &amp; Minerals. <strong>Vitamins</strong> coined/discovered by <strong>Casimir Funk (1912)</strong>.</p>
+
+  <h3>A. Vitamins (Fat-Soluble: K, E, D, A [stored in liver] · Water-Soluble: B-Complex, C)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:12%;">Vitamin</th>
+        <th style="width:20%;">Chemical Name</th>
+        <th style="width:24%;">Deficiency Disease(s)</th>
+        <th style="width:44%;">Key Facts &amp; Sources</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>A</strong></td><td>Retinol</td><td>Night blindness (Nyctalopia), Keratomalacia, <strong>Xerophthalmia</strong> (dry eyes/no tears)</td><td>Vision health; dairy, fish cod liver oil.</td></tr>
+      <tr><td><strong>D</strong></td><td>Calciferol (Cholecalciferol)</td><td><strong>Rickets</strong> (kids), <strong>Osteomalacia</strong> (adults), Osteoporosis</td><td><strong>Sunshine vitamin</strong> (made in skin via ergosterol). Calcium balance; cod liver oil.</td></tr>
+      <tr><td><strong>E</strong></td><td>Tocopherol</td><td><strong>Sterility / Infertility</strong></td><td><strong>Beauty / Anti-sterility / Reproductive vitamin</strong>; antioxidant; nuts, spinach, avocado.</td></tr>
+      <tr><td><strong>K</strong></td><td>Phylloquinone</td><td>Delayed blood clotting / bleeding</td><td>K1 (Phylloquinone, green leafy veg), <strong>K2 (Menaquinone, made by gut bacteria)</strong>, K3 (Menadione).</td></tr>
+      <tr><td><strong>B1</strong></td><td>Thiamine</td><td><strong>Beri-Beri</strong></td><td>Water-soluble; essential coenzyme.</td></tr>
+      <tr><td><strong>B2</strong></td><td>Riboflavin</td><td>Cheilosis (cracked lips), Glossitis</td><td>Coenzyme; faster recovery in malaria.</td></tr>
+      <tr><td><strong>B3</strong></td><td>Niacin (Vitamin PP)</td><td><strong>Pellagra</strong> (3D/4D: Dermatitis, Dementia, Diarrhea, Death)</td><td>Pellagra-preventing; common deficiency with excess maize diet.</td></tr>
+      <tr><td><strong>B5</strong></td><td>Pantothenic acid</td><td>Hair fall, greying hair, skin issues</td><td>Supports skin &amp; hair health.</td></tr>
+      <tr><td><strong>B6</strong></td><td>Pyridoxine</td><td>Anemia, skin/mental disorders</td><td>Acts as coenzyme.</td></tr>
+      <tr><td><strong>B7</strong></td><td>Biotin (<strong>Vit H / Coenzyme R</strong>)</td><td>Hair loss, brittle nails, conjunctivitis</td><td>Digestion of carbs/fats/proteins; hair/nails.</td></tr>
+      <tr><td><strong>B9</strong></td><td>Folate / Folic Acid</td><td><strong>Anemia</strong>, immature RBCs, <strong>mouth ulcers</strong></td><td>Nutrient absorption, DNA integrity, appetite; spinach.</td></tr>
+      <tr><td><strong>B12</strong></td><td>Cyanocobalamin</td><td><strong>Megaloblastic Anemia</strong></td><td>Contains <strong>Cobalt</strong> metal; spirulina, meat, fish, eggs.</td></tr>
+      <tr><td><strong>C</strong></td><td>Ascorbic Acid (<strong>E300</strong>)</td><td><strong>Scurvy</strong> (bleeding gums)</td><td><strong>Anti-aging / anti-scurvy / immunity</strong>. Highest in <strong>Amla &amp; Guava</strong>, citrus fruits.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid-3">
+    <div class="card">
+      <h3>B. Carbohydrates ("Hydrates of Carbon")</h3>
+      <p>Formula: <span class="formula">C(H₂O)ₓ</span> · Daily need: <strong>~400–700 g/day</strong> · <strong>Instant/emergency energy source</strong>.</p>
+      <ul>
+        <li><strong>Monosaccharides</strong> (not hydrolyzed): <strong>Glucose, Fructose, Galactose</strong>.</li>
+        <li><strong>Disaccharides:</strong>
+          <ul>
+            <li><strong>Maltose</strong> = Glucose + Glucose (malt/beer, energy drinks)</li>
+            <li><strong>Sucrose</strong> (<em>Table / Cane / Invert Sugar</em>) = <strong>Glucose + Fructose</strong></li>
+            <li><strong>Lactose</strong> (Milk sugar) = Glucose + Galactose</li>
+          </ul>
+        </li>
+        <li><strong>Polysaccharides:</strong> <em>Structural:</em> Cellulose (plants), Chitin (fungi). <em>Storage:</em> <strong>Glycogen</strong> (animals), <strong>Starch</strong> (plants).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>C. Proteins ("Body Builders")</h3>
+      <ul>
+        <li>Made of <strong>amino acids</strong> (20 total: 10 essential, 10 non-essential) joined by <strong>polypeptide bonds</strong>.</li>
+        <li>Contains <strong>C, H, O, N</strong> (nitrogenous food). Discovered by <strong>Berzelius</strong>; named by <strong>Mulder</strong>.</li>
+        <li>Daily need: ~<strong>1 g per kg body weight</strong>.</li>
+        <li><strong>Deficiency Diseases:</strong>
+          <ul>
+            <li><strong>Kwashiorkor:</strong> Protein deficiency (energy sufficient).</li>
+            <li><strong>Marasmus:</strong> Both protein &amp; energy deficiency.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>D. Fats (Lipids / Triglycerides)</h3>
+      <ul>
+        <li>Made of <strong>Fatty Acids + Glycerol</strong> (alcohol) → called esters / <strong>triglycerides</strong>.</li>
+        <li>Digested by <strong>Lipase</strong> enzyme in the small intestine.</li>
+        <li>Breakdown process is called <strong>Emulsification of Fat</strong>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 4. DIGESTIVE SYSTEM -->
+  <h2>4. Human Digestive System</h2>
+  <p><strong>Alimentary Canal:</strong> ~<strong>9 m (30 ft)</strong> long from mouth to anus. <strong>5 Steps:</strong> <em>Ingestion → Digestion → Absorption → Assimilation → Egestion</em>.</p>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Organs &amp; Key Facts</h3>
+      <ul>
+        <li><strong>Mouth (Buccal Cavity):</strong>
+          <ul>
+            <li><strong>Tongue:</strong> Taste buds + papillae (no bone).</li>
+            <li><strong>Teeth:</strong> <em>Thecodont</em> (embedded in jaw), <em>Diphyodont</em> (milk + permanent), <em>Heterodont</em> (4 types: Incisor, Canine, Premolar, Molar).</li>
+            <li><strong>Dental Formula (Adult, 32 teeth):</strong> <span class="formula">(2123 / 2123) × 2</span>. Upper jaw = <em>Maxilla</em>; lower jaw (only movable skull bone) = <em>Mandible</em>.</li>
+          </ul>
+        </li>
+        <li><strong>Pharynx:</strong> Common passage for food &amp; air. <strong>Epiglottis</strong> covers windpipe (trachea) while swallowing.</li>
+        <li><strong>Oesophagus (Food Pipe) → Stomach:</strong> 3 parts (<em>Cardiac, Fundic, Pyloric</em>). Contains <strong>HCl</strong>; mucosal folds = <strong>Rugae</strong>.</li>
+        <li><strong>Small Intestine (~6.25 m):</strong> 3 parts (<em>Trick: <strong>D-J-I</strong> = short, thick, long</em>): <strong>Duodenum, Jejunum, Ileum</strong>. Finger-like projections = <strong>Villi</strong> (increase surface area).</li>
+        <li><strong>Large Intestine (~1.5 m):</strong> 3 parts: <strong>Caecum, Colon</strong> (ascending/transverse/descending), <strong>Rectum</strong>. Absorbs water/minerals; houses bacteria (<em>Clostridium, Lactobacillus</em>); pH ~6.5–7.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Digestive Glands &amp; Enzymes</h3>
+      <ul>
+        <li><strong>3 Salivary Glands:</strong> <strong>Parotid</strong> (cheek/below ear; swells in mumps), <strong>Submandibular</strong> (70% saliva), <strong>Sublingual</strong> (under tongue). Enzymes: <strong>Salivary Amylase (Ptyalin)</strong> (digests <strong>30% starch → maltose</strong>) + <strong>Lysozyme</strong> (antibacterial).</li>
+        <li><strong>Stomach:</strong> <strong>Pepsin</strong> (proteins → peptones/proteoses). Infants have <strong>Rennin</strong> (digests milk protein <em>casein</em>).</li>
+        <li><strong>Small Intestine:</strong> <strong>Trypsin</strong> (peptones → amino acids); <strong>Maltase, Lactase, Sucrase</strong>; <strong>Lipase</strong> (fats).</li>
+        <li><strong>Liver (Largest Gland, 2nd largest organ, ~1.5 kg):</strong> <strong>NO digestive enzymes.</strong> Produces <strong>Bile juice</strong> (stored in Gall Bladder), detoxification, vitamin storage, <strong>Kupffer cells</strong> (phagocytic), <strong>Hepatocytes</strong>. Pigments: <em>Bilirubin &amp; Biliverdin</em> (yellow colour to stool/plasma; excess → <strong>Jaundice</strong>). Gallstones = <em>Cholelithiasis</em>.</li>
+        <li><strong>Pancreas (Mixed Gland):</strong> Leaf-shaped; <em>Exocrine:</em> pancreatic juice/enzymes; <em>Endocrine:</em> Islets of Langerhans → <strong>Alpha cells (Glucagon)</strong> raise sugar, <strong>Beta cells (Insulin)</strong> lower sugar.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. RESPIRATORY SYSTEM -->
+  <h2>5. Human Respiratory System</h2>
+  <p><strong>Breathing</strong> (physical: inhalation + exhalation) vs. <strong>Respiration</strong> (chemical: oxidation of glucose to release ATP). <strong>Normal rate:</strong> 12–16 breaths/min.</p>
+  <div class="flow">
+    <span>Nostrils</span><span class="arrow">→</span>
+    <span>Pharynx</span><span class="arrow">→</span>
+    <span>Larynx (Voice Box / Adam's Apple)</span><span class="arrow">→</span>
+    <span>Trachea (C-shaped Hyaline Cartilage)</span><span class="arrow">→</span>
+    <span>Bronchi</span><span class="arrow">→</span>
+    <span>Bronchioles</span><span class="arrow">→</span>
+    <span>Alveoli (~500 million; gas exchange)</span>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Lungs, Volumes &amp; Types of Respiration</h3>
+      <ul>
+        <li><strong>Outer lung membrane:</strong> <strong>Pleura</strong> (pleural fluid). <strong>Right lung is larger</strong> than left lung (space for heart in <strong>Mediastinum</strong>).</li>
+        <li><strong>Tidal Volume:</strong> ~<strong>500 mL</strong> (normal breath). <strong>Residual Volume:</strong> <strong>1,000–1,200 mL</strong> (air left after forceful exhale).</li>
+        <li><strong>Aerobic Respiration:</strong> Presence of O₂, in <strong>Mitochondria</strong> → CO₂ + H₂O + <strong>36–38 ATP</strong>.</li>
+        <li><strong>Anaerobic Respiration:</strong> Lack/absence of O₂, in <strong>Cytoplasm</strong> → Lactic acid (muscles/pain) or Ethanol (yeast) + <strong>2 ATP</strong>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Respiratory Organs in Animals</h3>
+      <ul>
+        <li><strong>Amoeba / Porifera / Coelenterata:</strong> Entire body surface.</li>
+        <li><strong>Earthworm:</strong> Moist skin.</li>
+        <li><strong>Insects (Cockroach):</strong> Tracheal system.</li>
+        <li><strong>Fishes:</strong> Gills.</li>
+        <li><strong>Amphibians (Frog):</strong> Skin (in water) &amp; Lungs (on land).</li>
+        <li><strong>Mammals (Humans):</strong> Lungs.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 6. CIRCULATORY SYSTEM -->
+  <h2>6. Circulatory System: Blood, Blood Groups &amp; Heart</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Blood (Fluid Connective Tissue · pH 7.4)</h3>
+      <ul>
+        <li>Study: <strong>Hematology</strong>. Formation: <strong>Hematopoiesis</strong> (bone marrow in adults; liver cells in fetus). Extracellular fluid.</li>
+        <li><strong>Plasma (55%):</strong> Pale yellow; 92% water + 8% proteins (<strong>Albumin, Globulin, Fibrinogen</strong>). <em>Serum = Plasma − Clotting Factors.</em></li>
+        <li><strong>Blood Cells (45%):</strong>
+          <ul>
+            <li><strong>RBCs (Erythrocytes, ~41%):</strong> 4.5–5.5 million. Lifespan: <strong>120 days</strong>. Destroyed in <strong>Spleen</strong> (graveyard). Non-nucleated when mature (<em>Exceptions:</em> <strong>Camel &amp; Llama</strong>). Low = <em>Erythrocytopenia</em>; High = <em>Polycythemia</em>. Contains <strong>Hemoglobin</strong> (Fe + globin; 12–14 g/dL female, 14–16 g/dL male; carries O₂ as oxyhemoglobin; low = <em>Anemia</em>).</li>
+            <li><strong>WBCs (Leucocytes):</strong> 3,000–8,000. Lifespan: 2–8 days. Low = <em>Leucocytopenia</em>; High = <em>Leucocytosis</em>. <strong>5 Types:</strong> <em>Eosinophil</em> (allergy), <em>Basophil</em> (asthma), <em>Neutrophil</em> (<strong>most abundant</strong>, first responder), <em>Monocyte</em> (<strong>largest size</strong>, cleans dead cells), <em>Lymphocyte</em> (makes <strong>antibodies / Immunoglobulins</strong>: IgG, IgA [colostrum], IgM, IgE, IgD).</li>
+            <li><strong>Platelets (Thrombocytes):</strong> 1.5–3.5 lakh. Blood clotting (13 clotting factors by <strong>MacFarlane</strong>). Low = <em>Thrombocytopenia</em>; High = <em>Thrombocytosis</em>. Anticoagulant: <strong>Heparin</strong>.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Blood Groups &amp; ABO Compatibility</h3>
+      <ul>
+        <li><strong>ABO System:</strong> <strong>Karl Landsteiner</strong>. <strong>AB Group:</strong> <em>Decastello &amp; Sturli</em>.</li>
+        <li><strong>Rh Factor:</strong> Found in <em>Rhesus monkey</em> (+ present, − absent). <strong>Erythroblastosis fetalis:</strong> Rh+ father &amp; Rh− mother (1st child normal, subsequent pregnancies risk RBC destruction).</li>
+        <li><strong>Bombay Blood Group (HH, 1952/1992 ref.):</strong> Rare (~4/million); discovered by Dr. Bhende; only accepts HH blood.</li>
+      </ul>
+      <table>
+        <thead>
+          <tr><th>Group</th><th>Antigen (on RBC)</th><th>Antibody</th><th>Donate To</th><th>Receive From</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>A</strong></td><td>A</td><td>B (anti-B)</td><td>A, AB</td><td>A, O</td></tr>
+          <tr><td><strong>B</strong></td><td>B</td><td>A (anti-A)</td><td>B, AB</td><td>B, O</td></tr>
+          <tr><td><strong>AB</strong> <span class="badge b-teal">Acceptor</span></td><td>A &amp; B</td><td><strong>None</strong></td><td>AB only</td><td><strong>All</strong></td></tr>
+          <tr><td><strong>O</strong> <span class="badge b-amber">Donor</span></td><td><strong>None</strong></td><td>A &amp; B</td><td><strong>All</strong></td><td>O only</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Human Heart, Vessels, Pressure &amp; Chambers</h3>
+    <ul>
+      <li><strong>Discovery of Circulation:</strong> <strong>William Harvey (1628)</strong>. Mesodermal origin; ~300 g (male) / 250 g (female). Located in <strong>Mediastinum</strong>. Outer membrane: <strong>Pericardium</strong> (Epicardium, Myocardium, Endocardium).</li>
+      <li><strong>Blood Vessels:</strong> <strong>Arteries</strong> (H → B, pure/oxygenated; largest = <strong>Aorta</strong>; <em>Exception:</em> Pulmonary Artery carries CO₂) · <strong>Veins</strong> (B → H, impure/CO₂; largest = <strong>Vena Cava</strong>; <em>Exception:</em> Pulmonary Vein carries O₂) · <strong>Capillaries</strong> (smallest, join artery &amp; vein).</li>
+      <li><strong>Valves &amp; Sounds:</strong> <strong>Bicuspid (Mitral)</strong> on left; <strong>Tricuspid</strong> on right. Sounds: <strong>"Lub"</strong> &amp; <strong>"Dub"</strong>. <strong>Pacemaker:</strong> <strong>SA Node</strong> (Sinoatrial Node, in right atrium). Test: <strong>ECG</strong> (Electrocardiogram).</li>
+      <li><strong>Blood Pressure:</strong> Normal <strong>120/80 mmHg</strong> (120 Systolic / 80 Diastolic). Measured by <strong>Sphygmomanometer</strong>. Pulse (~72/min) via <strong>Stethoscope</strong>.</li>
+      <li><strong>Heart Chambers:</strong> <strong>Fish: 2</strong> (single circulation) · <strong>Amphibians &amp; Reptiles: 3</strong> (<em>Exception:</em> <strong>Crocodile = 4</strong>) · <strong>Birds &amp; Mammals: 4</strong> (double circulation) · <strong>Cockroach: 13</strong>.</li>
+      <li><strong>Heart Disorders:</strong> <em>Angina Pectoris</em> (acute chest pain, low O₂), <em>CAD</em> (plaque/cholesterol blockage), <em>Heart Failure</em> (fails to pump), <em>Heart Attack</em> (muscle damage), <em>Cardiac Arrest</em> (stops beating).</li>
+    </ul>
+  </div>
+
+  <!-- 7. SKELETAL SYSTEM -->
+  <h2>7. Skeletal System (206 Adult Bones · 300+ in Newborn) &amp; Joints</h2>
+  <p>Study of bones = <strong>Osteology</strong> · Study of joints = <strong>Arthrology</strong> · <strong>Ligament</strong> = Bone to Bone (<em>L-B-B</em>) · <strong>Tendon</strong> = Bone to Muscle.</p>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Axial Skeleton (80 Bones)</h3>
+      <ul>
+        <li><strong>Skull (29):</strong> Cranium (<strong>8</strong>: 2 Parietal, 2 Temporal, Frontal, Occipital, Ethmoid, Sphenoid) + Face (<strong>14</strong>; only movable = <strong>Mandible</strong>) + Ears (<strong>6</strong>: 2× Malleus, Incus, <strong>Stapes</strong> [smallest]) + <strong>Hyoid (1</strong>, U-shaped).</li>
+        <li><strong>Vertebral Column (26 adult / 33 child):</strong> Trick <strong>C-T-L-S-C</strong> = <strong>7, 12, 5, 1, 1</strong> (Cervical [1st=<em>Atlas</em>, 2nd=<em>Axis</em>], Thoracic, Lumbar, Sacral, Coccyx).</li>
+        <li><strong>Ribs (24 = 12 pairs):</strong> <strong>1–7 True</strong> (join sternum directly), <strong>8–10 False</strong> (join 7th rib), <strong>11–12 Floating</strong>.</li>
+        <li><strong>Sternum (1):</strong> Breast / Chest / Tie bone.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Appendicular Skeleton (126 Bones)</h3>
+      <ul>
+        <li><strong>Forelimbs / Arms (30 × 2 = 60):</strong> Humerus (1), Radius (1), Ulna (1), Carpals/Wrist (8), Metacarpals/Palm (5), Phalanges (14).</li>
+        <li><strong>Hindlimbs / Legs (30 × 2 = 60):</strong> <strong>Femur</strong> (1, <strong>longest bone</strong>), Patella/Knee cap (1), Tibia (1), <strong>Fibula</strong> (1, <strong>thinnest bone</strong>), Tarsals/Ankle (7), Metatarsals (5), Phalanges (14).</li>
+        <li><strong>Girdles (6):</strong> <strong>Pectoral / Shoulder (4):</strong> 2 Scapula + 2 <strong>Clavicle</strong> (<em>Beauty / Collar bone</em>). <strong>Pelvic / Hip (2):</strong> Fused Ilium + Ischium + Pubis on each side.</li>
+        <li><strong>Strongest bone:</strong> Jaw (Mandible/Maxilla).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card-blue">
+    <strong>3 Types of Joints:</strong>
+    (1) <strong>Fibrous (Immovable):</strong> Skull sutures, teeth in jaw.
+    (2) <strong>Cartilaginous (Semi-movable):</strong> Vertebral column, pubic symphysis, ribs–sternum.
+    (3) <strong>Synovial (Freely movable — 6 types):</strong> <strong>Ball &amp; Socket</strong> (shoulder, hip), <strong>Hinge</strong> (elbow, knee, ankle — 1 direction), <strong>Pivot</strong> (skull–Atlas/Axis), <strong>Gliding</strong> (wrist/ankle), <strong>Saddle</strong> (thumb), <strong>Ellipsoid</strong> (fingers).
+  </div>
+
+  <!-- 8. NERVOUS, EXCRETORY, REPRODUCTIVE & ENDOCRINE -->
+  <h2>8. Nervous, Excretory, Reproductive &amp; Endocrine Systems</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Nervous System (Unit: Neuron — longest cell)</h3>
+      <ul>
+        <li><strong>CNS:</strong> <strong>Brain</strong> (~1,200–1,400 g; 3 meninges: <em>Dura, Arachnoid, Pia mater</em>; shock-absorber fluid = <strong>CSF</strong>) + <strong>Spinal Cord</strong> (<strong>31 pairs</strong> spinal nerves).</li>
+        <li><strong>Brain Parts:</strong>
+          <ul>
+            <li><strong>Forebrain (Prosencephalon):</strong> <strong>Cerebrum</strong> (largest; memory, IQ, thinking; joined by <em>Corpus Callosum</em>), <strong>Thalamus</strong> (touch, temp, pressure), <strong>Hypothalamus</strong> (emotions via <em>Limbic System</em>; Master of Master Gland).</li>
+            <li><strong>Midbrain (Mesencephalon):</strong> Relay centre.</li>
+            <li><strong>Hindbrain (Rhombencephalon):</strong> <strong>Cerebellum</strong> (balance/posture; <em>Tree of Life</em>; affected by alcohol), <strong>Pons</strong>, <strong>Medulla</strong> (involuntary actions, vomiting centre).</li>
+          </ul>
+        </li>
+        <li><strong>PNS:</strong> Somatic (voluntary/reflex), Autonomic (<em>Sympathetic</em> = fight/flight/fear; <em>Parasympathetic</em> = rest/digest), <strong>Enteric</strong> (<em>"Second Brain"</em> in gut).</li>
+        <li><strong>Neuron parts:</strong> Dendrites → Cyton → Axon (Schwann cells, Node of Ranvier, Myelin sheath). Junction = <strong>Synapse</strong>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Excretory System (Primary Organ: Kidney)</h3>
+      <ul>
+        <li><strong>Wastes by Toxicity:</strong> <strong>Ammonia</strong> (most toxic, most water — bony fish, amoeba) &gt; <strong>Urea</strong> (humans, frogs, cartilaginous fish) &gt; <strong>Uric Acid</strong> (least toxic — birds, reptiles, cockroach).</li>
+        <li><strong>Organ Matrix:</strong> Amoeba (surface), Earthworm (<strong>Nephridia</strong>), Flatworm (<strong>Flame cells</strong>), Cockroach (<strong>Malpighian tubules</strong>), Spider (<strong>Coxal glands</strong>).</li>
+        <li><strong>Kidney &amp; Nephron:</strong> Outer <em>Cortex</em>, inner <em>Medulla</em>. Right kidney slightly lower (due to liver). Filtration: <strong>125 mL/min (~180 L/day)</strong>. Flow: <em>Kidney → Ureter → Bladder → Urethra</em>.</li>
+        <li><strong>Nephron:</strong> Glomerulus (<strong>Afferent</strong> wider in, <strong>Efferent</strong> narrower out) → Bowman's Capsule → PCT → Loop of Henle → DCT → Collecting Duct.</li>
+        <li><strong>Urine:</strong> pH ~<strong>6 (acidic)</strong>; yellow due to <strong>Urochrome</strong>; smell from urea → ammonia. <strong>Kidney stone:</strong> Calcium oxalate.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Reproductive System &amp; Genetics</h3>
+      <ul>
+        <li><strong>Male:</strong> Primary = <strong>Testes</strong> (sperms). Path: <em>Epididymis → Vas deferens</em> (cut in <strong>Vasectomy</strong>) <em>→ Ejaculatory duct → Urethra</em>.</li>
+        <li><strong>Female:</strong> Primary = <strong>Ovary</strong> (1 ovum/month). Fertilization in <strong>Fallopian tube</strong> → Implantation in <strong>Uterus</strong>. Gestation: <strong>280 days (40 weeks / 9 mo)</strong>.</li>
+        <li><strong>Menstrual Cycle:</strong> 28 days (ovulation on <strong>Day 14</strong>). Starts at puberty (12–13 yrs); ends at <em>Menopause</em> (45–50 yrs).</li>
+        <li><strong>Lactation Hormones:</strong> <strong>Prolactin</strong> (milk production) &amp; <strong>Oxytocin</strong> (milk ejection / labour pain).</li>
+        <li><strong>Chromosomes (46 = 23 pairs):</strong> 22 pairs Autosomes + 1 pair Sex (XX female, XY male — <strong>male Y decides sex</strong>). Disorders: <strong>Klinefelter</strong> (47, XXY, male), <strong>Turner</strong> (45, XO, female), <strong>Down Syndrome</strong> (Trisomy 21).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Endocrine Glands (Ductless → Hormones)</h3>
+      <ul>
+        <li><strong>Pituitary (Master Gland, pea-sized):</strong> <em>GH</em> (excess = Acromegaly; low = Dwarfism), <em>Prolactin, ACTH, LH, TSH, FSH, MSH</em>; Posterior: <strong>Oxytocin</strong> (love/delivery) &amp; <strong>ADH / Vasopressin</strong> (reduces urine).</li>
+        <li><strong>Pineal (Biological Clock / 3rd Eye):</strong> <strong>Melatonin</strong> (sleep hormone).</li>
+        <li><strong>Thyroid (Largest Endocrine, H/butterfly):</strong> T3, T4, Thyroxine (thermostat, BMR). Excess → <strong>Goitre, Graves' eye disease</strong>.</li>
+        <li><strong>Parathyroid (4 lobes):</strong> <strong>PTH / Collip's hormone</strong> (raises blood Ca²⁺; excess → stones, osteoporosis).</li>
+        <li><strong>Thymus (chest; shrinks with age):</strong> <strong>Thymosin</strong> (immunity).</li>
+        <li><strong>Pancreas (Mixed):</strong> Insulin (51 amino acids; <strong>Banting &amp; Best</strong>) &amp; Glucagon.</li>
+        <li><strong>Adrenal (above kidneys):</strong> Cortex: <em>Cortisol</em> (stress), <em>Aldosterone</em> (Na⁺ retention); Medulla: <strong>Adrenaline</strong> (3F: Fight, Flight, Fear) &amp; Noradrenaline.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 9. FIVE KINGDOM CLASSIFICATION & PLANT/ANIMAL KINGDOM -->
+  <h2>9. Five-Kingdom Classification, Plant &amp; Animal Kingdom</h2>
+  <p><strong>2-Kingdom:</strong> Linnaeus · <strong>3-Kingdom:</strong> Haeckel (+Protista) · <strong>4-Kingdom:</strong> Copeland (+Monera) · <strong>5-Kingdom:</strong> <strong>R.H. Whittaker (1969)</strong> (+Fungi).</p>
+  <div class="grid-3">
+    <div class="card">
+      <h3>Monera, Protista &amp; Fungi</h3>
+      <ul>
+        <li><strong>Monera (Bacteria):</strong> Unicellular, prokaryotic. Shapes: Coccus, Bacillus (rod), Spirillum, Vibrio (comma). Smallest cell = <strong>Mycoplasma (PPLO)</strong> (no cell wall). Largest cell = <strong>Ostrich egg</strong>. Cyanobacteria = BGA.</li>
+        <li><strong>Protista:</strong> Unicellular, eukaryotic. <em>Amoeba</em> (pseudopodia), <em>Paramecium</em> (cilia, slipper), <strong><em>Euglena</em></strong> (plant+animal link), <em>Plasmodium</em> (malaria).</li>
+        <li><strong>Fungi:</strong> Chitin cell wall, heterotrophic. Study = <strong>Mycology</strong>. Unicellular: <em>Yeast</em>; Multicellular: <em>Mushroom, Mould</em>. Thread = <em>Hyphae</em>; network = <em>Mycelium</em>. Symbiosis: Fungi + Algae = <strong>Lichen</strong>; Fungi + Roots = <strong>Mycorrhiza</strong>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Plant Kingdom (5 Divisions)</h3>
+      <ul>
+        <li><strong>Cryptogamae (Non-flowering / hidden):</strong>
+          <ul>
+            <li><strong>Thallophyta (Algae):</strong> No root/stem/leaf. Red (<em>Rhodophyceae</em>), Brown (<em>Phaeophyceae</em>), Green (<em>Chlorophyceae</em>).</li>
+            <li><strong>Bryophyta (Moss):</strong> <strong>"Amphibians of Plant Kingdom"</strong> (need water for reproduction). Ex: <em>Riccia, Marchantia</em>.</li>
+            <li><strong>Pteridophyta (Fern):</strong> <strong>1st vascular plants</strong> (Xylem &amp; Phloem); <strong>"Reptiles of Plant Kingdom"</strong>. Ex: <em>Equisetum</em> (horsetail).</li>
+          </ul>
+        </li>
+        <li><strong>Phanerogamae (Flowering):</strong>
+          <ul>
+            <li><strong>Gymnosperms:</strong> <strong>Naked seeds</strong> / cones (<em>Pinus, Cycas, Deodar</em>).</li>
+            <li><strong>Angiosperms:</strong> <strong>Covered seeds</strong>. <strong>Monocots</strong> (1 cotyledon: wheat, rice, maize) &amp; <strong>Dicots</strong> (2 cotyledons: mustard, gram, mango).</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Animal Kingdom (Invertebrates &amp; Vertebrates)</h3>
+      <p><em>Invertebrate Trick:</em> <strong>P</strong>orifera, <strong>C</strong>oelenterata, <strong>C</strong>tenophora, <strong>P</strong>latyhelminthes, <strong>A</strong>schelminthes, <strong>A</strong>nnelida, <strong>A</strong>rthropoda, <strong>M</strong>ollusca, <strong>E</strong>chinodermata.</p>
+      <ul>
+        <li><strong>Porifera:</strong> Pores/sponges (<em>Sycon</em>).</li>
+        <li><strong>Coelenterata:</strong> Polyp/Medusa (jellyfish, hydra).</li>
+        <li><strong>Ctenophora:</strong> <strong>Bioluminescence</strong>, comb jellies / sea walnuts (8 plates).</li>
+        <li><strong>Platyhelminthes:</strong> Flatworms (tapeworm, liver fluke).</li>
+        <li><strong>Aschelminthes:</strong> Roundworms (<em>Ascaris</em>).</li>
+        <li><strong>Annelida:</strong> Segmented (earthworm, leech).</li>
+        <li><strong>Arthropoda (Largest Phylum, ~70%):</strong> Jointed legs (butterfly, scorpion, prawn).</li>
+        <li><strong>Mollusca:</strong> Soft body (octopus, snail, pearl oyster).</li>
+        <li><strong>Echinodermata:</strong> Spiny skin (starfish, sea cucumber).</li>
+        <li><strong>Vertebrates:</strong> Pisces, Amphibians, Reptiles, <strong>Aves</strong> (birds — hollow <em>pneumatic bones</em>), <strong>Mammals</strong> (mammary glands, hair; <em>Exception:</em> <strong>Platypus</strong> lays eggs).</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    Compiled from Radhika Mam's <em>Complete Biology in One Shot (12-Hour Marathon)</em> · <a href="http://www.youtube.com/watch?v=U0vd15zoNQE">http://www.youtube.com/watch?v=U0vd15zoNQE</a> · Ready for A4 Printing
+  </footer>
+</div>
+
+</body>
+</html>

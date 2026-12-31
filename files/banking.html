@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complete Money &amp; Banking Notes | Indian Economy for UPSC (Bookstawa)</title>
+  <style>
+    :root {
+      --primary: #0f3d3e;
+      --primary-light: #e6f4f1;
+      --accent: #b45309;
+      --accent-light: #fef3c7;
+      --blue: #1e3a8a;
+      --blue-light: #dbeafe;
+      --purple: #5b21b6;
+      --purple-light: #ede9fe;
+      --rose: #9f1239;
+      --rose-light: #ffe4e6;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #d1d5db;
+      --bg: #ffffff;
+      --card-bg: #f8fafc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: #e5e7eb;
+      line-height: 1.46;
+      font-size: 12.6px;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      background: var(--bg);
+      padding: 28px 34px;
+      border-radius: 10px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.09);
+    }
+
+    .print-bar { text-align: right; margin-bottom: 12px; }
+    .print-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .print-btn:hover { background: #0a2a2b; }
+
+    header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    header h1 { font-size: 25px; color: var(--primary); letter-spacing: -0.3px; }
+    header .subtitle { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+    header .source-box { text-align: right; font-size: 11.5px; color: var(--muted); }
+    header .source-box a { color: var(--primary); text-decoration: none; font-weight: 600; }
+
+    h2 {
+      font-size: 15.2px;
+      color: #fff;
+      background: var(--primary);
+      padding: 6px 12px;
+      border-radius: 5px;
+      margin: 20px 0 10px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    h3 {
+      font-size: 13.4px;
+      color: var(--primary);
+      border-left: 4px solid var(--accent);
+      padding-left: 8px;
+      margin: 11px 0 5px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    h4 { font-size: 12.2px; color: var(--blue); margin: 5px 0 3px; }
+
+    p { margin-bottom: 5px; }
+    ul, ol { margin: 3px 0 6px 18px; }
+    li { margin-bottom: 2.2px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin: 8px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin: 8px 0; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin: 8px 0; }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 11px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .card-teal {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      padding: 8px 11px;
+      margin: 7px 0;
+      break-inside: avoid;
+    }
+
+    .card-amber {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 8px 11px;
+      margin: 7px 0;
+      break-inside: avoid;
+    }
+
+    .card-blue {
+      background: var(--blue-light);
+      border-left: 4px solid var(--blue);
+      border-radius: 6px;
+      padding: 8px 11px;
+      margin: 7px 0;
+      break-inside: avoid;
+    }
+
+    .card-purple {
+      background: var(--purple-light);
+      border-left: 4px solid var(--purple);
+      border-radius: 6px;
+      padding: 8px 11px;
+      margin: 7px 0;
+      break-inside: avoid;
+    }
+
+    .card-rose {
+      background: var(--rose-light);
+      border-left: 4px solid var(--rose);
+      border-radius: 6px;
+      padding: 8px 11px;
+      margin: 7px 0;
+      break-inside: avoid;
+    }
+
+    .formula {
+      font-family: "Consolas", "Courier New", monospace;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 3px 7px;
+      border-radius: 4px;
+      font-size: 11.4px;
+      font-weight: 700;
+      color: #0f172a;
+      display: inline-block;
+      margin: 2px 0;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 9.8px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-right: 3px;
+      vertical-align: middle;
+    }
+    .b-teal { background: var(--primary-light); color: var(--primary); border: 1px solid #5eead4; }
+    .b-amber { background: var(--accent-light); color: var(--accent); border: 1px solid #fcd34d; }
+    .b-blue { background: var(--blue-light); color: var(--blue); border: 1px solid #93c5fd; }
+    .b-purple { background: var(--purple-light); color: var(--purple); border: 1px solid #c4b5fd; }
+    .b-rose { background: var(--rose-light); color: var(--rose); border: 1px solid #fda4af; }
+
+    .flow {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin: 7px 0;
+      font-size: 11.2px;
+      font-weight: 600;
+    }
+    .flow span {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 3px 7px;
+      border-radius: 4px;
+      border: 1px solid #5eead4;
+    }
+    .flow .arrow { background: none; border: none; color: var(--muted); padding: 0; font-size: 13px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 7px 0 11px;
+      font-size: 11.4px;
+    }
+    thead { display: table-header-group; }
+    tr { break-inside: avoid; page-break-inside: avoid; }
+    th {
+      background: #1f2937;
+      color: #fff;
+      text-align: left;
+      padding: 5px 8px;
+      font-weight: 600;
+    }
+    td {
+      border: 1px solid var(--border);
+      padding: 4.5px 7.5px;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #f9fafb; }
+
+    footer {
+      margin-top: 20px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; font-size: 9pt; line-height: 1.3; }
+      .container { box-shadow: none; padding: 0; max-width: 100%; }
+      .print-bar { display: none; }
+      h2, th, .card, .card-teal, .card-amber, .card-blue, .card-purple, .card-rose, .badge, .flow span {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      a { color: var(--text); text-decoration: none; }
+      @page { size: A4; margin: 9mm; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="print-bar">
+    <button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+  </div>
+
+  <header>
+    <div>
+      <h1>Complete Money &amp; Banking Notes</h1>
+      <div class="subtitle">Indian Economy for UPSC | History, Narasimham Reforms, Monetary Policy, Banks, NBFCs, Basel, Aggregates, NPAs, IBC &amp; PSL</div>
+    </div>
+    <div class="source-box">
+      <strong>Source:</strong> Bookstawa (4-Hour Marathon)<br />
+      <a href="http://www.youtube.com/watch?v=oUmibbkRjro" target="_blank">youtube.com/watch?v=oUmibbkRjro</a><br />
+      <strong>Published:</strong> Mar 2026 · 3h 58m 56s
+    </div>
+  </header>
+
+  <!-- 1. BANKING HISTORY -->
+  <h2>1. History of Banking in India (1683–1980)</h2>
+  <div class="card">
+    <h3>Origin: Agency Houses &amp; Presidency Banks</h3>
+    <ul>
+      <li><strong>Agency Houses:</strong> Wealthy local merchants/bankers (<em>Lalas &amp; Seths</em>) who helped the British East India Company (EIC) procure cotton, spices, etc. from local markets and deliver to EIC factories (warehouses). They began advancing short-term loans to merchants and accepting deposits from the public at lower interest than loan rates — effectively acting as the first commercial intermediaries/banks.</li>
+      <li><strong>Early Banks before 1806:</strong> <strong>The Madras Bank (1683)</strong> (India's first modern bank, established by EIC; later merged into Bank of Madras) and <strong>Bank of Hindustan (1770)</strong> (first bank in India to issue <strong>paper currency notes</strong>).</li>
+      <li><strong>Three Presidency Banks:</strong> To compete with rich Agency Houses, EIC established:
+        <strong>1. Bank of Bengal (1806)</strong> · <strong>2. Bank of Madras (1840)</strong> · <strong>3. Bank of Bombay (1843)</strong>.
+        Many Agency Houses shut down or became branches (~400 branches) of Presidency Banks.</li>
+    </ul>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:14%;">Year</th>
+        <th style="width:30%;">Act / Milestone</th>
+        <th style="width:56%;">Key Details &amp; Significance</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1860</strong></td>
+        <td><strong>Joint Stock Companies Act</strong></td>
+        <td>Passed after Crown takeover (1858); allowed private companies to open banks. Led to <strong>Bank of Allahabad, Oudh Commercial Bank, and Punjab National Bank (1894; Lala Lajpat Rai</strong> was a founding member).</td>
+      </tr>
+      <tr>
+        <td><strong>1921</strong></td>
+        <td><strong>Imperial Bank of India</strong></td>
+        <td>Following WWI bank runs/failures (1914 onward), British merged all 3 Presidency Banks into the <strong>Imperial Bank of India</strong> for stronger capital, larger market share, and efficiency.</td>
+      </tr>
+      <tr>
+        <td><strong>1934 / 1935</strong></td>
+        <td><strong>RBI Act 1934 → RBI Established (1935)</strong></td>
+        <td>After Great Depression (1929) &amp; <strong>Indian Currency Committee (1927)</strong> recommendation. Initial HQ: <strong>Calcutta</strong> → shifted to <strong>Bombay (1937)</strong>. Given sole power to print currency (previously Presidency Banks), make monetary policy, regulate credit &amp; manage forex.
+          <br />• <em>Unique fact:</em> Initially accepted <strong>public deposits</strong> and was <strong>100% privately owned</strong> (world's only privately owned central bank) because British govt didn't want financial burden &amp; public trusted private stakeholders more than British govt.</td>
+      </tr>
+      <tr>
+        <td><strong>1948 / 1949</strong></td>
+        <td><strong>RBI (Transfer to Public Ownership) Act, 1948</strong></td>
+        <td><strong>1949:</strong> RBI nationalized (100% govt stake). Stopped taking deposits from the general public.</td>
+      </tr>
+      <tr>
+        <td><strong>1955</strong></td>
+        <td><strong>SBI Act 1955</strong></td>
+        <td>Imperial Bank of India (450+ branches) nationalized and renamed <strong>State Bank of India (SBI)</strong> — India's 1st public sector bank.</td>
+      </tr>
+      <tr>
+        <td><strong>1959</strong></td>
+        <td><strong>SBI (Subsidiary Banks) Act</strong></td>
+        <td>Also called <em>SBI Associates Act</em>. RBI acquired <strong>92% stake</strong> (<em>partial nationalization</em>) in major princely-state banks to make them SBI Associate Banks. Jaipur &amp; Bikaner merged into <strong>State Bank of Bikaner &amp; Jaipur</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>1969</strong></td>
+        <td><strong>Banking Nationalization Act</strong></td>
+        <td><strong>14 major private banks</strong> (handling <strong>85%</strong> of India's banking business) nationalized to push banking into rural/semi-urban areas and fund priority sectors (agriculture, SSIs).</td>
+      </tr>
+      <tr>
+        <td><strong>1980</strong></td>
+        <td><strong>Banking Companies (Acquisition &amp; Transfer of Undertakings) Act</strong></td>
+        <td><strong>6 more banks</strong> nationalized → banking sector became virtually <strong>100% nationalized</strong>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 2. NARASIMHAM COMMITTEE -->
+  <h2>2. Narasimham Committee I (CFS, 1991) &amp; Banking Reforms</h2>
+  <p>Late 1980s/early 1990s crisis (high inflation, fiscal deficit, BoP crisis, stagnation) led to the <strong>Committee on Financial System (CFS / Narasimham Committee I, 1991)</strong> chaired by <strong>M. Narasimham</strong> (former RBI Governor in 1977). He later chaired <strong>Narasimham Committee II (1998, Committee on Banking Sector Reforms / BSR)</strong>. Reforms aligned with <strong>LPG Reforms (1991)</strong> — a U-turn from nationalization to market-oriented privatization.</p>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>1. Bank Consolidation (Mergers)</h3>
+      <p>Merge smaller banks into fewer, larger, internationally competitive banks:</p>
+      <ul>
+        <li><strong>1993:</strong> New Bank of India → PNB; United Bank of India → Allahabad Bank (as noted in video).</li>
+        <li><strong>2004:</strong> Global Trust Bank → Oriental Bank of Commerce (OBC).</li>
+        <li><strong>2008:</strong> State Bank of Saurashtra → SBI.</li>
+        <li><strong>2010:</strong> State Bank of Indore → SBI.</li>
+        <li><strong>2017:</strong> All remaining SBI Associate Banks merged into SBI.</li>
+        <li><strong>2019 (Mega-Merger: 10 PSBs → 4):</strong>
+          <ul>
+            <li>OBC + United Bank of India → <strong>PNB</strong></li>
+            <li>Andhra Bank + Corporation Bank → <strong>Union Bank of India</strong></li>
+            <li>Syndicate Bank → <strong>Canara Bank</strong></li>
+            <li>Allahabad Bank → <strong>Indian Bank</strong></li>
+          </ul>
+          <em>Result:</em> Only <strong>12 Public Sector Banks (PSBs)</strong> left in India.
+        </li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>2. Entry of New Private Banks</h3>
+      <p>Nationalized banks suffered losses, inefficiency &amp; NPAs due to govt interference, populist loan waivers, concessional lending &amp; zero competition. CFS recommended allowing private banks with strict regulation:</p>
+      <ul>
+        <li><strong>1993:</strong> <strong>UTI Bank</strong> (renamed <strong>Axis Bank</strong> in 2007).</li>
+        <li><strong>1994:</strong> <strong>HDFC Bank, ICICI Bank, IndusInd Bank</strong>.</li>
+        <li><strong>2003:</strong> Kotak Mahindra Bank · <strong>2004:</strong> Yes Bank.</li>
+        <li><strong>2014:</strong> Bandhan Bank · <strong>2015:</strong> IDFC Bank.</li>
+      </ul>
+      <h3>3. Reduction in Government Ownership</h3>
+      <ul>
+        <li><strong>SBI Amendment Act (1993)</strong> &amp; <strong>Banking Companies Amendment Act (1994):</strong> Allowed PSBs to sell up to <strong>33% stake</strong> in capital markets for fresh capital &amp; professionalism.</li>
+        <li><em>SBI Shareholding (per video):</em> Govt <strong>57.49%</strong>, Mutual Funds 13.2%, Domestic Inst. 12.16%, Foreign Inst. 10.09%, Public 7%.</li>
+        <li><strong>1999 Disinvestment Policy:</strong> Govt open to selling majority stake (&gt;50%) to strategic partners (not executed yet).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card-teal">
+    <strong>4. Bank Regulation &amp; Supervision:</strong> End <strong>dual control</strong> (operational control under Finance Ministry's Banking Division vs. supervision under RBI). Make <strong>RBI the sole regulator</strong> and grant PSBs greater operational/functional autonomy (recruitment, compensation, interest rates, branch opening).
+  </div>
+
+  <!-- 3. RBI MONETARY POLICY & LIQUIDITY -->
+  <h2>3. RBI Monetary Policy, MPC &amp; Reserve Ratios (CRR / SLR)</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Price Stability, Liquid Money &amp; MPC</h3>
+      <ul>
+        <li><strong>Price Stability:</strong> Low, predictable inflation → essential for long-term sustainable growth.</li>
+        <li><strong>Blocked Money:</strong> Cannot be immediately converted to cash (e.g., Fixed Deposits, PF, PPF, real estate). Does not directly drive instant demand.</li>
+        <li><strong>Liquid Money:</strong> Cash in hand &amp; savings/demand deposits (no lock-in/penalty) → drives purchasing power, demand &amp; inflation.</li>
+        <li><strong>Monetary Policy Committee (MPC):</strong> Formulates monetary policy. <strong>6 Members:</strong> <strong>3 from RBI</strong> (Governor [Chair], Deputy Governor, 1 nominated RBI official) + <strong>3 from Ministry of Finance</strong>.</li>
+        <li><strong>Quantitative Tools:</strong> Directly control liquid money supply (CRR, SLR, Repo, Reverse Repo, MSF, Bank Rate, LTRO, OMO). <strong>Qualitative Tools:</strong> Indirectly influence supply.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>NDTL &amp; Reserve Ratios</h3>
+      <ul>
+        <li><strong>NDTL (Net Demand and Time Liabilities):</strong> Total demand + time deposits held by a bank (treated as liability; loans given are assets).</li>
+        <li><strong>Fortnightly Reporting:</strong> Banks must maintain CRR &amp; SLR and report every <strong>15 days</strong>; shortfalls attract high penalty rates (leading banks to borrow in Call Money Market / overnight Repo).</li>
+        <li><strong>Video's Example Calculation:</strong> With CRR <strong>4.5%</strong> + SLR <strong>18%</strong> = 22.5% locked → <strong>77.5%</strong> of NDTL remains available for lending.</li>
+      </ul>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:18%;">Feature</th>
+        <th style="width:41%;">CRR (Cash Reserve Ratio)</th>
+        <th style="width:41%;">SLR (Statutory Liquidity Ratio)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Form &amp; Custody</strong></td>
+        <td><strong>Cash</strong> kept with <strong>RBI</strong> (earns <strong>NO interest</strong> since 2007).</td>
+        <td>Kept by the <strong>bank itself</strong> as cash, gold, or <strong>SLR Securities</strong> (earns income).</td>
+      </tr>
+      <tr>
+        <td><strong>Statutory Range</strong></td>
+        <td>1949–2007: <strong>3%–15%</strong> of NDTL.<br />Post-2007 Amendment: <strong>0%–15%</strong> (floor removed).</td>
+        <td>1949–2007: <strong>25%–40%</strong> of NDTL.<br />Post-2007 Amendment: <strong>0%–40%</strong> (floor removed).</td>
+      </tr>
+      <tr>
+        <td><strong>Interest Paid</strong></td>
+        <td>1999–2007: RBI paid interest (per CFS).<br /><strong>Post-2007 Amendment:</strong> Zero interest legally mandated.</td>
+        <td>Yes — bank earns yield on invested securities/gold.</td>
+      </tr>
+      <tr>
+        <td><strong>Narasimham (CFS) Impact</strong></td>
+        <td>Recommended capping CRR at <strong>3%–5%</strong> and paying interest.</td>
+        <td>1991 SLR was <strong>38.5%</strong> → cut to <strong>25% in 5 yrs (1997)</strong>. Introduced <strong>SLR Securities (1996)</strong>: investment-grade corporate bonds/debentures, bank CDs, NBFC commercial papers (A2+), State Govt loans, multilateral bonds (World Bank/ADB), NABARD &amp; SIDBI securities.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 4. POLICY RATES & LAF -->
+  <h2>4. Policy Rates, LAF, MSF &amp; Bank Rate</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:20%;">Tool / Facility</th>
+        <th style="width:14%;">Introduced</th>
+        <th style="width:66%;">Mechanism, Limits &amp; Significance</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>LAF (Liquidity Adjustment Facility)</strong></td>
+        <td><strong>2000</strong></td>
+        <td>Combines <strong>Repo Rate</strong> + <strong>Reverse Repo Rate</strong> to adjust short-term banking liquidity. Replaced Bank Rate as RBI's key monetary policy tool because banks mostly borrow short-term (more cost-effective &amp; responsive to market).</td>
+      </tr>
+      <tr>
+        <td><strong>Repo Rate</strong><br />(Repurchase Agreement)</td>
+        <td>2000</td>
+        <td>Short-term (usually <strong>overnight / 24-hr</strong>) loan from RBI to banks against govt securities as collateral; bank promises to repurchase at predetermined date/price (<em>rate of discount / repurchase</em>). <strong>Limit (2016): 0.25% of NDTL</strong>. <em>Example rate in video: 6.5%.</em></td>
+      </tr>
+      <tr>
+        <td><strong>Reverse Repo Rate</strong></td>
+        <td>2000</td>
+        <td>Rate at which RBI borrows short-term surplus funds from banks (<em>Reverse Repurchase / Resale Agreement</em> — RBI sells G-Secs to banks with promise to buy back). Higher rate encourages banks to park cash with RBI → cuts lending.</td>
+      </tr>
+      <tr>
+        <td><strong>Term Repo</strong></td>
+        <td><strong>2013</strong></td>
+        <td>Repo loans for <strong>7, 14, or 28 days</strong>. Interest decided via <strong>auction</strong>. <strong>Limit: 0.75% of NDTL</strong> (above 0.25% overnight repo = 1% combined).</td>
+      </tr>
+      <tr>
+        <td><strong>LTRO</strong><br />(Long-Term Repo Operations)</td>
+        <td><strong>2020</strong></td>
+        <td>Repurchase agreements for <strong>1 to 3 years</strong> against govt securities. Dedicated pool of <strong>₹1.5 lakh crore</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>MSF</strong><br />(Marginal Standing Facility)</td>
+        <td><strong>2011–12</strong></td>
+        <td>Overnight borrowing by dipping into <strong>SLR govt securities</strong> as collateral. <strong>Limit: 1% of NDTL</strong> (over &amp; above 1% repo/term repo). Always a <strong>penal rate &gt; Repo Rate</strong> (gap started at 1%, peaked ~3% in Dec 2013, <strong>0.25%</strong> in video example: MSF = 6.75% vs Repo = 6.5%).</td>
+      </tr>
+      <tr>
+        <td><strong>Bank Rate</strong></td>
+        <td>1935</td>
+        <td>Historically long-term (6 mo–1 yr) lending rate &amp; key tool until 2000. <strong>2 Current Uses:</strong> (1) <strong>Rediscounting</strong> commercial papers &amp; bills of exchange; (2) <strong>Penalty rate</strong> calculation (CRR/SLR default). <strong>Realigned with MSF (2012)</strong> → Bank Rate = MSF Rate at any point.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 5. LENDING RATE BENCHMARKS -->
+  <h2>5. Evolution of Bank Lending Rate Benchmarks (PLR → BPLR → Base → MCLR → EBLR)</h2>
+  <div class="flow">
+    <span>PLR (1973–2003)</span><span class="arrow">→</span>
+    <span>BPLR (2003–2010)</span><span class="arrow">→</span>
+    <span>Base Rate (2010–2016)</span><span class="arrow">→</span>
+    <span>MCLR (2016–2018)</span><span class="arrow">→</span>
+    <span>EBLR (Dec 2018–Present)</span>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:16%;">System &amp; Era</th>
+        <th style="width:20%;">Who Fixed It?</th>
+        <th style="width:32%;">Core Concept / Formula</th>
+        <th style="width:32%;">Limitation / Reason Replaced</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>PLR</strong> (1973–2003)</td>
+        <td>Banks (negotiated)</td>
+        <td>Prime Lending Rate; banks bargained rates like street vendors.</td>
+        <td>Zero transparency or standardization; arbitrary lending.</td>
+      </tr>
+      <tr>
+        <td><strong>BPLR</strong> (2003–2010)</td>
+        <td>RBI fixed per bank</td>
+        <td>Benchmark PLR = rate charged to most creditworthy borrowers (assumed as floor).</td>
+        <td>2010 RBI report found <strong>77% of loans were given below BPLR</strong> to retain customers.</td>
+      </tr>
+      <tr>
+        <td><strong>Base Rate</strong> (2010–2016)</td>
+        <td>Banks (RBI guidelines)</td>
+        <td>Deregulated strict floor (no loan below Base Rate). Used <em>cost of deposits</em> + operating expenses.</td>
+        <td><strong>Weak transmission:</strong> Did <em>not</em> include Repo Rate (Jan 2015–Apr 2016: Repo cut 1.25%, lending fell only 0.6%).</td>
+      </tr>
+      <tr>
+        <td><strong>MCLR</strong> (2016–2018)</td>
+        <td>Banks (internal calc)</td>
+        <td>Marginal Cost of Funds based Lending Rate: cost of <strong>deposits + borrowings (Repo)</strong> + <strong>tenor premium</strong> + spread.</td>
+        <td>Still an <strong>internal benchmark</strong>; old high-rate deposits slowed immediate rate cuts.</td>
+      </tr>
+      <tr>
+        <td><strong>EBLR</strong> (Dec 2018+)</td>
+        <td>External market + spread</td>
+        <td>4 RBI-approved options: <strong>Repo Rate</strong> (most used), <strong>91-day T-Bill</strong>, <strong>182-day T-Bill</strong>, or any RBI-approved external benchmark.</td>
+        <td>Direct link to Repo Rate for fastest monetary policy transmission (still under observation).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 6. SCHEDULED, COOPERATIVE, RRB, SMALL & PAYMENTS BANKS -->
+  <h2>6. Classification of Banks in India</h2>
+  <div class="card-blue">
+    <strong>Scheduled vs. Unscheduled Banks (RBI Act 1934, Schedule II):</strong>
+    <ul>
+      <li><strong>Scheduled Banks:</strong> Listed in <strong>Schedule II</strong> (criteria: paid-up capital, reserves, liquidity, solvency — updated by RBI). Can access normal Repo, MSF &amp; credit facilities; higher public credibility. Types: <em>Scheduled Cooperative</em> &amp; <em>Scheduled Commercial</em> (PSBs, Private, Foreign, RRBs, Small Finance, Payments Banks).</li>
+      <li><strong>Unscheduled Banks:</strong> NOT unregulated — still require an <strong>RBI license</strong> and follow RBI rules! Cannot use normal Repo/MSF (emergency loans only at higher rates). <strong>No PSB or RRB can be unscheduled.</strong> Includes Local Area Banks &amp; potentially private/foreign/SFB/PB (currently no PB is unscheduled).</li>
+    </ul>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Co-operative Banks (Community-Owned, Non-Profit Max.)</h3>
+      <ul>
+        <li><strong>Structure:</strong> State Co-op Bank (<strong>SCB</strong>, 1/state) → District Central Co-op Bank (<strong>DCCB</strong>, 1/district) → <strong>Primary Credit Societies (PCS)</strong> (mostly rural; <em>no RBI license needed</em>) &amp; <strong>Urban Co-op Banks (UCBs)</strong> (can operate multi-state with approval; need RBI license).</li>
+        <li><strong>Regulatory Control Matrix:</strong>
+          <ul>
+            <li><strong>RCS (Registrar of Co-op Societies, State Govt):</strong> All 4 types (registration, management, audits).</li>
+            <li><strong>RBI (Banking Reg. Act 1949):</strong> UCB, DCCB, SCB (NOT PCS).</li>
+            <li><strong>NABARD (inspection/supervision):</strong> DCCB &amp; SCB only.</li>
+            <li>→ <strong>Dual control</strong> on UCBs; <strong>Triple control</strong> on DCCBs &amp; SCBs.</li>
+          </ul>
+        </li>
+        <li><strong>Issues:</strong> Politicized boards via RCS, director-related bad loans, artificially high FD rates (e.g., 10%), RCS-appointed weak audits, repeated bailouts.</li>
+        <li><strong>2020–21 Amendments (Banking Reg. Act 1949):</strong>
+          <ul>
+            <li><strong>51%</strong> of board must have special banking knowledge/experience.</li>
+            <li>RBI can regulate appointment/removal/remuneration of UCB Chair, MD, CEO &amp; auditors, and capital raising.</li>
+            <li><strong>PSL target raised 40% → 75%</strong> for co-op banks.</li>
+            <li>Reconstruction powers: <strong>Amalgamate, Supersede Board, or Wind up (via High Court)</strong>.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Regional Rural Banks (RRBs, 1975)</h3>
+      <ul>
+        <li><strong>Ownership:</strong> <strong>Central Govt 50%</strong> · <strong>Sponsor (Nationalized) Bank 35%</strong> · <strong>State Govt 15%</strong>.</li>
+        <li>Started in <strong>1975</strong> (5 branches) → peaked at <strong>196 (1990)</strong> → consolidated from 2004–05 (per CFS) down to <strong>43 (2023)</strong>.</li>
+        <li>Restricted to defined area of operation (consulted with State Govt &amp; NABARD), weaker sections &amp; concessional rates → caused chronic losses.</li>
+        <li><strong>Basu &amp; Bhandari Committees:</strong> Expand area of operation; remove restriction to only weaker sections; limit concessional rates to priority sector only.</li>
+      </ul>
+      <h3>Differentiated Banks (2014–15)</h3>
+      <ul>
+        <li><strong>Why?</strong> RBI 2013 paper (<em>Issues &amp; Concerns in MFI Sector</em>): high operating costs, high transaction fees &amp; unsuitable products kept traditional banks away.</li>
+        <li><strong>Small Finance Banks (SFBs):</strong> Targeted at small farmers, MSMEs, low-income households; tech-driven; limited district area (rural + urban pockets like Dharavi/Kurla). <strong>10 SFBs</strong> (per video).</li>
+        <li><strong>Payments Banks (PBs):</strong> Indian innovation (2014) leveraging digital wallets (2006+). Demand deposits, payments, remittances, internet banking — <strong>NO credit lending allowed &amp; NO NBFC subsidiary allowed</strong>. Mandatory to include <em>"Payments Bank"</em> in name. <strong>6 PBs</strong> (per video).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 7. NBFCs & MUDRA -->
+  <h2>7. Non-Banking Financial Companies (NBFCs) &amp; PMMY / MUDRA Bank</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Banks vs. NBFCs (Core Differences)</h3>
+      <ul>
+        <li><strong>Common:</strong> Lending, investments, payments, insurance (banks need separate entity like HDFC Life/Ergo), forex, wealth advisory, <strong>Time Deposits (FDs)</strong>.</li>
+        <li><strong>Key Differences:</strong>
+          <ul>
+            <li><strong>Demand Deposits:</strong> Banks <span class="badge b-teal">YES</span> · NBFCs <span class="badge b-rose">NO</span> (requires banking license).</li>
+            <li><strong>Deposit Insurance Guarantee:</strong> Banks up to <strong>₹5 lakh</strong> · NBFCs <strong>₹0 (No guarantee)</strong>.</li>
+            <li><strong>Restricted Principal Business:</strong> NBFCs cannot derive <strong>&gt;50% revenue</strong> from industrial activity, agriculture, or immovable property sale/purchase.</li>
+            <li><strong>FD Rate Ceiling:</strong> RBI caps NBFC FD interest rates.</li>
+          </ul>
+        </li>
+        <li><strong>Registration:</strong> Mandatory with RBI <em>except</em> to avoid dual registration for entities already regulated: Housing Finance (<strong>NHB</strong>), Insurance (<strong>IRDAI</strong>), Stock Broking (<strong>SEBI</strong>), Merchant Banking, Venture Capital, Mutual Funds, Nidhi &amp; Chit Funds.</li>
+        <li><strong>Types by Structure:</strong> <strong>NBFC-D</strong> (Deposit-taking) &amp; <strong>NBFC-ND</strong> (Non-deposit taking; raises funds from banks/markets).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>10 Types of NBFCs (by Activity)</h3>
+      <ol>
+        <li><strong>NBFC-ICC</strong> (Investment &amp; Credit Co.) — loans, hire purchase.</li>
+        <li><strong>NBFC-IFC</strong> (Infrastructure Finance Co.) — direct long-term loans.</li>
+        <li><strong>NBFC-IDF</strong> (Infra Debt Fund) — buys infra debt securities.</li>
+        <li><strong>NBFC-MFI</strong> (Microfinance Inst.) — tiny loans for self-employment.</li>
+        <li><strong>NBFC-HFC</strong> (Housing Finance Co.) — home purchase/construct/renovate.</li>
+        <li><strong>NBFC-MGC</strong> (Mortgage Guarantee Co.) — mortgage guarantees.</li>
+        <li><strong>NBFC-CIC-SI</strong> (Core Investment Co.) — long-term core sector invest.</li>
+        <li><strong>NBFC-Factor</strong> — pays Seller upfront on unpaid Buyer invoices (minus fee) &amp; collects from Buyer (<em>Factoring</em>).</li>
+        <li><strong>NBFC-P2P</strong> (Peer-to-Peer) — platform matching lenders &amp; borrowers.</li>
+        <li><strong>NBFC-AA</strong> (Account Aggregator) — single dashboard for all financial accounts.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card-amber">
+    <strong>PMMY &amp; MUDRA Bank (Launched 2015):</strong> <em>Micro Units Development &amp; Refinance Agency</em>.
+    <strong>Beneficiaries:</strong> <em>Non-corporate, non-farm</em> Micro &amp; Small Enterprises (repair shops, food vendors, artisans, traders; 11 Cr+ jobs per MSME 2020 report vs. 1.25 Cr in large firms).
+    <strong>3 Loan Tiers (via Partner Financial Institutions):</strong>
+    <span class="badge b-blue">Shishu: up to ₹50,000</span>
+    <span class="badge b-amber">Kishor: ₹50,000 – ₹5 lakh</span>
+    <span class="badge b-teal">Tarun: ₹5 lakh – ₹10 lakh</span>
+    · Interest: <strong>Base Rate + 0% to 7%</strong> (risk-based). MUDRA Bank acts as a <strong>refinancing agency</strong> (reimburses partner banks against loan papers for a fixed refinance interest).
+  </div>
+
+  <!-- 8. BASEL ACCORDS -->
+  <h2>8. Basel Accords (I, II, III), CRAR &amp; Risk-Weighted Assets</h2>
+  <p>Issued by <strong>BCBS (Basel Committee on Banking Supervision, est. 1974 by G10 central banks)</strong> under the <strong>BIS (Bank for International Settlements, est. 1930, HQ: Basel, Switzerland; owned by 62 central banks covering 95% of world GDP)</strong>. Three banking risks: <strong>Credit Risk</strong> (loan defaults), <strong>Market Risk</strong> (price swings in gold/bonds/shares/real estate), and <strong>Operational Risk</strong> (fraud, cyberattacks, robberies, server failures).</p>
+
+  <div class="grid-3">
+    <div class="card">
+      <h3>Basel I (1988 · India 1999)</h3>
+      <ul>
+        <li>Focus: <strong>Credit Risk only</strong> (1 Pillar: Minimum Capital).</li>
+        <li><strong>5 Asset Risk Categories:</strong> 0%, 10%, 20%, 50%, 100% → used to compute <strong>RWA (Risk-Weighted Assets)</strong>.</li>
+        <li><strong>CAR / CRAR:</strong> <strong>8% of RWA</strong> recommended (India kept <strong>9%</strong>, +1% buffer).</li>
+        <li><strong>Tier 1 (Core Capital):</strong> Liquid; absorbs losses <em>without</em> shutting down (front bumper analogy). Equity + disclosed reserves (SLR assets, cash).</li>
+        <li><strong>Tier 2 Capital:</strong> Less liquid; may require shutdown (airbag analogy). Undisclosed reserves, retained earnings, fixed assets (building/furniture/computers).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Basel II (2004)</h3>
+      <ul>
+        <li>Added 2 new pillars → <strong>3 Pillars Total:</strong>
+          <ol>
+            <li><strong>Minimum Capital Requirement</strong> (Tier 1 floor fixed at <strong>4% of RWA</strong>).</li>
+            <li><strong>Supervisory Review</strong> (internal processes/systems).</li>
+            <li><strong>Market Discipline</strong> (strict disclosures &amp; transparency).</li>
+          </ol>
+        </li>
+        <li>Addresses Credit + Market + Operational risks.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Basel III (2010 — Post-2008 Crisis)</h3>
+      <ul>
+        <li><strong>Minimum Capital:</strong> Raised to <strong>9.5%</strong> (Tier 1 raised 4.5% → <strong>6%</strong>; added Tier 3 supplement).</li>
+        <li><strong>LCR (Liquidity Coverage Ratio):</strong> <span class="formula">HQLA / 30-day net cash flows ≥ 100%</span> (survive 30-day stress).</li>
+        <li><strong>NSFR (Net Stable Funding Ratio):</strong> Survive <strong>1-year</strong> medium-term stress.</li>
+        <li><strong>CCCB (Counter-Cyclical Capital Buffer):</strong> Build buffer in good times, break it in bad times (RBI decides timing).</li>
+        <li><strong>CCB (Capital Conservation Buffer):</strong> <strong>2.5% of RWA</strong>.</li>
+        <li><strong>India FSR (Dec 2022):</strong> Scheduled Commercial Banks CRAR = <strong>16%</strong>; Tier 1 = <strong>6.9%</strong>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 9. MONEY AGGREGATES -->
+  <h2>9. High-Powered Money, Money Multiplier &amp; Aggregates (M0–M4)</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Currency Issuance &amp; Minimum Reserve System</h3>
+      <ul>
+        <li><strong>RBI issues all currency</strong> except <strong>₹1 notes &amp; coins</strong> (issued on behalf of GoI; ~2% of circulation).</li>
+        <li><strong>Minimum Reserve System (adopted 1956):</strong> Originally ₹515 Cr (₹115 Cr gold + ₹400 Cr forex). Lowered to <strong>₹200 Cr</strong> (at least <strong>₹115 Cr in gold</strong> + rest in forex / rupee securities / T-bills). Allows India's managed paper currency.</li>
+        <li><strong>Money Multiplier:</strong> <span class="formula">MM = (1 / Reserve Ratio) × 100</span>. At 40% reserve ratio, ₹1,000 injected becomes <strong>₹2,500</strong> (2.5x); at 10% reserve ratio, it becomes <strong>₹10,000</strong> (10x).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Monetary Aggregates (Stock of Money)</h3>
+      <ul>
+        <li><strong>M0 (Reserve / High-Powered / Base Money):</strong> Currency in Circulation + Deposits with RBI.</li>
+        <li><strong>M1 (Narrow Money — Most Liquid):</strong> Currency with Public + Other Deposits with RBI + Bank Demand Deposits.</li>
+        <li><strong>M2 (Narrow Money):</strong> M1 + <strong>Post Office Demand Deposits</strong>.</li>
+        <li><strong>M3 (Broad Money = "Money Supply"):</strong> M1 + <strong>Bank Time Deposits (FDs)</strong>.</li>
+        <li><strong>M4 (Broad Money — Least Liquid):</strong> M3 + Post Office Demand &amp; Time Deposits (<em>excludes National Savings Certificates / NSC</em>).</li>
+        <li><em>Concentration:</em> Biggest share sits in <strong>Bank Time Deposits</strong> (85% of bank/PO deposits) → Currency with public → Bank Demand Deposits.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 10. NPAs, SARFAESI & IBC -->
+  <h2>10. NPAs, Wilful Defaulters, SARFAESI Act, Restructuring &amp; IBC 2016</h2>
+  <ul>
+    <li><strong>Twin Balance Sheet Crisis:</strong> Over-leveraged corporates cannot repay → corporate debt + bank NPAs freeze fresh lending &amp; slow the economy.</li>
+    <li><strong>Asset Classification (by repayment delay):</strong>
+      <strong>Regular</strong> (0 delay) · <strong>Stressed / SMA:</strong> <em>SMA-0</em> (1–30 days), <em>SMA-1</em> (31–60 days), <em>SMA-2</em> (61–90 days) · <strong>NPA (&gt;90 days / 1 term; agri loans may be longer)</strong>:
+      <span class="badge b-amber">Sub-standard: ≤12 mo NPA</span>
+      <span class="badge b-rose">Doubtful: &gt;12 mo NPA</span>
+      <span class="badge b-purple">Loss: unrecoverable per auditors</span>
+    </li>
+    <li><strong>GNPA Ratio:</strong> <span class="formula">(NPAs / Total Loan Portfolio) × 100</span>. Trajectory: <strong>1994: 24.8%</strong> → <strong>2011: 2.5%</strong> → rose post-2011 → <strong>Mar 2023: 2.78%</strong> (thanks to Narasimham II targets: &lt;5% by 2000, &lt;3% by 2002).</li>
+    <li><strong>Wilful Defaulter (RBI Rules):</strong> Applies to individuals, companies, or <em>juristic persons</em> (NGOs, trusts, universities). Default must be <strong>intentional</strong>, outstanding <strong>≥ ₹25 lakh</strong> (set by CVC), track record checked, borrower given chance to clarify. <strong>4 Conditions:</strong> (1) Capable of paying but doesn't; (2) <em>Diversion</em> of funds to another company activity; (3) <em>Siphoning</em> of funds for personal/outside use (stocks, luxury car); (4) Selling pledged collateral without paying. <strong>Restrictions:</strong> Debarred from banking &amp; capital markets; <strong>5-year ban</strong> on institutional finance post-removal; criminal proceedings; removal from company boards.</li>
+  </ul>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>SARFAESI Act 2002 &amp; Restructuring Schemes</h3>
+      <ul>
+        <li><strong>Pre-2002:</strong> Slow recovery only via DRTs or civil courts.</li>
+        <li><strong>SARFAESI Recovery Method:</strong> 60-day default notice → if unpaid, seize/manage/sell collateral or sell to ARC. Overrides <strong>SICA 1985 / BIFR</strong> proceedings if lenders hold <strong>≥75%</strong> of total outstanding dues.</li>
+        <li><strong>SARFAESI Reconstruction:</strong> Introduced <strong>ARCs (Asset Reconstruction Companies)</strong> buying NPAs at discount (issue: banks often reject steep discounts).</li>
+        <li><strong>5/25 Refinancing (2014):</strong> Extend tenure up to <strong>25 yrs</strong>; reset interest rate every <strong>5 yrs</strong>.</li>
+        <li><strong>SDR (2015 — Strategic Debt Restructuring):</strong> Convert debt to <strong>≥51% equity</strong> → banks take ownership, turn around &amp; sell.</li>
+        <li><strong>S4A (2016 — Sustainable Structuring):</strong> Split loan into <em>sustainable</em> (repayable) &amp; <em>unsustainable</em> (converted to equity; <strong>no ownership change</strong>).</li>
+        <li><strong>AQR (2016 — Asset Quality Review):</strong> RBI proactive balance-sheet cleanup audit.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Insolvency &amp; Bankruptcy Code (IBC, 2016)</h3>
+      <ul>
+        <li>Time-bound <strong>CIRP (Corporate Insolvency Resolution Process)</strong>: <strong>330 days total</strong> (<strong>14 days</strong> to admit/reject application).</li>
+        <li><strong>Forum:</strong> <strong>NCLT</strong> (est. 2016, <strong>16 benches</strong>; companies &amp; LLPs). Appeals: <strong>NCLAT</strong> → High Court → Supreme Court.</li>
+        <li><strong>Steps:</strong> (1) Admit application (creditor may withdraw within 30 days) → (2) Appoint <strong>Insolvency Professional (IP)</strong> &amp; form <strong>Committee of Creditors (CoC)</strong> → (3) Invite Resolution Plans (selected by highest CoC vote share) → (4) NCLT approves &amp; monitors implementation.</li>
+        <li><strong>Ineligible Resolution Applicants:</strong> Undischarged insolvents, wilful defaulters, imprisoned ≥2 yrs, own account NPA &gt;1 yr. <strong>2017 Amendment:</strong> Barred defaulting <strong>promoters</strong> from bidding for their own company.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 11. PRIORITY SECTOR LENDING -->
+  <h2>11. Priority Sector Lending (PSL — Introduced 1969)</h2>
+  <p>By mid-1960s, only <strong>2.2%</strong> of bank credit went to agriculture. Introduced alongside 1969 nationalization. <strong>9 Priority Sectors:</strong> (1) <strong>Agriculture</strong> (food/agro-processing, SHGs, agri-startups, small/marginal farmers, solar/CBG plants), (2) <strong>MSMEs</strong> (khadi, artisans), (3) <strong>Export Credit</strong> (agri/MSME), (4) <strong>Education</strong> (up to <strong>₹20 lakh</strong>), (5) <strong>Housing</strong> (small housing), (6) <strong>Social Infrastructure</strong> (healthcare, sanitation), (7) <strong>Renewable Energy</strong> (solar, street lighting), (8) <strong>Others</strong> (urban poor/artisans), (9) <strong>Weaker Sections</strong> (includes minorities since 2007).</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Bank Category</th>
+        <th>Overall PSL Target</th>
+        <th>Agriculture</th>
+        <th>MSMEs</th>
+        <th>Weaker Sections</th>
+        <th>Export Credit / Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Domestic Commercial Banks</strong></td>
+        <td><strong>40%</strong></td>
+        <td>18%</td>
+        <td>7.5%</td>
+        <td>12%</td>
+        <td>Remaining across other PSL sectors</td>
+      </tr>
+      <tr>
+        <td><strong>Foreign Banks (≥20 branches)</strong></td>
+        <td><strong>40%</strong></td>
+        <td>18%</td>
+        <td>7.5%</td>
+        <td>12%</td>
+        <td>Same as Domestic Commercial Banks</td>
+      </tr>
+      <tr>
+        <td><strong>Foreign Banks (&lt;20 branches)</strong></td>
+        <td><strong>40%</strong></td>
+        <td>—</td>
+        <td>—</td>
+        <td>—</td>
+        <td>Up to <strong>32% Export Credit</strong> + 8% other PSL</td>
+      </tr>
+      <tr>
+        <td><strong>Regional Rural Banks (RRBs)</strong></td>
+        <td><strong>75%</strong></td>
+        <td>18%</td>
+        <td>7.5%</td>
+        <td><strong>15%</strong></td>
+        <td>Remaining across other PSL sectors</td>
+      </tr>
+      <tr>
+        <td><strong>Small Finance Banks (SFBs)</strong></td>
+        <td><strong>75%</strong></td>
+        <td>18%</td>
+        <td>7.5%</td>
+        <td><strong>12%</strong></td>
+        <td>Remaining across other PSL sectors</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="card-rose">
+    <strong>Narasimham Committee I (1991) View on PSL:</strong> Considered PSL a <em>temporary</em> support (argued agri &amp; SSIs had matured). Recommended redefining PSL list every <strong>3 years</strong> and gradually <strong>phasing it out</strong>, starting by cutting the target down to <strong>10%</strong>.
+  </div>
+
+  <footer>
+    Compiled from Bookstawa's <em>COMPLETE - Money &amp; Banking [Indian Economy] in 4 Hours for UPSC</em> · <a href="http://www.youtube.com/watch?v=oUmibbkRjro">http://www.youtube.com/watch?v=oUmibbkRjro</a>
+  </footer>
+</div>
+
+</body>
+</html>

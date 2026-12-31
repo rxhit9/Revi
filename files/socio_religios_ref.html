@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complete Bhakti Movement Notes | Medieval History (Bookstawa)</title>
+  <style>
+    :root {
+      --primary: #5b21b6;
+      --primary-light: #ede9fe;
+      --accent: #b45309;
+      --accent-light: #fef3c7;
+      --teal: #0f766e;
+      --teal-light: #ccfbf1;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #d1d5db;
+      --bg: #ffffff;
+      --card-bg: #f9fafb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: #f3f4f6;
+      line-height: 1.5;
+      font-size: 13px;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: var(--bg);
+      padding: 28px 34px;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Header */
+    header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    header h1 {
+      font-size: 26px;
+      color: var(--primary);
+      letter-spacing: -0.4px;
+    }
+
+    header .subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    header .source-box {
+      text-align: right;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    header .source-box a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Print button (hidden on print) */
+    .print-bar {
+      text-align: right;
+      margin-bottom: 14px;
+    }
+
+    .print-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .print-btn:hover {
+      background: #4c1d95;
+    }
+
+    /* Section Headings */
+    h2 {
+      font-size: 17px;
+      color: #fff;
+      background: var(--primary);
+      padding: 6px 12px;
+      border-radius: 5px;
+      margin: 22px 0 12px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    h3 {
+      font-size: 14.5px;
+      color: var(--primary);
+      border-left: 4px solid var(--accent);
+      padding-left: 8px;
+      margin: 14px 0 6px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    h4 {
+      font-size: 13px;
+      color: var(--teal);
+      margin: 8px 0 4px;
+    }
+
+    p {
+      margin-bottom: 6px;
+    }
+
+    ul, ol {
+      margin: 4px 0 8px 20px;
+    }
+
+    li {
+      margin-bottom: 3px;
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 10px 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 10px 0;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .card-accent {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      border-top: 1px solid #fcd34d;
+      border-right: 1px solid #fcd34d;
+      border-bottom: 1px solid #fcd34d;
+      border-radius: 6px;
+      padding: 9px 12px;
+      margin: 8px 0;
+      break-inside: avoid;
+    }
+
+    .card-teal {
+      background: var(--teal-light);
+      border-left: 4px solid var(--teal);
+      border-radius: 6px;
+      padding: 9px 12px;
+      margin: 8px 0;
+      break-inside: avoid;
+    }
+
+    .card-purple {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      padding: 9px 12px;
+      margin: 8px 0;
+      break-inside: avoid;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .b-purple { background: var(--primary-light); color: var(--primary); border: 1px solid #c4b5fd; }
+    .b-amber { background: var(--accent-light); color: var(--accent); border: 1px solid #fcd34d; }
+    .b-teal { background: var(--teal-light); color: var(--teal); border: 1px solid #5eead4; }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px;
+      font-size: 12px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    th {
+      background: #374151;
+      color: #fff;
+      text-align: left;
+      padding: 6px 8px;
+      font-weight: 600;
+    }
+
+    td {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background: #f9fafb;
+    }
+
+    /* Quotes / Dohas */
+    .quote {
+      font-style: italic;
+      background: #fffbeb;
+      border-left: 3px solid var(--accent);
+      padding: 5px 10px;
+      margin: 5px 0;
+      font-size: 12px;
+    }
+
+    footer {
+      margin-top: 24px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Print Optimizations */
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+        font-size: 10.5pt;
+        line-height: 1.38;
+      }
+      .container {
+        box-shadow: none;
+        padding: 0;
+        max-width: 100%;
+      }
+      .print-bar {
+        display: none;
+      }
+      h2 {
+        background: #374151 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .card, .card-accent, .card-teal, .card-purple, tr, th, .badge {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      a {
+        color: var(--text);
+        text-decoration: none;
+      }
+      @page {
+        size: A4;
+        margin: 12mm 12mm 12mm 12mm;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="print-bar">
+    <button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+  </div>
+
+  <header>
+    <div>
+      <h1>Complete Bhakti Movement Notes</h1>
+      <div class="subtitle">All Bhakti Saints, Philosophies, Literary Works & Regional Movements | Medieval Indian History</div>
+    </div>
+    <div class="source-box">
+      <strong>Source:</strong> Bookstawa (YouTube Marathon)<br />
+      <a href="http://www.youtube.com/watch?v=xd7a4kOyATE" target="_blank">youtube.com/watch?v=xd7a4kOyATE</a><br />
+      <strong>Duration:</strong> 2h 05m 11s
+    </div>
+  </header>
+
+  <!-- SECTION 1: OVERVIEW -->
+  <h2>1. Chronological & Regional Overview</h2>
+  <ul>
+    <li><strong>500 AD – 900 AD (6th–9th Century):</strong> Originated in South India (<strong>Tamil Country</strong>). Confined to this region; led by <strong>12 Alvars</strong> (Vishnu) and <strong>63 Nayanars</strong> (Shiva).</li>
+    <li><strong>Post-900 AD:</strong> Spread across India through travelling saints and scholars.</li>
+    <li><strong>Regional Leaders Covered:</strong>
+      <span class="badge b-purple">North India</span> Ramanuja (popularizer), Ramananda, Kabir, Raidas, Mirabai, Narsinh Mehta, Vallabhacharya, Surdas, Tulsidas, Dadu Dayal.
+      <span class="badge b-amber">Karnataka</span> Basavanna (Basava), Allama Prabhu (Prabhu Deva), Akka Mahadevi.
+      <span class="badge b-teal">Maharashtra</span> Dnyaneshwar, Namdev, Sant Eknath, Tukaram, Ramdas, Chokhamela, Sakhubai.
+      <span class="badge b-purple">J&amp;K</span> Lal Ded (Lalleshwari).
+      <span class="badge b-amber">Assam</span> Sankardev, Madhavdev.
+      <span class="badge b-teal">Punjab</span> Guru Nanak Dev Ji (mentioned in roadmap).
+      <span class="badge b-purple">Bengal &amp; Odisha</span> Chaitanya Mahaprabhu.
+      <span class="badge b-amber">Carnatic Region</span> Annamacharya, Purandara Dasa, Kshetrayya, Syama Sastri, Tyagaraja, Muthuswami Dikshitar.
+    </li>
+  </ul>
+
+  <!-- SECTION 2: ORIGIN IN TAMIL COUNTRY -->
+  <h2>2. Origin of Bhakti Movement in Tamil Country (500–900 AD)</h2>
+
+  <h3>Why did it start in Tamil Country?</h3>
+  <ul>
+    <li><strong>Royal Patronage to Hinduism:</strong> Rooted in the Sangam Period. Ruling dynasties—<strong>Cholas, Cheras, Pandyas, and Pallavas</strong>—actively promoted Hinduism via temples, art, literature, and cultural traditions.</li>
+    <li><strong>Rise of Jainism &amp; Buddhism:</strong> Initially supported only by merchants and artisans (not elites/rulers). From the <strong>6th century onward</strong>, they gained widespread popularity and occasional royal patronage (especially Jainism).
+      <ul>
+        <li><em>Silappadikaram</em> ("Song of the Anklet") — reflects a strong <strong>Jain flavor</strong>.</li>
+        <li><em>Manimekalai</em> ("The Jewel Belt") — reflects a strong <strong>Buddhist tone</strong>.</li>
+      </ul>
+    </li>
+    <li><strong>Degeneration of Hinduism:</strong>
+      <ul>
+        <li>Increasing dominance of the Brahmin/priestly class making rites &amp; rituals overly complex and inaccessible.</li>
+        <li>Rise of illogical superstitions.</li>
+        <li>Rigid caste system; emergence of groups lower than Shudras—<strong>Untouchables and Chandalas</strong>—treated inhumanely (e.g., light punishment even if a Brahmin murdered an untouchable).</li>
+        <li>Degradation of women's status; both <strong>women and Shudras</strong> were barred from reading the Vedas.</li>
+      </ul>
+    </li>
+    <li>Result: Large numbers began leaving Hinduism for Jainism and Buddhism. Thus, the <strong>Bhakti Cult</strong> emerged to <em>reform Hinduism</em> and counter the rising popularity of Jainism and Buddhism.</li>
+  </ul>
+
+  <h3>What is Bhakti? (Vedanta Concept)</h3>
+  <div class="grid-3">
+    <div class="card">
+      <h4>1. Jnana Marga</h4>
+      <p>Path of <strong>Knowledge / Enlightenment</strong> to attain Moksha (salvation).</p>
+    </div>
+    <div class="card">
+      <h4>2. Karma Marga</h4>
+      <p>Path of <strong>Action</strong>. Detailed in the <em>Bhagavad Gita</em> by Lord Krishna.</p>
+    </div>
+    <div class="card-purple">
+      <h4>3. Bhakti Marga</h4>
+      <p>Path of <strong>Devotion</strong>. Considered the easiest path: complete surrender &amp; devotion to one God.</p>
+    </div>
+  </div>
+
+  <h3>Key Features of the Early Bhakti Cult</h3>
+  <ul>
+    <li><strong>Poet-Saints as Leaders:</strong> Many leaders came from lower castes, reflecting deep social discontent against caste rigidity.</li>
+    <li><strong>Remarkable Diversity:</strong> Open to Brahmins, artisans, cultivators, untouchables (Chandalas), and <strong>women</strong>—affirming everyone has the right to Moksha.</li>
+    <li><strong>Local Language (Vernacular):</strong> Preached in <strong>Tamil</strong> to reach the masses.</li>
+    <li><strong>Saguna vs. Nirguna Bhakti:</strong>
+      <ul>
+        <li><strong>Saguna Bhakti (with attributes):</strong> Worshipping a personal God with form/image (Shiva, Vishnu, avatars, goddesses). More popular among common people.</li>
+        <li><strong>Nirguna Bhakti (without attributes):</strong> Worshipping a formless, shapeless God without idols or mental images.</li>
+      </ul>
+    </li>
+    <li><strong>Sacred Places &amp; Temples:</strong> Travelling poet-saints identified sacred abodes of God; grand temples were later built there, turning them into pilgrimage centers. Their Tamil hymns became temple rituals, and images of Alvars/Nayanars were worshipped.</li>
+    <li><strong>Why it stayed confined to Tamil Country (500–900 AD):</strong> Because compositions were in local Tamil rather than <strong>Sanskrit</strong> (the pan-Indian literary language needed to spread in the North).</li>
+  </ul>
+
+  <!-- SECTION 3: NAYANARS & ALVARS -->
+  <h2>3. The 63 Nayanars &amp; 12 Alvars (Tamil Country)</h2>
+  <p>Both Nayanars and Alvars <strong>disregarded Jainism and Buddhism</strong>, preached only Bhakti Marga for Moksha, and rejected caste rigidity.</p>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Nayanars (63 Shiva Poet-Saint Leaders)</h3>
+      <ul>
+        <li><strong>Principal Trio:</strong> <strong>Appar, Sambandar, and Sundaramurti (Sundarar)</strong>.
+          <ul>
+            <li>Their oral hymns were compiled in the 10th century AD into <strong><em>Tevaram</em></strong> (contains the <em>Tripurantaka</em> story), patronized by Chola kings.</li>
+            <li><strong>945 AD Inscription:</strong> Chola ruler <strong>Parantaka I</strong> installed metal images of Appar, Sambandar, and Sundarar in a Shiva temple for festival processions.</li>
+          </ul>
+        </li>
+        <li><strong>Karaikkal Ammaiyar:</strong> Most famous of the <strong>3 women</strong> among the 63 Nayanars. Literal meaning: <em>"River Mother of Karaikkal"</em>. Practiced extreme asceticism (depicted in 12th-century bronze with near-zero body fat) and challenged patriarchal norms.</li>
+        <li><strong>Manikkavasagar:</strong> Not counted in the traditional 63 Nayanars (some organizations suggest adding him as the 64th). Works compiled in the <strong>8th volume of <em>Tirumurai</em></strong> by <strong>Nambiyandar Nambi</strong> (high priest of Rajaraja Chola I).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Alvars (12 Vishnu / Narayana Poet-Saint Leaders)</h3>
+      <ul>
+        <li><strong>4 Prominent Alvars:</strong> <strong>Tondaradippodi, Nammalvar, Andal, and Tirumangai Alvar</strong>.</li>
+        <li><strong>Andal:</strong> Daughter of <strong>Periyalvar</strong> (one of the 12 Alvars). Her devotional poems remain widely sung today.</li>
+        <li><strong>Tirumangai Alvar:</strong> The <strong>last</strong> of the 12 Alvars. Contemporary of Pallava king <strong>Nandivarman II</strong>; his hymns mention later Pallavas.</li>
+        <li><strong><em>Nalayira Divya Prabandham</em>:</strong> 10th-century compilation of <strong>4,000 sacred Tamil hymns</strong> by the 12 Alvars. Compared to the four Vedas and known as the <strong>"Tamil Veda"</strong>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card-accent">
+    <strong>Why did Chola Rulers Patronize Bhakti Saints &amp; Build Temples?</strong>
+    <p>Cholas commissioned grand temples (<strong>Chidambaram, Thanjavur, Gangaikondacholapuram</strong>) and Nataraja bronze sculptures inspired by Nayanar visions. Because saints were mass influencers, rulers sought their support to claim <strong>divine legitimacy</strong> and strengthen political authority.</p>
+  </div>
+
+  <!-- SECTION 4: THREE VEDANTA PHILOSOPHIES -->
+  <h2>4. The Three Great Vedanta Philosophies</h2>
+  <p><strong>Vedanta</strong> comprises three core texts together: <strong>Upanishads</strong> (Uttara Mimamsa), <strong>Brahma Sutras</strong>, and <strong>Bhagavad Gita</strong>.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:18%;">Thinker &amp; Period</th>
+        <th style="width:18%;">Philosophy</th>
+        <th style="width:28%;">Core Teaching (Brahman vs. Atman)</th>
+        <th style="width:14%;">Path to Moksha</th>
+        <th style="width:22%;">Major Literary Works</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Shankaracharya</strong><br />788–820 AD (32 yrs)<br />Born: Kaladi (Kerala)<br />Died: Kedarnath</td>
+        <td><strong>Advaita Vedanta</strong><br />(Non-Dualism)</td>
+        <td>Brahman (Nirguna, eternal, unchanging) and Atman (soul) are <strong>identical / one</strong>. World is an illusion (<em>Mithya</em>). Separation is due to ignorance (<em>Avidya / Maya</em>).</td>
+        <td><strong>Jnana Marga</strong><br />(Knowledge).<br /><em>Temporarily slowed Bhakti.</em></td>
+        <td><em>Upadesha Sahasri</em> ("1000 Teachings"), <em>Vivekachudamani</em>, <em>Bhaja Govindam</em>; commentaries (<em>Bhashyas</em>) on Gita, Brahma Sutra, Upanishads.</td>
+      </tr>
+      <tr>
+        <td><strong>Ramanuja</strong><br />(Ramanujacharya / Ilaya Perumal)<br />1017–1137 AD (120 yrs)<br />Born: Sriperumbudur (TN)</td>
+        <td><strong>Vishishtadvaita</strong><br />(Qualified Non-Dualism / Qualified Monism)</td>
+        <td>Brahman is <strong>Saguna</strong>. World and souls are <strong>real and part of Brahman</strong> (inseparable, like fruits on a tree), but soul is <em>not</em> identical to Brahman.</td>
+        <td><strong>Bhakti Marga</strong> &amp; spiritual growth (hierarchy allows devotion).</td>
+        <td><em>Vedanta Sara</em>, <em>Vedanta Samgraha</em>, <em>Vedanta Dipa</em>, <em>Sri Bhashya</em> (on Brahma Sutra), <em>Gita Bhashya</em>.</td>
+      </tr>
+      <tr>
+        <td><strong>Madhvacharya</strong><br />1238–1317 AD<br />Born: near Udupi (Karnataka)</td>
+        <td><strong>Dvaita / Tattvavada</strong><br />(Dualism / Realist view)</td>
+        <td>Atman and Brahman are <strong>completely separate</strong>. Relationship is strictly <strong>Master and Servant</strong>; union is impossible. Souls have defects reduced by devotion.</td>
+        <td><strong>Bhakti Marga</strong><br />(to reduce defects &amp; near perfection).</td>
+        <td><em>Bharata Tatparya Nirnaya</em> (based on Puranas &amp; epics); commentaries on Brahma Sutra &amp; Upanishads.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ul>
+    <li><strong>Shankaracharya's 4 Mathas (Amnaya Peethams / Headquarters):</strong> North — <strong>Joshimath</strong> (Uttarakhand); East — <strong>Govardhana Matha</strong> (Odisha); South — <strong>Sringeri Matha</strong> (Karnataka); West — <strong>Dwarka Matha</strong> (Gujarat).</li>
+    <li><strong>Ramanuja Extra Facts:</strong> Belonged to <strong>Sri Vaishnava sect</strong> founded by <strong>Nathamuni</strong> (who emphasized <em>Prapatti</em> = complete surrender to God). Known as <em>Ilaya Perumal</em> ("The Radiant One"). Preached Bhakti is open to Shudras/outcastes (but did <em>not</em> support giving lower castes access to Vedas). In <strong>2022</strong>, PM Modi inaugurated his <strong>216-ft Statue of Equality</strong> in Hyderabad (1000th birth anniversary; world's 2nd tallest sitting statue after Thailand's Great Buddha).</li>
+  </ul>
+
+  <!-- SECTION 5: NORTH INDIA -->
+  <h2>5. Bhakti Movement in North India</h2>
+
+  <h3>1. Ramananda (Ramanandacharya) — Born 1400 AD, Prayag</h3>
+  <ul>
+    <li>First Bhakti preacher <strong>born in North India</strong>; acts as the bridge/link between South and North Bhakti.</li>
+    <li>Studied at Varanasi; joined Ramanuja's Sri Vaishnava cult in the South.</li>
+    <li><strong>Why he left Sri Vaishnava cult:</strong> Conflict over his liberal views—he accepted lower-caste disciples, opposed dining/Vedic restrictions on them, and rejected Sanskrit's monopoly over religious teachings.</li>
+    <li><strong>Founded:</strong> <strong>Ramavat (Rama Cult)</strong>; disciples called <strong>Ramanandis</strong>. Worships <strong>Rama &amp; Sita</strong> (unlike Sri Vaishnava focus on Vishnu/Krishna).</li>
+    <li><strong>3 Key Features of Rama Cult:</strong> (1) Diverse disciples (Rajput prince, weaver/Kabir, barber, butcher, women like <strong>Padmavati &amp; Sursari</strong>)—famous quote: <em>"Jat-pat puchhe nahi koi, Hari ko bhaje so Hari ka hoi"</em>; (2) First Bhakti saint to preach in <strong>Hindi (vernacular)</strong>, boosting Hindi's growth; (3) Focused solely on <strong>Bhakti Marga</strong>.</li>
+    <li><strong>Works:</strong> In Hindi: <em>Gyan Lila</em>, <em>Yogachintamani</em>. In Sanskrit: <em>Vaishnava Mata Bhaja Bhaskara</em>, <em>Ram Archana Paddhati</em>.</li>
+  </ul>
+
+  <h3>2. Kabir (1440–1510 AD) — Disciple of Ramananda</h3>
+  <ul>
+    <li><strong>Life:</strong> Abandoned near a pond in Varanasi by a Hindu widow mother; raised by a Muslim weaver (<strong>Neeru</strong>), who named him <em>Kabir</em> (Arabic: "Great"). Addressed his guru simply as <em>Guru / Sadguru</em> in verses.</li>
+    <li><strong>Language &amp; Style:</strong> Everyday Hindi mixed with Awadhi, Rajasthani, Bhojpuri, and Punjabi — called <strong><em>Panchmel Khichdi</em></strong>. Compositions divided into <strong>Sakhis</strong> (2-line couplets/dohas) and <strong>Pads</strong> (longer poems). Used two styles:
+      <ul>
+        <li><strong>Sant Bhasha:</strong> Plain, simple language used by Nirguna poets.</li>
+        <li><strong>Ulatbansi ("Upside-down sayings"):</strong> Symbolic, paradoxical puzzles (e.g., <em>"Samandar laagi aagi, nadiyan jali koyla bhayi..."</em> referring to Muladhara Chakra, Ida/Pingala nadis, Kundalini, and Sushumna nadi).</li>
+      </ul>
+    </li>
+    <li><strong>Philosophy &amp; Beliefs:</strong>
+      <ul>
+        <li>God is <strong>within us</strong>; realizing this brings Moksha (close to Advaita). Realization comes via <strong>devotion &amp; pure heart</strong> (close to Vishishtadvaita).</li>
+        <li><strong>Rejected:</strong> Idol worship (<em>"Patthar puje Hari mile..."</em>), bookish knowledge/Vedic authority (<em>"Pothi padh padh jag mua..."</em>), meaningless rituals of both Hinduism &amp; Islam (<em>"Kankar pathar jori ke masjid layi banai..."</em>), asceticism/leaving for forests, caste system &amp; untouchability (<em>"Jati na puchho sadhu ki..."</em>), and social evils like <strong>Sati &amp; child marriage</strong>.</li>
+        <li><strong>Accepted:</strong> Rebirth &amp; Karma (since he preached Moksha), One Ultimate Reality called by various names (Islamic: Allah, Khuda, Hazrat, Pir; Yogic: Alakh, Nirankar, Brahman, Atma; Vedantic: Shabad, Shunya), Hindu-Muslim unity (<em>"Kabira kuan ek hai..."</em>).</li>
+        <li><strong>Sufi Influence:</strong> Used Sufi concepts like <strong><em>Zikr</em></strong> and <strong><em>Ishq</em></strong> for Hindu <em>Naam Simran</em>.</li>
+      </ul>
+    </li>
+    <li><strong>Compilations (Post-death):</strong> Followers founded <strong>Kabir Panth</strong> and compiled <strong><em>Bijak</em></strong> (~200+ years after his death). Also in <em>Anurag Sagar</em>, <em>Sakhi Granth</em>, <em>Kabir Granthavali</em> (Dadu Panth), and <strong><em>Adi Granth Sahib</em></strong> (Sikhism).</li>
+  </ul>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>3. Raidas / Guru Ravidas (15th Century)</h3>
+      <ul>
+        <li>Contemporary of Kabir; both illiterate, Nirguna, disciples of Ramananda.</li>
+        <li>Sources: <em>Bhakta Vijaya</em> and <strong><em>Bhaktamala</em></strong> (by <strong>Nabhadas</strong>).</li>
+        <li>Belonged to <strong>Chamar / Mochi</strong> (cobbler, then untouchable) caste.</li>
+        <li><strong>Begampura:</strong> Famous poem envisioning a <em>stateless, classless, casteless, sorrowless</em> ideal city (comparable to Paris Commune 1871 &amp; Catalonia revolutionaries 1930s).</li>
+        <li>Compositions in <strong><em>Panchvani</em></strong> (Dadu Panth) &amp; <strong><em>Adi Granth Sahib</em></strong>. Initiated Mirabai in Rajasthan while travelling from Kashi to Dwarka.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>4. Mirabai (Saguna — Krishna)</h3>
+      <ul>
+        <li>Source: <em>Bhaktamala</em> by Nabhadas. Rajput princess of <strong>Merta (Marwar)</strong>; scholar of Hindi &amp; Sanskrit.</li>
+        <li>Married against her will to the eldest son of <strong>Rana Sanga</strong> (Sisodia clan, Mewar). Treated Krishna as her husband.</li>
+        <li>Survived poisoning by in-laws; left palace to wander singing <em>bhajans</em> (e.g., <em>"Payoji maine Ram ratan dhan payo"</em>). Title: <em>Goddess of Gita style of poetry</em>.</li>
+        <li>Died/disappeared at a Krishna temple in <strong>Dwarka</strong>.</li>
+        <li><strong>Gandhian Legacy:</strong> Inspired Mahatma Gandhi; he named British disciple Madeleine Slade <strong>Mira Behn</strong> and called Sarojini Naidu "Mirabai".</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>5. Narsinh Mehta (Gujarat)</h3>
+      <ul>
+        <li>Devotee of Lord Krishna.</li>
+        <li>Known as the <strong><em>Adi Kavi</em> (first poet) of Gujarati</strong>.</li>
+        <li>Composed the famous bhajan <strong><em>"Vaishnava Jana To"</em></strong> (Mahatma Gandhi's favorite).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>6. Tulsidas (Original name: Rambola Dubey)</h3>
+      <ul>
+        <li>Saguna devotee of <strong>Lord Rama</strong>; Brahmin from UP; Ramanandi Sampradaya (Vishishtadvaita).</li>
+        <li>Contemporary of Akbar, Surdas, Tansen, and Dadu Dayal.</li>
+        <li><strong>Works:</strong> <em>Gitavali</em>, <em>Kavitavali</em>, <strong><em>Ramcharitmanas</em></strong> (Awadhi, 7 kands, shorter &amp; happy-ending version ending at Rama's coronation).</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>7. Vallabhacharya &amp; 8. Surdas</h3>
+  <div class="grid-2">
+    <div class="card">
+      <h4>Vallabhacharya (Rudra Sampradaya)</h4>
+      <ul>
+        <li>Source: <em>Vallabha Digvijaya</em> by <strong>Yadunath</strong>. Born in Varanasi (Telugu Brahmin). Spent time at Vijayanagara king <strong>Krishnadevaraya's</strong> court (who gave the title <em>"Vallabha"</em>).</li>
+        <li>Worshipped Krishna as <strong>Shrinathji</strong>.</li>
+        <li><strong>Philosophy — Shuddhadvaita (Pure Non-Dualism):</strong> Universe is a manifestation and inseparable, unchanged aspect of Brahman (two sides of the same coin).</li>
+        <li><strong>Pushtimarga (Path of Grace):</strong> Selfless devotion expecting only love. 8 principal saints = <strong><em>Ashtachhap</em></strong>. Chief pilgrimage: <strong>Nathdwara</strong> (Rajasthan).</li>
+        <li><strong>Works:</strong> <em>Shodasha Granth</em>, <em>Tattvartha Dipa Nibandha</em>, <em>Anubhashya</em> (Brahma Sutra), <em>Subodhini</em> (Bhagavata Purana).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Surdas (Blind Poet of Agra)</h4>
+      <ul>
+        <li>Sources: <em>Chaurasi Vaishnavan Ki Varta</em> (by <strong>Bhavprakash</strong>) &amp; <em>Vallabha Digvijaya</em> (Yadunath).</li>
+        <li>Born blind in a Brahmin family in <strong>Runkata (Agra)</strong>. Met Vallabhacharya at age 18 in Gujarat; adopted Shuddhadvaita &amp; Pushtimarga.</li>
+        <li>Composed Krishna-Radha songs in <strong>Braj Bhasha</strong> (compiled in <strong><em>Sursagar</em></strong>).</li>
+        <li>Contemporary of <strong>Akbar</strong> &amp; <strong>Tansen</strong> (both admired his singing).</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>9. Dadu Dayal (Nirguna — Dadu Panth)</h3>
+  <ul>
+    <li>Adopted by a Brahmin family in Ahmedabad (Gujarat), spent most of life in <strong>Rajasthan</strong>. <em>Dadu</em> (Turkish) = "Brother / Servant".</li>
+    <li>Set up ashrams called <strong><em>Thambas</em></strong>. Used term <strong><em>Nipakh</em></strong> (non-sectarian person rising above religion/sect via devotion).</li>
+    <li><strong>Teaching:</strong> Live <em>ethically and usefully</em>; no need to flee to forests; strongly opposed animal killing and meat-eating (influenced Akbar to restrict animal slaughter). Followers exposed dead bodies in forests to feed animals rather than burying/cremating.</li>
+    <li>Post-death, Dadu Panth turned militant Hindu.</li>
+    <li><strong>Work — <em>Panchvani</em>:</strong> Compilation of sayings of <strong>5 revered saints</strong>: Kabir, Raidas, Namdev, Haridas, and Dadu Dayal.</li>
+  </ul>
+
+  <!-- SECTION 6: KARNATAKA -->
+  <h2>6. Bhakti Movement in Karnataka (Lingayat / Sharana Movement)</h2>
+  <p>Emerged as a reaction against ritualism and temple worship in Tamil Nadu. Opposed idol worship and rigid rituals.</p>
+  <ul>
+    <li><strong>Basavanna / Basava (1106–1168 AD):</strong> Source: biography <em>Basavaraja Devara Ragale</em> by <strong>Harihara</strong>. Born Brahmin; served as accountant (<em>Karanika</em>) and later <strong>Prime Minister</strong> to Kalachuri king <strong>Bijjala I</strong>.</li>
+    <li><strong>Anubhava Mandapa ("Hall of Spiritual Experience"):</strong> World's <strong>first religious parliament</strong> (cited by PM Modi at new Parliament inauguration). Open to all socio-economic backgrounds and genders; members called <strong>Sharanas</strong>. Headed by <strong>Allama Prabhu (Prabhu Deva)</strong>.</li>
+    <li><strong>Philosophy &amp; Beliefs:</strong> <strong>Shakti Vishishtadvaita</strong>. Rejected rebirth (buried instead of cremating), caste, class, gender discrimination, and endogamy. Promoted <strong>post-puberty marriage, widow remarriage, and inter-caste marriages</strong>. Wore the <strong><em>Ishtalinga</em></strong> silver locket as a reminder of Shiva (hence <em>Lingayat</em> = "wearer of Linga").</li>
+    <li><strong>Literature:</strong> <strong><em>Vachanas</em></strong> (Kannada). Key text: <em>Vachana Sahitya</em> by Basavanna ("for the welfare of all beings").</li>
+    <li><strong>Akka Mahadevi</strong> (<em>Akka</em> = elder sister): "Mira of the South." Among the <strong>35 female saints</strong> (14 unmarried) out of Basava's 210 saints. Called Shiva <strong><em>Chennamallikarjuna</em></strong>. Left royal palace like Mira. Works (Kannada): <em>Mantragopya</em>, <em>Yoganga Trividhi</em>.</li>
+  </ul>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Aspect</th>
+        <th>Lingayats</th>
+        <th>Veerashaivas ("Heroes of Shiva")</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Worship</strong></td><td>Formless entity (Nirguna); <em>Ishtalinga</em> only as reminder</td><td>Worship the Shiva Linga</td></tr>
+      <tr><td><strong>Scriptures</strong></td><td><em>Vachanas</em> only; reject Vedic authority</td><td>Accept Vedas &amp; teachings of <em>Panchacharyas</em> (5 teachers)</td></tr>
+      <tr><td><strong>Caste System</strong></td><td>Strictly rejected</td><td>Exists</td></tr>
+      <tr><td><strong>Identity</strong></td><td>Consider themselves a separate religion (non-Hindu)</td><td>Consider themselves part of Hinduism</td></tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 7: MAHARASHTRA -->
+  <h2>7. Bhakti Movement in Maharashtra (Pandharpur / Warkari Movement)</h2>
+  <ul>
+    <li>Began in the <strong>13th century</strong> during early Muslim rule; had a <strong>Hindu revivalist</strong> character that later inspired <strong>Chhatrapati Shivaji</strong> &amp; Maratha nationalism (17th c.).</li>
+    <li>Inspired by <em>Nathpanthis</em> &amp; <em>Bhagavata Purana</em>. Developed Marathi language, elevated women, broke caste barriers.</li>
+    <li>Centered on <strong>Vithoba / Vitthala</strong> (manifestation of Krishna/Vishnu) at <strong>Pandharpur</strong> (Solapur district, banks of <strong>Chandrabhaga River</strong>). Pilgrims called <strong>Warkaris</strong>; devotional songs called <strong><em>Abhangs</em></strong> ("unbroken/indestructible").</li>
+  </ul>
+
+  <div class="grid-2">
+    <div class="card">
+      <h4>Dnyaneshwar / Gyaneshwar (Founder)</h4>
+      <ul>
+        <li>Initiated Pandharpur/Warkari movement.</li>
+        <li>Earliest surviving Marathi works: <strong><em>Dnyaneshwari</em></strong> (Gita commentary; notably never mentions Lord Vithoba!), <strong><em>Amritanubhav</em></strong> (Upanishads), and <strong><em>Haripath</em></strong> (Vishnu poems).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Namdev</h4>
+      <ul>
+        <li>Tailor by caste; former highway robber turned Dnyaneshwar's follower.</li>
+        <li>Opposed caste &amp; Brahmin supremacy. One of the 5 revered saints in <em>Panchvani</em> (Dadu Panth); compositions also in <strong><em>Guru Granth Sahib</em></strong>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Sant Eknath (16th c.) — The "Bridge"</h4>
+      <ul>
+        <li>Revived the movement during decline &amp; counter-pressure from Christian missionaries (e.g., <em>Christa Purana</em> in Marathi/Konkani by <strong>Father Thomas Stephens</strong>).</li>
+        <li>Philosophy: <em>Madhura Bhakti</em> (sweet devotion).</li>
+        <li>Restored corrupted text of <em>Dnyaneshwari</em>; translated Ramayana into Marathi; wrote <em>Eknathi Bhagavat</em>; introduced <strong><em>Bharud</em></strong> song form.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Tukaram (17th c.)</h4>
+      <ul>
+        <li>Low caste, wealthy family; contemporary of Jahangir, Shah Jahan &amp; Shivaji (who respected him).</li>
+        <li>Opposed all caste/gender/religion discrimination; supported Hindu-Muslim unity.</li>
+        <li>Wrote <strong><em>Maratha Gita</em></strong>; famous for <em>Abhangs</em> and promoting <em>Kirtans</em>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <strong>Guru / Swami Ramdas:</strong> Spiritual guru of <strong>Shivaji &amp; Jijabai</strong>. Founded <strong>Samartha Sect</strong>. Works: <strong><em>Dasbodh</em></strong> (Marathi, Advaita Vedanta &amp; spiritual guidance), <em>Karunashtakas</em>, <em>Manache Shloka</em>. &nbsp;|&nbsp;
+    <strong>Other Key Saints:</strong> <strong>Chokhamela</strong> (untouchable caste) and <strong>Sakhubai</strong> (woman saint). Common theme: live spiritually <em>at home</em> without renouncing to forests.
+  </div>
+
+  <!-- SECTION 8: J&K, ASSAM, BENGAL -->
+  <h2>8. Bhakti in Jammu &amp; Kashmir, Assam, and Bengal</h2>
+
+  <div class="grid-3">
+    <div class="card">
+      <h3>Jammu &amp; Kashmir</h3>
+      <ul>
+        <li><strong>Trika Shaivism:</strong> Influenced by Advaita Vedanta, <em>but rejected</em> Maya and <em>Jagat Mithya</em>.</li>
+        <li><strong>Lal Ded / Lalleshwari (1320–1392):</strong> <em>Ded</em> = Mother. Pandit family; left abusive marriage to sing mystic verses.</li>
+        <li>Poetry: <strong><em>Vatsun / Vakhs</em></strong> ("speech/voice"), called <strong><em>Lal Vakhs</em></strong>—earliest Kashmiri literature; attracted Hindus &amp; Muslims with peace &amp; harmony.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Assam (Ekasarana Nama Dharma)</h3>
+      <ul>
+        <li><strong>Sankardev (1449–1568):</strong> Ahom kingdom (king <strong>Suhungmung</strong> adopted Vaishnavism as <em>Swarganarayana</em>) &amp; later Kamata/Kamarupa (king <strong>Naranarayana</strong>). Polymath (poet, painter, playwright, actor).</li>
+        <li>Taught pure devotion to Krishna; founded open monasteries called <strong><em>Sattras</em></strong> and introduced <strong>Sattriya dance</strong>. Teachings called <em>Bhagavati Dharma</em>.</li>
+        <li>Works: <strong><em>Kirtan Ghosha</em></strong> (in <strong>Brajavali</strong>—Maithili + Assamese), <em>Harishchandra Upakhyana</em>, <em>Bhakti Ratnakara</em> (Sanskrit).</li>
+        <li><strong>Madhavdev (1489–1596):</strong> Successor; turned temples into drama schools. Works: <em>Nam Ghosha</em>, <em>Bhakti Ratnavali</em>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Bengal (Gaudiya Vaishnavism)</h3>
+      <ul>
+        <li><strong>Chaitanya Mahaprabhu (1486–1533):</strong> Contemporary of Vallabhacharya. Also called <em>Gauranga</em>. Transformed after visiting Gaya at age 22; spent time in Vrindavan.</li>
+        <li>Popularized musical <strong><em>Kirtans</em></strong> (open to all); inspired by precursors <strong>Chandidas, Vidyapati, and Jayadeva</strong> (<em>Gita Govinda</em>—each song has a set Raga &amp; Tala).</li>
+        <li><strong>Philosophy — Achintya Bheda Abheda:</strong> Inconceivable simultaneous difference &amp; non-difference between soul and Brahman. Allowed idol worship. Inspired modern <strong>ISKCON</strong>.</li>
+        <li>Work: <strong><em>Shikshashtakam</em></strong> (8 instructions on chanting Hare Krishna).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECTION 9: CARNATIC REGION -->
+  <h2>9. Bhakti Movement in the Carnatic Region (Haridasas / Vaggeyakaras)</h2>
+  <p>Region between Eastern Ghats and Bay of Bengal. Saints wrote lyrics <em>and</em> set them to music — called <strong><em>Vaggeyakaras</em></strong>. Devotional literature for Vishnu is called <strong><em>Dasa Sahitya</em></strong>; saints are called <strong><em>Haridasas</em></strong> ("servants of God").</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Saint &amp; Period</th>
+        <th>Deity &amp; Language</th>
+        <th>Key Contributions, Titles &amp; Mudra (Signature)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Annamacharya</strong> (1408–1503)</td>
+        <td>Lord Venkateswara (Balaji) · <strong>Telugu</strong></td>
+        <td>First known Carnatic composer; <strong>"Grandfather of Telugu song writing"</strong>; composed <em>Kirtans / Sankirtans</em>.</td>
+      </tr>
+      <tr>
+        <td><strong>Purandara Dasa</strong> (1484–1564)</td>
+        <td>Lord Krishna · <strong>Kannada</strong></td>
+        <td>Considered avatar of Narada. <strong><em>Pitamaha</em> (Father/Grandfather) of Carnatic Music</strong>. Standardized graded learning; introduced <strong><em>Malavagaula</em></strong> raga (still basic scale today).</td>
+      </tr>
+      <tr>
+        <td><strong>Kshetrayya</strong> (1600–1680)</td>
+        <td>Lord Krishna · <strong>Telugu</strong></td>
+        <td>Composed <em>Padams</em> &amp; <em>Kirtans</em> — still used in <strong>Bharatanatyam &amp; Kuchipudi</strong> dances.</td>
+      </tr>
+      <tr>
+        <td colspan="3" style="background:#ede9fe; font-weight:700; color:#5b21b6;">The Trinity (Trimurti) of Carnatic Music — Contemporaries, all born in Tiruvarur (Tamil Nadu)</td>
+      </tr>
+      <tr>
+        <td><strong>Syama Sastri</strong> (1762–1827)</td>
+        <td>Goddess Kamakshi · <strong>Telugu</strong></td>
+        <td>Mudra: <strong><em>Shyama Krishna</em></strong>. Started the <strong><em>Swarajati</em></strong> music genre.</td>
+      </tr>
+      <tr>
+        <td><strong>Tyagaraja</strong> (1767–1847)</td>
+        <td>Lord Rama · <strong>Telugu</strong> (some Sanskrit)</td>
+        <td>Mudra: <strong><em>Tyagaraja</em></strong>. Veena player. Composed <strong><em>Pancharatna Kritis</em></strong>, <em>Utsava Sampradaya Kirtanas</em>. Invented ragas <strong>Vivardhani &amp; Navarasa Kannada</strong>. Mercury crater named after him (1976); Mahesh Mahadevan created raga <em>Sri Tyagaraja</em>; Samadhi Day celebrated on <em>Pushya Bahula Panchami</em>.</td>
+      </tr>
+      <tr>
+        <td><strong>Muthuswami Dikshitar</strong> (1775–1835)</td>
+        <td>Hindu Gods &amp; Temples · <strong>Sanskrit</strong></td>
+        <td>Mudra: <strong><em>Guruguha</em></strong>. Veena player. Emphasized <strong><em>Gamaka</em></strong> (musical ornamentation/embellishment).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 10: FOUR VAISHNAVA SAMPRADAYAS -->
+  <h2>10. The Four Vaishnava Sampradayas &amp; Nimbarka</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Sampradaya</th>
+        <th>Founder(s)</th>
+        <th>Philosophy</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>1. Sri Sampradaya</strong></td><td>Ramanuja</td><td><strong>Vishishtadvaita</strong> (Qualified Non-Dualism)</td></tr>
+      <tr><td><strong>2. Brahma Sampradaya</strong></td><td>Madhvacharya</td><td><strong>Dvaita / Tattvavada</strong> (Dualism)</td></tr>
+      <tr><td><strong>3. Rudra Sampradaya</strong></td><td>Vishnuswami &amp; Vallabhacharya</td><td><strong>Shuddhadvaita</strong> (Pure Non-Dualism)</td></tr>
+      <tr><td><strong>4. Kumara (Nimbarka) Sampradaya</strong></td><td><strong>Nimbarka</strong> (Niyamaditya / Niyamananda, 13th c., Telugu Brahmin)</td><td><strong>Dvaitadvaita</strong> (Dualistic Monism / <em>Bheda-Abheda</em>)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="card-teal">
+    <strong>Nimbarka's Dvaitadvaita (Bheda-Abheda):</strong> Both Brahman and the universe/individual souls (Atman) are <strong>real</strong>. Atman is inseparable from Brahman (<em>Abheda</em>) yet simultaneously distinct (<em>Bheda</em>).
+    <br /><strong>3 Famous Analogies:</strong> (1) <strong>Sun &amp; its rays</strong>, (2) <strong>Sea &amp; its waves</strong>, (3) <strong>Clay &amp; the pot</strong> (a pot is made of clay, yet a pot is not identical to raw clay).
+  </div>
+
+  <footer>
+    Compiled from Bookstawa's <em>Complete Bhakti Movement Marathon</em> · <a href="http://www.youtube.com/watch?v=xd7a4kOyATE">http://www.youtube.com/watch?v=xd7a4kOyATE</a> · Ready for A4 Printing
+  </footer>
+</div>
+
+</body>
+</html>

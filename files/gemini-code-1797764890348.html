@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Polity Lecture 01 - Sequential Interactive Quiz (Q1–Q52)</title>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --accent: #2b6cb0;
+      --success: #2f855a;
+      --success-bg: #f0fff4;
+      --danger: #c53030;
+      --danger-bg: #fff5f5;
+      --bg: #edf2f7;
+      --card: #ffffff;
+      --border: #cbd5e0;
+      --text: #1a202c;
+      --muted: #4a5568;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 16px;
+    }
+
+    .app {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 16px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 18px;
+    }
+    .subtitle {
+      font-size: 12px;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    .stats-bar {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .badge {
+      background: rgba(255,255,255,0.15);
+      padding: 5px 10px;
+      border-radius: 5px;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 6px;
+      background: #e2e8f0;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .content {
+      padding: 22px 24px;
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .q-text {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.45;
+      margin-bottom: 16px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      text-align: left;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 7px;
+      background: #fff;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      color: var(--text);
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #ebf8ff;
+    }
+    .opt-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #22543d;
+      font-weight: 600;
+    }
+    .opt-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: #742a2a;
+    }
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .explanation {
+      margin-top: 16px;
+      padding: 12px 15px;
+      background: #fffaf0;
+      border-left: 4px solid #dd6b20;
+      border-radius: 0 6px 6px 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      display: none;
+    }
+    .explanation strong { color: #9c4221; }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid #e2e8f0;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 9px 18px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn:hover:not(:disabled) { background: var(--primary); }
+    .btn:disabled { background: #a0aec0; cursor: not-allowed; }
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+    .btn-secondary:hover:not(:disabled) { background: #cbd5e0; }
+
+    .jump-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .jump-wrap input {
+      width: 56px;
+      padding: 5px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      text-align: center;
+    }
+
+    .result-box {
+      display: none;
+      text-align: center;
+      padding: 20px 10px;
+    }
+    .score-big {
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 10px 0;
+    }
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 18px 0;
+    }
+    .score-card {
+      background: #f7fafc;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 12px;
+    }
+    .score-card div:first-child { font-size: 12px; color: var(--muted); }
+    .score-card div:last-child { font-size: 20px; font-weight: 700; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1>Polity Lecture 01 – Sequential Quiz</h1>
+        <div class="subtitle">RRB NTPC PYQ Series | All 52 Questions (Salient Features, Preamble, Fundamental Rights)</div>
+      </div>
+      <div class="stats-bar">
+        <div class="badge" id="timer">00:00</div>
+        <div class="badge" id="score-badge">Score: 0 / 0</div>
+      </div>
+    </header>
+
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <div class="content" id="quiz-view">
+      <div class="q-meta">
+        <span id="q-topic">Part 1: Salient Features</span>
+        <span id="q-counter">Question 1 of 52</span>
+      </div>
+      <div class="q-text" id="q-text"></div>
+      <div class="options" id="options"></div>
+      <div class="explanation" id="explanation"></div>
+
+      <div class="controls">
+        <button class="btn btn-secondary" id="prev-btn" onclick="prevQuestion()">Previous</button>
+        <div class="jump-wrap">
+          <span>Go to Q:</span>
+          <input type="number" id="jump-input" min="1" max="52" value="1" />
+          <button class="btn btn-secondary" style="padding:5px 10px;font-size:12px;" onclick="jumpTo()">Go</button>
+        </div>
+        <button class="btn" id="next-btn" onclick="nextQuestion()">Next</button>
+      </div>
+    </div>
+
+    <div class="content result-box" id="result-view">
+      <h2>Quiz Completed!</h2>
+      <div class="score-big" id="final-score">0 / 52</div>
+      <div class="score-grid">
+        <div class="score-card">
+          <div>Correct</div>
+          <div style="color:var(--success);" id="res-correct">0</div>
+        </div>
+        <div class="score-card">
+          <div>Wrong</div>
+          <div style="color:var(--danger);" id="res-wrong">0</div>
+        </div>
+        <div class="score-card">
+          <div>Time Taken</div>
+          <div id="res-time">00:00</div>
+        </div>
+      </div>
+      <button class="btn" onclick="restartQuiz()">Restart Quiz</button>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      // PART 1: SALIENT FEATURES
+      {
+        topic: "Part 1: Salient Features of the Constitution",
+        q: "1. Which example best reflects the need for a Constitution in daily life?",
+        opts: [
+          "Celebrating festivals",
+          "Resolving a family dispute",
+          "Buying groceries from a local shop",
+          "Deciding rules for representation and resource sharing"
+        ],
+        ans: 3,
+        exp: "A Constitution sets fundamental rules for governance, representation, and resource sharing. Constitutionalism means a set of laws acting as a restriction/check on government powers."
+      },
+      {
+        topic: "Part 1: Salient Features of the Constitution",
+        q: "2. Which of the following features of the Constitution of India is NOT borrowed from the UK?",
+        opts: [
+          "Speaker of Lok Sabha",
+          "Single Citizenship",
+          "Bicameral Parliament",
+          "Appointment of State Governor by the Centre"
+        ],
+        ans: 3,
+        exp: "Appointment of State Governor by the Centre is borrowed from Canada (Trick: C = Centre, C = Canada), along with Federation with a strong Centre and Residuary powers with Centre. Speaker, Single Citizenship, Bicameralism, Martial Law & FPTP are from the UK."
+      },
+      {
+        topic: "Part 1: Salient Features of the Constitution",
+        q: "3. Which provision requires ratification by the legislatures of not less than half of the States under Article 368(2), making it a rigid feature?",
+        opts: [
+          "Composition of the Council of Ministers",
+          "Manner of election of President of India",
+          "Duration of the term of Lok Sabha",
+          "Citizenship provisions"
+        ],
+        ans: 1,
+        exp: "Manner of election of the President (Article 55) affects federal structure (elected MLAs participate), so it requires Special Majority in Parliament + ratification by at least half the States (Simple Majority). Amendment procedure (Part XX, Art. 368) is borrowed from South Africa."
+      },
+      {
+        topic: "Part 1: Salient Features of the Constitution",
+        q: "4. Under Article 371A, special status/privileges are accorded to Nagaland. This represents which type of federalism?",
+        opts: [
+          "Symmetric Federalism",
+          "Asymmetric Federalism",
+          "Dual Federalism",
+          "Confederalism"
+        ],
+        ans: 1,
+        exp: "Asymmetric Federalism means states share power, but certain states get special provisions (e.g., Nagaland under Art. 371A). Commentaries: Quasi-Federal (K.C. Wheare), Cooperative (Granville Austin), Bargaining (Morris Jones), Centralizing tendency (Ivor Jennings)."
+      },
+      {
+        topic: "Part 1: Salient Features of the Constitution",
+        q: "5. What is one of the key advantages of the Parliamentary system in ensuring smooth governance?",
+        opts: [
+          "The judiciary controls both legislature and executive",
+          "The executive has absolute power over legislature",
+          "The PM can dissolve the legislature at will",
+          "It ensures harmony and cooperation between the legislature and executive"
+        ],
+        ans: 3,
+        exp: "India's Parliamentary (Westminster) model from the UK is based on accountability: the Executive is drawn from and is collectively responsible to the Lok Sabha, ensuring harmony and cooperation."
+      },
+      {
+        topic: "Part 1: Salient Features of the Constitution",
+        q: "6. What is a Unitary feature of the Constitution of India?",
+        opts: [
+          "Supremacy of the Constitution",
+          "Dual Government",
+          "Bicameral Legislature",
+          "Integrated Judiciary"
+        ],
+        ans: 3,
+        exp: "Golden Rule: Power to States = Federal; Power to Centre = Unitary. Integrated Judiciary (same Supreme Court/High Court hierarchy reviews both Central and State laws) is a unitary feature. Judicial Review & Independence are from the USA."
+      },
+      {
+        topic: "Part 1: Salient Features of the Constitution",
+        q: "7. Which of the following is NOT a feature of India's federal system, thereby reflecting its unitary character?",
+        opts: [
+          "Single citizenship for the entire country",
+          "Requirement of ratification by States for certain amendments",
+          "Upper House of Parliament (Rajya Sabha)",
+          "Division of powers between Centre and States"
+        ],
+        ans: 0,
+        exp: "Single citizenship (from UK) is a unitary feature. Other unitary features include Single Constitution, Governor appointed by Centre, Residuary powers with Centre, All India Services (Art. 312), and Flexibility."
+      },
+      {
+        topic: "Part 1: Salient Features of the Constitution",
+        q: "8. What makes basic rules in the Constitution effective?",
+        opts: [
+          "They are based on popular customs only",
+          "They are legally enforceable",
+          "They are secret and confidential",
+          "They are never written down"
+        ],
+        ans: 1,
+        exp: "Basic rules in a Constitution are effective because they are legally enforceable."
+      },
+      {
+        topic: "Part 1: Salient Features of the Constitution",
+        q: "9. Which Part of the Constitution deals specifically with the Union Executive structure?",
+        opts: [
+          "Part III",
+          "Part IV",
+          "Part V",
+          "Part VI"
+        ],
+        ans: 2,
+        exp: "Part V deals with The Union. Part III = Fundamental Rights, Part IV = DPSP, Part VI = The States."
+      },
+      {
+        topic: "Part 1: Salient Features of the Constitution",
+        q: "10. The division of subjects between the Union and the States is laid down in which Schedule?",
+        opts: [
+          "5th Schedule",
+          "6th Schedule",
+          "7th Schedule",
+          "8th Schedule"
+        ],
+        ans: 2,
+        exp: "7th Schedule (Federal Provisions) contains 3 lists: Union List (97 → 100), State List (66 → 61), and Concurrent List (47 → 52). 42nd Amendment moved 5 subjects (Education, Forests, Weights & Measures, Wild Animals/Birds Protection, Administration of Justice) from State to Concurrent List."
+      },
+      {
+        topic: "Part 1: Salient Features of the Constitution",
+        q: "11. Which Part of the Constitution deals with Special Provisions for SC, ST, and OBC?",
+        opts: [
+          "Part III",
+          "Part IV",
+          "Part IX",
+          "Part XVI"
+        ],
+        ans: 3,
+        exp: "Part XVI (Articles 330–342A) deals with special provisions relating to certain classes (SC, ST, OBC)."
+      },
+      {
+        topic: "Part 1: Salient Features of the Constitution",
+        q: "12. Which Part of the Constitution deals with Official Languages?",
+        opts: [
+          "Part XV",
+          "Part XVI",
+          "Part XVII",
+          "Part XVIII"
+        ],
+        ans: 2,
+        exp: "Part XVII (Articles 343–351) deals with Official Languages: Union (343–344), Regional (345–347), Courts, and Special Directives (350–351). The 8th Schedule lists 22 languages (added by 21st, 71st, and 92nd Amendments)."
+      },
+      {
+        topic: "Part 1: Salient Features of the Constitution",
+        q: "13. What does the 11th Schedule of the Constitution deal with?",
+        opts: [
+          "Functions of Municipalities",
+          "State List subjects",
+          "Panchayats (29 functional items)",
+          "Anti-defection law"
+        ],
+        ans: 2,
+        exp: "11th Schedule (added by 73rd Amendment, 1992) deals with Panchayats (29 functional items). 12th = Municipalities (18 items, 74th Amend); 10th = Anti-defection (52nd Amend)."
+      },
+      {
+        topic: "Part 1: Salient Features of the Constitution",
+        q: "14. Which Schedule deals with the administration and control of Scheduled Areas and Scheduled Tribes?",
+        opts: [
+          "5th Schedule",
+          "6th Schedule",
+          "7th Schedule",
+          "8th Schedule"
+        ],
+        ans: 0,
+        exp: "5th Schedule covers Scheduled Areas/Tribes (currently 10 states, Tribal Advisory Council). 6th Schedule covers 4 states specifically: Assam, Tripura, Meghalaya, Mizoram (Trick: ATM Money — Manipur NOT included)."
+      },
+
+      // PART 2: PREAMBLE
+      {
+        topic: "Part 2: The Preamble",
+        q: "15. The Preamble primarily serves as which of the following?",
+        opts: [
+          "A Schedule of the Constitution",
+          "A guiding principle of interpretation",
+          "A financial guideline",
+          "An enforceable part of law"
+        ],
+        ans: 1,
+        exp: "The Preamble is a guiding principle of interpretation and is non-enforceable in court. N.A. Palkhivala called it the 'ID Card of the Constitution' and K.M. Munshi called it the 'Political Horoscope'."
+      },
+      {
+        topic: "Part 2: The Preamble",
+        q: "16. What does the term 'Sovereign' in the Indian Preamble signify?",
+        opts: [
+          "Policy of non-alignment",
+          "Power to appoint President",
+          "Religious freedom for all citizens",
+          "Independence from external controls"
+        ],
+        ans: 3,
+        exp: "Sovereign means India is completely independent to take its own internal and external decisions without outside control."
+      },
+      {
+        topic: "Part 2: The Preamble",
+        q: "17. Which Amendment Act inserted the word 'Socialist' into the Preamble?",
+        opts: [
+          "1st Amendment",
+          "24th Amendment",
+          "44th Amendment",
+          "42nd Amendment"
+        ],
+        ans: 3,
+        exp: "The 42nd Constitutional Amendment Act (1976), known as the 'Mini-Constitution', amended the Preamble for the only time, adding 3 words: Socialist, Secular, and Integrity."
+      },
+      {
+        topic: "Part 2: The Preamble",
+        q: "18. The Preamble declares India to be a 'Secular' state. What is the meaning of this?",
+        opts: [
+          "The State protects all religions equally",
+          "Citizens must not practice any religion",
+          "State promotes one majority religion",
+          "Religion is banned in public"
+        ],
+        ans: 0,
+        exp: "Secularism in India means the State has no official religion and protects/respects all religions equally."
+      },
+      {
+        topic: "Part 2: The Preamble",
+        q: "19. In what exact order does the Preamble declare the nature of India?",
+        opts: [
+          "Sovereign, Democratic, Socialist, Secular, Republic",
+          "Sovereign, Secular, Socialist, Democratic, Republic",
+          "Sovereign, Socialist, Secular, Democratic, Republic",
+          "Sovereign, Federal, Secular, Democratic, Republic"
+        ],
+        ans: 2,
+        exp: "The exact order is: Sovereign, Socialist, Secular, Democratic, Republic. Words like 'Federal' or 'Union' are not in the Preamble."
+      },
+      {
+        topic: "Part 2: The Preamble",
+        q: "20. Which term in the Preamble indicates that India has an elected Head of State, not a hereditary head?",
+        opts: [
+          "Socialist",
+          "Secular",
+          "Sovereign",
+          "Republic"
+        ],
+        ans: 3,
+        exp: "Republic means the Head of State (President) is elected (indirectly in India), not hereditary (unlike the UK monarchy). Ultimate power lies with the people."
+      },
+      {
+        topic: "Part 2: The Preamble",
+        q: "21. Social, Economic, and Political Justice in the Preamble are borrowed from which revolution?",
+        opts: [
+          "French Revolution",
+          "Russian Revolution",
+          "American Revolution",
+          "Glorious Revolution"
+        ],
+        ans: 1,
+        exp: "Social, Economic, and Political Justice come from the Russian Revolution. Liberty, Equality, and Fraternity come from the French Revolution."
+      },
+      {
+        topic: "Part 2: The Preamble",
+        q: "22. Which four objectives of the Constitution are explicitly mentioned in the Preamble?",
+        opts: [
+          "Justice, Liberty, Equality, Fraternity",
+          "Unity, Peace, Power, Growth",
+          "Justice, Democracy, Secularism, Federalism",
+          "Liberty, Sovereignty, Integrity, Republic"
+        ],
+        ans: 0,
+        exp: "The 4 objectives are: Justice (3 types), Liberty (5 types: thought, expression, belief, faith, worship), Equality (2 types: status, opportunity), and Fraternity (1 type)."
+      },
+      {
+        topic: "Part 2: The Preamble",
+        q: "23. By which amendment were Socialist, Secular, and Integrity added to the Preamble?",
+        opts: [
+          "42nd Amendment",
+          "52nd Amendment",
+          "61st Amendment",
+          "32nd Amendment"
+        ],
+        ans: 0,
+        exp: "42nd Amendment (1976). (52nd = 10th Schedule Anti-Defection; 61st = reduced voting age from 21 to 18)."
+      },
+      {
+        topic: "Part 2: The Preamble",
+        q: "24. Which case for the first time held that the Preamble is a part of the Constitution?",
+        opts: [
+          "Berubari Union Case (1960)",
+          "S.R. Bommai Case",
+          "Kesavananda Bharati Case (1973)",
+          "Golaknath Case"
+        ],
+        ans: 2,
+        exp: "Kesavananda Bharati Case (1973) held Preamble IS a part of the Constitution and can be amended (unlike Berubari 1960, which said it is NOT a part). S.R. Bommai held President's Rule should be the last resort."
+      },
+      {
+        topic: "Part 2: The Preamble",
+        q: "25. The Preamble is primarily based on which resolution drafted and introduced by Pandit Nehru?",
+        opts: [
+          "Fundamental Rights Resolution",
+          "Objective Resolution",
+          "Swaraj Resolution",
+          "Cabinet Mission Resolution"
+        ],
+        ans: 1,
+        exp: "Objective Resolution was introduced by Pandit Nehru on 13 December 1946 and adopted by the Constituent Assembly on 22 January 1947."
+      },
+      {
+        topic: "Part 2: The Preamble",
+        q: "26. For the development of Cooperative Societies, which Part was inserted through the 97th Amendment (2011)?",
+        opts: [
+          "Part IX",
+          "Part IX-A",
+          "Part IX-B",
+          "Part XI"
+        ],
+        ans: 2,
+        exp: "Part IX-B deals with Cooperative Societies (97th Amendment, 2011). Part IX = Panchayats; IX-A = Municipalities; XI = Centre-State Relations (245–263); XII = Finance & Property."
+      },
+      {
+        topic: "Part 2: The Preamble",
+        q: "27. Special provisions for certain States (e.g., Art. 371 series) are covered under which Part?",
+        opts: [
+          "Part XIX",
+          "Part XX",
+          "Part XXI",
+          "Part XXII"
+        ],
+        ans: 2,
+        exp: "Part XXI covers Special Provisions for certain States. Part XIX = Miscellaneous; Part XX = Constitutional Amendments (Art. 368). Originally 22 Parts, now 25 (Part VII deleted by 7th Amend)."
+      },
+
+      // PART 3: FUNDAMENTAL RIGHTS
+      {
+        topic: "Part 3: Fundamental Rights (Part III, Arts. 12–35)",
+        q: "28. Under how many broad categories are Fundamental Rights guaranteed by the Constitution of India?",
+        opts: [
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        ans: 1,
+        exp: "Originally 7 categories; currently 6 categories (Right to Property was removed). Borrowed from the USA (Bill of Rights)."
+      },
+      {
+        topic: "Part 3: Fundamental Rights (Part III, Arts. 12–35)",
+        q: "29. Which statement is INCORRECT about Fundamental Rights?",
+        opts: [
+          "They are absolute",
+          "They may be enforced by the courts",
+          "Cultural and educational rights are Fundamental Rights",
+          "They come with reasonable restrictions"
+        ],
+        ans: 0,
+        exp: "Fundamental Rights are NOT absolute—they are subject to reasonable restrictions. They are enforceable by courts and can be amended or suspended during emergency (except Arts. 20 & 21)."
+      },
+      {
+        topic: "Part 3: Fundamental Rights (Part III, Arts. 12–35)",
+        q: "30. Consider: (1) Art. 13 provides judicial review for pre- and post-constitutional laws. (2) Laws inconsistent with FRs are void.",
+        opts: [
+          "Only 1",
+          "Only 2",
+          "Neither 1 nor 2",
+          "Both 1 and 2"
+        ],
+        ans: 3,
+        exp: "Both are correct. Article 12 defines 'State', and Article 13 empowers courts to declare any law inconsistent with Fundamental Rights as null and void."
+      },
+      {
+        topic: "Part 3: Fundamental Rights (Part III, Arts. 12–35)",
+        q: "31. Equality before Law and Equal Protection of Laws are provided under which Article?",
+        opts: [
+          "Article 13",
+          "Article 14",
+          "Article 15",
+          "Article 16"
+        ],
+        ans: 1,
+        exp: "Article 14. Equality before Law (negative, UK, Rule of Law by A.V. Dicey). Equal Protection of Laws (positive, USA, 'like should be treated alike')."
+      },
+      {
+        topic: "Part 3: Fundamental Rights (Part III, Arts. 12–35)",
+        q: "32. Which provisions were inserted by the 103rd Amendment Act (2019) for EWS reservation?",
+        opts: [
+          "Articles 15(4) and 16(4)",
+          "Articles 15(5) and 16(5)",
+          "Articles 15(6) and 16(6)",
+          "Articles 14(2) and 16(4A)"
+        ],
+        ans: 2,
+        exp: "103rd Amendment (2019) inserted Article 15(6) and Article 16(6) for Economically Weaker Sections (EWS). 16(4A) = promotion reservation (77th Amend); 16(4B) = carry-forward rule (81st Amend)."
+      },
+      {
+        topic: "Part 3: Fundamental Rights (Part III, Arts. 12–35)",
+        q: "33. What was the Untouchability (Offences) Act, 1955 renamed as in 1976?",
+        opts: [
+          "Fundamental Rights Act, 1955",
+          "Protection of Civil Rights Act, 1955",
+          "Scheduled Caste Protection Act, 1955",
+          "Equal Status Act, 1955"
+        ],
+        ans: 1,
+        exp: "It was renamed the Protection of Civil Rights Act, 1955, implementing Article 17 (Abolition of Untouchability)."
+      },
+      {
+        topic: "Part 3: Fundamental Rights (Part III, Arts. 12–35)",
+        q: "34. Which Article prohibits Indian citizens from accepting any title from a foreign state?",
+        opts: [
+          "Article 15",
+          "Article 16",
+          "Article 17",
+          "Article 18"
+        ],
+        ans: 3,
+        exp: "Article 18 (Abolition of Titles). Academic/military titles (Dr., Eng.) are permitted; Bharat Ratna & Padma awards are treated as decorations, not titles."
+      },
+      {
+        topic: "Part 3: Fundamental Rights (Part III, Arts. 12–35)",
+        q: "35. Which Article allows citizens to reside and settle in any part of the territory of India?",
+        opts: [
+          "Article 15",
+          "Article 18",
+          "Article 19(1)(e)",
+          "Article 21"
+        ],
+        ans: 2,
+        exp: "Article 19(1)(e). Trick for 19(1): SAMRO — (a) Speech, (b) Assemble without arms, (c) Associations, (d) Move freely, (e) Reside & settle, (g) Occupation. (19(1)(f) Right to Property was deleted by 44th Amend 1978)."
+      },
+      {
+        topic: "Part 3: Fundamental Rights (Part III, Arts. 12–35)",
+        q: "36. Which Fundamental Right was subjected to additional restrictions by the 1st Amendment Act, 1951?",
+        opts: [
+          "Right to Constitutional Remedies",
+          "Right to Freedom of Speech & Expression",
+          "Right against Exploitation",
+          "Right to Equality"
+        ],
+        ans: 1,
+        exp: "After Romesh Thappar vs. State of Madras (1951), the 1st Amendment added 3 restrictions in Art. 19(2): Public Order, Friendly relations with foreign states, and Incitement to an offence."
+      },
+      {
+        topic: "Part 3: Fundamental Rights (Part III, Arts. 12–35)",
+        q: "37. Protection in respect of conviction for offences (no double jeopardy, no self-incrimination) is under which Article?",
+        opts: [
+          "Article 19",
+          "Article 20",
+          "Article 21",
+          "Article 22"
+        ],
+        ans: 1,
+        exp: "Article 20: (1) No ex-post facto law, (2) No double jeopardy, (3) No self-incrimination (exceptions: blood sample, handwriting, thumb impression)."
+      },
+      {
+        topic: "Part 3: Fundamental Rights (Part III, Arts. 12–35)",
+        q: "38. In which case did the Supreme Court uphold the Right to Privacy as a Fundamental Right (2017)?",
+        opts: [
+          "Shreya Singhal vs. UOI",
+          "Indra Sawhney vs. UOI",
+          "K.S. Puttaswamy vs. UOI (Aadhaar Case)",
+          "Navtej Singh Johar vs. UOI"
+        ],
+        ans: 2,
+        exp: "K.S. Puttaswamy vs. UOI (2017) upheld Right to Privacy under Article 21. Shreya Singhal = Sec 66A IT Act; Indra Sawhney (1992) = Mandal/OBC & creamy layer; Navtej Singh Johar (2018) = Sec 377 decriminalized."
+      },
+      {
+        topic: "Part 3: Fundamental Rights (Part III, Arts. 12–35)",
+        q: "39. Right to free and compulsory education for children aged 6 to 14 years is provided under which Article?",
+        opts: [
+          "Article 21",
+          "Article 21A",
+          "Article 45",
+          "Article 51A"
+        ],
+        ans: 1,
+        exp: "Article 21A, inserted by the 86th Constitutional Amendment Act, 2002. In Maneka Gandhi Case (1978), SC introduced 'Due Process of Law' under Article 21."
+      },
+      {
+        topic: "Part 3: Fundamental Rights (Part III, Arts. 12–35)",
+        q: "40. In Vihaan Kumar vs. State of Haryana (2025), which constitutional violation led SC to declare the arrest illegal?",
+        opts: [
+          "Article 14 violation",
+          "Article 19 violation",
+          "Article 20 violation",
+          "Article 22 violation (grounds of arrest not informed)"
+        ],
+        ans: 3,
+        exp: "Vihaan Kumar was not informed of the grounds of his arrest, violating Article 22 (Protection against arrest & detention: produce before magistrate within 24 hrs, know grounds of arrest, legal practitioner)."
+      },
+      {
+        topic: "Part 3: Fundamental Rights (Part III, Arts. 12–35)",
+        q: "41. Which Article provides the right to profess, practice, and propagate religion?",
+        opts: [
+          "Article 23",
+          "Article 24",
+          "Article 25",
+          "Article 28"
+        ],
+        ans: 2,
+        exp: "Article 25 grants freedom of conscience and the right to profess, practice, and propagate religion (restricted by public order, health, morality)."
+      },
+      {
+        topic: "Part 3: Fundamental Rights (Part III, Arts. 12–35)",
+        q: "42. Which Articles deal with the Right against Exploitation?",
+        opts: [
+          "Articles 23 and 24",
+          "Articles 25 and 26",
+          "Articles 27 and 28",
+          "Articles 29 and 30"
+        ],
+        ans: 0,
+        exp: "Articles 23 and 24 deal with Right against Exploitation. 25–28 = Freedom of Religion; 29–30 = Cultural & Educational Rights."
+      },
+      {
+        topic: "Part 3: Fundamental Rights (Part III, Arts. 12–35)",
+        q: "43. Which Article gives religious denominations the authority to conduct their religious affairs?",
+        opts: [
+          "Article 25",
+          "Article 26",
+          "Article 27",
+          "Article 28"
+        ],
+        ans: 1,
+        exp: "Article 26 (4 clauses): establish/maintain religious institutions, manage religious affairs (26(b)), own/acquire property, administer property. Art. 27 = no religious tax; Art. 28 = no religious instruction in govt-funded institutions."
+      },
+      {
+        topic: "Part 3: Fundamental Rights (Part III, Arts. 12–35)",
+        q: "44. Which Article permits minorities based on religion or language to establish and administer educational institutions?",
+        opts: [
+          "Article 28",
+          "Article 29",
+          "Article 30",
+          "Article 31"
+        ],
+        ans: 2,
+        exp: "Article 30 grants religious and linguistic minorities the right to establish and administer educational institutions. Note: The word 'minority' is NOT defined anywhere in the Constitution."
+      },
+      {
+        topic: "Part 3: Fundamental Rights (Part III, Arts. 12–35)",
+        q: "45. Article 31B was introduced to protect which type of laws from court challenges?",
+        opts: [
+          "Land reform laws",
+          "Taxation laws",
+          "Language laws",
+          "Environmental laws"
+        ],
+        ans: 0,
+        exp: "Arts. 31A & 31B (1st Amendment, 1951) protected Land Reform Laws placed in the 9th Schedule. In I.R. Coelho Case (2007), SC ruled that laws added after 24 April 1973 (Kesavananda Bharati date) can be judicially reviewed."
+      },
+      {
+        topic: "Part 3: Fundamental Rights (Part III, Arts. 12–35)",
+        q: "46. Which Article grants the Right to Constitutional Remedies, empowering individuals to move the Supreme Court?",
+        opts: [
+          "Article 21",
+          "Article 226",
+          "Article 32",
+          "Article 136"
+        ],
+        ans: 2,
+        exp: "Article 32 — called the 'Heart and Soul of the Constitution' by Dr. B.R. Ambedkar. High Court's writ jurisdiction (Art. 226) is wider (FR + Legal Rights), but HC can refuse; SC cannot refuse under Art. 32."
+      },
+      {
+        topic: "Part 3: Fundamental Rights (Part III, Arts. 12–35)",
+        q: "47. How many types of Writs are provided in the Constitution of India?",
+        opts: [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        ans: 2,
+        exp: "5 Writs: Habeas Corpus, Mandamus, Prohibition, Certiorari, and Quo Warranto."
+      },
+      {
+        topic: "Part 3: Fundamental Rights (Part III, Arts. 12–35)",
+        q: "48. Which Writ protects the Right to Life and Personal Liberty against unlawful detention?",
+        opts: [
+          "Mandamus",
+          "Prohibition",
+          "Certiorari",
+          "Habeas Corpus"
+        ],
+        ans: 3,
+        exp: "Habeas Corpus ('to have the body of'). Locus Standi does NOT apply (anyone can file on behalf of the detained). ADM Jabalpur vs. Shivkant Shukla is called the Habeas Corpus case."
+      },
+      {
+        topic: "Part 3: Fundamental Rights (Part III, Arts. 12–35)",
+        q: "49. Which Article authorizes Parliament to alter/restrict Fundamental Rights with respect to Armed Forces?",
+        opts: [
+          "Article 32",
+          "Article 33",
+          "Article 34",
+          "Article 35"
+        ],
+        ans: 1,
+        exp: "Article 33 = Armed Forces. Article 34 = restriction during Martial Law. Article 35 = only Parliament can make laws regarding Fundamental Rights."
+      },
+      {
+        topic: "Part 3: Fundamental Rights (Part III, Arts. 12–35)",
+        q: "50. What major change was made to the Right to Property by the 44th Amendment Act, 1978?",
+        opts: [
+          "Made it an absolute Fundamental Right",
+          "Removed from Fundamental Rights and made a Legal Right under Art. 300A (Part XII)",
+          "Moved to the Directive Principles (Part IV)",
+          "Transferred to the 9th Schedule"
+        ],
+        ans: 1,
+        exp: "Removed from Art. 31 & Art. 19(1)(f) and placed as a Legal/Constitutional Right in Part XII, Article 300A."
+      },
+      {
+        topic: "Part 3: Fundamental Rights (Part III, Arts. 12–35)",
+        q: "51. The Supreme Court described itself as a 'Sentinel on the Qui Vive' (watchman) in relation to:",
+        opts: [
+          "Federal disputes",
+          "Protection of Fundamental Rights",
+          "Presidential elections",
+          "Taxation matters"
+        ],
+        ans: 1,
+        exp: "In State of Madras vs. V.G. Row (1952), SC called itself a 'Sentinel on the Qui Vive' (watchman) to protect Fundamental Rights."
+      },
+      {
+        topic: "Part 3: Fundamental Rights (Part III, Arts. 12–35)",
+        q: "52. (Homework Question) In which case did the Court restrict Parliament from curtailing any Fundamental Right?",
+        opts: [
+          "A.K. Gopalan Case (1951)",
+          "Golaknath Case (1967)",
+          "Indira Gandhi vs. Raj Narain (1975)",
+          "Berubari Union Case (1960)"
+        ],
+        ans: 1,
+        exp: "Golaknath Case (1967) held that Parliament cannot amend/curtail Fundamental Rights. (Left as homework by Parmar Sir for the start of Lecture 02 alongside DPSP & FR conflict)."
+      }
+    ];
+
+    let current = 0;
+    let userAnswers = new Array(questions.length).fill(null);
+    let seconds = 0;
+    let timerInterval;
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        seconds++;
+        const m = String(Math.floor(seconds / 60)).padStart(2, '0');
+        const s = String(seconds % 60).padStart(2, '0');
+        document.getElementById('timer').textContent = `${m}:${s}`;
+      }, 1000);
+    }
+
+    function updateScoreBadge() {
+      const answered = userAnswers.filter(a => a !== null).length;
+      let correct = 0;
+      userAnswers.forEach((a, i) => {
+        if (a === questions[i].ans) correct++;
+      });
+      document.getElementById('score-badge').textContent = `Score: ${correct} / ${answered}`;
+    }
+
+    function renderQuestion() {
+      const q = questions[current];
+      document.getElementById('q-topic').textContent = q.topic;
+      document.getElementById('q-counter').textContent = `Question ${current + 1} of ${questions.length}`;
+      document.getElementById('q-text').textContent = q.q;
+      document.getElementById('jump-input').value = current + 1;
+      document.getElementById('progress-bar').style.width = `${((current + 1) / questions.length) * 100}%`;
+
+      const optWrap = document.getElementById('options');
+      optWrap.innerHTML = '';
+      const labels = ['A', 'B', 'C', 'D'];
+      const chosen = userAnswers[current];
+
+      q.opts.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.innerHTML = `<strong>(${labels[idx]})</strong> ${opt}`;
+        if (chosen !== null) {
+          btn.disabled = true;
+          if (idx === q.ans) btn.classList.add('correct');
+          else if (idx === chosen) btn.classList.add('wrong');
+        } else {
+          btn.onclick = () => selectAnswer(idx);
+        }
+        optWrap.appendChild(btn);
+      });
+
+      const expEl = document.getElementById('explanation');
+      if (chosen !== null) {
+        expEl.style.display = 'block';
+        expEl.innerHTML = `<strong>Explanation:</strong> ${q.exp}`;
+      } else {
+        expEl.style.display = 'none';
+      }
+
+      document.getElementById('prev-btn').disabled = current === 0;
+      document.getElementById('next-btn').textContent =
+        current === questions.length - 1 ? 'Finish Quiz' : 'Next';
+      updateScoreBadge();
+    }
+
+    function selectAnswer(idx) {
+      if (userAnswers[current] !== null) return;
+      userAnswers[current] = idx;
+      renderQuestion();
+    }
+
+    function nextQuestion() {
+      if (current < questions.length - 1) {
+        current++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function prevQuestion() {
+      if (current > 0) {
+        current--;
+        renderQuestion();
+      }
+    }
+
+    function jumpTo() {
+      const val = parseInt(document.getElementById('jump-input').value, 10);
+      if (val >= 1 && val <= questions.length) {
+        current = val - 1;
+        renderQuestion();
+      }
+    }
+
+    function showResults() {
+      clearInterval(timerInterval);
+      let correct = 0;
+      let wrong = 0;
+      userAnswers.forEach((a, i) => {
+        if (a === questions[i].ans) correct++;
+        else if (a !== null) wrong++;
+      });
+      document.getElementById('quiz-view').style.display = 'none';
+      document.getElementById('result-view').style.display = 'block';
+      document.getElementById('final-score').textContent = `${correct} / ${questions.length}`;
+      document.getElementById('res-correct').textContent = correct;
+      document.getElementById('res-wrong').textContent = wrong;
+      document.getElementById('res-time').textContent = document.getElementById('timer').textContent;
+    }
+
+    function restartQuiz() {
+      current = 0;
+      userAnswers.fill(null);
+      seconds = 0;
+      document.getElementById('timer').textContent = '00:00';
+      document.getElementById('quiz-view').style.display = 'block';
+      document.getElementById('result-view').style.display = 'none';
+      startTimer();
+      renderQuestion();
+    }
+
+    startTimer();
+    renderQuestion();
+  </script>
+</body>
+</html>
